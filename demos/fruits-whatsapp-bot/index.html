@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivarathri Fruits WhatsApp bot demo</title>
+<meta name="claude:search" content="A demo of a WhatsApp ordering bot for a fruit shop with same-day delivery. Chat as a customer to order loose fruit, a fruit box or a subscription, pick a delivery slot, pause or skip a subscription and opt out, and watch the CRM rows (customer, order, items, subscription, skips and WhatsApp messages) build beside the chat. Includes English and Telugu utility message templates with sample values. Looks like a phone chat on a mango-yellow and leaf-green page. Also called a chatbot prototype or order bot mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@400;600;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10130d);--ink:light-dark(#1f2414,#f3f1e6);--soft:light-dark(#5e6450,#b4b8a5);--line:light-dark(#ece4cf,#2c3124);--card:light-dark(#fbf6ea,#1a1e15);--leaf:#1f5a2c;--green:light-dark(#1f5a2c,#9fd6a6);--mint:light-dark(#e7f3e4,#18261a);--red:#c8283c;--chat:light-dark(#efe7da,#151a12);--in:light-dark(#ffffff,#232a1e);--out:light-dark(#d9f5cf,#1f3d24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Tammudu 2",Manrope,sans-serif;line-height:1.05;margin:0 0 .35em;font-weight:800}
+h1{font-size:clamp(34px,4.6vw,50px);color:#20240f}h2{font-size:clamp(26px,3.2vw,38px);color:var(--green)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button,input,select{font-family:inherit}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(32px,5vw,60px)}
+.demo{background:#20240f;color:#ffe7a8;font-size:14px;font-weight:700}
+.demo .wrap{display:flex;gap:4px 18px;flex-wrap:wrap;justify-content:space-between;padding-block:8px}
+.top{background:#ffb21e;color:#20240f}
+.top .wrap{padding-block:clamp(22px,3vw,36px)}
+.top p{color:#4a3d14;font-size:18px;margin:0}
+.by{font-weight:800;font-size:14px;margin-bottom:6px}
+.stage{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1080px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl{grid-column:1/-1}}
+@media(max-width:760px){.stage{grid-template-columns:1fr}}
+.ctl{display:grid;gap:14px}
+.ctl h3{margin:0}
+.sc{display:grid;gap:8px}
+@media(max-width:1080px){.sc{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--leaf);background:var(--bg);color:var(--green);font:800 15px Manrope,sans-serif;cursor:pointer;text-align:left}
+.btn:hover{background:var(--leaf);color:#fff}
+.btn.f{background:var(--leaf);color:#fff}
+.btn.s{border-color:var(--line);color:var(--ink)}
+label{font-weight:800;display:grid;gap:6px;font-size:14px}
+select,.in{font-size:16px;min-height:46px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.sample{font-size:13px;color:var(--soft)}
+.phone{background:#20240f;border-radius:36px;padding:12px;box-shadow:0 18px 40px rgba(32,36,15,.22)}
+.ph{display:flex;align-items:center;gap:10px;background:var(--leaf);color:#fff;border-radius:26px 26px 0 0;padding:12px 16px}
+.ph svg{width:40px;height:40px;flex:none}
+.ph b{display:block;font-size:16px}.ph small{color:#cfe6d2;font-size:13px}
+.feed{background:var(--chat);height:min(560px,68vh);overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:86%;padding:8px 11px 6px;border-radius:12px;background:var(--in);font-size:15px;line-height:1.45;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.m.me{align-self:flex-end;background:var(--out)}
+.m .t{display:block;text-align:right;font-size:11.5px;color:var(--soft);margin-top:2px}
+.m.tpl{border-left:4px solid #ffb21e}
+.m .tg{display:block;font-size:12px;font-weight:800;color:var(--green);margin-bottom:2px}
+.sys{align-self:center;background:light-dark(#fff3d1,#33290d);color:light-dark(#7a5200,#ffd98a);font-size:13px;font-weight:700;border-radius:10px;padding:4px 10px;text-align:center}
+.qr{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.qr button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--in);color:var(--green);font:800 14px Manrope,sans-serif;cursor:pointer}
+.qr button:hover{background:var(--mint)}
+form.bar{display:flex;gap:8px;background:var(--chat);border-radius:0 0 26px 26px;padding:10px 12px 14px;border-top:1px solid var(--line)}
+form.bar .in{flex:1;border-radius:999px;background:var(--in)}
+form.bar button{width:46px;height:46px;border-radius:50%;border:0;background:var(--leaf);color:#fff;cursor:pointer;flex:none;display:grid;place-items:center}
+form.bar svg{width:20px;height:20px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;display:grid;gap:12px}
+.rh{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.st{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px;background:var(--mint);color:var(--green)}
+.st.draft{background:light-dark(#fff3d1,#33290d);color:light-dark(#7a5200,#ffd98a)}
+.kv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:0;font-size:14.5px}
+.kv div{padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv div:nth-child(odd){color:var(--soft);font-weight:700;padding-right:10px}
+.kv code{font-size:13px}
+.items{width:100%;border-collapse:collapse;font-size:14.5px}
+.items th{text-align:left;color:var(--soft);font-size:12.5px;padding:4px 6px;border-bottom:1px solid var(--line)}
+.items td{padding:6px;border-bottom:1px solid var(--line)}
+.items td:last-child,.items th:last-child{text-align:right}
+.tot{display:flex;justify-content:space-between;font:800 26px/1 "Baloo Tammudu 2",sans-serif;color:var(--green)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{font-size:14px;min-height:42px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:800;min-height:32px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.45;max-height:340px}
+.ev{list-style:none;margin:0;padding:0;font-size:13.5px;display:grid;gap:4px;max-height:180px;overflow:auto}
+.ev li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px}
+.ev span{color:var(--soft)}
+.tpls{background:var(--leaf);color:#fff}
+.tpls h2{color:#ffd166}.tpls>.wrap>p{color:#d6ead8}
+.tg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:20px}
+.tc{background:var(--bg);color:var(--ink);border-radius:24px;padding:18px;display:grid;gap:10px;align-content:start}
+.tc .meta{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--mint);color:var(--green)}
+.chip.n{background:var(--card);color:var(--ink)}
+.lang{display:flex;gap:6px}
+.lang button{min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 14px Manrope,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.body{background:var(--card);border-radius:14px;padding:12px;font-size:15px;white-space:pre-line}
+.te{font-family:"Baloo Tammudu 2",Manrope,sans-serif;font-size:17px;line-height:1.5}
+.v{background:#ffe08a;color:#20240f;border-radius:6px;padding:0 4px;font-weight:800}
+.vt{width:100%;border-collapse:collapse;font-size:14px}
+.vt td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.vt td:first-child{width:52px;font-weight:800;color:var(--green)}
+.prev{background:var(--chat);border-radius:14px;padding:12px}
+.prev .m{max-width:100%}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.rules div{border:1px solid var(--line);border-radius:16px;padding:14px}
+.rules p{margin:0;color:var(--soft);font-size:15px}
+footer{background:#14321b;color:#d6ead8;font-size:14px;padding-block:20px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#20240f;color:#ffe7a8;padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:12;max-width:calc(100% - 32px);text-align:center}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Manrope,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real business. Names, numbers and prices are made up. <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
+<div class="demo"><div class="wrap"><span>DEMO by Sivarathri Creative Space. Sample shop, products, prices and customer.</span><span>Nothing here is sent to WhatsApp or anyone else.</span></div></div>
+<section class="top"><div class="wrap">
+  <div class="by">Sivarathri Fruits · WhatsApp bot · demo build</div>
+  <h1>Order fruit on WhatsApp, and watch the order land in the CRM</h1>
+  <p>Chat as Lakshmi, a sample customer in Vijayawada. Each tap updates the shop's customer records, the same ones the website and the call agent use.</p>
+</div></section>
+
+<section class="band"><div class="wrap stage">
+  <div class="ctl">
+    <h3>Try a scene</h3>
+    <div class="sc" id="sc"></div>
+    <label>Demo clock<select id="clock"><option value="am">11:30 AM, before the 2 PM cutoff</option><option value="pm">3:30 PM, after the 2 PM cutoff</option></select></label>
+    <p class="sample" style="margin:0">Or type in the chat: "2 kg guava, 1 dozen banana", MENU, PAUSE, SKIP, RESUME, HELP, STOP or START.</p>
+  </div>
+
+  <div class="phone">
+    <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ffb21e"/><path d="M50 22c-14 0-26 13-26 31s12 27 26 27 26-9 26-27-12-31-26-31z" fill="#f06d1a"/><path d="M34 46c4-10 12-15 20-15" stroke="#ffd98a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 24c0-8 6-13 15-13-1 9-7 13-15 13z" fill="#7fd08a"/></svg><div><b>Sivarathri Fruits</b><small>Business account · sample number</small></div></div>
+    <div class="feed" id="feed" aria-live="polite" aria-label="Chat with Sivarathri Fruits"></div>
+    <form class="bar" id="bar"><input class="in" id="msg" autocomplete="off" placeholder="Type a message" aria-label="Message"><button aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg></button></form>
+  </div>
+
+  <aside class="rec" aria-live="polite">
+    <div class="rh"><h3 style="margin:0">CRM record</h3><span class="st draft" id="rst">No order yet</span></div>
+    <div id="rbody"></div>
+    <div class="acts" id="acts"></div>
+    <details hidden><summary>Messages</summary><div class="scroll"><table class="items"><thead><tr><th>dir</th><th>template_name</th><th>body</th><th>status</th></tr></thead><tbody id="wam"></tbody></table></div><p class="sample" style="margin:6px 0 0">Newest first. Each row also has customer_phone, wa_message_id, order_id and sent_by, shown in the JSON.</p></details>
+    <details hidden><summary>Events</summary><ul class="ev" id="ev"></ul></details>
+    <details hidden><summary>Record</summary><pre id="json"></pre><button class="btn s" id="copyjson">Copy JSON</button></details>
+  </aside>
+</div></section>
+
+<section class="band tpls" id="templates"><div class="wrap">
+  <h2>Message templates for Meta approval</h2>
+  <p>Three utility templates in English and Telugu. Each uses numbered variables with a sample value, as Meta asks. The Telugu wording needs a check by a fluent reader before it is submitted.</p>
+  <div class="tg3" id="tg"></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Rules this bot follows</h2>
+  <div class="rules" id="rules"></div>
+</div></section>
+<footer><div class="wrap">Demo built by Sivarathri Creative Space for the sample shop Sivarathri Fruits. Sample products, prices, customer and numbers. No messages, payments or orders go anywhere from this page.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id), rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+/* catalogue, same as the shop demo */
+const P=[
+{sku:'guava',n:'Guava, Allahabad Safeda',sh:'Guava',p:80,u:'kg',k:['guava','jama']},
+{sku:'custard',n:'Custard apple',sh:'Custard apple',p:120,u:'kg',k:['custard','seetha','sitaphal']},
+{sku:'orange',n:'Nagpur orange',sh:'Orange',p:100,u:'kg',k:['orange','kamala']},
+{sku:'banana',n:'Chakkarakeli banana',sh:'Banana',p:70,u:'dozen',k:['banana','arati']},
+{sku:'papaya',n:'Papaya, Red Lady',sh:'Papaya',p:45,u:'kg',k:['papaya','boppai']},
+{sku:'pom',n:'Pomegranate, Bhagwa',sh:'Pomegranate',p:180,u:'kg',k:['pomegranate','danimma','pom']},
+{sku:'sapota',n:'Sapota',sh:'Sapota',p:90,u:'kg',k:['sapota','chiku','chikoo']},
+{sku:'coconut',n:'Tender coconut',sh:'Tender coconut',p:45,u:'each',k:['coconut','kobbari']}];
+const B=[{sku:'box-family',n:'Family week box',p:499,d:'about 5 kg, 5 to 6 fruits'},{sku:'box-office',n:'Office fruit box',p:1199,d:'20 cut-fruit cups'},{sku:'box-gift',n:'Sankranti gift basket',p:899,d:'6 premium fruits, name card'}];
+const PL={week:{id:'week',n:'Weekly family box',p:499,per:'week'},bowl:{id:'bowl',n:'Daily cut-fruit bowl',p:59,per:'day'}};
+const QTY={kg:[[0.5,'500 g'],[1,'1 kg'],[2,'2 kg'],[3,'3 kg']],dozen:[[0.5,'Half dozen'],[1,'1 dozen'],[2,'2 dozen']],each:[[1,'1'],[2,'2'],[4,'4']]};
+const qlabel=(q,u)=>u==='kg'?(q<1?q*1000+' g':q+' kg'):u==='dozen'?(q===0.5?'half dozen':q+' dozen'):q+'';
+/* dates */
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const nice=d=>d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+const today=new Date();today.setHours(0,0,0,0);
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const nextDow=(dow,from)=>{let d=addDays(from,1);while(d.getDay()!==dow)d=addDays(d,1);return d};
+let S;
+const fresh=()=>({msgs:[],stage:'start',cart:[],pend:null,slot:null,pay:null,status:null,orderId:null,type:null,plan:null,subDays:[],sub:null,optIn:true,handoff:false,ev:[],seq:1041,minute:0});
+const clockPm=()=>$('clock').value==='pm';
+const now=()=>{const base=clockPm()?15*60+30:11*60+30,m=base+S.minute;S.minute++;const h=Math.floor(m/60),mm=m%60;return `${(h+11)%12+1}:${pad(mm)} ${h<12?'AM':'PM'}`};
+const log=e=>S.ev.unshift([now(),e]);
+const me=t=>S.msgs.push({w:'me',t,at:now(),oid:S.orderId});
+const bot=(t,qr=[],tag)=>S.msgs.push({w:'bot',t,qr,tag,at:now(),oid:S.orderId});
+const sys=t=>S.msgs.push({w:'sys',t});
+const sub=()=>S.cart.reduce((a,c)=>a+c.lt,0);
+const fee=()=>S.type==='subscription'?0:(sub()>=399||!sub()?0:30);
+function slots(){
+  if(S.type==='subscription')return[['Morning 7 to 9 AM','07:00-09:00'],['Evening 5 to 7 PM','17:00-19:00']];
+  return clockPm()?[['Tomorrow 7 to 9 AM',1,'07:00-09:00'],['Tomorrow 5 to 7 PM',1,'17:00-19:00'],['Tomorrow 7 to 9 PM',1,'19:00-21:00']]:[['Today 5 to 7 PM',0,'17:00-19:00'],['Today 7 to 9 PM',0,'19:00-21:00'],['Tomorrow 7 to 9 AM',1,'07:00-09:00']];
+}
+const menuQR=['Fruits','Fruit boxes','Subscriptions','My subscription'];
+function menu(greet){
+  bot(`${greet?'Namaste Lakshmi garu, welcome to Sivarathri Fruits. ':''}What would you like today?\n1. Today's fruits\n2. Fruit boxes\n3. Subscriptions\n4. My subscription\n\nSame-day delivery if you order by 2 PM. Type HELP any time to reach the shop.${greet&&S.optIn?'\n\nWe send offers only if you want them. Type STOP to never get offers.':''}`,menuQR);S.stage='menu';
+}
+function fruits(){
+  bot('Today\'s fruits:\n'+P.map((p,i)=>`${i+1}. ${p.sh} ${rs(p.p)} per ${p.u}`).join('\n')+'\n\nTap a fruit, or type what you want, like "2 kg guava, 1 dozen banana".',P.map(p=>p.sh));S.stage='fruits';S.type=S.type||'one_time';
+}
+function cartLine(){return S.cart.map(c=>`${c.ql} ${c.sh} ${rs(c.lt)}`).join('\n')}
+function afterAdd(added){
+  S.status=S.status||'new';if(!S.orderId){S.orderId='SF-'+(++S.seq);S.createdAt=iso(today)+' '+now();log('order.created (new)')}
+  log('order.items_updated');
+  bot(`Added ${added}.\n\nYour cart:\n${cartLine()}\nSubtotal ${rs(sub())}${sub()<399?`\nAdd ${rs(399-sub())} more for free delivery, or pay ₹30 delivery.`:'\nFree delivery on this order.'}`,['Add more fruit','Fruit boxes','Checkout','Clear cart']);S.stage='cart';
+}
+function addItem(p,q){const ex=S.cart.find(c=>c.sku===p.sku&&!p.box);const ql=p.box?q+' box':qlabel(q,p.u);if(ex){ex.q+=q;ex.ql=qlabel(ex.q,p.u);ex.lt=Math.round(ex.q*p.p)}else S.cart.push({sku:p.sku,n:p.n,sh:p.sh||p.n,q,u:p.box?'box':p.u,up:p.p,lt:Math.round(p.p*q),ql});return `${ql} ${p.sh||p.n}`}
+function parseOrder(t){
+  const parts=t.split(/,|\band\b|\+|\n/);const got=[];
+  for(const part of parts){const s=part.trim();if(!s)continue;
+    const p=P.find(x=>x.k.some(k=>s.includes(k)));if(!p)continue;
+    let q=1;const m=s.match(/(\d+(?:\.\d+)?)\s*(kg|kgs|kilo|dozen|doz|g|gm|grams|pcs|piece|pieces)?/);
+    if(/half/.test(s))q=0.5;else if(m){q=+m[1];if(/^(g|gm|grams)$/.test(m[2]||''))q=q/1000}
+    if(q<=0||q>20)continue;got.push(addItem(p,q))}
+  return got;
+}
+function checkout(){
+  if(!S.cart.length){bot('Your cart is empty. What would you like?',['Fruits','Fruit boxes']);S.stage='menu';return}
+  const late=clockPm()&&S.type!=='subscription';
+  bot(`Order ${S.orderId}\n${cartLine()}\nSubtotal ${rs(sub())}\nDelivery ${fee()?rs(fee()):'free'}\nTotal ${rs(sub()+fee())}\n\n${late?'It is past today\'s 2 PM cutoff, so the earliest delivery is tomorrow morning. ':''}Pick a delivery slot:`,slots().map(s=>s[0]));S.stage='slot';
+}
+function payAsk(){bot(S.type==='subscription'?'How would you like to pay?':'How would you like to pay?\nUPI: we send a payment link now.\nCash: pay the rider at the door.',S.type==='subscription'?['UPI every week','Monthly bill','Cash at the door']:['UPI','Cash on delivery']);S.stage='pay'}
+function confirmAsk(){
+  const s=S.slot;const sum=S.type==='subscription'?`${S.plan.n}, ${S.subDays.join(', ')}\n${s.label}\nFirst delivery ${nice(s.date)}\n${rs(S.plan.p)} per ${S.plan.per}`:`${cartLine()}\nTotal ${rs(sub()+fee())}\n${nice(s.date)}, ${s.label.replace(/^(Today|Tomorrow) /,'')}`;
+  bot(`Please check:\n${sum}\nPayment: ${S.pay}\n\nReply YES to place it.`,['Yes','Change slot','Cancel']);S.stage='confirm';
+}
+function place(){
+  S.status='confirmed';log('order.confirmed');
+  if(S.type==='subscription'){S.sub={id:'SUB-208',plan:S.plan,days:S.subDays.slice(),slot:S.slot.window,status:'active',next:S.slot.date,skips:[]};log('subscription.created');}
+  log('template.sent sf_order_confirmed (en)');
+  const items=S.type==='subscription'?`${S.plan.n} (${S.subDays.join(', ')})`:S.cart.map(c=>`${c.ql} ${c.sh}`).join(', ');
+  bot(`Hi Lakshmi, your Sivarathri Fruits order ${S.orderId} is confirmed. Items: ${items}. Total: ${rs(S.type==='subscription'?S.plan.p:sub()+fee())}. Delivery: ${nice(S.slot.date)}, ${S.slot.label.replace(/^(Today|Tomorrow) /,'')}. Payment: ${S.pay}. Reply HELP to talk to the shop.`,[],'Template: sf_order_confirmed');
+  if(/UPI/.test(S.pay)){log('payment.link_created (sample)');sys('Demo: a real bot sends a UPI payment link here. No link is made in this demo.')}
+  if(S.type==='subscription')bot('Your subscription is on. Type PAUSE, SKIP or RESUME here any time.',['My subscription','Menu']);
+  else bot('Thank you. We will message you when the rider leaves.',['Menu']);
+  S.stage='done';
+}
+function sampleSub(){S.type='subscription';S.plan=PL.week;S.subDays=['Sat'];if(!S.orderId){S.orderId='SF-'+(++S.seq);S.createdAt=iso(addDays(today,-14))+' 10:05 AM'}S.status='confirmed';S.pay='UPI every week';S.slot={label:'Morning 7 to 9 AM',window:'07:00-09:00',date:nextDow(6,today)};S.sub={id:'SUB-207',plan:PL.week,days:['Sat'],slot:'07:00-09:00',status:'active',next:nextDow(6,today),skips:[]};S.cart=[{sku:'sub-week',n:PL.week.n,sh:PL.week.n,q:1,u:'week',up:499,lt:499,ql:'1'}];}
+function mySub(){
+  if(!S.sub){sampleSub();sys('Demo: loaded a sample active subscription for Lakshmi.')}
+  const s=S.sub;bot(`Your ${s.plan.n}\nDays: ${s.days.join(', ')}, ${s.slot==='07:00-09:00'?'7 to 9 AM':'5 to 7 PM'}\nStatus: ${s.status==='active'?'active':'paused'}${s.next?`\nNext delivery: ${nice(s.next)}`:''}${s.skips.length?`\nSkipped: ${s.skips.map(d=>nice(d)).join(', ')}`:''}`,s.status==='active'?['Pause','Skip next','Menu']:['Resume','Menu']);S.stage='mysub';
+}
+function nextDelivery(from){const dows=S.sub.days.map(d=>DN.indexOf(d));let d=addDays(from,0);for(let i=0;i<14;i++){d=addDays(d,1);if(dows.includes(d.getDay())&&!S.sub.skips.some(x=>iso(x)===iso(d)))return d}return null}
+function handle(raw){
+  const t=raw.toLowerCase().trim();if(!t)return;
+  me(raw);S.lastIn=iso(today)+' '+now();log('message.inbound');
+  if(/^stop\b|unsubscribe/.test(t)){S.optIn=false;log('customers.whatsapp_opt_in = false');bot('Done. You will not get offers from Sivarathri Fruits. Updates about orders you place will still come here. Type START if you want offers again.',['Menu']);S.stage='menu';return}
+  if(/^start\b/.test(t)){S.optIn=true;log('customers.whatsapp_opt_in = true');bot('Thank you. You will get our seasonal offers here, at most a few a month. Type STOP any time.',['Menu']);return}
+  if(/^(help|agent|human|talk)/.test(t)){S.handoff=true;S.handoffAt=iso(today)+' '+now();log('notes row (pinned): Handoff');if(S.orderId)log('orders.notes: Handoff');bot('A person from the shop will reply here soon. Shop hours are 6 AM to 10 PM.',['Menu']);sys('Demo: this chat now shows in the CRM inbox for staff.');return}
+  if(/^(hi|hello|hey|namaste|menu)\b/.test(t)){menu(!S.greeted);S.greeted=true;return}
+  if(/^pause/.test(t)){if(!S.sub)mySubQuiet();S.sub.status='paused';S.sub.next=null;S.sub.pausedFrom=iso(addDays(today,1));S.sub.pausedUntil=null;log('subscription.paused');bot(`Paused from ${nice(addDays(today,1))}. No deliveries or charges until you type RESUME.`,['Resume','Menu']);S.stage='mysub';return}
+  if(/^resume/.test(t)){if(!S.sub)mySubQuiet();S.sub.status='active';S.sub.next=nextDelivery(today);S.sub.pausedFrom=null;S.sub.pausedUntil=null;log('subscription.resumed');bot(`Welcome back. Your next delivery is ${nice(S.sub.next)}.`,['My subscription','Menu']);S.stage='mysub';return}
+  if(/^skip/.test(t)){if(!S.sub)mySubQuiet();if(S.sub.status!=='active'){bot('Your subscription is paused, so there is nothing to skip. Type RESUME to start again.',['Resume']);return}const sk=S.sub.next||nextDelivery(today);S.sub.skips.push(sk);if(S.type==='subscription'&&S.slot&&iso(S.slot.date)===iso(sk)&&S.status!=='cancelled'){S.status='cancelled';S.skipNote='Skipped by customer on WhatsApp';log('orders.status = cancelled (skip)')}S.sub.next=nextDelivery(sk);log('subscription.skip_added '+iso(sk));bot(`Skipped ${nice(sk)}. You won't be charged for it. Next delivery: ${nice(S.sub.next)}.`,['Pause','My subscription','Menu']);S.stage='mysub';return}
+  if(/^(my subscription|4)$/.test(t)&&S.stage!=='fruits'){mySub();return}
+  const st=S.stage;
+  if(st==='menu'||st==='done'||st==='start'||st==='mysub'){
+    if(/^(1|fruits?|today'?s fruits?)$/.test(t)){if(st==='done')resetOrder();S.type='one_time';fruits();return}
+    if(/^(2|fruit box|boxes|box)/.test(t)){if(st==='done')resetOrder();boxes();return}
+    if(/^(3|subscriptions?)$/.test(t)){if(st==='done')resetOrder();subs();return}
+  }
+  if(st==='fruits'||st==='cart'){
+    if(/^add more/.test(t)){fruits();return}
+    if(/^(fruit box|boxes)/.test(t)){boxes();return}
+    if(/^checkout|^done|^that'?s all/.test(t)){checkout();return}
+    if(/^clear/.test(t)){S.cart=[];log('order.items_updated');bot('Cart cleared.',['Fruits','Fruit boxes','Menu']);S.stage='menu';return}
+    const n=+t;const p=P.find(x=>x.sh.toLowerCase()===t)||(n>=1&&n<=P.length?P[n-1]:null);
+    if(p&&!/\d.*\D|\D.*\d/.test(t)){S.pend=p;bot(`How much ${p.sh}? ${rs(p.p)} per ${p.u}.`,QTY[p.u].map(q=>q[1]));S.stage='qty';return}
+    const got=parseOrder(t);if(got.length){S.type='one_time';afterAdd(got.join(', '));return}
+  }
+  if(st==='qty'){const q=QTY[S.pend.u].find(x=>x[1].toLowerCase()===t);let v=q?q[0]:parseFloat(t);if(v>0&&v<=20){afterAdd(addItem(S.pend,v));return}}
+  if(st==='boxes'){const n=+t;const b=B.find(x=>t.startsWith(x.n.toLowerCase().split(' ')[0]))||(n>=1&&n<=3?B[n-1]:null);if(b){S.type='one_time';afterAdd(addItem({...b,box:true},1));return}}
+  if(st==='subs'){if(/week|^1/.test(t)){S.plan=PL.week;S.type='subscription';bot('Which day should the weekly box come?',['Wed','Sat','Sun']);S.stage='subday';return}if(/bowl|daily|^2/.test(t)){S.plan=PL.bowl;S.type='subscription';S.subDays=['Mon','Tue','Wed','Thu','Fri','Sat'];startSubOrder();bot('The daily bowl comes Monday to Saturday. Which slot?',slots().map(s=>s[0]));S.stage='slot';return}}
+  if(st==='subday'){const d=['sun','mon','tue','wed','thu','fri','sat'].find(x=>t.startsWith(x));if(d){S.subDays=[DN[['sun','mon','tue','wed','thu','fri','sat'].indexOf(d)]];startSubOrder();bot(`Every ${S.subDays[0]}. Which slot?`,slots().map(s=>s[0]));S.stage='slot';return}}
+  if(st==='slot'){const s=slots().find(x=>x[0].toLowerCase()===t)||slots()[+t-1];if(s){let date,win;if(S.type==='subscription'){const dows=S.subDays.map(d=>DN.indexOf(d));date=addDays(today,0);do{date=addDays(date,1)}while(!dows.includes(date.getDay()));win=s[1]}else{date=addDays(today,s[1]);win=s[2]}S.slot={label:s[0],window:win,date};log('order.slot_set');payAsk();return}}
+  if(st==='pay'){const opts=S.type==='subscription'?['UPI every week','Monthly bill','Cash at the door']:['UPI','Cash on delivery'];const o=opts.find(x=>x.toLowerCase()===t)||(/upi/.test(t)?opts[0]:/cash|cod/.test(t)?opts[opts.length-1]:/month/.test(t)?'Monthly bill':null);if(o){S.pay=o;log('order.payment_method_set');confirmAsk();return}}
+  if(st==='confirm'){if(/^(yes|y|ok|confirm)/.test(t)){place();return}if(/change slot/.test(t)){S.type==='subscription'?bot('Which slot?',slots().map(s=>s[0])):checkout();S.stage='slot';return}if(/^(cancel|no)/.test(t)){S.status='cancelled';log('order.cancelled');bot('Cancelled. Nothing was charged. Type MENU to start again.',['Menu']);S.stage='done';return}}
+  bot('Sorry, I didn\'t catch that. Tap an option, type MENU, or type HELP to reach the shop.',['Menu','Help']);
+}
+function mySubQuiet(){sampleSub();sys('Demo: loaded a sample active subscription for Lakshmi.')}
+function startSubOrder(){S.cart=[{sku:'sub-'+S.plan.id,n:S.plan.n,sh:S.plan.n,q:1,u:S.plan.per,up:S.plan.p,lt:S.plan.p,ql:'1'}];S.status='new';if(!S.orderId){S.orderId='SF-'+(++S.seq);S.createdAt=iso(today)+' '+now();log('order.created (new)')}}
+function boxes(){bot('Fruit boxes:\n'+B.map((b,i)=>`${i+1}. ${b.n} ${rs(b.p)}, ${b.d}`).join('\n'),B.map(b=>b.n));S.stage='boxes'}
+function subs(){bot(`Subscriptions:\n1. Weekly family box ${rs(499)} a week, 5 kg mixed fruit\n2. Daily cut-fruit bowl ${rs(59)} a day, 300 g, Monday to Saturday\n\nPause, skip or resume any time here.`,['Weekly family box','Daily cut-fruit bowl']);S.stage='subs'}
+function resetOrder(){Object.assign(S,{skipNote:null,rider:null,paidAt:null,cart:[],pend:null,slot:null,pay:null,status:null,orderId:null,type:null,plan:null,subDays:[]})}
+/* record */
+const PHONE='+919000000010';
+const PID={'sub-week':'weekly-family-box','sub-bowl':'daily-cut-fruit-bowl'};
+const paise=r=>Math.round(r*100);
+const oidOf=no=>no?'ord_demo_'+no.slice(3):null;
+function record(){
+  const s=S.sub, isSub=S.type==='subscription';
+  const customer={phone:PHONE,name:'Lakshmi',area:'Labbipet',address:'Flat 2B, sample street, Labbipet, Vijayawada',landmark:'Near the main road (sample)',language:'en',whatsapp_opt_in:S.optIn,first_source:'whatsapp',tags:['sample'].concat(s?['subscriber']:[])};
+  const sp=isSub&&S.plan?S.plan.p:0;
+  const order=S.orderId?{id:oidOf(S.orderId),order_no:S.orderId,customer_phone:PHONE,source:'whatsapp',status:S.status,delivery_date:S.slot?iso(S.slot.date):null,slot:S.slot?S.slot.window:null,subscription_id:isSub&&s?s.id:null,payment_mode:S.pay?(/UPI/.test(S.pay)?'upi':/Monthly/.test(S.pay)?'credit':'cod'):null,subtotal_paise:paise(isSub?sp:sub()),delivery_fee_paise:paise(fee()),discount_paise:0,total_paise:paise(isSub?sp:sub()+fee()),notes:[S.skipNote,S.handoff?'Handoff: customer asked for staff on WhatsApp':''].filter(Boolean).join('. ')}:null;
+  const order_items=S.orderId?S.cart.map(c=>({order_id:oidOf(S.orderId),product_id:PID[c.sku]||c.sku,qty:c.q,unit_price_paise:paise(c.up),line_total_paise:paise(c.lt)})):[];
+  const subscription=s?{id:s.id,customer_phone:PHONE,product_id:s.plan.id==='week'?'weekly-family-box':'daily-cut-fruit-bowl',plan:'weekly',qty:1,delivery_days:s.days.map(d=>DN.indexOf(d)||7),slot:s.slot,price_paise:paise(s.plan.p),status:s.status,paused_from:s.pausedFrom||null,paused_until:s.pausedUntil||null}:null;
+  const subscription_skips=s?s.skips.map(d=>({subscription_id:s.id,skip_date:iso(d),reason:'customer_skip',source:'whatsapp'})):[];
+  let n=0;
+  const whatsapp_messages=S.msgs.filter(m=>m.w!=='sys').map(m=>({customer_phone:PHONE,direction:m.w==='me'?'inbound':'outbound',body:m.t,template_name:m.tag?m.tag.replace('Template: ',''):null,wa_message_id:'wamid.DEMO-'+String(++n).padStart(3,'0'),status:m.w==='me'?'received':'sent',order_id:m.oid?oidOf(m.oid):null,sent_by:m.w==='me'?'customer':'bot'}));
+  const payments=S.paidAt&&order?[{order_id:order.id,customer_phone:PHONE,amount_paise:order.total_paise,method:/UPI/.test(S.pay)?'upi':'cash',received_at:S.paidAt}]:[];
+  const notes=S.handoff?[{customer_phone:PHONE,body:'Handoff: customer asked for staff on WhatsApp',pinned:true,created_at:S.handoffAt}]:[];
+  return {customers:[customer],orders:order?[order]:[],order_items,payments,subscriptions:subscription?[subscription]:[],subscription_skips,notes,whatsapp_messages};
+}
+function drawRec(){
+  const r=record(),o=r.orders[0],c=r.customers[0],sb=r.subscriptions[0];
+  $('rst').textContent=o?o.status.replace(/_/g,' '):(sb?'subscription only':'No order yet');
+  $('rst').className='st'+(o&&o.status!=='new'&&o.status!=='cancelled'?'':' draft');
+  const kv=[['Order number',o?o.order_no:'none yet'],['Came from','WhatsApp'],['Phone',c.phone+' (sample)'],['Customer',`${c.name}, ${c.area}`],['Agreed to WhatsApp messages',c.whatsapp_opt_in?'Yes':'No']];
+  if(o)kv.push(['Delivery',o.delivery_date?`${o.delivery_date}, ${o.slot}`:'not set'],['Payment',({cod:'Cash on delivery',upi:'UPI',upi_link:'UPI link',upi_autopay:'UPI autopay'})[o.payment_mode]||(o.payment_mode?String(o.payment_mode).replace(/_/g,' '):'not set')]);
+  if(o&&o.notes)kv.push(['Note',o.notes]);
+  if(r.payments.length)kv.push(['Payment received',`${String(r.payments[0].method).replace(/_/g,' ')}, ${rs(r.payments[0].amount_paise/100)}`]);
+  if(r.notes.length)kv.push(['Pinned note',r.notes[0].body]);
+  if(sb)kv.push(['Subscription',String(sb.status).replace(/_/g,' ')],['Delivery days',sb.delivery_days.map(d=>['','Mon','Tue','Wed','Thu','Fri','Sat','Sun'][d]||d).join(', ')],['Paused from',sb.paused_from||'not paused'],['Skipped dates',r.subscription_skips.map(x=>x.skip_date).join(', ')||'none']);
+  if(S.rider)kv.push(['Rider',S.rider]);
+  $('rbody').innerHTML=`<div class="kv">${kv.map(([a,b])=>`<div>${esc(a)}</div><div>${esc(b)}</div>`).join('')}</div>`+(r.order_items.length?`<table class="items" style="margin-top:10px"><thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead><tbody>${r.order_items.map(i=>`<tr><td>${esc((P.find(p=>p.id===i.product_id)||{}).name||String(i.product_id).replace(/^prd_/,'').replace(/_/g,' '))}</td><td>${esc(i.qty)}</td><td>${rs(i.line_total_paise/100)}</td></tr>`).join('')}</tbody></table><div class="tot" style="margin-top:10px"><span>Total</span><span>${rs(o.total_paise/100)}</span></div><div class="sample">${o.delivery_fee_paise?`Includes ${rs(o.delivery_fee_paise/100)} delivery`:'Free delivery'}</div>`:'');
+  const a=[];
+  if(o&&o.status==='confirmed'&&S.type==='one_time')a.push(['pack','Simulate: packed']);
+  if(o&&o.status==='packed')a.push(['rider','Simulate: rider leaves']);
+  if(o&&o.status==='out_for_delivery')a.push(['deliv','Simulate: delivered']);
+  if(S.sub&&S.sub.status==='active')a.push(['remind','Simulate: subscription reminder']);
+  $('acts').innerHTML=a.map(([id,l])=>`<button class="btn s" data-act="${id}">${l}</button>`).join('');
+  $('wam').innerHTML=r.whatsapp_messages.length?r.whatsapp_messages.slice().reverse().map(m=>`<tr><td>${m.direction==='inbound'?'in':'out'}</td><td>${esc(m.template_name||'')}</td><td>${esc(m.body.length>60?m.body.slice(0,58)+'…':m.body)}</td><td>${esc(m.status)}</td></tr>`).join(''):'<tr><td colspan="4">No messages yet</td></tr>';
+  $('ev').innerHTML=S.ev.slice(0,40).map(([t,e])=>`<li><span>${esc(t)}</span><code>${esc(e)}</code></li>`).join('')||'<li><span></span>Nothing yet</li>';
+  $('json').textContent=JSON.stringify(r,null,2);
+}
+function drawChat(){
+  const f=$('feed'),last=S.msgs.length-1;
+  f.innerHTML=S.msgs.map((m,i)=>m.w==='sys'?`<div class="sys">${esc(m.t)}</div>`:`<div class="m ${m.w==='me'?'me':''} ${m.tag?'tpl':''}">${m.tag?`<span class="tg">${esc(m.tag)}</span>`:''}${esc(m.t)}<span class="t">${esc(m.at)}</span></div>`+(i===lastBot()&&m.qr&&m.qr.length?`<div class="qr">${m.qr.map(q=>`<button data-qr="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:'')).join('');
+  f.scrollTop=f.scrollHeight;
+}
+function lastBot(){for(let i=S.msgs.length-1;i>=0;i--){if(S.msgs[i].w==='bot')return i;if(S.msgs[i].w==='me')return -1}return -1}
+function draw(){drawChat();drawRec()}
+function say(t){handle(t);draw()}
+/* scenes */
+const SC=[['Order loose fruit',['Hi','Fruits','2 kg guava, 1 dozen banana']],['Order a fruit box',['Hi','Fruit boxes','Family week box']],['Start a subscription',['Hi','Subscriptions','Weekly family box','Sat']],['Pause or skip',['Hi','My subscription']],['Opt out of offers',['Hi','STOP']],['Ask for a person',['Hi','HELP']]];
+$('sc').innerHTML=SC.map(([l],i)=>`<button class="btn" data-sc="${i}">${l}</button>`).join('')+'<button class="btn s" data-sc="reset">Clear chat</button>';
+function scene(i){S=fresh();if(i!=='reset')for(const t of SC[i][1]){handle(t);if(t==='Hi')S.greeted=true}draw()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.qr){say(b.dataset.qr)}
+  if(b.dataset.sc){scene(b.dataset.sc==='reset'?'reset':+b.dataset.sc)}
+  if(b.dataset.act==='pack'){S.status='packed';log('order.packed');sys('Demo: shop staff marked the order packed.');draw()}
+  if(b.dataset.act==='rider'){S.status='out_for_delivery';S.rider='Ravi (sample rider)';log('delivery.out_for_delivery');log('template.sent sf_out_for_delivery (en)');const due=S.pay==='Cash on delivery'?sub()+fee():0;bot(`Hi Lakshmi, your order ${S.orderId} is on the way with Ravi. Expected by ${S.slot.window==='07:00-09:00'?'8:30 AM':S.slot.window==='17:00-19:00'?'6:30 PM':'8:30 PM'}. Amount to pay at the door: ${rs(due)}.`,[],'Template: sf_out_for_delivery');draw()}
+  if(b.dataset.act==='deliv'){S.status='delivered';S.paidAt=iso(today)+' '+now();log('delivery.delivered');log('payments row: '+(/UPI/.test(S.pay)?'upi':'cash'));sys('Demo: the rider marked it delivered in the delivery app.');bot('Your order is delivered. Thank you for buying from Sivarathri Fruits.',['Menu']);S.stage='done';draw()}
+  if(b.dataset.act==='remind'){const s=S.sub;log('template.sent sf_subscription_reminder (en)');const cut=addDays(s.next,-1);bot(`Hi Lakshmi, your ${s.plan.n} is due on ${nice(s.next)}, ${s.slot==='07:00-09:00'?'7 to 9 AM':'5 to 7 PM'}. To skip this one reply SKIP, to pause reply PAUSE. Change by ${nice(cut)} 2 PM.`,['Skip','Pause'],'Template: sf_subscription_reminder');S.stage='mysub';draw()}
+  if(b.id==='copyjson'){navigator.clipboard.writeText($('json').textContent).then(()=>toast('Copied'),()=>toast('Copy was blocked. Select the text and copy it.'))}
+});
+$('bar').addEventListener('submit',e=>{e.preventDefault();const v=$('msg').value;$('msg').value='';if(v.trim())say(v)});
+$('clock').addEventListener('change',()=>{toast(clockPm()?'Clock set to 3:30 PM, after the cutoff':'Clock set to 11:30 AM, before the cutoff');if(S.stage==='slot'&&S.type!=='subscription'){checkout();draw()}});
+/* templates */
+const T=[
+{name:'sf_order_confirmed',title:'Order confirmed',
+ en:{b:'Hi {{1}}, your Sivarathri Fruits order {{2}} is confirmed. Items: {{3}}. Total: ₹{{4}}. Delivery: {{5}}. Payment: {{6}}. Reply HELP to talk to the shop.',v:['Lakshmi','SF-1042','2 kg guava, 1 dozen banana','230','today, 5 to 7 PM','UPI']},
+ te:{b:'నమస్తే {{1}} గారు, మీ శివరాత్రి ఫ్రూట్స్ ఆర్డర్ {{2}} నిర్ధారించబడింది. వస్తువులు: {{3}}. మొత్తం: ₹{{4}}. డెలివరీ: {{5}}. చెల్లింపు: {{6}}. షాప్‌తో మాట్లాడాలంటే HELP అని పంపండి.',v:['లక్ష్మి','SF-1042','2 కిలో జామ, 1 డజను చక్కెరకేళి','230','ఈరోజు సాయంత్రం 5 నుండి 7','UPI']},
+ vars:['Customer first name','Order number','Items and quantities','Total in rupees','Delivery day and slot','Payment method']},
+{name:'sf_out_for_delivery',title:'Out for delivery',
+ en:{b:'Hi {{1}}, your order {{2}} is on the way with {{3}}. Expected by {{4}}. Amount to pay at the door: ₹{{5}}.',v:['Lakshmi','SF-1042','Ravi','6:30 PM','230']},
+ te:{b:'నమస్తే {{1}} గారు, మీ ఆర్డర్ {{2}} {{3}} ద్వారా బయలుదేరింది. {{4}} లోపు చేరుతుంది. డెలివరీ సమయంలో చెల్లించాల్సింది: ₹{{5}}.',v:['లక్ష్మి','SF-1042','రవి','సాయంత్రం 6:30','230']},
+ vars:['Customer first name','Order number','Rider first name','Expected time','Cash to pay, 0 if paid']},
+{name:'sf_subscription_reminder',title:'Subscription reminder',
+ en:{b:'Hi {{1}}, your {{2}} is due on {{3}}, {{4}}. To skip this one reply SKIP, to pause reply PAUSE. Change by {{5}}.',v:['Lakshmi','Weekly family box','Saturday 2 January','7 to 9 AM','Friday 1 January, 2 PM']},
+ te:{b:'నమస్తే {{1}} గారు, మీ {{2}} {{3}} నాడు {{4}} మధ్య వస్తుంది. ఈసారి వద్దనుకుంటే SKIP, ఆపాలంటే PAUSE అని పంపండి. మార్పులు {{5}} లోపు చేయండి.',v:['లక్ష్మి','వారపు కుటుంబ బాక్స్','శనివారం 2 జనవరి','ఉదయం 7 నుండి 9','శుక్రవారం 1 జనవరి మధ్యాహ్నం 2']},
+ vars:['Customer first name','Plan name','Delivery day','Slot','Change deadline']}];
+const lang=T.map(()=>'en');
+const hl=(b,v)=>esc(b).replace(/\{\{(\d)\}\}/g,(m,n)=>v?`<span class="v">${esc(v[n-1])}</span>`:`<span class="v">{{${n}}}</span>`);
+function drawT(){
+  $('tg').innerHTML=T.map((t,i)=>{const L=lang[i],x=t[L],te=L==='te'?' te':'';return `<article class="tc">
+  <h3 style="margin:0">${t.title}</h3>
+  <div class="meta"><span class="chip">Utility</span><span class="chip n">Language: ${L}</span></div>
+  <div class="lang" role="group" aria-label="Language for ${t.title}"><button data-l="${i}:en" aria-pressed="${L==='en'}">English</button><button data-l="${i}:te" aria-pressed="${L==='te'}">తెలుగు</button></div>
+  <div class="body${te}" id="tb-${i}">${hl(x.b)}</div>
+  <table class="vt"><tbody>${t.vars.map((v,j)=>`<tr><td>{{${j+1}}}</td><td>${v}<br><span class="sample${te}" style="font-size:${L==='te'?'15px':'13px'}">Sample: ${esc(x.v[j])}</span></td></tr>`).join('')}</tbody></table>
+  <div class="prev"><div class="m${te}">${hl(x.b,x.v)}</div></div>
+  <button class="btn s" data-copyt="${i}">Copy template text</button></article>`}).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.l){const[i,l]=b.dataset.l.split(':');lang[+i]=l;drawT()}
+  if(b.dataset.copyt){const t=T[+b.dataset.copyt];navigator.clipboard.writeText(t[lang[+b.dataset.copyt]].b).then(()=>toast('Copied'),()=>toast('Copy was blocked. Select the text and copy it.'))}});
+drawT();
+const RU=[['Templates outside 24 hours','Free replies only within 24 hours of the customer\'s last message. After that, only approved templates like the three above.'],['Offers need a yes','Offers go only to customers who said yes to WhatsApp messages. Typing STOP turns them off at once.'],['2 PM cutoff','Orders after 2 PM get tomorrow\'s slots, so the shop never promises what it can\'t pack.'],['A person steps in','HELP hands the chat to shop staff in the CRM inbox and adds a note to the order.'],['One order format','WhatsApp orders land in the same order list as website and phone orders, so the shop sees them all in one place.'],['Customer controls the plan','PAUSE, SKIP and RESUME change the subscription with no call to the shop.']];
+$('rules').innerHTML=RU.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
+scene(0);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

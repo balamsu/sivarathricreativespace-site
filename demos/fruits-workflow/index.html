@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivarathri Fruits order workflow</title>
+<meta name="claude:search" content="A workflow page showing how a fruit shop's orders move end to end: from the website, WhatsApp, a phone call or a subscription into one shared order list, then packing, rider routes, delivery, payment and follow-up. Pick a channel and step through each stage, see the six connected services around one database, the shop's daily timeline, and the weeks from first meeting to go-live. Looks like a bright process map with a hub diagram and step cards. Also called an order flow, process diagram or system map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10130d);--ink:light-dark(#1f2414,#f3f1e6);--soft:light-dark(#5e6450,#b4b8a5);--line:light-dark(#ece4cf,#2c3124);--card:light-dark(#fbf6ea,#1a1e15);--leaf:#1f5a2c;--green:light-dark(#1f5a2c,#9fd6a6);--mint:light-dark(#e7f3e4,#18261a);--red:#c8283c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Tammudu 2",Manrope,sans-serif;line-height:1.05;margin:0 0 .35em;font-weight:800}
+h1{font-size:clamp(34px,4.6vw,52px);color:#20240f}h2{font-size:clamp(26px,3.2vw,36px);color:var(--green)}h3{font-size:19px}
+p{margin:0 0 1em;max-width:68ch}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(36px,5vw,64px)}
+.top{background:#ffb21e;color:#20240f}
+.top .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:center;padding-block:clamp(26px,4vw,48px)}
+@media(max-width:900px){.top .wrap{grid-template-columns:1fr}}
+.top p{color:#4a3d14;font-size:18px}
+.by{font-weight:800;font-size:14px;margin-bottom:8px}
+.hub{width:100%;height:auto;max-height:460px}
+.hub text{font-family:Manrope,sans-serif}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Manrope,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;counter-reset:s}
+.step{border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--bg);cursor:pointer;text-align:left;color:var(--ink);font:inherit;display:grid;gap:4px;align-content:start;position:relative}
+.step b{font-size:16px}
+.step small{color:var(--soft);font-size:13.5px;line-height:1.4}
+.step .who{font-size:12.5px;font-weight:800;color:var(--green)}
+.step[aria-pressed=true]{border-color:#ffb21e;background:light-dark(#fff6df,#2a220e)}
+.detail{margin-top:14px;background:var(--card);border-radius:20px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.detail{grid-template-columns:1fr}}
+.detail ul{margin:0;padding-left:20px}
+.nav{display:flex;gap:8px;margin-top:12px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--leaf);color:#fff;font:800 15px Manrope,sans-serif;cursor:pointer}
+.btn.o{background:none;color:var(--ink);border:2px solid var(--line)}
+.day{display:grid;gap:8px}
+.day div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
+.day i{display:block;height:40px;background:var(--card);border-radius:12px;position:relative}
+.day i span{position:absolute;inset:0 auto 0 var(--s);width:var(--w);background:var(--c);border-radius:12px;color:#fff;font:800 13px/40px Manrope,sans-serif;font-style:normal;padding-inline:10px;white-space:nowrap;overflow:hidden}
+.axis{display:flex;justify-content:space-between;margin-left:102px;font-size:13px;color:var(--soft)}
+.weeks{display:grid;gap:10px}
+.wk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:16px;background:var(--card)}
+.wk b{color:var(--green)}
+.wk p{margin:0;color:var(--soft);font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.rules div{border:1px solid var(--line);border-radius:16px;padding:14px}
+.rules p{margin:0;color:var(--soft);font-size:15px}
+.sample{font-size:13px;color:var(--soft)}
+footer{background:#14321b;color:#d6ead8;font-size:14px;padding-block:20px}
+</style>
+</head>
+<body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Manrope,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real business. Names, numbers and prices are made up. <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
+<section class="top"><div class="wrap">
+  <div>
+    <div class="by">Sivarathri Creative Space · client kit</div>
+    <h1>How an order moves at Sivarathri Fruits</h1>
+    <p>Four ways in, one order list. Whether a customer orders on the website, on WhatsApp, by phone or through a subscription, the order lands in the same CRM, goes to packing, onto a rider's route and back as delivered and paid.</p>
+  </div>
+  <svg class="hub" id="hub" viewBox="0 0 520 440" role="img" aria-label="Six services around one shared database: website, WhatsApp, call agent, order collection, CRM and delivery app"></svg>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Follow one order</h2>
+  <p>Pick where the order comes from, then click any stage to see what happens and who does it.</p>
+  <div class="chips" id="chips" role="group" aria-label="Order channel"></div>
+  <div class="flow" id="flow"></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+  <div class="nav"><button class="btn o" id="prev">Previous</button><button class="btn" id="next">Next stage</button></div>
+</div></section>
+
+<section class="band" style="background:var(--mint)"><div class="wrap">
+  <h2>The shop's day</h2>
+  <p>Fruit is bought fresh each morning, so the system works around two delivery waves and a 2 PM cutoff.</p>
+  <div class="day" id="day"></div>
+  <div class="axis"><span>5 AM</span><span>9 AM</span><span>1 PM</span><span>5 PM</span><span>9 PM</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>From first meeting to go-live</h2>
+  <div class="weeks" id="weeks"></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Rules the system follows</h2>
+  <div class="rules" id="rules"></div>
+  <p class="sample" style="margin-top:14px">Times, cutoffs and steps are sample settings for this demo. A real client sets their own.</p>
+</div></section>
+<footer><div class="wrap">Workflow by Sivarathri Creative Space for the Sivarathri Fruits demo.</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* hub */
+const S=[['Website','Orders and subscriptions','#f28c1b'],['WhatsApp','Orders, reminders, alerts','#25a35a'],['Call agent','Answers calls, takes orders','#6331a5'],['Order collection','One order format','#c8283c'],['CRM','Customers, dues, status','#1f5a2c'],['Delivery app','Routes, delivered, cash','#2d3f8f']];
+const cx=260,cy=220,R=165;
+let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#20240f" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 8"/>`;
+S.forEach(([n,d,c],i)=>{const a=-Math.PI/2+i*Math.PI/3,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+ g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#20240f" stroke-opacity=".35" stroke-width="3"/>`;
+ g+=`<g><rect x="${x-74}" y="${y-30}" width="148" height="60" rx="16" fill="#fff"/><rect x="${x-74}" y="${y-30}" width="8" height="60" rx="4" fill="${c}"/><text x="${x+4}" y="${y-4}" text-anchor="middle" font-size="15" font-weight="800" fill="#20240f">${n}</text><text x="${x+4}" y="${y+15}" text-anchor="middle" font-size="11.5" fill="#5e6450">${d}</text></g>`});
+g=`${g}<circle cx="${cx}" cy="${cy}" r="62" fill="#20240f"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd166">One database</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="12" fill="#fff">orders · customers</text><text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="12" fill="#fff">riders · payments</text>`;
+$('hub').innerHTML=g;
+/* flow */
+const CH={
+web:{n:'Website',first:['Customer orders on the website','Picks fruit, a box or a subscription, a slot and UPI or cash.','Customer']},
+wa:{n:'WhatsApp',first:['Customer sends a WhatsApp message','The bot reads "2 kg guava, 1 dozen banana", gives the total and asks YES to book.','WhatsApp bot']},
+call:{n:'Phone call',first:['Customer calls the shop number','The call agent answers in Telugu, Hindi or English, takes the order and reads it back. Unsure calls go to staff.','Call agent']},
+sub:{n:'Subscription',first:['Subscription makes tomorrow\'s order','Every night the system creates orders for weekly boxes and daily bowls, skipping paused ones.','System']}};
+const STEPS=[null,
+['Order saved in the CRM','One order record: customer, items, slot, total, payment type, where it came from.','CRM',['Duplicate check by phone number','New customers get a profile automatically','Orders after 2 PM move to next morning']],
+['Confirmation on WhatsApp','The customer gets the order summary and a UPI link if they chose to pay now.','WhatsApp',['Uses an approved utility message template','Payment status updates the order when paid']],
+['Packing list for the shop','At 2 PM staff see totals by fruit ("12 kg guava, 30 dozen banana") and a packing sheet per order.','Shop staff',['Buy list for tomorrow\'s farm pickup','Out-of-stock items flagged before packing']],
+['Rider route','Orders are grouped by area and slot and given to riders in the delivery app, in stop order.','Shop manager',['Riders see address, phone, items, cash to collect','Customer gets an "on the way" message']],
+['Delivered and paid','The rider marks delivered or missed and records cash. The CRM updates at once.','Rider',['Missed stops get a reschedule message','Cash totals per rider for evening handover']],
+['Follow-up','Next day the customer can rate the fruit. Dues get a polite reminder. Offers go only to people who opted in.','WhatsApp',['Weekly dues reminder for subscribers','Festival offers, for example Sankranti baskets']]];
+let ch='wa',st=0;
+const steps=()=>[CH[ch].first,...STEPS.slice(1)];
+function draw(){
+ $('chips').innerHTML=Object.entries(CH).map(([k,v])=>`<button data-ch="${k}" aria-pressed="${k===ch}">${v.n}</button>`).join('');
+ const s=steps();
+ $('flow').innerHTML=s.map((x,i)=>`<button class="step" data-st="${i}" aria-pressed="${i===st}"><span class="who">Stage ${i+1} · ${x[2]}</span><b>${x[0]}</b></button>`).join('');
+ const x=s[st],more=x[3]||({web:['Order form checks pincode and slot','Website writes straight to the backend'],wa:['Customer can type PAUSE, SKIP or MENU','Staff can take over any chat'],call:['Every call is logged with a summary','Callback list for calls the agent could not finish'],sub:['Customers manage pauses on WhatsApp','Monthly bill sent on WhatsApp']}[ch]);
+ $('detail').innerHTML=`<div><h3>${x[0]}</h3><p style="margin:0">${x[1]}</p></div><div><b>Also happens</b><ul>${more.map(m=>`<li>${m}</li>`).join('')}</ul></div>`;
+ $('prev').disabled=st===0;$('next').textContent=st===s.length-1?'Start again':'Next stage';
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.ch){ch=t.dataset.ch;st=0;draw()}
+ if(t.dataset.st){st=+t.dataset.st;draw()}
+ if(t.id==='next'){st=(st+1)%steps().length;draw()}
+ if(t.id==='prev'&&st>0){st--;draw()}});
+draw();
+/* day: 5AM..9PM = 16h */
+const pct=h=>((h-5)/16*100).toFixed(1)+'%', wid=(a,b)=>((b-a)/16*100).toFixed(1)+'%';
+const D=[['Farm pickup',5.5,7.5,'#6b5a2a'],['Morning route',7,9,'#1f5a2c'],['Sort and pack',8,12,'#c98b3d'],['Orders open',5,14,'#f28c1b'],['2 PM cutoff',14,14.6,'#c8283c'],['Pack evening',14,16.5,'#c98b3d'],['Evening routes',17,21,'#1f5a2c'],['Bills and offers',20,21,'#25a35a']];
+$('day').innerHTML=D.map(([l,a,b,c])=>`<div><b style="font-size:14px">${l}</b><i><span style="--s:${pct(a)};--w:${wid(a,b)};--c:${c}">${l}</span></i></div>`).join('');
+/* weeks */
+const W=[['Week 0','Meet the owner, collect the checklist (fruit list, prices, areas, numbers, photos). Agree the package.'],['Week 1','Set up the database and CRM. Import customers. Build the website with their products.'],['Week 2','Connect WhatsApp, get message templates approved, test ordering with staff phones.'],['Week 3','Delivery app for riders. Train staff and riders for one day.'],['Week 4','Call agent with their number and FAQ. Soft launch with regular customers, then go live.'],['After','Monthly check-in, new offers each season, fixes within a day.']];
+$('weeks').innerHTML=W.map(([a,b])=>`<div class="wk"><b>${a}</b><p>${b}</p></div>`).join('');
+const RU=[['One source of truth','Every channel writes to the same orders table, so staff never copy orders by hand.'],['People step in','The bot and call agent hand over to staff when they are unsure or the customer asks.'],['Consent for offers','Promotional WhatsApp messages go only to customers who said yes to offers.'],['Cutoff at 2 PM','Orders after the cutoff are booked for the next morning slot automatically.'],['Cash is counted','Each rider\'s cash total is shown at evening handover.'],['Customer controls the plan','Pause, skip and resume any time by WhatsApp.']];
+$('rules').innerHTML=RU.map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

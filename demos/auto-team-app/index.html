@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivarathri Auto team app demo</title>
+<meta name="claude:search" content="A working demo of the team app for an auto parts shop. Counter staff see today's orders, retail customers and garage accounts with credit dues and low stock in a simple CRM, try a WhatsApp chat where a bot finds parts by vehicle and books orders, listen to an AI call agent speak a sample call in English, Telugu or Hindi, and run the delivery schedule for garage and home drops. Looks like a clean red and graphite shop dashboard with tabs. Also called a parts shop CRM, order desk or dealer management app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1214);--pan:light-dark(#ffffff,#181c20);--ink:light-dark(#1b1f23,#eef0f2);--soft:light-dark(#5a636c,#a9b1b9);--line:light-dark(#e1e4e8,#2b3137);--card:light-dark(#f3f4f6,#20252a);--red:#d62828;--redt:light-dark(#c01f1f,#ff7a70);--gr:#1f252b;--teal:#0a8f8a;--tealt:light-dark(#0a7a76,#5fd4cd);--ok:light-dark(#137a3b,#7fdc9c);--warn:light-dark(#a35a00,#ffb35c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,'Noto Sans Telugu','Noto Sans Devanagari',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:80%;line-height:1.05;margin:0 0 .35em;font-weight:900}
+h1{font-size:clamp(30px,4vw,42px)}h3{font-size:19px;font-stretch:92%;font-weight:800}
+p{margin:0 0 .8em}
+button,select,input{font-family:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+.top{background:var(--red);color:#fff}
+.top .in{max-width:1300px;margin:0 auto;padding:12px max(4vw,16px) 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.logo{font:900 22px Archivo,sans-serif;font-stretch:75%;display:flex;gap:10px;align-items:center}
+.logo svg{width:36px;height:36px}
+.demo{background:var(--gr);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:3px 12px}
+.who{margin-left:auto;font-size:14px;font-weight:700;color:#ffe3e0}
+.tabs{display:flex;gap:4px;width:100%;margin-top:6px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:800;min-height:46px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{max-width:1300px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+.lead{color:var(--soft);max-width:72ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:14px 0 18px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:900 34px/1.1 Archivo,sans-serif;font-stretch:78%}
+.kpi span{color:var(--soft);font-size:14px;font-weight:700}
+.kpi.r b{color:var(--redt)}.kpi.t b{color:var(--tealt)}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gr);color:#fff;border-color:var(--gr)}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--red);color:#fff;font:800 15px Archivo,sans-serif;cursor:pointer}
+.btn.d{background:var(--gr)}.btn.o{background:none;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+select,.inp{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:800;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--soft)}
+td select{min-height:38px;font-size:14px}
+.src{font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--card);white-space:nowrap}
+.src.WhatsApp{color:#138a4b}.src.Call{color:#7a3fc4}.src.Website{color:var(--redt)}.src.Counter{color:var(--soft)}
+.cust{display:grid;gap:8px}
+.cu{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--pan);cursor:pointer;text-align:left;color:var(--ink);font:inherit;width:100%}
+.cu[aria-pressed=true]{border-color:var(--red);background:var(--card)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--gr)}
+.av.g{background:var(--teal)}
+.cu small{color:var(--soft);display:block}
+.due{font-weight:900;color:var(--redt);white-space:nowrap}
+.det{margin-top:12px}
+.det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0 12px}
+.det dt{color:var(--soft);font-size:14px}.det dd{margin:0;font-weight:700}
+.bar{height:12px;border-radius:999px;background:var(--card);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.age{display:grid;gap:8px;margin-top:8px}
+.age div{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:14px}
+.age b{text-align:right}
+.low li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.low ul{list-style:none;padding:0;margin:0}
+.wa{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--pan);min-height:560px}
+@media(max-width:760px){.wa{grid-template-columns:1fr}}
+.wl{border-right:1px solid var(--line);padding:10px;display:grid;gap:8px;align-content:start}
+@media(max-width:760px){.wl{border-right:0;border-bottom:1px solid var(--line);grid-auto-flow:column;overflow-x:auto}}
+.wl button{display:grid;gap:2px;text-align:left;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--pan);color:var(--ink);cursor:pointer;font:inherit;min-width:200px}
+.wl button[aria-pressed=true]{background:#d9fdd3;color:#1b1f23;border-color:#9fd49a}
+.wl small{color:var(--soft)}
+.wl button[aria-pressed=true] small{color:#3d4a3f}
+.wc{display:flex;flex-direction:column}
+.wh{padding:10px 14px;background:#075e54;color:#fff;font-weight:800;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wh small{font-weight:600;color:#cfe9e4}
+#msgs{flex:1;background:#ece5dd;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:470px;min-height:340px;color:#1b1f23}
+.m{padding:8px 12px;border-radius:10px;max-width:84%;font-size:15px;background:#fff;line-height:1.45;white-space:pre-line}
+.m.me{background:#d9fdd3;align-self:flex-end}
+.m.sys{align-self:center;background:#fff3c4;font-size:13px;font-weight:700}
+.m b{display:block;font-size:12px;color:#075e54}
+.qr{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:var(--card)}
+.qr button{min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);font:700 13.5px Archivo,sans-serif;cursor:pointer}
+.wi{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.wi input{flex:1}
+.callwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;align-items:start}
+@media(max-width:900px){.callwrap{grid-template-columns:1fr}}
+.phone{background:var(--gr);color:#fff;border-radius:22px;padding:18px;display:grid;gap:12px}
+.phone .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ring{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
+.ring svg{width:30px;height:30px}
+.phone.live .ring{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(214,40,40,.25)}}
+@media(prefers-reduced-motion:reduce){.phone.live .ring{animation:none}}
+.phone label{font-weight:800;font-size:14px;display:grid;gap:4px}
+.phone select{background:#2a3138;color:#fff;border-color:#3d464f}
+#tr{display:grid;gap:8px;max-height:430px;overflow:auto}
+.ln{display:grid;grid-template-columns:62px minmax(0,1fr) 40px;gap:10px;align-items:start;padding:10px;border-radius:12px;background:#2a3138}
+.ln b{font-size:13px;color:#9aa5af}.ln.agent b{color:#6fe0d8}
+.ln.now{outline:2px solid #6fe0d8}
+.ln button{width:40px;height:40px;border-radius:50%;border:0;background:#3d464f;color:#fff;cursor:pointer}
+.vn{font-size:13px;color:#c4ccd3}
+.rules li{margin-bottom:6px}
+.runs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.route{grid-template-columns:1fr}}
+.stop{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--pan)}
+.stop .n{width:36px;height:36px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-weight:900}
+.stop.done .n{background:var(--ok)}.stop.miss .n{background:var(--warn)}
+.stop small{color:var(--soft);display:block}
+.stop .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stop .act button{min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer}
+.pay{font-weight:800}
+#map svg{width:100%;height:auto;display:block;border-radius:14px}
+.sample{font-size:13px;color:var(--soft);margin-top:12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gr);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:12;max-width:calc(100% - 32px);text-align:center}
+#toast.on{opacity:1}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--soft);font-size:12px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Manrope,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real business. Names, numbers and prices are made up. <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
+<div class="top"><div class="in">
+  <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#fff"/><circle cx="50" cy="50" r="24" fill="none" stroke="#d62828" stroke-width="8"/><g fill="#d62828"><rect x="46" y="12" width="8" height="14" rx="2"/><rect x="46" y="74" width="8" height="14" rx="2"/><rect x="12" y="46" width="14" height="8" rx="2"/><rect x="74" y="46" width="14" height="8" rx="2"/></g><circle cx="50" cy="50" r="9" fill="#1f252b"/></svg>Sivarathri Auto team</div>
+  <span class="demo">Demo with sample data</span>
+  <span class="who">Signed in as Prasad, counter (sample)</span>
+  <nav class="tabs" aria-label="Sections"><a href="#crm" data-v="crm">Counter and CRM</a><a href="#whatsapp" data-v="whatsapp">WhatsApp</a><a href="#calls" data-v="calls">Call agent</a><a href="#delivery" data-v="delivery">Delivery</a></nav>
+</div></div>
+<main>
+<section id="v-crm">
+  <h1>Today at the counter</h1>
+  <p class="lead">Every order from the website, WhatsApp, phone and the counter lands here. Garage accounts show what they owe and how old the bills are.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="pan">
+      <div class="tools"><h3 style="margin:0 auto 0 0">Orders</h3><span id="ofl"></span></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>Order</th><th>Customer</th><th>Parts</th><th>Channel</th><th>Total</th><th>Status</th></tr></thead><tbody id="otab"></tbody></table></div>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="pan">
+        <div class="tools" id="cfl" role="group" aria-label="Customer type"><h3 style="margin:0 auto 0 0">Customers</h3><button class="chip" data-t="garage" aria-pressed="true">Garages</button><button class="chip" data-t="retail" aria-pressed="false">Retail</button></div>
+        <div class="cust" id="clist"></div>
+        <div class="det" id="cdet"></div>
+      </div>
+      <div class="pan low"><h3>Low stock</h3><ul id="low"></ul></div>
+    </div>
+  </div>
+  <p class="sample">All names, numbers, parts and amounts are sample data for this demo.</p>
+</section>
+
+<section id="v-whatsapp" hidden>
+  <h1>WhatsApp orders</h1>
+  <p class="lead">Type as the customer to see how the bot finds a part by vehicle, quotes the price and stock, and books pickup or delivery. Garages get trade prices and can ask for their dues. Try "Activa air filter", "Swift brake pads", "dues" or "talk to a person".</p>
+  <div class="wa">
+    <div class="wl" id="wl" role="group" aria-label="Chats"></div>
+    <div class="wc">
+      <div class="wh"><span id="whn"></span><small>Bot replies on, staff can take over</small></div>
+      <div id="msgs" aria-live="polite"></div>
+      <div class="qr" id="qr"></div>
+      <form class="wi" id="wform"><input class="inp" id="win" placeholder="Type as the customer" aria-label="Message as the customer" autocomplete="off"><button class="btn" type="submit">Send</button></form>
+    </div>
+  </div>
+  <p class="sample">Demo only. No WhatsApp messages are sent or received. Orders booked here appear on the Counter tab.</p>
+</section>
+
+<section id="v-calls" hidden>
+  <h1>Call agent</h1>
+  <p class="lead">Press Play call to hear the agent answer a customer, check stock and book a delivery. It speaks with your browser's voice for the language you pick. Nothing is dialled.</p>
+  <div class="callwrap">
+    <div class="phone" id="phone">
+      <div class="row"><div class="ring"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+        <div><b style="font-size:18px">Incoming: +91 98480 0XXXX</b><div class="vn">Sample caller, Suresh Kumar, Patamata</div></div></div>
+      <div class="row"><label>Language<select id="lang"><option value="en">English</option><option value="te">Telugu</option><option value="hi">Hindi</option></select></label>
+        <button class="btn" id="play" type="button">Play call</button><button class="btn o" id="stop" type="button" style="color:#fff;border-color:#5a636c" disabled>Stop</button></div>
+      <div class="vn" id="voicenote"></div>
+      <div id="tr"></div>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="pan"><h3>What the agent does</h3><ul class="rules">
+        <li>Asks for the vehicle and year first, then the part.</li>
+        <li>Checks live stock and price in the CRM, and gives the garage price to known garage numbers.</li>
+        <li>Reads the order and total back before booking.</li>
+        <li>Hands over to the counter when it can't match a part, and sends the caller a WhatsApp link to share a photo.</li>
+        <li>Never takes card details on the phone.</li></ul></div>
+      <div class="pan"><h3>Today's calls</h3><div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Caller</th><th>Language</th><th>Outcome</th></tr></thead><tbody id="clog"></tbody></table></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-delivery" hidden>
+  <h1>Delivery schedule</h1>
+  <p class="lead">Two runs a day. The 10 AM run goes to garages, the 4 PM run takes home and garage orders booked before 4. Riders mark each stop and collect cash or UPI. Garage credit is added to the account.</p>
+  <div class="kpis" id="dk"></div>
+  <div class="runs" id="runs" role="group" aria-label="Delivery run"></div>
+  <div class="route">
+    <div id="stops" style="display:grid;gap:10px"></div>
+    <div class="pan" id="map"></div>
+  </div>
+  <p class="sample">Sample riders, stops and amounts. The map is a drawing, not real streets.</p>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id),rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+const PARTS=[
+{k:['brake','pad'],v:['swift','dzire'],n:'Front disc brake pads',p:1450,g:1250,st:14},
+{k:['brake','pad'],v:['creta','i20'],n:'Front disc brake pads',p:2100,g:1850,st:6},
+{k:['brake','shoe'],v:['splendor','activa','shine','jupiter'],n:'Rear brake shoe set',p:280,g:230,st:40},
+{k:['brake','pad'],v:['pulsar','apache','classic'],n:'Disc brake pads, front',p:420,g:360,st:3},
+{k:['chain','sprocket'],v:['splendor','shine'],n:'Chain and sprocket kit',p:1050,g:900,st:9},
+{k:['chain','sprocket'],v:['pulsar','apache'],n:'Chain and sprocket kit',p:1450,g:1250,st:0},
+{k:['clutch'],v:['pulsar','apache','classic'],n:'Clutch plate set',p:950,g:820,st:7},
+{k:['air','filter'],v:['activa','jupiter'],n:'Air filter',p:240,g:200,st:25},
+{k:['air','filter'],v:['swift','dzire'],n:'Air filter',p:480,g:410,st:12},
+{k:['oil filter'],v:['creta','i20','nexon'],n:'Oil filter',p:390,g:330,st:10},
+{k:['plug'],v:['splendor','activa','shine','pulsar','apache','jupiter','classic'],n:'Spark plug',p:140,g:115,st:80},
+{k:['oil'],v:['splendor','activa','shine','pulsar','apache','jupiter','classic'],n:'Engine oil 4T 10W-30, 1 L',p:420,g:360,st:60},
+{k:['oil'],v:['swift','dzire','creta','i20','nexon'],n:'Engine oil 5W-30, 3.5 L',p:2350,g:2050,st:18},
+{k:['oil'],v:['bolero','innova'],n:'Diesel engine oil 15W-40, 7.5 L',p:3150,g:2800,st:5},
+{k:['battery'],v:['splendor','activa','shine','pulsar','apache','jupiter'],n:'Battery 12V 5Ah',p:1650,g:1450,st:11},
+{k:['battery'],v:['swift','dzire','i20'],n:'Battery 12V 35Ah',p:4800,g:4300,st:4},
+{k:['battery'],v:['bolero','innova','creta'],n:'Battery 12V 65Ah',p:7400,g:6700,st:2},
+{k:['tyre','tire'],v:['pulsar','apache'],n:'Tubeless tyre 100/90-17, rear',p:1950,g:1750,st:8},
+{k:['tyre','tire'],v:['splendor','shine'],n:'Tyre 80/100-18, rear',p:1480,g:1320,st:12},
+{k:['tyre','tire'],v:['swift','dzire'],n:'Car tyre 185/65 R15',p:4300,g:3900,st:6},
+{k:['tyre','tire'],v:['creta'],n:'Car tyre 215/60 R17',p:6900,g:6300,st:0},
+{k:['wiper'],v:['swift','dzire','creta','i20','nexon','bolero','innova'],n:'Wiper blades, pair',p:650,g:540,st:20},
+{k:['coolant'],v:['swift','dzire','creta','i20','nexon','bolero','innova'],n:'Coolant, 1 L',p:380,g:320,st:22}];
+const VN={splendor:'Splendor Plus',activa:'Activa 6G',shine:'Shine 125',pulsar:'Pulsar 150',apache:'Apache RTR 160',jupiter:'Jupiter',classic:'Classic 350',swift:'Swift',dzire:'Dzire',creta:'Creta',i20:'i20',nexon:'Nexon',bolero:'Bolero',innova:'Innova Crysta'};
+const CU=[
+{id:1,n:'Ganesh Two-Wheeler Works',t:'garage',area:'Gunadala',ph:'+91 98490 1XXXX',lim:40000,due:18650,ag:[9800,6350,2500],veh:'Splendor, Pulsar, Activa jobs',last:'Today, 9:40 AM'},
+{id:2,n:'Sai Car Care',t:'garage',area:'Benz Circle',ph:'+91 94400 2XXXX',lim:75000,due:52300,ag:[21000,18300,13000],veh:'Swift, Creta, Innova jobs',last:'Yesterday'},
+{id:3,n:'Patamata Auto Garage',t:'garage',area:'Patamata',ph:'+91 90100 3XXXX',lim:30000,due:4200,ag:[4200,0,0],veh:'Mixed bikes and cars',last:'Today, 8:55 AM'},
+{id:4,n:'Moghalrajpuram Motors',t:'garage',area:'Moghalrajpuram',ph:'+91 91770 4XXXX',lim:50000,due:31800,ag:[7800,12000,12000],veh:'Bolero, Nexon jobs',last:'3 days ago'},
+{id:5,n:'Ramesh Babu',t:'retail',area:'Labbipet',ph:'+91 98480 5XXXX',veh:'Hero Splendor Plus',last:'Today, 10:15 AM',spent:3240},
+{id:6,n:'Suresh Kumar',t:'retail',area:'Patamata',ph:'+91 98480 6XXXX',veh:'Maruti Swift 2019',last:'Last week',spent:8900},
+{id:7,n:'Anitha Reddy',t:'retail',area:'Governorpet',ph:'+91 99890 7XXXX',veh:'Honda Activa 6G',last:'Today, 11:02 AM',spent:1180},
+{id:8,n:'Mohammed Irfan',t:'retail',area:'One Town',ph:'+91 97010 8XXXX',veh:'Royal Enfield Classic 350',last:'2 weeks ago',spent:6400}];
+const INIT={
+O:[
+{id:2031,c:1,it:'4 × brake shoe set, 6 × 4T oil 1 L',src:'WhatsApp',md:'Delivery',t:3120,s:'Delivered'},
+{id:2032,c:5,it:'Battery 12V 5Ah, old battery exchange',src:'Counter',md:'Pickup',t:1450,s:'Done'},
+{id:2033,c:2,it:'2 × front brake pads Creta, 2 × oil filter',src:'Call',md:'Delivery',t:4960,s:'Packed'},
+{id:2034,c:7,it:'Air filter Activa, spark plug',src:'Website',md:'Pickup',t:380,s:'New'},
+{id:2035,c:4,it:'Diesel oil 7.5 L, coolant × 2',src:'WhatsApp',md:'Delivery',t:3410,s:'New'},
+{id:2036,c:3,it:'Clutch plate set Pulsar',src:'WhatsApp',md:'Delivery',t:820,s:'Packed'}],
+chats:{},tab:'crm',ct:'garage',sel:1,wsel:1,run:'am',stops:{},log:[['9:12 AM','Ganesh Two-Wheeler Works','Telugu','Ordered brake shoes and oil, saved as #2031'],['10:40 AM','Unknown number','Hindi','Asked for a Bolero clutch bearing. Handed to counter, photo link sent'],['11:05 AM','Sai Car Care','English','Booked #2033, Creta pads and filters']],next:2037,callBooked:false};
+let S=JSON.parse(JSON.stringify(INIT));
+const cust=id=>CU.find(c=>c.id===id);
+const STAT=['New','Packed','Out for delivery','Delivered','Done','Cancelled'];
+/* CRM */
+function drawCRM(){
+  const today=S.O.filter(o=>o.s!=='Cancelled'),sales=today.reduce((a,o)=>a+o.t,0),dues=CU.filter(c=>c.t==='garage').reduce((a,c)=>a+c.due,0);
+  const low=PARTS.filter(p=>p.st<=4);
+  $('kpis').innerHTML=[['',today.length,'Orders today'],['t',rs(sales),'Sales today'],['r',rs(dues),'Garage dues'],['r',low.length,'Parts low or out']].map(([c,b,s])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('otab').innerHTML=S.O.map(o=>`<tr><td><b>#${o.id}</b><small>${o.md}</small></td><td>${esc(cust(o.c).n)}<small>${esc(cust(o.c).area)}</small></td><td>${esc(o.it)}</td><td><span class="src ${o.src}">${o.src}</span></td><td><b>${rs(o.t)}</b></td><td><select data-o="${o.id}" aria-label="Status of order ${o.id}">${STAT.map(s=>`<option ${s===o.s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('');
+  const L=CU.filter(c=>c.t===S.ct);
+  $('clist').innerHTML=L.map(c=>`<button class="cu" data-c="${c.id}" aria-pressed="${c.id===S.sel}"><span class="av ${c.t==='garage'?'g':''}">${c.n.split(' ').map(w=>w[0]).slice(0,2).join('')}</span><span><b>${esc(c.n)}</b><small>${esc(c.area)} · ${esc(c.last)}</small></span>${c.t==='garage'?`<span class="due">${rs(c.due)}</span>`:`<small style="color:var(--soft)">${rs(c.spent)} this year</small>`}</button>`).join('');
+  const c=cust(S.sel);
+  if(c&&c.t===S.ct){
+    const ord=S.O.filter(o=>o.c===c.id);
+    $('cdet').innerHTML=`<h3>${esc(c.n)}</h3><dl><dt>Phone</dt><dd>${c.ph}</dd><dt>Area</dt><dd>${esc(c.area)}</dd><dt>Vehicles</dt><dd>${esc(c.veh)}</dd><dt>Orders today</dt><dd>${ord.length?ord.map(o=>'#'+o.id).join(', '):'None'}</dd></dl>`+
+    (c.t==='garage'?`<div style="display:flex;justify-content:space-between;font-weight:800"><span>Credit used</span><span>${rs(c.due)} of ${rs(c.lim)}</span></div><div class="bar"><i style="width:${Math.min(100,c.due/c.lim*100)}%"></i></div>
+    <div class="age">${[['0 to 15 days',c.ag[0]],['16 to 30 days',c.ag[1]],['Over 30 days',c.ag[2]]].map(([l,x])=>`<div><span>${l}</span><div class="bar"><i style="width:${c.due?x/c.due*100:0}%;background:${l.startsWith('Over')?'var(--red)':'var(--teal)'}"></i></div><b>${rs(x)}</b></div>`).join('')}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn d" data-demo="Demo only. In the real system this sends the WhatsApp statement with a UPI link.">Send statement</button><button class="btn o" data-demo="Demo only. Payment would be recorded against the oldest bills first.">Record payment</button></div>`:
+    `<button class="btn d" data-demo="Demo only. In the real system this opens a WhatsApp chat with the customer.">Message on WhatsApp</button>`);
+  } else $('cdet').innerHTML='';
+  $('low').innerHTML=low.map(p=>`<li><span><b>${p.n}</b><br><small style="color:var(--soft)">${p.v.map(k=>VN[k]).slice(0,3).join(', ')}</small></span><span style="text-align:right"><b style="color:${p.st?'var(--warn)':'var(--redt)'}">${p.st?p.st+' left':'Out'}</b><br><button class="chip" data-demo="Demo only. This would draft a purchase order to the supplier for the shop to send.">Reorder</button></span></li>`).join('');
+}
+$('otab').addEventListener('change',e=>{const s=e.target.closest('[data-o]');if(!s)return;S.O.find(o=>o.id==s.dataset.o).s=s.value;save();drawCRM();drawDel();toast('Order #'+s.dataset.o+' set to '+s.value)});
+$('cfl').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.ct=b.dataset.t;[...$('cfl').querySelectorAll('[data-t]')].forEach(x=>x.setAttribute('aria-pressed',x===b));S.sel=CU.find(c=>c.t===S.ct).id;save();drawCRM()});
+$('clist').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.sel=+b.dataset.c;save();drawCRM()});
+/* WhatsApp bot */
+const WC=[1,5,7];
+const hello=c=>c.t==='garage'?`Namaskaram ${c.n}. Send your parts list with the vehicle, like "2 brake shoe Splendor, 4 oil". You get trade prices. Type DUES for your account.`:`Namaskaram ${c.n.split(' ')[0]} garu. Tell me your vehicle and the part, like "Activa air filter". You can also send a photo of the old part.`;
+function chat(id){if(!S.chats[id])S.chats[id]={m:[['bot',hello(cust(id))]],pend:null};return S.chats[id]}
+function drawWA(){
+  $('wl').innerHTML=WC.map(id=>{const c=cust(id),h=chat(id),l=h.m[h.m.length-1];return `<button type="button" data-w="${id}" aria-pressed="${id===S.wsel}"><b>${esc(c.n)}</b><small>${c.t==='garage'?'Garage account':'Retail'} · ${esc(l[1].slice(0,38))}…</small></button>`}).join('');
+  const c=cust(S.wsel),h=chat(S.wsel);
+  $('whn').textContent=c.n+' · '+c.ph;
+  $('msgs').innerHTML=h.m.map(([w,t])=>`<div class="m ${w==='me'?'me':w==='sys'?'sys':''}">${w==='bot'?'<b>Sivarathri Auto bot</b>':''}${esc(t)}</div>`).join('');
+  $('msgs').scrollTop=$('msgs').scrollHeight;
+  const q=h.pend?['Pickup','Delivery','Cancel']:c.t==='garage'?['2 brake shoe Splendor, 4 oil','Pulsar chain kit','Dues','Talk to a person']:['Activa air filter','Swift brake pads','Battery for Swift','Talk to a person'];
+  $('qr').innerHTML=q.map(x=>`<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('');
+}
+function findParts(t){
+  const vk=Object.keys(VN).filter(k=>t.includes(k)||t.includes(VN[k].toLowerCase().split(' ')[0]));
+  const segs=t.split(/,| and /).map(s=>s.trim()).filter(Boolean);
+  const out=[];let lastV=vk[0];
+  segs.forEach(sg=>{const v=Object.keys(VN).find(k=>sg.includes(k))||lastV;if(v)lastV=v;
+    const qty=+(sg.match(/^(\d+)/)||[0,1])[1]||1;
+    const cand=PARTS.filter(p=>p.k.some(k=>sg.includes(k))&&(!v||p.v.includes(v)));
+    const best=cand.find(p=>p.k.every(k=>sg.includes(k)))||cand.find(p=>!(p.k.includes('oil filter')&&!sg.includes('filter'))&&!(sg.includes('filter')&&p.k[0]==='oil'));
+    if(best)out.push({p:best,q:qty,v});});
+  return {out,v:lastV};
+}
+function bot(id,txt){
+  const c=cust(id),h=chat(id),t=txt.toLowerCase().trim(),gar=c.t==='garage';
+  const say=m=>h.m.push(['bot',m]);
+  if(h.pend){
+    if(/pick/.test(t)||/deliver/.test(t)){const md=/pick/.test(t)?'Pickup':'Delivery',sub=h.pend.reduce((a,x)=>a+(gar?x.p.g:x.p.p)*x.q,0),fee=md==='Delivery'&&!gar&&sub<1500?40:0,no=S.next++;
+      S.O.unshift({id:no,c:id,it:h.pend.map(x=>(x.q>1?x.q+' × ':'')+x.p.n).join(', '),src:'WhatsApp',md,t:sub+fee,s:'New'});
+      say(`Booked as order SA-${no}. ${md==='Pickup'?'Ready at the counter in 30 minutes.':gar?'It goes on the next garage run.':'It reaches you today before 7 PM.'} Total ${rs(sub+fee)}${fee?' with ₹40 delivery':''}. ${gar?'Added to your account.':'Pay by UPI or cash.'}`);
+      h.m.push(['sys','Order #'+no+' added to the Counter tab']);h.pend=null;drawCRM();drawDel();return}
+    if(/cancel|no/.test(t)){h.pend=null;say('No problem, nothing is booked.');return}
+  }
+  if(/person|human|staff|call me/.test(t)){say('Sure. Prasad at the counter will reply here in a few minutes.');h.m.push(['sys','Chat handed to staff. Bot paused for this customer']);return}
+  if(/due|statement|balance|outstanding/.test(t)){if(gar){say(`Your account: ${rs(c.due)} due of ${rs(c.lim)} credit. ${rs(c.ag[2])} is over 30 days. I can send a UPI link for any amount.`)}else say('You have no dues with us. Thank you.');return}
+  if(/photo|picture|image/.test(t)){say('Please send the photo here. The counter checks it and replies with the price.');return}
+  if(/^(hi|hello|namaste|namaskaram)\b/.test(t)){say(hello(c));return}
+  const {out,v}=findParts(t);
+  if(!out.length){
+    const hasPart=PARTS.some(p=>p.k.some(k=>t.includes(k)));
+    if(hasPart&&!v){say('Which vehicle is it for? For example Splendor Plus, Activa 6G, Swift or Creta.');return}
+    say("I couldn't match that part. Send a photo of the old part or its part number, and the counter will check.");return}
+  const lines=out.map(x=>{const pr=gar?x.p.g:x.p.p;return `${x.q>1?x.q+' × ':''}${x.p.n} (${VN[x.v]||'fits your vehicle'}): ${rs(pr*x.q)}${gar?' trade':''}, ${x.p.st===0?'ready tomorrow':x.p.st<x.q?'only '+x.p.st+' in stock':'in stock'}`});
+  const sub=out.reduce((a,x)=>a+(gar?x.p.g:x.p.p)*x.q,0);
+  h.pend=out;say(lines.join('\n')+`\nTotal ${rs(sub)}. Pickup or delivery?`);
+}
+function send(txt){if(!txt.trim())return;const h=chat(S.wsel);h.m.push(['me',txt]);bot(S.wsel,txt);save();drawWA()}
+$('wform').addEventListener('submit',e=>{e.preventDefault();send($('win').value);$('win').value=''});
+$('qr').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)send(b.dataset.q)});
+$('wl').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;S.wsel=+b.dataset.w;save();drawWA()});
+/* Calls */
+const SCRIPT={
+en:[['agent','Namaskaram, Sivarathri Auto. This is the shop\'s call helper. Which vehicle is the part for?'],['caller','Maruti Swift, 2019 model. I need front brake pads.'],['agent','Front disc brake pads for the Swift are in stock. The price is one thousand four hundred and fifty rupees. Pickup or delivery?'],['caller','Delivery to Patamata, today please.'],['agent','With delivery the total is one thousand four hundred and ninety rupees. It reaches you before seven this evening. Shall I book it on this number?'],['caller','Yes, book it.'],['agent','Booked. Your order number is S A two zero five two. You will get a WhatsApp message when the rider leaves. Thank you.']],
+te:[['agent','నమస్కారం, శివరాత్రి ఆటో. నేను షాప్ కాల్ సహాయకుడిని. పార్ట్ ఏ బండికి కావాలి?'],['caller','మారుతి స్విఫ్ట్, 2019 మోడల్. ముందు బ్రేక్ ప్యాడ్స్ కావాలి.'],['agent','స్విఫ్ట్ ముందు బ్రేక్ ప్యాడ్స్ స్టాక్‌లో ఉన్నాయి. ధర వెయ్యి నాలుగు వందల యాభై రూపాయలు. పికప్ కావాలా, డెలివరీ కావాలా?'],['caller','పటమటకి ఈ రోజే డెలివరీ కావాలి.'],['agent','డెలివరీతో కలిపి మొత్తం వెయ్యి నాలుగు వందల తొంభై రూపాయలు. ఈ రోజు సాయంత్రం ఏడు లోపు వస్తుంది. ఈ నంబర్ మీద బుక్ చేయమంటారా?'],['caller','అవును, బుక్ చేయండి.'],['agent','బుక్ అయింది. మీ ఆర్డర్ నంబర్ ఎస్ ఏ రెండు సున్నా ఐదు రెండు. రైడర్ బయలుదేరగానే వాట్సాప్ మెసేజ్ వస్తుంది. ధన్యవాదాలు.']],
+hi:[['agent','नमस्ते, शिवरात्रि ऑटो। मैं दुकान का कॉल सहायक हूँ। पार्ट किस गाड़ी के लिए चाहिए?'],['caller','मारुति स्विफ्ट, 2019 मॉडल। आगे के ब्रेक पैड चाहिए।'],['agent','स्विफ्ट के आगे के ब्रेक पैड स्टॉक में हैं। कीमत एक हज़ार चार सौ पचास रुपये है। पिकअप करेंगे या डिलीवरी?'],['caller','पटमटा में आज ही डिलीवरी चाहिए।'],['agent','डिलीवरी मिलाकर कुल एक हज़ार चार सौ नब्बे रुपये। आज शाम सात बजे से पहले पहुँच जाएगा। क्या इसी नंबर पर बुक कर दूँ?'],['caller','हाँ, बुक कर दीजिए।'],['agent','बुक हो गया। आपका ऑर्डर नंबर एस ए दो शून्य पाँच दो है। राइडर निकलते ही वॉट्सऐप मैसेज आएगा। धन्यवाद।']]};
+const LC={en:'en-IN',te:'te-IN',hi:'hi-IN'};
+const synth=window.speechSynthesis;let playing=false;
+function voiceFor(l){const v=synth?synth.getVoices():[];return v.find(x=>x.lang===LC[l])||v.find(x=>x.lang&&x.lang.replace('_','-').startsWith(l))||null}
+function drawTr(now){const l=$('lang').value;$('tr').innerHTML=SCRIPT[l].map(([w,t],i)=>`<div class="ln ${w} ${i===now?'now':''}"><b>${w==='agent'?'Agent':'Caller'}</b><span>${esc(t)}</span><button type="button" data-say="${i}" aria-label="Speak this line">▶</button></div>`).join('');
+  const v=voiceFor(l);$('voicenote').textContent=synth?(v?'Using voice: '+v.name:'This browser has no '+$('lang').selectedOptions[0].text+' voice, so it reads with its default voice.'):'This browser cannot speak text, so the call is shown as text only.'}
+function say(i,then){const l=$('lang').value,[w,t]=SCRIPT[l][i];drawTr(i);if(!synth){then&&setTimeout(then,1800);return}
+  const u=new SpeechSynthesisUtterance(t);u.lang=LC[l];const v=voiceFor(l);if(v)u.voice=v;u.rate=.98;u.pitch=w==='agent'?1.1:.85;u.onend=()=>then&&then();u.onerror=()=>then&&then();synth.speak(u)}
+function endCall(){playing=false;$('phone').classList.remove('live');$('play').disabled=false;$('stop').disabled=true;drawTr(-1);
+  if(!S.callBooked){S.callBooked=true;const no=S.next++;S.O.unshift({id:no,c:6,it:'Front disc brake pads Swift',src:'Call',md:'Delivery',t:1490,s:'New'});S.log.unshift([new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),'Suresh Kumar',$('lang').selectedOptions[0].text,'Booked #'+no+', Swift brake pads, delivery to Patamata']);save();drawCRM();drawLog();drawDel();toast('Call ended. Order #'+no+' saved on the Counter tab')}}
+$('play').onclick=()=>{if(synth)synth.cancel();playing=true;$('phone').classList.add('live');$('play').disabled=true;$('stop').disabled=false;let i=0;const n=SCRIPT[$('lang').value].length;const step=()=>{if(!playing)return;if(i>=n){endCall();return}say(i++,step)};step()};
+$('stop').onclick=()=>{playing=false;synth&&synth.cancel();$('phone').classList.remove('live');$('play').disabled=false;$('stop').disabled=true;drawTr(-1)};
+$('tr').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b||playing)return;synth&&synth.cancel();say(+b.dataset.say,()=>drawTr(-1))});
+$('lang').addEventListener('change',()=>{synth&&synth.cancel();playing=false;$('phone').classList.remove('live');$('play').disabled=false;$('stop').disabled=true;drawTr(-1)});
+if(synth)synth.onvoiceschanged=()=>{if(!playing)drawTr(-1)};
+function drawLog(){$('clog').innerHTML=S.log.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}
+/* Delivery */
+const RUNS={am:{n:'10 AM garage run',r:'Ravi, bike',stops:[[1,'Gunadala','#2031 brake shoes and oil','Credit'],[3,'Patamata','#2036 clutch plate set','Credit'],[2,'Benz Circle','#2033 Creta pads and filters','Credit']]},pm:{n:'4 PM run',r:'Kiran, bike with carrier',stops:[[4,'Moghalrajpuram','#2035 diesel oil and coolant','Credit'],[7,'Governorpet','Return slip for wrong filter, swap part','Nothing'],[8,'One Town','Battery 12V 5Ah, fit at home','UPI ₹1,800']]}};
+function stopsFor(r){const base=RUNS[r].stops.map((s,i)=>({k:r+i,c:s[0],a:s[1],it:s[2],pay:s[3]}));
+  if(r==='pm')S.O.filter(o=>o.md==='Delivery'&&o.id>=2037&&o.s!=='Cancelled').forEach(o=>base.push({k:'o'+o.id,c:o.c,a:cust(o.c).area,it:'#'+o.id+' '+o.it,pay:cust(o.c).t==='garage'?'Credit':'UPI or cash '+rs(o.t)}));return base}
+function drawDel(){
+  $('runs').innerHTML=Object.entries(RUNS).map(([k,r])=>`<button class="chip" type="button" data-r="${k}" aria-pressed="${k===S.run}">${r.n} · ${r.r}</button>`).join('');
+  const L=stopsFor(S.run),done=L.filter(s=>S.stops[s.k]==='done').length;
+  const all=[...stopsFor('am'),...stopsFor('pm')],cash=all.filter(s=>/UPI|cash/i.test(s.pay)&&S.stops[s.k]!=='done').length;
+  $('dk').innerHTML=[['',L.length,'Stops on this run'],['t',done,'Delivered'],['r',L.length-done,'Still to go'],['',cash,'Stops collecting money']].map(([c,b,s])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('stops').innerHTML=L.map((s,i)=>{const st=S.stops[s.k];return `<div class="stop ${st||''}"><div class="n">${i+1}</div><div><b>${esc(cust(s.c).n)}</b><small>${esc(s.a)} · ${esc(cust(s.c).ph)}</small><div>${esc(s.it)}</div><div class="pay">Collect: ${esc(s.pay)}</div>
+  <div class="act">${st==='done'?'<span style="color:var(--ok);font-weight:800">Delivered</span>':st==='miss'?'<span style="color:var(--warn);font-weight:800">Not available, moved to next run</span>':''}<button type="button" data-st="${s.k}" data-v="done">Delivered</button><button type="button" data-st="${s.k}" data-v="miss">Not available</button></div></div></div>`}).join('');
+  const pts=L.map((s,i)=>[60+((i*137)%260)+i*20,60+((i*89)%180)+i*12]);
+  $('map').innerHTML=`<h3>${RUNS[S.run].n}</h3><svg viewBox="0 0 420 300" role="img" aria-label="Drawn route from the shop through ${L.length} stops"><rect width="420" height="300" fill="#e8ecef"/><path d="M0 120h420M0 230h420M120 0v300M300 0v300" stroke="#fff" stroke-width="14"/><path d="M0 40c120 20 260-30 420 10" stroke="#9fc6e8" stroke-width="18" fill="none" opacity=".7"/>
+  <polyline points="30,270 ${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#d62828" stroke-width="4" stroke-dasharray="8 6"/>
+  <g><rect x="12" y="254" width="36" height="32" rx="6" fill="#1f252b"/><text x="30" y="275" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="Archivo">Shop</text></g>
+  ${pts.map((p,i)=>`<g><circle cx="${p[0]}" cy="${p[1]}" r="15" fill="${S.stops[L[i].k]==='done'?'#137a3b':S.stops[L[i].k]==='miss'?'#a35a00':'#1f252b'}"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" fill="#fff" font-size="14" font-weight="900" font-family="Archivo">${i+1}</text><text x="${p[0]+20}" y="${p[1]+5}" fill="#1b1f23" font-size="12" font-weight="700" font-family="Archivo">${esc(L[i].a)}</text></g>`).join('')}</svg>`;
+}
+$('runs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;S.run=b.dataset.r;save();drawDel()});
+$('stops').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;S.stops[b.dataset.st]=b.dataset.v;save();drawDel();toast(b.dataset.v==='done'?'Marked delivered. The CRM would update the order.':'Marked not available. Customer gets a WhatsApp note.')});
+/* tabs */
+function show(v){if(!['crm','whatsapp','calls','delivery'].includes(v))v='crm';S.tab=v;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(v!=='calls'&&synth&&playing)$('stop').click()}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.addEventListener('click',e=>{const t=e.target.closest('[data-demo]');if(t)toast(t.dataset.demo)});
+function save(){}
+function start(d){if(d&&d.O)S=Object.assign(JSON.parse(JSON.stringify(INIT)),d);window.claude?.hot?.snapshot?.(()=>S);show(location.hash.slice(1)||'crm');drawCRM();drawWA();drawTr(-1);drawLog();drawDel()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivarathri Auto order workflow</title>
+<meta name="claude:search" content="A workflow page for an auto parts shop's automation system. It follows one garage order from a WhatsApp message through stock check, the CRM, packing, the delivery run, credit and the weekly statement, with a diagram that lights up which of the six services handles each step. It also shows the shop's daily timeline, the steps from first meeting to go-live, and the rules the system follows. Looks like a red and graphite process map with numbered steps and a hub diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101315);--ink:light-dark(#1b1f23,#eef0f2);--soft:light-dark(#5a636c,#a9b1b9);--line:light-dark(#e1e4e8,#2b3137);--card:light-dark(#f3f4f6,#191d21);--red:#d62828;--redt:light-dark(#c01f1f,#ff7a70);--gr:#1f252b;--teal:#0a8f8a;--tealt:light-dark(#0a7a76,#5fd4cd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:78%;line-height:1.05;margin:0 0 .35em;font-weight:900}
+h1{font-size:clamp(36px,5vw,54px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px;font-stretch:92%;font-weight:800}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(40px,5vw,70px)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.top{background:var(--red);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:clamp(28px,4vw,50px)}
+@media(max-width:860px){.top .wrap{grid-template-columns:1fr}}
+.top p{color:#ffe3e0;font-size:18px}
+.tag{display:inline-block;background:var(--gr);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;margin-bottom:12px}
+#hub{width:100%;height:auto;background:#fff;border-radius:20px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{min-height:46px;padding:0 20px;border-radius:10px;border:0;background:#fff;color:var(--gr);font:800 15px Archivo,sans-serif;cursor:pointer}
+.btn.d{background:var(--gr);color:#fff}
+#cap{font-weight:800;min-height:3em;color:#fff}
+.steps{display:grid;gap:0;margin-top:18px;counter-reset:s}
+.st{display:grid;grid-template-columns:90px 46px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:var(--ink);font:inherit;width:100%}
+.st time{font-weight:800;color:var(--soft);font-size:15px;padding-top:10px}
+.st .n{width:46px;height:46px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-weight:900}
+.st[aria-current=step] .n{background:var(--red);border-color:var(--red);color:#fff}
+.st b{font-size:17px;display:block}
+.st .who{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.st .who span{font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--card)}
+.st .who .sys{color:var(--tealt)}.st .who .ppl{color:var(--redt)}
+@media(max-width:560px){.st{grid-template-columns:46px minmax(0,1fr)}.st time{grid-column:2;padding:0}.st .n{grid-row:1/3}}
+.day{background:var(--card)}
+.tl{display:grid;gap:8px;margin-top:16px}
+.tl .row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center}
+.tl .tr{position:relative;height:36px;background:var(--bg);border-radius:8px;border:1px solid var(--line)}
+.tl .tr span{position:absolute;top:3px;bottom:3px;border-radius:6px;background:var(--c);color:#fff;font:800 12.5px/30px Archivo,sans-serif;padding-left:8px;white-space:nowrap;overflow:hidden}
+.ax{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;font-size:13px;color:var(--soft)}
+.ax div{display:flex;justify-content:space-between}
+@media(max-width:600px){.tl .row,.ax{grid-template-columns:1fr}.ax>span{display:none}}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:18px}
+.gc{border-top:6px solid var(--red);background:var(--card);border-radius:0 0 14px 14px;padding:16px}
+.gc small{display:block;font-weight:800;color:var(--redt);margin-bottom:4px}
+.gc p{margin:0;font-size:15px;color:var(--soft)}
+.rules{background:var(--gr);color:#e8ecef}
+.rules h2{color:#fff}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:18px}
+.rc{background:#2a3138;border-radius:14px;padding:16px}
+.rc p{margin:0;color:#c4ccd3;font-size:15px}
+.sample{font-size:13px;color:var(--soft);margin-top:14px}
+footer{padding-block:20px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+</style>
+</head>
+<body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Manrope,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real business. Names, numbers and prices are made up. <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
+<section class="top"><div class="wrap">
+  <div>
+    <span class="tag">Demo by Sivarathri Creative Space · sample data</span>
+    <h1>How an order moves at Sivarathri Auto</h1>
+    <p>Six services share one database, so a garage's WhatsApp list, a caller's order and a website cart all end up in the same place. Step through one garage order to see which part of the system does what.</p>
+    <div class="ctrl"><button class="btn d" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next step</button></div>
+    <div id="cap" aria-live="polite"></div>
+  </div>
+  <svg id="hub" viewBox="0 0 560 420" role="img" aria-label="Diagram of six services around a shared database: website, CRM, WhatsApp, orders, call agent and delivery app"></svg>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Follow one order</h2>
+  <p>Ganesh Two-Wheeler Works, a garage account in Gunadala, needs parts for two bikes waiting in the bay.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band day"><div class="wrap">
+  <h2>The shop's day</h2>
+  <p>Garages order early so the first run reaches them before noon. Home orders build up through the day for the 4 PM run.</p>
+  <div class="ax"><span></span><div><span>8 AM</span><span>11</span><span>2 PM</span><span>5</span><span>9 PM</span></div></div>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>From first meeting to go-live</h2>
+  <p>About four to five weeks for a shop that already keeps its parts list in billing software or a spreadsheet.</p>
+  <div class="go" id="go"></div>
+  <p class="sample">Timings are our estimate for planning, not a promise. Meta business verification and payment KYC depend on the providers.</p>
+</div></section>
+
+<section class="band rules"><div class="wrap">
+  <h2>Rules the system follows</h2>
+  <div class="rg" id="rg"></div>
+</div></section>
+<footer><div class="wrap">Demo built by Sivarathri Creative Space. Sivarathri Auto, its customers, parts and amounts are sample data.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SV=[['web','Website',100,70,'#d62828'],['crm','CRM',280,40,'#1f252b'],['wa','WhatsApp',460,70,'#138a4b'],['ord','Orders and stock',460,350,'#0a8f8a'],['call','Call agent',280,380,'#7a3fc4'],['del','Delivery app',100,350,'#a35a00']];
+const STEPS=[
+['9:05 AM','Garage sends its list on WhatsApp','"2 brake shoe Splendor, 4 oil 1 L, Pulsar chain kit" arrives on the shop\'s WhatsApp number.',['wa'],['System']],
+['9:05 AM','Bot matches each part to the vehicle','It reads the vehicle names, finds the right part numbers, applies trade prices and replies with stock: the chain kit is out, ready tomorrow.',['wa','ord'],['System']],
+['9:06 AM','Garage confirms, order is booked','Ganesh replies "ok, deliver". The order is saved, stock is held for it, and the chain kit goes on tomorrow\'s supplier order.',['ord','crm'],['System']],
+['9:06 AM','Credit check','The order adds ₹3,150 to the garage\'s account. It stays under the ₹40,000 limit, so no one needs to approve it.',['crm'],['System']],
+['9:30 AM','Counter packs it','Prasad sees the order on the counter screen with a pick list by rack, packs it and marks it Packed.',['crm'],['People']],
+['10:00 AM','Rider takes the garage run','Ravi opens the delivery app, sees three garage stops in order, and the garage gets a WhatsApp note that the parts are on the way.',['del','wa'],['People','System']],
+['10:25 AM','Delivered and signed off','Ravi taps Delivered. Payment is "credit", so the bill goes on the account. The CRM shows the order as delivered.',['del','crm'],['People','System']],
+['Next day','Back-ordered part follows','The chain kit arrives from the supplier, the system books it on the next garage run and tells Ganesh.',['ord','del','wa'],['System','People']],
+['Monday','Weekly statement and payment','Every garage gets a WhatsApp statement with a UPI link. When Ganesh pays, the payment clears his oldest bills first.',['wa','crm'],['System']]];
+const ALT='The same order could come from the website cart or a phone call. The call agent saves it in the same way, and so does the counter.';
+let cur=0;
+function hub(){const on=cur>=0?STEPS[cur][3]:[];
+  $('hub').innerHTML=`<rect width="560" height="420" fill="#fff"/>`+SV.map(([k,,x,y])=>`<line x1="280" y1="210" x2="${x}" y2="${y}" stroke="${on.includes(k)?'#d62828':'#d5dade'}" stroke-width="${on.includes(k)?6:3}" ${on.includes(k)?'':'stroke-dasharray="6 6"'}/>`).join('')+
+  `<g><rect x="190" y="166" width="180" height="88" rx="18" fill="#1f252b"/><text x="280" y="204" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="900" font-size="18">Shared database</text><text x="280" y="228" text-anchor="middle" fill="#9aa5af" font-family="Archivo" font-weight="700" font-size="13">parts, customers, orders, dues</text></g>`+
+  SV.map(([k,n,x,y,c])=>{const a=on.includes(k);return `<g><rect x="${x-74}" y="${y-26}" width="148" height="52" rx="14" fill="${a?c:'#f3f4f6'}" stroke="${a?c:'#d5dade'}" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="${a?'#fff':'#1b1f23'}" font-family="Archivo" font-weight="800" font-size="15">${n}</text></g>`}).join('');
+  $('cap').textContent=`Step ${cur+1} of ${STEPS.length}: ${STEPS[cur][1]}`;
+  document.querySelectorAll('.st').forEach((s,i)=>i===cur?s.setAttribute('aria-current','step'):s.removeAttribute('aria-current'));
+  $('prev').disabled=cur===0;$('next').textContent=cur===STEPS.length-1?'Start again':'Next step';}
+$('steps').innerHTML=STEPS.map(([t,h,d,,w],i)=>`<button class="st" type="button" data-i="${i}"><time>${t}</time><span class="n">${i+1}</span><span><b>${h}</b>${d}<span class="who">${w.map(x=>`<span class="${x==='System'?'sys':'ppl'}">${x==='System'?'System does it':'Staff do it'}</span>`).join('')}${STEPS[i][3].map(k=>`<span>${SV.find(s=>s[0]===k)[1]}</span>`).join('')}</span></span></button>`).join('')+`<p class="sample">${ALT}</p>`;
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;hub()});
+$('next').onclick=()=>{cur=cur===STEPS.length-1?0:cur+1;hub()};
+$('prev').onclick=()=>{if(cur>0){cur--;hub()}};
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+const H=(h)=>((h-8)/13*100).toFixed(1);
+const TL=[
+['Counter',[[9,21,'Open for walk-ins and pickups','#1f252b']]],
+['Garage orders',[[8,9.75,'WhatsApp lists','#138a4b'],[12,15.5,'Afternoon lists','#138a4b']]],
+['Deliveries',[[10,12,'10 AM garage run','#a35a00'],[16,19,'4 PM run','#a35a00']]],
+['Call agent',[[8,22,'Answers every call, hands off when unsure','#7a3fc4']]],
+['Photo enquiries',[[9,20,'Counter replies within the hour','#d62828']]],
+['Stock and reorder',[[19.5,21,'Count and supplier order','#0a8f8a']]]];
+$('tl').innerHTML=TL.map(([n,b])=>`<div class="row"><b>${n}</b><div class="tr">${b.map(([s,e,l,c])=>`<span style="left:${H(s)}%;width:${(H(Math.min(e,21))-H(s))}%;--c:${c}" title="${l}">${l}</span>`).join('')}</div></div>`).join('');
+const GO=[['Week 1','Intake','We meet the owner, collect the parts list, prices, garages and delivery areas.'],['Week 1','Demo sign-off','The owner tries this demo with their own name and a few real parts.'],['Week 1 to 2','Accounts','The owner opens WhatsApp Business, payments, phone number and domain in the shop\'s name.'],['Week 2 to 3','Build and import','We import parts and customers, set trade prices and credit limits, and connect each channel.'],['Week 4','Test week','Staff run real orders alongside the old way. We fix what trips them up.'],['Week 5','Go-live and support','Garages get a WhatsApp note with the new number. We watch the first month closely.']];
+$('go').innerHTML=GO.map(([w,h,d])=>`<div class="gc"><small>${w}</small><h3>${h}</h3><p>${d}</p></div>`).join('');
+const RG=[['Stock is held when an order is booked','Two customers can\'t be promised the last battery.'],['Credit limits are checked','If a garage order would pass its limit, the bot asks the counter to approve before booking.'],['Unknown part goes to a person','No match means a photo request and a human reply. The bot never guesses a part.'],['No card details by phone or chat','Payments go through UPI links or the counter.'],['Messages only to people who agreed','Offers go only to customers who opted in. Order updates go to the person who ordered.'],['Returns need the bill','Sample rule: unused parts within 7 days. Electrical parts are checked before refund.']];
+$('rg').innerHTML=RG.map(([h,d])=>`<div class="rc"><h3>${h}</h3><p>${d}</p></div>`).join('');
+hub();
+}
+</script>
+</body>
+</html>

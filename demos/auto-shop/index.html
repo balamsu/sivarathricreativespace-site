@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivarathri Auto shop demo</title>
+<meta name="claude:search" content="A demo online store for an auto parts shop in Vijayawada. Shoppers pick their bike or car model to see parts that fit, search the catalogue of brake pads, filters, oils, batteries, tyres and accessories, see live stock, add parts to a cart, choose counter pickup or same-day delivery, and send a photo enquiry for a part they can't find. Garages and mechanics get trade prices and credit. Looks like a bold signal-red parts store with drawn car parts, white product cards and a graphite trade section. Also called a spare parts website or vehicle parts finder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Noto+Sans+Telugu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101315);--ink:light-dark(#1b1f23,#eef0f2);--soft:light-dark(#5a636c,#a9b1b9);--red:#d62828;--redt:light-dark(#c01f1f,#ff7a70);--gr:#1f252b;--teal:#0a8f8a;--tealt:light-dark(#0a7a76,#5fd4cd);--card:light-dark(#f3f4f6,#191d21);--line:light-dark(#e1e4e8,#2b3137);--ok:light-dark(#137a3b,#7fdc9c);--warn:light-dark(#a35a00,#ffb35c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,'Noto Sans Telugu',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:78%;line-height:1.05;margin:0 0 .35em;font-weight:900}
+h1{font-size:clamp(38px,5.4vw,60px)}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:19px;font-weight:800;font-stretch:90%}
+p{margin:0 0 1em;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(40px,5vw,72px)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button,select,input,textarea{font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:10px;border:0;background:var(--red);color:#fff;font:800 16px Archivo,sans-serif;text-decoration:none;cursor:pointer}
+.btn.d{background:var(--gr)}
+.btn.w{background:#fff;color:var(--gr)}
+.btn.o{background:transparent;color:var(--redt);border:2px solid var(--redt)}
+.demo{background:var(--gr);color:#dfe5ea;font-size:14px}
+.demo .wrap{display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:space-between;padding-block:8px}
+header.h{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px 20px;padding-block:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:46px;height:46px}
+.logo b{display:block;font:900 24px/1 Archivo,sans-serif;font-stretch:75%;letter-spacing:.01em}
+.logo small{font:700 13px/1.2 'Noto Sans Telugu',sans-serif;color:var(--redt)}
+.srch{flex:1 1 260px;display:flex;gap:6px}
+.srch input{flex:1}
+nav.m{display:flex;gap:4px 18px;flex-wrap:wrap;font-weight:700;font-size:15px;width:100%;overflow-x:auto}
+nav.m a{text-decoration:none;padding:4px 0 8px;flex:none}
+.cartb{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 15px Archivo,sans-serif;cursor:pointer}
+.cartb svg{width:22px;height:22px}
+.cnt{background:var(--red);color:#fff;border-radius:999px;font-size:12px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px}
+select,.in{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea.in{min-height:90px;resize:vertical}
+label{font-weight:800;display:grid;gap:6px;font-size:14px}
+.sample{font-size:13px;color:var(--soft);margin-top:14px}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(26px,4vw,52px)}
+.hero p{font-size:18px;color:#ffe3e0}
+.te{font:700 20px 'Noto Sans Telugu',sans-serif;color:#ffd9d4;margin-bottom:6px}
+.finder{background:#fff;color:var(--gr);border-radius:16px;padding:16px;display:grid;gap:12px;margin-top:18px;max-width:560px}
+.finder .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.finder select{background:#f3f4f6;color:#1b1f23;border-color:#dfe3e7}
+.finder label{color:#1b1f23}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:46px;border-radius:10px;border:2px solid #dfe3e7;background:#f3f4f6;color:#1b1f23;font:800 15px Archivo,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gr);color:#fff;border-color:var(--gr)}
+.hero svg.art{width:100%;height:auto;max-height:460px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero svg.art{max-height:280px;order:-1}}
+@media(max-width:420px){.finder .row{grid-template-columns:1fr}}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{background:rgba(255,255,255,.16);border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px}
+.reshead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.fitpill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px;font-weight:800}
+.fitpill button{width:34px;height:34px;border-radius:50%;border:0;background:var(--gr);color:#fff;cursor:pointer;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chips button{min-height:42px;padding:0 15px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gr);border-color:var(--gr);color:#fff}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:14px}
+.prod{border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.prod .vis{background:var(--card);border-radius:12px;height:140px;display:grid;place-items:center;position:relative}
+.prod .vis svg{width:104px;height:104px}
+.stk{position:absolute;top:10px;left:10px;border-radius:999px;font-size:12.5px;font-weight:800;padding:3px 10px;background:var(--bg)}
+.stk.ok{color:var(--ok)}.stk.low{color:var(--warn)}.stk.out{color:var(--redt)}
+.prod h3{margin:8px 0 0;font-size:16.5px;font-stretch:95%}
+.pn{font-size:13px;color:var(--soft)}
+.fits{font-size:13.5px;color:var(--soft);margin:2px 0 0}
+.pr{font-weight:900;font-size:21px;margin-top:4px}
+.gp{font-size:13px;color:var(--tealt);font-weight:700}
+.qrow{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:8px}
+.qrow select{width:76px;flex:none}
+.add{flex:1;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font:800 15px Archivo,sans-serif;cursor:pointer}
+.add.alt{background:none;color:var(--redt)}
+.none{padding:22px;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
+.enq{background:var(--card)}
+.enq .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:start}
+@media(max-width:860px){.enq .wrap{grid-template-columns:1fr}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.form{display:grid;gap:12px}
+#enqout{font-weight:700;color:var(--ok);min-height:1.5em}
+.trade{background:var(--gr);color:#e8ecef}
+.trade h2{color:#fff}.trade p{color:#c4ccd3}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
+.tc{background:#2a3138;border-radius:16px;padding:18px}
+.tc b{display:block;font:900 34px/1 Archivo,sans-serif;font-stretch:75%;color:#6fe0d8;margin-bottom:6px}
+.tc p{margin:0;font-size:15px}
+.del .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:860px){.del .wrap{grid-template-columns:1fr}}
+.pin{display:flex;gap:10px;flex-wrap:wrap}.pin .in{flex:1 1 170px;width:auto}
+#pinout{font-weight:800;margin-top:10px;min-height:1.6em}
+.opt2{display:grid;gap:10px}
+.oc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px}
+.oc svg{width:52px;height:52px}
+.oc small{color:var(--soft);display:block}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.way{border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:10px;align-content:start}
+.chat{background:#ece5dd;border-radius:14px;padding:14px;display:grid;gap:8px;color:#1b1f23}
+.msg{padding:8px 12px;border-radius:10px;max-width:88%;font-size:15px;background:#fff;line-height:1.45}
+.msg.me{background:#d9fdd3;justify-self:end}
+.msg.ph{display:flex;gap:8px;align-items:center}.msg.ph svg{width:64px;height:48px;border-radius:6px;background:#cfd6dc}
+.call{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px}
+.call svg{width:52px;height:52px;flex:none}
+footer{background:var(--gr);color:#c4ccd3;font-size:15px}
+footer h3{color:#fff;font-size:18px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:24px;padding-block:44px 24px}
+@media(max-width:800px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer .base{border-top:1px solid rgba(255,255,255,.15);padding-block:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:13px}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(430px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:10;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.18)}
+#drawer.on{transform:none}
+#drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+#drawer .body{padding:14px 18px;overflow:auto;flex:1}
+#drawer .foot{padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.ci{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ci svg{width:44px;height:44px}
+.ci small{color:var(--soft);display:block}
+.ci button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mode button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer;display:grid;gap:2px;text-align:left;padding:8px 12px}
+.mode button b{font-size:15px}
+.mode button[aria-pressed=true]{border-color:var(--red);background:var(--card)}
+.tl{display:flex;justify-content:space-between;gap:10px}
+#done{display:none;padding:14px;border-radius:12px;background:var(--card);font-weight:700}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gr);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:12;max-width:calc(100% - 32px);text-align:center}
+#toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Manrope,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real business. Names, numbers and prices are made up. <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
+<div class="demo"><div class="wrap"><span>Demo site by Sivarathri Creative Space. Sample parts, prices, stock and contacts.</span><span>Same-day delivery in Vijayawada on orders by 4 PM</span></div></div>
+<header class="h"><div class="wrap hrow">
+  <a class="logo" href="#top" aria-label="Sivarathri Auto home"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#d62828"/><g fill="none" stroke="#fff" stroke-width="8"><circle cx="50" cy="50" r="24"/></g><g fill="#fff"><rect x="46" y="12" width="8" height="14" rx="2"/><rect x="46" y="74" width="8" height="14" rx="2"/><rect x="12" y="46" width="14" height="8" rx="2"/><rect x="74" y="46" width="14" height="8" rx="2"/><rect x="20" y="20" width="12" height="8" rx="2" transform="rotate(45 26 24)"/><rect x="68" y="72" width="12" height="8" rx="2" transform="rotate(45 74 76)"/><rect x="68" y="20" width="12" height="8" rx="2" transform="rotate(-45 74 24)"/><rect x="20" y="72" width="12" height="8" rx="2" transform="rotate(-45 26 76)"/></g><circle cx="50" cy="50" r="9" fill="#1f252b"/></svg><span><b>SIVARATHRI AUTO</b><small>శివరాత్రి ఆటో పార్ట్స్</small></span></a>
+  <form class="srch" id="sform" role="search"><input class="in" id="q" type="search" placeholder="Search parts, for example brake pads" aria-label="Search parts"><button class="btn d" type="submit">Search</button></form>
+  <button class="cartb" id="cartb" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>Cart <span class="cnt" id="cnt">0</span></button>
+  <nav class="m" aria-label="Main"><a href="#shop">Parts</a><a href="#enquiry">Can't find a part</a><a href="#trade">Garages and mechanics</a><a href="#delivery">Pickup and delivery</a><a href="#order">WhatsApp and call</a></nav>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="te">మీ బండికి సరిపోయే పార్ట్, అదే రోజు</div>
+    <h1>The right part for your bike or car, today</h1>
+    <p>Pick your vehicle and see only the parts that fit, with live stock from our Auto Nagar counter. Collect in 30 minutes or get it delivered across Vijayawada.</p>
+    <div class="finder" role="group" aria-label="Find parts for your vehicle">
+      <div class="seg" id="vt"><button type="button" data-t="2w" aria-pressed="true">Two-wheeler</button><button type="button" data-t="car" aria-pressed="false">Car or jeep</button></div>
+      <div class="row">
+        <label>Make<select id="mk"></select></label>
+        <label>Model<select id="md"></select></label>
+      </div>
+      <button class="btn" id="findgo" type="button">Show parts that fit</button>
+    </div>
+    <div class="facts"><span>Pickup ready in 30 min</span><span>Delivery ₹40, free above ₹1,500</span><span>UPI, card or cash</span></div>
+  </div>
+  <svg class="art" viewBox="0 0 560 430" role="img" aria-label="A white hatchback car with a tyre, battery, oil can, brake disc and spark plug around it">
+    <ellipse cx="290" cy="372" rx="240" ry="16" fill="#000" opacity=".18"/>
+    <g transform="translate(26 18)">
+      <rect x="0" y="0" width="128" height="96" rx="10" fill="#1f252b"/><rect x="18" y="-12" width="22" height="14" rx="3" fill="#9aa3ab"/><rect x="88" y="-12" width="22" height="14" rx="3" fill="#9aa3ab"/>
+      <rect x="12" y="20" width="104" height="30" rx="6" fill="#2f373f"/><text x="64" y="41" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="18" fill="#fff">12V 35Ah</text>
+      <rect x="12" y="60" width="50" height="10" rx="5" fill="#0a8f8a"/><rect x="66" y="60" width="50" height="10" rx="5" fill="#3d464f"/>
+      <text x="29" y="-1" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="Archivo">+</text>
+    </g>
+    <g transform="translate(410 6)">
+      <path d="M20 30h70l12 22v88a10 10 0 0 1-10 10H18A10 10 0 0 1 8 140V52z" fill="#f2c230"/><rect x="58" y="10" width="26" height="22" rx="4" fill="#1f252b"/>
+      <path d="M90 52h22a8 8 0 0 1 8 8v40" stroke="#d9a90f" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <rect x="20" y="70" width="70" height="44" rx="6" fill="#fff"/><text x="55" y="90" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="15" fill="#1f252b">10W-30</text><text x="55" y="106" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="12" fill="#d62828">ENGINE OIL</text>
+    </g>
+    <g transform="translate(232 70)">
+      <circle r="62" fill="#c9ced4"/><circle r="62" fill="none" stroke="#9aa3ab" stroke-width="6"/><circle r="22" fill="#5a636c"/>
+      <g fill="#9aa3ab"><circle cx="0" cy="-42" r="5"/><circle cx="40" cy="-13" r="5"/><circle cx="25" cy="34" r="5"/><circle cx="-25" cy="34" r="5"/><circle cx="-40" cy="-13" r="5"/></g>
+      <path d="M-50 -30 a58 58 0 0 1 36 -26" stroke="#eef0f2" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M38 -62 q36 22 34 70 l-22 0 q4-38-22-56z" fill="#d62828" stroke="#a51d1d" stroke-width="3"/>
+    </g>
+    <g transform="translate(355 92) rotate(30)">
+      <rect x="-8" y="-46" width="16" height="16" rx="3" fill="#5a636c"/><rect x="-14" y="-30" width="28" height="34" rx="4" fill="#eef0f2"/><path d="M-14 -22h28M-14 -14h28M-14 -6h28" stroke="#c9ced4" stroke-width="3"/><path d="M-12 4h24l-4 16h-16z" fill="#9aa3ab"/><rect x="-5" y="20" width="10" height="22" rx="2" fill="#c9ced4"/><path d="M-2 42h4v8h8" stroke="#5a636c" stroke-width="3" fill="none"/>
+    </g>
+    <g>
+      <path d="M70 330q4-46 54-58l78-62q22-16 56-16h118q36 0 58 22l58 56q54 8 66 44l4 30q0 14-14 14H82q-14 0-12-30z" fill="#f4f5f6"/>
+      <path d="M216 214q16-12 40-12h56v70H162z" fill="#2f3a44"/><path d="M328 202h46q22 0 38 16l48 54H328z" fill="#2f3a44"/>
+      <path d="M232 214l-30 30" stroke="#5f6f7c" stroke-width="6" stroke-linecap="round"/>
+      <rect x="318" y="198" width="10" height="78" fill="#f4f5f6"/>
+      <path d="M86 300h420" stroke="#d9dde1" stroke-width="4"/>
+      <rect x="470" y="288" width="34" height="14" rx="5" fill="#ffd08a"/><rect x="74" y="292" width="26" height="12" rx="5" fill="#d62828"/>
+      <rect x="290" y="296" width="30" height="6" rx="3" fill="#9aa3ab"/><rect x="370" y="296" width="30" height="6" rx="3" fill="#9aa3ab"/>
+      <path d="M100 328a62 62 0 0 1 124 0M378 328a62 62 0 0 1 124 0" fill="#d62828"/>
+    </g>
+    <g transform="translate(162 334)"><circle r="50" fill="#1f252b"/><circle r="30" fill="#c9ced4"/><circle r="10" fill="#5a636c"/><g stroke="#9aa3ab" stroke-width="5"><path d="M0-28V28M-28 0H28M-20-20L20 20M20-20L-20 20"/></g></g>
+    <g transform="translate(440 334)"><circle r="50" fill="#1f252b"/><circle r="30" fill="#c9ced4"/><circle r="10" fill="#5a636c"/><g stroke="#9aa3ab" stroke-width="5"><path d="M0-28V28M-28 0H28M-20-20L20 20M20-20L-20 20"/></g></g>
+    <g transform="translate(44 386) rotate(-12)"><circle r="40" fill="#2b3137"/><circle r="40" fill="none" stroke="#1b1f23" stroke-width="10" stroke-dasharray="6 6"/><circle r="20" fill="#9aa3ab"/><circle r="7" fill="#5a636c"/></g>
+    <g transform="translate(520 380)"><rect x="-44" y="-24" width="88" height="48" rx="12" fill="#fff"/><text x="0" y="-3" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#5a636c">In stock now</text><text x="0" y="15" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="16" fill="#0a8f8a">2,400 parts</text></g>
+  </svg>
+</div></section>
+
+<section class="band" id="shop"><div class="wrap">
+  <div class="reshead"><h2 id="restitle" style="margin:0">All parts</h2><span id="fitwrap"></span></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by part type"></div>
+  <div class="prods" id="prods" aria-live="polite"></div>
+  <p class="sample">Sample catalogue, prices and stock made up for this demo. A real shop gives us its own parts list, part numbers, prices and photos.</p>
+</div></section>
+
+<section class="band enq" id="enquiry"><div class="wrap">
+  <div>
+    <h2>Can't find your part?</h2>
+    <p>Send a photo of the old part or its number. We check our stock and our suppliers and reply on WhatsApp with the price and when it can reach you, usually within the hour.</p>
+    <div class="chat" aria-label="Sample WhatsApp reply to a photo enquiry">
+      <div class="msg me ph"><svg viewBox="0 0 64 48" aria-hidden="true"><rect width="64" height="48" fill="#cfd6dc"/><circle cx="32" cy="24" r="15" fill="#7b858f"/><circle cx="32" cy="24" r="6" fill="#cfd6dc"/></svg>Clutch bearing for Bolero 2019, this one</div>
+      <div class="msg">Got it, sir. In stock: ₹1,280. Pickup in 30 min or delivery by 6 PM today. Shall I book it?</div>
+    </div>
+  </div>
+  <form class="panel form" id="enqform">
+    <h3 style="margin:0">Ask for a part</h3>
+    <div class="two"><label>Your name<input class="in" id="en" autocomplete="name"></label><label>Mobile number<input class="in" id="ep" inputmode="tel" autocomplete="tel" placeholder="10 digits"></label></div>
+    <div class="two"><label>Vehicle<input class="in" id="ev" placeholder="For example Activa 6G, 2021"></label><label>Garage or personal<select id="ek"><option>Personal vehicle</option><option>I run a garage</option></select></label></div>
+    <label>What part do you need?<textarea class="in" id="ed" placeholder="Part name, part number, or describe it"></textarea></label>
+    <label>Photo of the old part (optional)<input class="in" id="ef" type="file" accept="image/*"></label>
+    <button class="btn" type="submit">Send enquiry</button>
+    <div id="enqout" aria-live="polite"></div>
+    <p class="sample" style="margin:0">Demo only. Nothing is sent. In the real system this enquiry lands in the shop's CRM.</p>
+  </form>
+</div></section>
+
+<section class="band trade" id="trade"><div class="wrap">
+  <h2>For garages and mechanics</h2>
+  <p>Open a trade account and order the way you already do: a list on WhatsApp in the morning, parts at your garage before you open the bonnet.</p>
+  <div class="tg">
+    <div class="tc"><b>10 to 15%</b><p>Trade price on every part, shown in green on each card once you sign in.</p></div>
+    <div class="tc"><b>15 days</b><p>Credit on approved accounts, with a WhatsApp statement every Monday.</p></div>
+    <div class="tc"><b>2 runs a day</b><p>Garage delivery at 10 AM and 4 PM inside Vijayawada.</p></div>
+    <div class="tc"><b>1 message</b><p>Send your list, like "2 brake shoe Splendor, 4 oil 1 L", and we pack it.</p></div>
+  </div>
+  <p style="margin-top:22px"><button class="btn w" data-demo="Demo only. In the real system this opens a garage sign-up form that goes to the shop owner for approval.">Ask for a garage account</button></p>
+  <p class="sample" style="color:#9aa5af">Sample trade terms. The shop sets its own discounts and credit limits.</p>
+</div></section>
+
+<section class="band del" id="delivery"><div class="wrap">
+  <div>
+    <h2>Collect at the counter or get it delivered</h2>
+    <p>Orders placed by 4 PM are delivered the same day. Batteries and tyres can be fitted at the shop or at your home for a small charge.</p>
+    <label for="pin">Check your pincode</label>
+    <div class="pin"><input class="in" id="pin" inputmode="numeric" maxlength="6" placeholder="For example 520007"><button class="btn d" id="pinbtn" type="button">Check</button></div>
+    <div id="pinout" aria-live="polite"></div>
+    <p class="sample">Sample delivery area: pincodes 520001 to 520015 and 521108. The real shop sets its own list.</p>
+  </div>
+  <div class="opt2">
+    <div class="oc"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="12" fill="#d62828"/><path d="M12 22l14-10 14 10v18H12z" fill="#fff"/><rect x="21" y="28" width="10" height="12" fill="#d62828"/></svg><div><b>Counter pickup, free</b><small>Ready in 30 minutes. We message you when it's packed. Shop open 9 AM to 9 PM.</small></div></div>
+    <div class="oc"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="12" fill="#1f252b"/><circle cx="16" cy="36" r="6" fill="#fff"/><circle cx="38" cy="36" r="6" fill="#fff"/><path d="M16 36l8-12h8l6 12M24 24l-4-6h-6" stroke="#fff" stroke-width="3" fill="none"/></svg><div><b>Bike delivery, ₹40</b><small>Same day for orders by 4 PM. Free above ₹1,500.</small></div></div>
+    <div class="oc"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="12" fill="#0a8f8a"/><rect x="12" y="18" width="28" height="20" rx="3" fill="#fff"/><rect x="16" y="14" width="6" height="5" fill="#fff"/><rect x="30" y="14" width="6" height="5" fill="#fff"/></svg><div><b>Battery fitting at home, ₹150</b><small>We fit the new battery and take the old one. Old battery exchange takes up to ₹600 off.</small></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="order" style="background:var(--card)"><div class="wrap">
+  <h2>Order on WhatsApp or by phone</h2>
+  <div class="ways">
+    <div class="way" style="background:var(--bg)">
+      <h3>On WhatsApp</h3>
+      <p style="margin:0;color:var(--soft)">Send your vehicle and the part. Our bot checks stock, gives the price and books pickup or delivery. A person takes over for anything tricky.</p>
+      <div class="chat" aria-label="Sample WhatsApp chat">
+        <div class="msg me">Splendor Plus brake shoe and 1 L oil</div>
+        <div class="msg">Namaskaram. Brake shoe set ₹280 and 4T 10W-30 oil 1 L ₹420, both in stock. Total ₹700. Pickup or delivery?</div>
+        <div class="msg me">Pickup</div>
+        <div class="msg">Booked as order SA-2041. Ready in 30 min at the counter. Pay by UPI or cash.</div>
+      </div>
+      <button class="btn" data-demo="This demo opens no WhatsApp chat and sends nothing.">Chat on WhatsApp</button>
+    </div>
+    <div class="way" style="background:var(--bg)">
+      <h3>By phone</h3>
+      <p style="margin:0;color:var(--soft)">Our call helper answers in Telugu, Hindi or English, asks for your vehicle, checks stock and reads the order back. If it can't help, someone at the counter calls you back.</p>
+      <div class="call"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#d62828"/><path d="M18 14c2 0 5 6 5 7s-3 3-3 4 5 8 8 8 3-3 4-3 7 3 7 5-3 5-6 5c-10 0-21-12-21-21 0-3 3-5 6-5z" fill="#fff"/></svg><div><b>+91 90000 00000</b><br><small style="color:var(--soft)">Sample number, answered 8 AM to 10 PM</small></div></div>
+      <button class="btn o" data-demo="This demo makes no calls. The call agent can be heard in the team app demo.">Call the shop</button>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h3>Sivarathri Auto</h3><p>Two-wheeler and car parts, oils, batteries and tyres, Vijayawada. Sample address: Shop 12, Auto Nagar, Vijayawada 520007.</p></div>
+    <div><h3>Shop</h3><ul><li><a href="#shop">All parts</a></li><li><a href="#top">Find by vehicle</a></li><li><a href="#enquiry">Photo enquiry</a></li></ul></div>
+    <div><h3>Trade</h3><ul><li><a href="#trade">Garage accounts</a></li><li><a href="#delivery">Delivery areas</a></li><li><a href="#order">WhatsApp orders</a></li></ul></div>
+    <div><h3>Hours</h3><ul><li>Counter 9 AM to 9 PM</li><li>Delivery 10 AM to 7 PM</li><li>Sunday 9 AM to 2 PM</li></ul></div>
+  </div>
+  <div class="base"><span>Demo built by Sivarathri Creative Space. Sivarathri Auto demo with sample parts, prices and contacts.</span><span>No orders, messages or payments go anywhere from this page.</span></div>
+</div></footer>
+
+<aside id="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="dh"><h3 style="margin:0">Your cart</h3><button class="x" id="close" aria-label="Close cart" type="button">×</button></div>
+  <div class="body"><div id="cartlist"></div>
+    <div class="mode" id="mode" role="group" aria-label="Pickup or delivery"><button type="button" data-m="pick" aria-pressed="true"><b>Counter pickup</b>Ready in 30 min</button><button type="button" data-m="del" aria-pressed="false"><b>Delivery</b>Same day by 4 PM</button></div>
+    <div id="addrbox" hidden style="margin-top:12px"><label>Delivery pincode<input class="in" id="cpin" inputmode="numeric" maxlength="6" placeholder="520007"></label></div>
+    <label style="margin-top:12px">Pay<select id="cpay"><option>UPI at pickup or delivery</option><option>Card at the counter</option><option>Cash</option><option>Garage credit (trade accounts)</option></select></label>
+  </div>
+  <div class="foot">
+    <div class="tl"><span>Parts</span><span id="sub">₹0</span></div>
+    <div class="tl"><span>Delivery</span><span id="dfee">₹0</span></div>
+    <div class="tl" style="font-weight:900;font-size:18px"><span>Total</span><span id="carttot">₹0</span></div>
+    <div id="done" aria-live="polite"></div>
+    <button class="btn" id="checkout" type="button">Place order</button>
+  </div>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const I={
+pad:'<rect x="14" y="30" width="72" height="40" rx="18" fill="#5a636c"/><rect x="20" y="36" width="60" height="28" rx="13" fill="#2b3137"/><rect x="24" y="22" width="52" height="10" rx="3" fill="#9aa3ab"/>',
+shoe:'<path d="M18 62a34 34 0 0 1 64 0" stroke="#5a636c" stroke-width="14" fill="none"/><path d="M18 62a34 34 0 0 1 64 0" stroke="#2b3137" stroke-width="6" fill="none"/><circle cx="18" cy="66" r="6" fill="#9aa3ab"/><circle cx="82" cy="66" r="6" fill="#9aa3ab"/>',
+chain:'<circle cx="34" cy="50" r="22" fill="none" stroke="#5a636c" stroke-width="8" stroke-dasharray="7 5"/><circle cx="72" cy="50" r="13" fill="none" stroke="#5a636c" stroke-width="7" stroke-dasharray="5 4"/><circle cx="34" cy="50" r="8" fill="#2b3137"/><circle cx="72" cy="50" r="5" fill="#2b3137"/><path d="M34 28h38M34 72h38" stroke="#9aa3ab" stroke-width="4"/>',
+clutch:'<circle cx="50" cy="50" r="36" fill="#9aa3ab"/><circle cx="50" cy="50" r="28" fill="#2b3137"/><circle cx="50" cy="50" r="12" fill="#c9ced4"/><g fill="#5a636c"><rect x="47" y="16" width="6" height="10"/><rect x="47" y="74" width="6" height="10"/><rect x="16" y="47" width="10" height="6"/><rect x="74" y="47" width="10" height="6"/></g>',
+filter:'<rect x="22" y="18" width="56" height="64" rx="10" fill="#f2c230"/><g stroke="#d9a90f" stroke-width="4"><path d="M30 26v48M38 26v48M46 26v48M54 26v48M62 26v48M70 26v48"/></g><rect x="22" y="18" width="56" height="10" rx="5" fill="#2b3137"/><rect x="22" y="72" width="56" height="10" rx="5" fill="#2b3137"/>',
+plug:'<rect x="44" y="8" width="12" height="14" rx="3" fill="#5a636c"/><rect x="38" y="22" width="24" height="30" rx="5" fill="#eef0f2"/><path d="M38 30h24M38 38h24M38 46h24" stroke="#c9ced4" stroke-width="3"/><path d="M40 52h20l-3 12H43z" fill="#9aa3ab"/><rect x="45" y="64" width="10" height="20" rx="2" fill="#c9ced4"/><path d="M48 84h4v6h8" stroke="#5a636c" stroke-width="3" fill="none"/>',
+oil:'<path d="M24 26h40l10 16v42a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V40z" fill="#f2c230"/><rect x="46" y="12" width="16" height="16" rx="3" fill="#2b3137"/><rect x="24" y="50" width="42" height="24" rx="4" fill="#fff"/><path d="M30 58h30M30 66h20" stroke="#d62828" stroke-width="4"/>',
+batt:'<rect x="12" y="28" width="76" height="56" rx="7" fill="#1f252b"/><rect x="22" y="18" width="14" height="12" rx="2" fill="#9aa3ab"/><rect x="64" y="18" width="14" height="12" rx="2" fill="#9aa3ab"/><rect x="20" y="42" width="60" height="16" rx="4" fill="#3d464f"/><rect x="20" y="64" width="28" height="8" rx="4" fill="#0a8f8a"/><path d="M29 10v10M24 15h10" stroke="#d62828" stroke-width="3"/>',
+tyre:'<circle cx="50" cy="50" r="40" fill="#1f252b"/><circle cx="50" cy="50" r="40" fill="none" stroke="#3d464f" stroke-width="8" stroke-dasharray="5 5"/><circle cx="50" cy="50" r="22" fill="#c9ced4"/><circle cx="50" cy="50" r="8" fill="#5a636c"/>',
+bulb:'<path d="M50 14a22 22 0 0 1 14 39v10H36V53a22 22 0 0 1 14-39z" fill="#fff3c4" stroke="#d9a90f" stroke-width="3"/><rect x="36" y="64" width="28" height="14" rx="3" fill="#9aa3ab"/><g fill="#5a636c"><rect x="40" y="78" width="5" height="12"/><rect x="48" y="78" width="5" height="12"/><rect x="56" y="78" width="5" height="12"/></g>',
+wiper:'<path d="M14 80L80 18" stroke="#2b3137" stroke-width="7" stroke-linecap="round"/><path d="M20 84L86 22" stroke="#5a636c" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="52" r="6" fill="#9aa3ab"/>',
+cool:'<path d="M30 22h28l12 14v48a6 6 0 0 1-6 6H30a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="#3bb39a"/><rect x="34" y="10" width="16" height="14" rx="3" fill="#1f252b"/><rect x="30" y="48" width="34" height="22" rx="4" fill="#fff"/><path d="M47 52v14M40 59h14" stroke="#0a8f8a" stroke-width="3"/>',
+mat:'<path d="M20 18h50l12 20v44H20z" fill="#2b3137"/><g stroke="#5a636c" stroke-width="3"><path d="M28 30h40M28 42h46M28 54h46M28 66h46"/></g>',
+hold:'<rect x="34" y="10" width="34" height="58" rx="6" fill="#1f252b"/><rect x="38" y="16" width="26" height="44" rx="3" fill="#7fc6e8"/><path d="M28 30v-8h8M74 30v-8h-8" stroke="#5a636c" stroke-width="5" fill="none"/><rect x="47" y="68" width="8" height="18" fill="#5a636c"/><rect x="30" y="84" width="42" height="8" rx="4" fill="#9aa3ab"/>',
+cover:'<path d="M32 12h36a8 8 0 0 1 8 8v40H24V20a8 8 0 0 1 8-8z" fill="#8a2b2b"/><path d="M20 60h60l-4 26H24z" fill="#a33a3a"/><path d="M50 14v44M36 70h28" stroke="#d98a8a" stroke-width="3"/>'};
+const svg=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${I[k]}</svg>`;
+const V=[
+['splendor','2w','Hero','Splendor Plus'],['activa','2w','Honda','Activa 6G'],['shine','2w','Honda','Shine 125'],['pulsar','2w','Bajaj','Pulsar 150'],['apache','2w','TVS','Apache RTR 160'],['jupiter','2w','TVS','Jupiter'],['classic','2w','Royal Enfield','Classic 350'],
+['swift','car','Maruti Suzuki','Swift'],['dzire','car','Maruti Suzuki','Dzire'],['creta','car','Hyundai','Creta'],['i20','car','Hyundai','i20'],['nexon','car','Tata','Nexon'],['bolero','car','Mahindra','Bolero'],['innova','car','Toyota','Innova Crysta']].map(([k,t,mk,m])=>({k,t,mk,m}));
+const two=V.filter(v=>v.t==='2w').map(v=>v.k),cars=V.filter(v=>v.t==='car').map(v=>v.k);
+const P=[
+['bp1','Front disc brake pads','brakes',['swift','dzire'],1450,1250,14,'pad','SA-BR-1023'],
+['bp2','Front disc brake pads','brakes',['creta','i20'],2100,1850,6,'pad','SA-BR-1048'],
+['bs1','Rear brake shoe set','brakes',['splendor','activa','shine','jupiter'],280,230,40,'shoe','SA-BR-2011'],
+['bp3','Disc brake pads, front','brakes',['pulsar','apache','classic'],420,360,3,'pad','SA-BR-2030'],
+['ck1','Chain and sprocket kit','engine',['splendor','shine'],1050,900,9,'chain','SA-TR-3102'],
+['ck2','Chain and sprocket kit','engine',['pulsar','apache'],1450,1250,0,'chain','SA-TR-3140'],
+['cp1','Clutch plate set','engine',['pulsar','apache','classic'],950,820,7,'clutch','SA-TR-3205'],
+['af1','Air filter','engine',['activa','jupiter'],240,200,25,'filter','SA-FL-4010'],
+['af2','Air filter','engine',['swift','dzire'],480,410,12,'filter','SA-FL-4062'],
+['of1','Oil filter','engine',['creta','i20','nexon'],390,330,10,'filter','SA-FL-4105'],
+['sp1','Spark plug','electrical',two,140,115,80,'plug','SA-EL-5001'],
+['eo1','Engine oil 4T 10W-30, 1 L','oils',two,420,360,60,'oil','SA-OL-6001'],
+['eo2','Engine oil 5W-30 synthetic, 3.5 L','oils',['swift','dzire','creta','i20','nexon'],2350,2050,18,'oil','SA-OL-6020'],
+['eo3','Diesel engine oil 15W-40, 7.5 L','oils',['bolero','innova'],3150,2800,5,'oil','SA-OL-6044'],
+['bt1','Battery 12V 5Ah','batteries',['splendor','activa','shine','pulsar','apache','jupiter'],1650,1450,11,'batt','SA-BT-7005'],
+['bt2','Battery 12V 35Ah','batteries',['swift','dzire','i20'],4800,4300,4,'batt','SA-BT-7035'],
+['bt3','Battery 12V 65Ah','batteries',['bolero','innova','creta'],7400,6700,2,'batt','SA-BT-7065'],
+['ty1','Tubeless tyre 100/90-17, rear','tyres',['pulsar','apache'],1950,1750,8,'tyre','SA-TY-8017'],
+['ty2','Tyre 80/100-18, rear','tyres',['splendor','shine'],1480,1320,12,'tyre','SA-TY-8018'],
+['ty3','Car tyre 185/65 R15','tyres',['swift','dzire'],4300,3900,6,'tyre','SA-TY-8515'],
+['ty4','Car tyre 215/60 R17','tyres',['creta'],6900,6300,0,'tyre','SA-TY-8617'],
+['hb1','H4 headlight bulb','electrical',[...two,...cars],350,290,30,'bulb','SA-EL-5104'],
+['wb1','Wiper blades, pair','accessories',cars,650,540,20,'wiper','SA-AC-9010'],
+['cl1','Coolant, 1 L','oils',cars,380,320,22,'cool','SA-OL-6101'],
+['fm1','Floor mats, set of 5','accessories',['swift','creta','nexon','i20'],1200,1000,9,'mat','SA-AC-9050'],
+['ph1','Bike mobile holder','accessories',two,450,380,15,'hold','SA-AC-9101'],
+['sc1','Seat cover set','accessories',['innova','bolero'],3600,3200,3,'cover','SA-AC-9120']].map(([id,n,c,fits,p,g,st,ic,pn])=>({id,n,c,fits,p,g,st,ic,pn}));
+const CATS=[['all','All'],['brakes','Brakes'],['engine','Engine and filters'],['oils','Oils and fluids'],['batteries','Batteries'],['tyres','Tyres'],['electrical','Electrical'],['accessories','Accessories']];
+const $=id=>document.getElementById(id), rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let vt='2w',fit=null,cat='all',q='',cart=[],mode='pick';
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
+const vname=k=>{const v=V.find(x=>x.k===k);return v?v.mk+' '+v.m:''};
+const fitText=f=>{if(f.length===two.length&&f.every(k=>two.includes(k)))return 'All two-wheelers';if(f.length===cars.length&&f.every(k=>cars.includes(k)))return 'All cars';if(f.length>=two.length+cars.length)return 'Most bikes and cars';return f.map(k=>V.find(v=>v.k===k).m).join(', ')};
+function fillMakes(){const mks=[...new Set(V.filter(v=>v.t===vt).map(v=>v.mk))];$('mk').innerHTML=mks.map(m=>`<option>${m}</option>`).join('');fillModels()}
+function fillModels(){$('md').innerHTML=V.filter(v=>v.t===vt&&v.mk===$('mk').value).map(v=>`<option value="${v.k}">${v.m}</option>`).join('')}
+$('vt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vt=b.dataset.t;[...$('vt').children].forEach(x=>x.setAttribute('aria-pressed',x===b));fillMakes()});
+$('mk').addEventListener('change',fillModels);
+$('findgo').addEventListener('click',()=>{fit=$('md').value;draw();$('shop').scrollIntoView()});
+$('chips').innerHTML=CATS.map(([v,l])=>`<button type="button" data-c="${v}" aria-pressed="${v===cat}">${l}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('sform').addEventListener('submit',e=>{e.preventDefault();q=$('q').value.trim().toLowerCase();fit=null;draw();$('shop').scrollIntoView()});
+$('q').addEventListener('input',()=>{if(!$('q').value){q='';draw()}});
+function draw(){
+  const L=P.filter(p=>(!fit||p.fits.includes(fit))&&(cat==='all'||p.c===cat)&&(!q||(p.n+' '+p.pn+' '+p.c+' '+fitText(p.fits)).toLowerCase().includes(q)));
+  $('restitle').textContent=fit?'Parts for '+vname(fit):q?'Results for "'+q+'"':'All parts';
+  $('fitwrap').innerHTML=fit||q?`<span class="fitpill">${fit?esc(vname(fit)):'Search: '+esc(q)}<button type="button" id="clr" aria-label="Clear filter">×</button></span>`:'';
+  const c=$('clr');if(c)c.onclick=()=>{fit=null;q='';$('q').value='';draw()};
+  $('prods').innerHTML=L.length?L.map(p=>{const s=p.st===0?['out','Order in, ready tomorrow']:p.st<=4?['low','Only '+p.st+' left']:['ok','In stock'];
+  return `<article class="prod"><div class="vis"><span class="stk ${s[0]}">${s[1]}</span>${svg(p.ic)}</div><h3>${p.n}</h3><div class="pn">Part no. ${p.pn}</div><p class="fits">Fits ${esc(fitText(p.fits))}</p>
+  <div class="pr">${rs(p.p)}</div><div class="gp">Garage price ${rs(p.g)}</div>
+  <div class="qrow"><select id="q-${p.id}" aria-label="Quantity of ${p.n}">${[1,2,3,4,5,10].map(n=>`<option>${n}</option>`).join('')}</select><button class="add ${p.st===0?'alt':''}" type="button" data-add="${p.id}">${p.st===0?'Pre-order':'Add to cart'}</button></div></article>`}).join(''):`<div class="none">No parts match yet. Send us a photo enquiry below and we'll find it.</div>`;
+}
+$('prods').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const p=P.find(x=>x.id===b.dataset.add),n=+$('q-'+p.id).value;const ex=cart.find(c=>c.id===p.id);ex?ex.n+=n:cart.push({id:p.id,n});drawCart();toast(n+' × '+p.n+' added')});
+function fee(sub){return mode==='del'?(sub>=1500?0:40):0}
+function drawCart(){
+  $('cnt').textContent=cart.reduce((a,c)=>a+c.n,0);
+  $('cartlist').innerHTML=cart.length?cart.map(c=>{const p=P.find(x=>x.id===c.id);return `<div class="ci">${svg(p.ic)}<div><b>${p.n}</b><small>${c.n} × ${rs(p.p)}${p.st===0?' · ready tomorrow':''}</small></div><button type="button" data-rm="${c.id}" aria-label="Remove ${p.n}">×</button></div>`}).join(''):'<p style="color:var(--soft)">Your cart is empty. Pick your vehicle to see parts that fit.</p>';
+  const sub=cart.reduce((a,c)=>a+P.find(x=>x.id===c.id).p*c.n,0),f=fee(sub);
+  $('sub').textContent=rs(sub);$('dfee').textContent=mode==='del'?(f?rs(f):'Free'):'Pickup';$('carttot').textContent=rs(sub+f);
+}
+$('cartlist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;cart=cart.filter(c=>c.id!==b.dataset.rm);drawCart()});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;[...$('mode').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('addrbox').hidden=mode!=='del';drawCart()});
+const open=o=>{$('drawer').classList.toggle('on',o);$('drawer').setAttribute('aria-hidden',!o)};
+$('cartb').onclick=()=>open(true);$('close').onclick=()=>open(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+const inArea=p=>{const n=+p;return (n>=520001&&n<=520015)||n===521108};
+$('checkout').onclick=()=>{
+  if(!cart.length){toast('Add a part first');return}
+  if(mode==='del'&&!inArea($('cpin').value)){toast('Enter a delivery pincode inside the sample area');return}
+  const no='SA-'+(2041+Math.floor(Math.random()*50));
+  $('done').style.display='block';$('done').textContent=`Demo order ${no} saved. ${mode==='pick'?'In the real system the counter gets it and you get a WhatsApp message when it is packed.':'In the real system it joins today\'s delivery run.'} Nothing was sent or charged.`;
+  cart=[];drawCart();
+};
+$('pinbtn').onclick=()=>{const v=$('pin').value.trim();$('pinout').textContent=!/^\d{6}$/.test(v)?'Enter a 6 digit pincode.':inArea(v)?'Yes, we deliver to '+v+' the same day for orders by 4 PM.':'We don\'t deliver to '+v+' yet. Counter pickup or courier on request.'};
+$('enqform').addEventListener('submit',e=>{e.preventDefault();const f=$('ef').files[0];if(!$('ed').value.trim()&&!f){$('enqout').style.color='var(--redt)';$('enqout').textContent='Add a part name or a photo first.';return}
+  $('enqout').style.color='';$('enqout').textContent='Demo enquiry saved'+(f?' with your photo':'')+'. In the real system the shop sees it in the CRM and replies on WhatsApp.';e.target.reset()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-demo]');if(t)toast(t.dataset.demo)});
+fillMakes();draw();drawCart();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

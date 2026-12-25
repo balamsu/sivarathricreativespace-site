@@ -292,6 +292,7 @@ footer p{margin:0}
       <a href="#packages">Packages</a>
       <a href="#work">Examples</a>
       <a href="#faq">FAQ</a>
+      <a href="demos/">All demos</a>
     </nav>
     <a class="btn p" href="#contact">Get a quote</a>
   </div>
@@ -440,7 +441,7 @@ const demos = [
   ['raktiva','Field team app','Raktiva lab team app','Home sample collection for a diagnostic lab: schedule, collector app, call desk and WhatsApp.','demos/raktiva/']
 ];
 document.getElementById('demos').innerHTML = demos.map(([img,tag,n,d,url]) => `<div class="demo"><img src="img/ex-${img}.jpg" alt="Screen from the ${n} demo" loading="lazy"><div><span class="tag">${tag}</span><h3>${n}</h3><p>${d}</p><a class="view" href="${url}" >View demo</a></div></div>`).join('');
-document.getElementById('work').querySelector('.wrap').insertAdjacentHTML('beforeend','<p class="sample" style="margin-top:16px">Demo concepts with made-up business names, not real client results.</p>');
+document.getElementById('work').querySelector('.wrap').insertAdjacentHTML('beforeend','<p style="margin-top:20px"><a class="view" href="demos/">See all demos</a></p><p class="sample" style="margin-top:16px">Demo concepts with made-up business names, not real client results.</p>');
 
 const faqs = [
   ['Do I need to change how I take orders today?','No. We start with the channels you already use and bring them into one dashboard, then add new ones when you are ready.'],

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI caller demo</title>
+<meta name="claude:search" content="A practice page for an AI sales agent that phones and chats on WhatsApp with small businesses who agreed to hear from it. Play a sample call read aloud by the browser, try a sample WhatsApp chat, see the demos message the owner receives, and watch the lead log update. It works like a softphone and chat simulator and sends or calls nothing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4f9);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#b8dbe6,#1d4b5c);--soft:light-dark(#4a6873,#9fc3cf);--hot:#ff2e7e;--ok:light-dark(#0b7a4b,#5fd8a0);--wa:light-dark(#e7f7ec,#0f3a2a);--wab:light-dark(#d9fdd3,#1d5a3f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:22px;margin-bottom:12px}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.lead{color:var(--soft);max-width:68ch;margin:10px 0 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.warn{font-size:14px;margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1px solid var(--hot)}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.leads{display:grid;gap:8px}
+.lrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;min-height:44px}
+.lrow[aria-pressed=true]{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot) inset}
+.lrow b{display:block}.lrow small{color:var(--soft)}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.tag.no{color:var(--hot);border-color:var(--hot)}.tag.yes{color:var(--ok);border-color:var(--ok)}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px;align-items:center}
+.ctl label{font-size:13px;color:var(--soft)}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.phone{background:var(--bg);border-radius:12px;padding:12px;min-height:300px;max-height:460px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.phone.wa{background:var(--wa)}
+.msg{max-width:85%;padding:9px 12px;border-radius:14px;line-height:1.45;white-space:pre-line}
+.msg.a{background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.msg.c{background:var(--hot);color:#fff;align-self:flex-end}
+.wa .msg.c{background:var(--wab);color:var(--ink)}
+.msg.s{align-self:center;font-size:13px;color:var(--soft);background:none;padding:2px;text-align:center}
+.msg.now{outline:2px solid var(--hot)}
+.msg.demo{border:2px solid var(--ok)}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qs button{font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+.status{font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Manrope,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real business. Names, numbers and prices are made up. <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
+<header class="band"><div class="wrap">
+<h1>AI caller demo</h1>
+<p class="lead">Try the agent on a sample phone call or a sample WhatsApp chat. It asks about the shop, works out the gain with the owner's own numbers, sends the demos to their WhatsApp when they say yes, and books a slot. Nothing is dialled or sent.</p>
+<p class="note">Sample businesses, numbers and links, made up for this demo.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap grid">
+<section class="card">
+<h2>Leads</h2>
+<div class="leads" id="leads"></div>
+<p class="note">A lead without consent, on do-not-call, or past 2 attempts is skipped before dialling. WhatsApp messages go only to opted-in leads.</p>
+</section>
+
+<section class="card">
+<div class="tabs" role="tablist">
+<button role="tab" id="tabCall" aria-selected="true">Phone call</button>
+<button role="tab" id="tabWa" aria-selected="false">WhatsApp chat</button>
+</div>
+
+<div id="paneCall">
+<div class="ctl">
+<label for="lang">Language</label>
+<select id="lang"><option value="en">English</option><option value="te">Telugu</option><option value="hi">Hindi</option></select>
+<label for="path">Call goes</label>
+<select id="path"><option value="demo">Interested, books a demo</option><option value="later">Call me later</option><option value="no">Not interested</option></select>
+</div>
+<div class="ctl">
+<button class="go" id="start">Start sample call</button>
+<button id="stop" disabled>Stop</button>
+<label><input type="checkbox" id="voice" checked> Read aloud</label>
+</div>
+<p class="warn" id="voiceNote" hidden></p>
+<div class="phone" id="phone" aria-live="polite"><div class="msg s">Pick a lead and press Start.</div></div>
+<div class="qs" id="qs" aria-label="Ask the agent a question"></div>
+</div>
+
+<div id="paneWa" hidden>
+<div class="ctl">
+<label for="waLang">Owner writes in</label>
+<select id="waLang"><option value="en">English</option><option value="te">Telugu</option></select>
+<button class="go" id="waStart">Play sample chat</button>
+</div>
+<p class="note" style="margin:0 0 10px">An owner taps a click-to-WhatsApp ad and messages first, so the agent can reply without a template.</p>
+<div class="phone wa" id="waPhone" aria-live="polite"><div class="msg s">Press Play to see an inbound WhatsApp lead.</div></div>
+</div>
+</section>
+</div>
+
+<div class="wrap" style="margin-top:20px">
+<section class="card">
+<h2>Lead log</h2>
+<div class="scroll"><table class="stack" id="log"><thead><tr><th>Time</th><th>Business</th><th>Channel</th><th>Outcome</th><th>Demos sent</th><th>Summary</th></tr></thead><tbody></tbody></table></div>
+</section>
+</div></main>
+
+<script>
+{
+const leads=[
+ {id:1,name:"Sri Lakshmi Fruits",cat:"fruit_shop",area:"Benz Circle",contact:"Ramesh",consent:"WhatsApp opt-in",cdate:"Dec 20",dnc:false,att:0},
+ {id:2,name:"Kanaka Durga Auto Works",cat:"auto_workshop",area:"Auto Nagar",contact:"Suresh",consent:"Signed form at visit",cdate:"Dec 22",dnc:false,att:1},
+ {id:3,name:"Annapurna Tiffins",cat:"restaurant",area:"Governorpet",contact:"Padma",consent:"",cdate:"",dnc:false,att:0},
+ {id:4,name:"Style Point Salon",cat:"salon",area:"Labbipet",contact:"Kiran",consent:"Callback request",cdate:"Dec 18",dnc:true,att:1}
+];
+const demos={
+ fruit_shop:[["Fruit shop website","today's fruit and a WhatsApp order button","fruits-website"],["WhatsApp ordering bot","customers order and reorder on WhatsApp","fruits-whatsapp-bot"],["AI phone agent","answers the shop's calls and takes the order","fruits-call-agent"]],
+ auto_workshop:[["Parts shop","search parts and send a service request","auto-shop"],["Workshop team app","enquiries, WhatsApp and calls in one screen","auto-team-app"]],
+ default:[["Fruit shop website","WhatsApp orders for a local shop","fruits-website"],["AI phone agent","an assistant that answers your calls","fruits-call-agent"]]
+};
+const kind={fruit_shop:{en:"fruit shop",te:"fruit shop",hi:"फल की दुकान"},auto_workshop:{en:"workshop",te:"workshop",hi:"वर्कशॉप"},restaurant:{en:"restaurant",te:"hotel",hi:"रेस्टोरेंट"},salon:{en:"salon",te:"salon",hi:"सैलून"}};
+const scene={
+ fruit_shop:{en:"Picture this: it's 7 in the evening, you're weighing fruit for three customers, and the phone rings. Instead of it ringing out, an assistant answers in Telugu, takes the order and sends it to your WhatsApp. You pack it when you're free.",
+  te:"ఒకసారి ఊహించండి: సాయంత్రం 7 అయ్యింది, ముగ్గురు customers కి fruits తూకం వేస్తున్నారు, phone మోగుతోంది. అది అలా మోగి ఆగిపోకుండా, ఒక assistant తెలుగులో మాట్లాడి order తీసుకుని మీ WhatsApp కి పంపిస్తుంది. మీకు free అయ్యాక pack చేస్తే చాలు.",
+  hi:"सोचिए: शाम के 7 बजे हैं, आप तीन ग्राहकों के लिए फल तौल रहे हैं और फ़ोन बज रहा है। फ़ोन बजकर बंद होने की जगह, एक असिस्टेंट बात करके ऑर्डर ले लेता है और आपके व्हाट्सऐप पर भेज देता है। आप फ़्री होकर पैक कर दीजिए।"},
+ auto_workshop:{en:"Picture this: you're under a car and a new customer calls to book a service. The assistant books the slot and sends you the details, and when the bike is ready the customer gets a message on their own.",
+  te:"ఒకసారి ఊహించండి: మీరు బండి కింద పని చేస్తున్నారు, కొత్త customer service book చేయడానికి call చేశారు. Assistant slot book చేసి details మీకు పంపిస్తుంది. బండి ready అయ్యాక customer కి message ఆటోమేటిక్ గా వెళ్తుంది.",
+  hi:"सोचिए: आप गाड़ी के नीचे काम कर रहे हैं और नया ग्राहक सर्विस बुक करने के लिए कॉल करता है। असिस्टेंट स्लॉट बुक करके आपको डिटेल भेज देता है, और गाड़ी तैयार होने पर ग्राहक को अपने आप मैसेज चला जाता है।"}
+};
+const L={
+ en:{open:l=>`Hello, is this ${l.contact} from ${l.name}? I'm Priya, an AI assistant calling for Bala at Sivarathri Creative Space. You'd agreed to hear from us on ${l.cdate}, so I'm calling as promised. Is now a good time for two minutes?`,
+  yes:"Yes, tell me.",hook:l=>`Thank you. A ${kind[l.cat].en} gets a lot of orders on the phone, and I wanted to show you a simple way to not miss any when it's busy. How do most of your orders come in now?`,
+  a1:"Mostly phone, some on WhatsApp.",q2:"And when it's busy, do some calls go unanswered?",a2:"Yes, maybe three or four in the evening.",
+  q3:"Just as a rough guess, what's one order usually worth?",a3:"Around 300 rupees.",
+  calc:"So by your own guess, that's about 900 rupees a day, around 22,000 a month, that might be going to another shop. That's only your estimate, but even some of that adds up.",
+  ask:"Bala has a ready demo for a shop like yours. It takes 15 minutes, with no obligation. Can I send you the demos on WhatsApp first?",ok:"Yes, send them.",
+  slot:"Done, check your WhatsApp. Would Tuesday at 11 or Wednesday at 4 suit you for the demo?",pick:"Wednesday 4 is fine.",
+  done:l=>`Booked for Wednesday at 4. Bala will message you before then. Thank you, ${l.contact}!`,
+  later:"I'm busy now, call me tomorrow evening.",laterDone:"No problem, I'll note tomorrow at 5 PM. Thank you.",
+  no:"Not interested, please don't call again.",noDone:"Sorry to trouble you. I won't call again. Have a good day."},
+ te:{open:l=>`హలో, ${l.name} ${l.contact} గారేనా? నేను ప్రియ, Sivarathri Creative Space నుంచి బాల గారి తరపున call చేస్తున్నా. నేను AI assistant ని. మాతో మాట్లాడతానన్నారు కదండీ, అందుకే call చేశా. ఇప్పుడు రెండు నిమిషాలు మాట్లాడొచ్చా?`,
+  yes:"సరే, చెప్పండి.",hook:l=>`Thank you అండీ. మీ ${kind[l.cat].te} కి చాలా orders phone లోనే వస్తాయి కదండీ. Busy గా ఉన్నప్పుడు ఒక్క call కూడా miss అవ్వకుండా ఒక simple idea చెప్దామని call చేశా. ఇప్పుడు orders ఎక్కువ ఎలా వస్తాయండీ?`,
+  a1:"ఎక్కువ phone లోనే, కొన్ని WhatsApp లో.",q2:"Rush టైంలో కొన్ని calls miss అవుతుంటాయా?",a2:"అవునండీ, సాయంత్రం మూడు నాలుగు అవుతాయి.",
+  q3:"జస్ట్ ఒక idea కోసం అడుగుతున్నా, ఒక order సుమారు ఎంత ఉంటుంది?",a3:"సుమారు మూడు వందలు.",
+  calc:"అంటే మీ లెక్కలోనే రోజుకి సుమారు 900 రూపాయలు, నెలకి 22 వేల దాకా వేరే shop కి వెళ్ళిపోతుండొచ్చు. ఇది మీ అంచనా మాత్రమే, కానీ అందులో కొంచెం వచ్చినా లాభమే కదండీ.",
+  ask:"మీలాంటి shop కోసం బాల గారి దగ్గర ready demo ఉంది. 15 నిమిషాలే, ఏ compulsion లేదు. ముందు demos మీ WhatsApp కి పంపనా?",ok:"సరే, పంపండి.",
+  slot:"పంపేశా, WhatsApp చూడండి. Demo కి మంగళవారం 11 బాగుంటుందా, లేక బుధవారం 4 ఆ?",pick:"బుధవారం 4 ఓకే.",
+  done:l=>`సరేనండీ, బుధవారం 4 కి demo book చేశా. ముందే బాల గారు message చేస్తారు. Thank you ${l.contact} గారు!`,
+  later:"ఇప్పుడు busy, రేపు సాయంత్రం చేయండి.",laterDone:"సరేనండీ, రేపు సాయంత్రం 5 కి note చేసుకున్నా. Thank you.",
+  no:"Interest లేదు, మళ్ళీ call చేయకండి.",noDone:"Sorry అండీ disturb చేసినందుకు. మళ్ళీ call చేయం. Thank you."},
+ hi:{open:l=>`नमस्ते, क्या मैं ${l.name} से ${l.contact} जी से बात कर रही हूँ? मैं प्रिया हूँ, शिवरात्रि क्रिएटिव स्पेस से बाला जी की ओर से कॉल करने वाली एक AI असिस्टेंट। आपने ${l.cdate} को हमसे बात करने की सहमति दी थी, इसलिए कॉल किया है। क्या अभी दो मिनट बात हो सकती है?`,
+  yes:"हाँ, बताइए।",hook:l=>`धन्यवाद। ${kind[l.cat].hi} पर बहुत ऑर्डर फ़ोन पर आते हैं। भीड़ में एक भी कॉल न छूटे, उसका एक आसान तरीका बताने के लिए कॉल किया है। अभी ज़्यादातर ऑर्डर कैसे आते हैं?`,
+  a1:"ज़्यादातर फ़ोन से, कुछ व्हाट्सऐप पर।",q2:"और भीड़ के समय कुछ कॉल छूट जाते हैं?",a2:"हाँ, शाम को तीन चार।",
+  q3:"सिर्फ़ अंदाज़े के लिए, एक ऑर्डर औसतन कितने का होता है?",a3:"करीब 300 रुपये।",
+  calc:"यानी आपके अपने अंदाज़े से रोज़ लगभग 900 रुपये, महीने में करीब 22,000 किसी और दुकान को जा सकते हैं। ये सिर्फ़ आपका अंदाज़ा है, पर उसमें से थोड़ा भी मिले तो फ़ायदा है।",
+  ask:"आप जैसी दुकान के लिए बाला जी के पास एक तैयार डेमो है। सिर्फ़ 15 मिनट, कोई बाध्यता नहीं। क्या पहले डेमो आपके व्हाट्सऐप पर भेज दूँ?",ok:"हाँ, भेज दीजिए।",
+  slot:"भेज दिया, व्हाट्सऐप देखिए। डेमो के लिए मंगलवार 11 बजे या बुधवार शाम 4 बजे, कौन सा ठीक रहेगा?",pick:"बुधवार 4 बजे ठीक है।",
+  done:l=>`बुधवार शाम 4 बजे बुक हो गया। बाला जी उससे पहले मैसेज करेंगे। धन्यवाद ${l.contact} जी!`,
+  later:"अभी व्यस्त हूँ, कल शाम कॉल कीजिए।",laterDone:"ठीक है, कल शाम 5 बजे नोट कर लिया। धन्यवाद।",
+  no:"दिलचस्पी नहीं है, दोबारा कॉल मत कीजिए।",noDone:"परेशान करने के लिए माफ़ कीजिए। हम दोबारा कॉल नहीं करेंगे। आपका दिन शुभ हो।"}
+};
+const Q=[
+ {q:"Are you a real person?",a:"No, I'm an AI assistant, the same kind that could answer your shop's calls. Bala reads every call summary and will speak to you himself for the demo."},
+ {q:"How much does it cost?",a:"It depends on which parts you'd use. Bala sends a clear quote on WhatsApp after the demo, with no obligation."},
+ {q:"I already use WhatsApp. Why this?",a:"Your customers keep using WhatsApp just the same. Orders just stop getting lost in chats, and confirmations and reminders go out on their own."},
+ {q:"I'm not good with technology",a:"You don't need to be. It works on your phone, in Telugu, and Bala's team sets it up and shows you. You'd just see orders arriving."},
+ {q:"Is my customer data safe?",a:"Your customer list belongs to you. Only your login sees it, we never sell or share it, and you can ask for it to be deleted."},
+ {q:"Who else uses this?",a:"We're new, so I won't name anyone. The best way to judge is to see it working for your kind of shop in the demo."},
+ {q:"Too expensive for me",a:"I understand, every rupee counts in a shop. Bala usually starts with one small piece, and you only add more if it pays for itself by your own numbers."},
+ {q:"Can you take my bank details?",a:"No, we never ask for payment, OTPs or bank details on a call. Bala will talk to you himself before anything starts."}
+];
+const $=i=>document.getElementById(i);
+let sel=1,log=[],running=false,stopFlag=false;
+const vcode={en:"en-IN",te:"te-IN",hi:"hi-IN"};
+
+function why(l){if(!l.consent)return"No consent on record";if(l.dnc)return"On do-not-call";if(l.att>=2)return"2 attempts used";return""}
+function drawLeads(){
+ const box=$("leads");box.textContent="";
+ for(const l of leads){
+  const w=why(l),b=document.createElement("button");b.className="lrow";b.dataset.id=l.id;b.setAttribute("aria-pressed",l.id===sel);
+  const s=document.createElement("span"),n=document.createElement("b"),m=document.createElement("small");
+  n.textContent=l.name;m.textContent=`${l.area} · ${l.contact} · attempts ${l.att}/2`;s.append(n,m);
+  const t=document.createElement("span");t.className="tag "+(w?"no":"yes");t.textContent=w||"Can call";
+  b.append(s,t);box.append(b);
+ }
+}
+function drawLog(){
+ const tb=$("log").tBodies[0];tb.textContent="";
+ if(!log.length){const r=tb.insertRow(),c=r.insertCell();c.colSpan=6;c.textContent="No activity yet.";c.style.color="var(--soft)";return}
+ for(const x of log){const r=tb.insertRow();[x.t,x.b,x.ch,x.o,x.d,x.s].forEach((v,i)=>{const c=r.insertCell();c.textContent=v;if(i===3)c.className="status"})}
+}
+function add(box,who,text,extra){const d=document.createElement("div");d.className="msg "+who+(extra?" "+extra:"");d.textContent=text;$(box).appendChild(d);$(box).scrollTop=$(box).scrollHeight;return d}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function voiceFor(lang){try{const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang&&v.lang.replace("_","-").toLowerCase()===vcode[lang].toLowerCase())||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang))||null}catch(e){return null}}
+function checkVoice(){
+ const lang=$("lang").value,n=$("voiceNote");
+ if(lang==="en"||!$("voice").checked){n.hidden=true;return}
+ const name=lang==="te"?"Telugu":"Hindi";
+ if(!("speechSynthesis" in window)){n.hidden=false;n.textContent=`This browser can't read text aloud, so the ${name} lines show as text. The real agent speaks through Sarvam's ${name} voice.`;return}
+ const v=voiceFor(lang);
+ if(v){n.hidden=false;n.textContent=`Using your device's ${name} voice (${v.name}). It's a basic computer voice; the real agent uses Sarvam's ${name} voice, which sounds far more natural.`}
+ else{n.hidden=false;n.textContent=`This browser has no ${name} voice, so ${name} lines show as text only. The real agent speaks through Sarvam's ${name} voice, not the browser.`}
+}
+function say(text,lang,el){
+ return new Promise(res=>{
+  el&&el.classList.add("now");
+  let fin=false;const done=()=>{if(fin)return;fin=true;el&&el.classList.remove("now");res()};
+  const v=voiceFor(lang);
+  if(!$("voice").checked||!("speechSynthesis" in window)||(!v&&lang!=="en")){setTimeout(done,Math.min(4500,700+text.length*30));return}
+  try{const u=new SpeechSynthesisUtterance(text);u.lang=vcode[lang];if(v)u.voice=v;u.rate=lang==="en"?1:0.95;u.onend=done;u.onerror=done;speechSynthesis.speak(u);setTimeout(done,20000)}catch(e){setTimeout(done,1500)}
+ });
+}
+const now=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+function demoMsg(l,lang){
+ const list=demos[l.cat]||demos.default;
+ const head=lang==="te"?`నమస్కారం ${l.contact} గారు, call లో చెప్పినట్టు ${l.name} కి demos ఇవిగో:`:`Hi ${l.contact}, as promised, here are the demos for ${l.name}:`;
+ const lines=list.map(([t,n,f])=>`• ${t}: ${n}\n  sivarathricreativespace.in/demos/${f}/`).join("\n");
+ const tail=lang==="te"?"15 నిమిషాల demo book చేసుకోండి: (booking link)\nవద్దంటే STOP అని reply చేయండి.":"Book your 15-minute demo: (booking link)\nReply STOP to stop messages.";
+ return `${head}\n${lines}\n${tail}`;
+}
+function lockUI(on){running=on;$("start").disabled=on;$("stop").disabled=!on;$("waStart").disabled=on}
+
+async function runCall(){
+ const l=leads.find(x=>x.id===sel),lang=$("lang").value,path=$("path").value,T=L[lang];
+ $("phone").textContent="";
+ add("phone","s",`Calling ${l.name} · checked: they agreed to a call, it is between 10 AM and 7 PM`);
+ const w=why(l);
+ if(w){add("phone","s","Skipped: "+w+". No call made.");log.unshift({t:now(),b:l.name,ch:"Call",o:"Not called",d:"",s:w});drawLog();return}
+ lockUI(true);stopFlag=false;l.att++;drawLeads();
+ let steps;
+ if(path==="later")steps=[["a",T.open(l)],["c",T.later],["a",T.laterDone]];
+ else if(path==="no")steps=[["a",T.open(l)],["c",T.no],["a",T.noDone]];
+ else steps=[["a",T.open(l)],["c",T.yes],["a",T.hook(l)],["c",T.a1],["a",T.q2],["c",T.a2],["a",T.q3],["c",T.a3],["a",T.calc],["a",(scene[l.cat]||scene.fruit_shop)[lang]],["a",T.ask],["c",T.ok],["wa"],["a",T.slot],["c",T.pick],["a",T.done(l)]];
+ let sent="";
+ for(const st of steps){
+  if(stopFlag)break;
+  if(st[0]==="wa"){
+   add("phone","s","Demos sent to the owner's WhatsApp, after they said yes");
+   const wl=lang==="te"?"te":"en";
+   showTab("wa",false);$("waPhone").textContent="";add("waPhone","s",`WhatsApp · ${l.name}`);add("waPhone","a",demoMsg(l,wl),"demo");
+   sent=now();await wait(1200);continue;
+  }
+  const el=add("phone",st[0],st[1]);
+  if(st[0]==="a")await say(st[1],lang,el);else await wait(1300);
+ }
+ let o,s;
+ if(stopFlag){o="Stopped";s="Stopped by you"}
+ else if(path==="demo"){o="Demo booked";s="Misses 3-4 calls in the evening; owner's estimate ~₹900 a day. Demos sent. Demo Wed 4 PM. Hot lead, Bala alerted."}
+ else if(path==="later"){o="Call back later";s="Asked for tomorrow 5 PM."}
+ else{o="Won't call again";s="Not interested. Won't be called again.";l.dnc=true}
+ if(!stopFlag)add("phone","s","Call ended · log written");
+ log.unshift({t:now(),b:l.name,ch:"Call",o,d:sent?"Yes, "+sent:"",s});
+ drawLog();drawLeads();lockUI(false);
+}
+
+const WA={
+ en:[["c","Hi, I saw your ad. What is this about?"],
+  ["a","Hi! I'm Priya, an AI assistant for Bala at Sivarathri Creative Space. We help shops get more orders on WhatsApp and stop missing calls. What kind of business do you run?"],
+  ["c","I have a fruit shop in Patamata."],
+  ["a","Nice! How do most of your orders come in now: phone, WhatsApp or walk-in?"],
+  ["c","Phone mostly. Evenings are crazy."],
+  ["a","In the evening rush, do some calls go unanswered?"],
+  ["c","Yes, quite a few."],
+  ["a","Then two things could help: an assistant that answers when you can't, and a WhatsApp order button so regulars order without calling. Can I send you the demo for a fruit shop?"],
+  ["c","Ok send"],
+  ["demo"],
+  ["a","Have a look whenever you're free. Bala can show you the full demo in 15 minutes. Would tomorrow 11 AM or 4 PM suit you?"],
+  ["c","4 PM"],
+  ["a","Booked for tomorrow at 4 PM. Bala will message you before then. Thank you!"]],
+ te:[["c","హాయ్, మీ ad చూశా. ఏంటి ఇది?"],
+  ["a","నమస్కారం! నేను ప్రియ, Sivarathri Creative Space నుంచి బాల గారి AI assistant ని. Shops కి WhatsApp లో ఎక్కువ orders రావడానికి, calls miss అవ్వకుండా ఉండటానికి help చేస్తాం. మీది ఏ business అండీ?"],
+  ["c","పటమటలో fruit shop ఉంది."],
+  ["a","సూపర్! ఇప్పుడు orders ఎక్కువ ఎలా వస్తాయండీ? Phone ఆ, WhatsApp ఆ, direct గా వస్తారా?"],
+  ["c","ఎక్కువ phone. సాయంత్రం చాలా rush."],
+  ["a","Rush లో కొన్ని calls miss అవుతుంటాయా?"],
+  ["c","అవును, చాలానే."],
+  ["a","అయితే రెండు ఉపయోగపడతాయి: మీరు ఎత్తలేనప్పుడు calls ఎత్తే assistant, regular customers call చేయకుండానే order పెట్టే WhatsApp button. Fruit shop demo పంపనా?"],
+  ["c","సరే పంపండి"],
+  ["demo"],
+  ["a","Free అయినప్పుడు చూడండి. బాల గారు 15 నిమిషాల్లో full demo చూపిస్తారు. రేపు 11 ఆ, సాయంత్రం 4 ఆ?"],
+  ["c","4"],
+  ["a","రేపు సాయంత్రం 4 కి book చేశా. ముందే బాల గారు message చేస్తారు. Thank you అండీ!"]]
+};
+async function runWa(){
+ const lang=$("waLang").value;lockUI(true);
+ $("waPhone").textContent="";add("waPhone","s","New chat from a WhatsApp ad · added to the lead list");
+ const l={contact:lang==="te"?"Venkat":"Venkat",name:"Venkat Fruits",cat:"fruit_shop"};
+ for(const st of WA[lang]){
+  if(st[0]==="demo"){add("waPhone","s","Demos sent in the chat");add("waPhone","a",demoMsg(l,lang),"demo");await wait(1400);continue}
+  add("waPhone",st[0],st[1]);await wait(st[0]==="a"?1600:1100);
+ }
+ log.unshift({t:now(),b:"Venkat Fruits (new)",ch:"WhatsApp",o:"Demo booked",d:"Yes, "+now(),s:"Inbound from ad. Misses evening calls. Demos sent. Demo tomorrow 4 PM. Hot lead, Bala alerted."});
+ drawLog();lockUI(false);
+}
+
+function showTab(which,focus){
+ const c=which==="call";
+ $("tabCall").setAttribute("aria-selected",c);$("tabWa").setAttribute("aria-selected",!c);
+ if(focus!==false){$("paneCall").hidden=!c;$("paneWa").hidden=c}
+ else{$("paneWa").hidden=false}
+}
+$("tabCall").addEventListener("click",()=>{if(!running)showTab("call")});
+$("tabWa").addEventListener("click",()=>{if(!running)showTab("wa")});
+$("leads").addEventListener("click",e=>{const b=e.target.closest(".lrow");if(!b||running)return;sel=+b.dataset.id;drawLeads()});
+$("start").addEventListener("click",()=>{try{speechSynthesis.cancel()}catch(e){}showTab("call");runCall()});
+$("stop").addEventListener("click",()=>{stopFlag=true;try{speechSynthesis.cancel()}catch(e){}});
+$("waStart").addEventListener("click",runWa);
+$("lang").addEventListener("change",checkVoice);$("voice").addEventListener("change",checkVoice);
+const qs=$("qs");for(const [i,x] of Q.entries()){const b=document.createElement("button");b.dataset.i=i;b.textContent=x.q;qs.append(b)}
+qs.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||running)return;const x=Q[+b.dataset.i];add("phone","c",x.q);const el=add("phone","a",x.a);await say(x.a,"en",el)});
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",checkVoice)}catch(e){}
+drawLeads();drawLog();checkVoice();
+}
+</script>
+</body>
+</html>

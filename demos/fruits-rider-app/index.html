@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivarathri Fruits rider app demo</title>
+<meta name="claude:search" content="A clickable demo of a delivery rider app for a fruit shop: fake rider sign-in, a location-sharing notice, today's delivery list, a drawn city map with a simulated moving rider, buttons to mark orders picked up, delivered or missed, cash and UPI collection with a demo QR code, an end-of-day summary and a customer order tracking view. Similar to a courier or food delivery driver app. All names and orders are invented sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1811);--ink:light-dark(#16201a,#edf3ee);--mut:light-dark(#56635a,#a2b3a6);
+--line:light-dark(#e2e8e2,#253529);--card:light-dark(#f5f8f2,#15231a);--leaf:light-dark(#1d5a34,#174a2b);
+--mango:#f4a300;--mangoInk:#2a1d00;--mangoSoft:light-dark(#fff2d2,#3a2c0a);--pink:light-dark(#c2283f,#ff7a8c);--pinkSoft:light-dark(#fde7ea,#3a1a20);
+--ok:light-dark(#18763b,#63d68f);--okSoft:light-dark(#e3f4e8,#14331f);--map:light-dark(#eef2e4,#132019);--river:light-dark(#bcd9ec,#1c3a4d);
+--road:light-dark(#ffffff,#2d3e33);--roadEdge:light-dark(#d6ddcf,#1f2d24);--area:light-dark(#dfe7d3,#1a2b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Inter,sans-serif;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:var(--leaf);color:#fff;border-color:transparent}
+.mgo{background:var(--mango);color:var(--mangoInk);border-color:transparent}
+.bad{background:var(--pinkSoft);color:var(--pink);border-color:transparent}
+.ghost{background:transparent}
+input,select,textarea{font-size:16px;min-height:44px;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px}
+textarea{min-height:70px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+header{background:var(--leaf);color:#fff}
+.hin{max-width:1240px;margin:0 auto;padding:22px 20px 20px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:4px 0 0;opacity:.9;max-width:60ch}
+.badge{display:inline-block;background:var(--mango);color:var(--mangoInk);font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;vertical-align:middle}
+.tabs{display:none;gap:8px;max-width:1240px;margin:0 auto;padding:12px 16px 0}
+.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font-weight:600;padding:11px;border-radius:12px;border:1px solid var(--line)}
+.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 40px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px;align-items:start}
+.phone{border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--bg);box-shadow:0 10px 40px light-dark(#1d5a3422,#0008)}
+.pbar{background:var(--leaf);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.pbar b{font-family:"Baloo 2";font-size:20px}
+.scr{padding:18px 16px 20px}
+.scr h2{font-size:32px;margin-bottom:6px}
+.riders{display:grid;gap:10px;margin-top:14px}
+.rcard{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:12px;text-align:left;padding:12px;align-items:center}
+.rcard .av{grid-row:1/3;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--mangoSoft);color:var(--ink);font-weight:700}
+.rcard small{color:var(--mut);font-weight:500}
+.rcard.sel{border:2px solid var(--leaf);background:var(--okSoft)}
+.err{color:var(--pink);font-weight:600;min-height:1.5em;margin:8px 0 0}
+.wide{width:100%;margin-top:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>button{flex:1}
+.notice{background:var(--mangoSoft);border-radius:16px;padding:14px 16px;margin:14px 0}
+.notice p{margin:0 0 8px}.notice p:last-child{margin:0}
+.shift{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dotlive{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:6px}
+.off .dotlive{background:var(--mut)}
+.mapwrap{position:relative;background:var(--map)}
+svg.map{display:block;width:100%;height:auto}
+.m-bg{fill:var(--map)}.m-riv{fill:var(--river)}.m-can{fill:none;stroke:var(--river);stroke-width:7}
+.m-re{fill:none;stroke:var(--roadEdge);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.m-rd{fill:none;stroke:var(--road);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.m-al{fill:var(--mut);font:600 22px Inter,sans-serif;paint-order:stroke;stroke:var(--map);stroke-width:5px}
+.m-rl{fill:light-dark(#3d6d8c,#8fc2e3);font:italic 600 22px Inter,sans-serif}
+.m-route{fill:none;stroke:var(--leaf);stroke-width:5;stroke-dasharray:4 12;stroke-linecap:round;opacity:.8}
+.m-pin circle{stroke:#fff;stroke-width:4}
+.m-pin text{fill:#fff;font:700 20px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.p-assigned circle{fill:#7d8a80}.p-picked_up circle{fill:var(--leaf)}.p-delivered circle{fill:var(--ok)}.p-missed circle{fill:var(--pink)}.p-next circle{fill:var(--mango)}.p-next text{fill:var(--mangoInk)}
+.m-shop rect{fill:var(--ink)}.m-shop text{fill:var(--bg);font:700 18px Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.m-home circle{fill:var(--pink);stroke:#fff;stroke-width:4}
+.m-dot{fill:var(--mango);stroke:#fff;stroke-width:5}
+.m-ring{fill:none;stroke:var(--mango);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.m-ring{animation:none;opacity:.4}}
+.maptag{position:absolute;left:10px;bottom:10px;background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.next{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.next b{font-size:17px}
+.list{list-style:none;margin:0;padding:8px 10px 6px}
+.list li{margin:0 0 8px}
+.stop{width:100%;text-align:left;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px;background:var(--bg);font-weight:400}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#7d8a80}
+.s-picked_up .num{background:var(--leaf)}.s-delivered .num{background:var(--ok)}.s-missed .num{background:var(--pink)}.s-next .num{background:var(--mango);color:var(--mangoInk)}
+.stop .nm{font-weight:700}
+.stop .amt{text-align:right;font-weight:700}
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--card);color:var(--mut);white-space:nowrap}
+.c-delivered{background:var(--okSoft);color:var(--ok)}.c-missed{background:var(--pinkSoft);color:var(--pink)}.c-picked_up{background:var(--okSoft);color:var(--leaf)}.c-due{background:var(--mangoSoft);color:light-dark(#7a5200,#ffc955)}
+.prog{padding:4px 16px 18px}
+.bar{height:10px;border-radius:99px;background:var(--card);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
+.demo{font-size:13px;color:var(--mut)}
+.big{font-family:"Baloo 2";font-size:44px;line-height:1;font-weight:800}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.sum div{background:var(--card);border-radius:14px;padding:12px}
+.sum b{display:block;font-family:"Baloo 2";font-size:30px;line-height:1.1}
+.sum span{font-size:14px;color:var(--mut)}
+.mlist{margin:6px 0 0;padding-left:20px}
+/* sheet */
+.veil{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.veil[hidden]{display:none}
+.sheet{background:var(--bg);width:min(480px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px 22px}
+@media(min-width:700px){.veil{align-items:center}.sheet{border-radius:22px}}
+.sheet h3{font-size:28px}
+.kv{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;margin:12px 0;font-size:15px}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.items{margin:8px 0;padding:0;list-style:none}.items li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qr{display:grid;place-items:center;margin:12px 0;position:relative}
+.qr svg{width:190px;height:190px;background:#fff;border-radius:10px;padding:8px}
+.qr .stamp{position:absolute;transform:rotate(-14deg);background:var(--pink);color:#fff;font:800 26px "Baloo 2";padding:2px 14px;border-radius:8px}
+.reasons{display:grid;gap:8px;margin-top:8px}
+.reasons button{text-align:left}.reasons button.on{border:2px solid var(--pink);background:var(--pinkSoft)}
+/* tracking */
+.track h2{font-size:clamp(32px,4vw,44px)}
+.tcard{border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:14px}
+.thead{padding:18px 18px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:end}
+.thead .st{font-family:"Baloo 2";font-size:clamp(30px,4vw,40px);line-height:1.05;font-weight:800}
+.eta{text-align:right}.eta .big{color:var(--leaf)}
+:root[data-theme=dark] .eta .big{color:var(--mango)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .eta .big{color:var(--mango)}}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0}
+.tside{padding:16px 18px;border-left:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:7px 0;color:var(--mut)}
+.steps li i{width:16px;height:16px;border-radius:50%;border:3px solid var(--line);display:block}
+.steps li.done{color:var(--ink)}.steps li.done i{background:var(--ok);border-color:var(--ok)}
+.steps li.now{color:var(--ink);font-weight:700}.steps li.now i{background:var(--mango);border-color:var(--mango)}
+.steps li.bad{color:var(--pink);font-weight:700}.steps li.bad i{background:var(--pink);border-color:var(--pink)}
+.tfoot{padding:14px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.legend{font-size:13px;color:var(--mut);margin:10px 0 0}
+@media(max-width:899px){
+ .tabs{display:flex}
+ main{grid-template-columns:minmax(0,1fr)}
+ main.v-rider #trackPane,main.v-track #riderPane{display:none}
+ .phone{border-radius:22px}
+}
+@media(max-width:600px){.tgrid{grid-template-columns:minmax(0,1fr)}.tside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Manrope,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real business. Names, numbers and prices are made up. <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
+<header><div class="hin">
+ <div><h1>Sivarathri Fruits rider app</h1>
+ <p>Same-day fruit delivery in Vijayawada, for orders placed before the 2 PM cut-off.</p></div>
+ <p><span class="badge">Demo</span> All names and orders are invented. Nothing is sent, no payment is taken and no real location is used.</p>
+</div></header>
+<nav class="tabs" aria-label="Views"><a href="#rider" id="tabRider">Rider app</a><a href="#track" id="tabTrack">Customer tracking</a></nav>
+<main id="main" class="v-rider">
+ <section id="riderPane" aria-label="Rider app"><div class="phone" id="phone"><div class="scr">Loading the demo…</div></div>
+  <p class="legend">Demo clock runs one minute per second while a shift is on. Pins: grey waiting at shop, green picked up, orange next, bright green delivered, red missed.</p></section>
+ <section id="trackPane" class="track" aria-label="Customer tracking page"><h2>Track your order</h2>
+  <p class="mut">This is the page a customer opens from their tracking link. It shows only their own order and the rider's position, never the rider's phone or other stops.</p>
+  <label for="trk">Demo: pick an order to see what its customer sees</label>
+  <select id="trk"></select>
+  <div id="trackBody"></div></section>
+</main>
+<div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div></div>
+
+<script>
+{
+// ---------- Sample data, shaped like the shared order model ----------
+const KM=0.014, SPEED=20; // map units to km, rider speed km/h
+const AREAS={
+ 'Governorpet':{pin:'520002',x:395,y:405},'Bhavanipuram':{pin:'520012',x:215,y:385},'Gollapudi':{pin:'521225',x:95,y:250},
+ 'Moghalrajpuram':{pin:'520010',x:530,y:355},'Labbipet':{pin:'520010',x:615,y:435},'Benz Circle':{pin:'520010',x:725,y:475},
+ 'Patamata':{pin:'520010',x:835,y:430},'Kanuru':{pin:'520007',x:925,y:525},'Auto Nagar':{pin:'520007',x:790,y:595},
+ 'Gunadala':{pin:'520004',x:690,y:215},'Ajit Singh Nagar':{pin:'520015',x:440,y:165}};
+const SHOP={name:'Sivarathri Fruits shop',area:'Labbipet',x:600,y:470,phone:'+91 90000 00000'};
+const STAFF=[
+ {id:'st_owner',name:'Shop owner',role:'owner'},
+ {id:'st_mgr',name:'Desk manager',role:'manager'},
+ {id:'st_r1',name:'Kiran Babu',role:'rider',phone:'+91 90000 00101'},
+ {id:'st_r2',name:'Sai Lakshmi',role:'rider',phone:'+91 90000 00102'},
+ {id:'st_r3',name:'Prasad Rao',role:'rider',phone:'+91 90000 00103'}];
+const RIDERS=STAFF.filter(s=>s.role==='rider');
+const PRODUCTS={
+ p_custard:{name:'Custard apple',unit:'1 kg',price_paise:18000},p_guava:{name:'Guava',unit:'1 kg',price_paise:8000},
+ p_sapota:{name:'Sapota',unit:'1 kg',price_paise:9000},p_orange:{name:'Nagpur orange',unit:'1 kg',price_paise:12000},
+ p_pom:{name:'Pomegranate',unit:'1 kg',price_paise:22000},p_papaya:{name:'Papaya',unit:'1 piece',price_paise:6000},
+ p_straw:{name:'Strawberries',unit:'200 g box',price_paise:15000},p_boxfam:{name:'Family fruit box',unit:'box',price_paise:59900},
+ p_boxgift:{name:'Gift fruit box',unit:'box',price_paise:89900},p_sub:{name:'Weekly fruit subscription, drop 2 of 4',unit:'drop',price_paise:149900}};
+// [order id, customer, phone, area, address, language, tags, source, items, payment mode, rider, seq, pin offset x,y, placed at]
+const ROWS=[
+ ['SF-1201','Lakshmi Prasanna','+91 90000 10011','Governorpet','Flat 302, Sri Sai Residency, 2nd lane','Telugu',['regular'],'whatsapp',[['p_custard',2],['p_guava',1]],'cod','st_r1',1,-14,-8,'10:42 AM'],
+ ['SF-1202','Mohammed Arif','+91 90000 10012','Governorpet','House 7, Gandhi Street, near the water tank','Urdu',['call before'],'call',[['p_boxfam',1]],'cod','st_r1',2,22,14,'11:05 AM'],
+ ['SF-1203','Anjali Reddy','+91 90000 10013','Bhavanipuram','Flat 5B, Lotus Towers','English',['subscriber'],'website',[['p_sub',1]],'upi','st_r1',3,0,0,'9:15 AM'],
+ ['SF-1204','Venkata Ramana','+91 90000 10014','Gollapudi','Plot 18, Teachers Colony, gate 2','Telugu',['gate 2'],'whatsapp',[['p_orange',2],['p_papaya',1]],'cod','st_r1',4,0,0,'12:20 PM'],
+ ['SF-1205','Kavya Sri','+91 90000 10015','Moghalrajpuram','Door 4-11, Temple Road','English',['new'],'website',[['p_straw',2],['p_pom',1]],'upi','st_r1',5,-18,10,'1:10 PM'],
+ ['SF-1206','Harsha Vardhan','+91 90000 10016','Benz Circle','3rd floor, Green Park office block','English',['office'],'website',[['p_boxgift',1]],'upi','st_r2',1,0,0,'11:48 AM'],
+ ['SF-1207','Padmavathi N','+91 90000 10017','Patamata','House 22, School Lane','Telugu',['regular'],'call',[['p_sapota',1],['p_guava',2]],'cod','st_r2',2,-16,-10,'12:02 PM'],
+ ['SF-1208','Swathi G','+91 90000 10018','Patamata','Flat 101, Sunrise Apartments','Telugu',['subscriber'],'website',[['p_sub',1]],'upi','st_r2',3,18,14,'9:30 AM'],
+ ['SF-1209','Rahul Varma','+91 90000 10019','Kanuru','Room 14, College Road hostel','Hindi',[],'staff',[['p_pom',2]],'cod','st_r2',4,0,0,'12:40 PM'],
+ ['SF-1210','Joseph Raju','+91 90000 10020','Auto Nagar','Joseph Tyre Works, 5th Road','English',['shop counter'],'whatsapp',[['p_boxfam',2]],'cod','st_r2',5,0,0,'1:25 PM'],
+ ['SF-1211','Meena Kumari','+91 90000 10021','Labbipet','House 9, Rose Street, ring twice','Hindi',['ring twice'],'staff',[['p_sapota',2]],'cod','st_r3',1,20,-30,'10:05 AM'],
+ ['SF-1212','Srinivas Chowdary','+91 90000 10022','Moghalrajpuram','Villa 3, Hill View Layout','Telugu',['regular'],'website',[['p_boxfam',1],['p_straw',1]],'upi','st_r3',2,16,-14,'11:20 AM'],
+ ['SF-1213','Farhana Begum','+91 90000 10023','Ajit Singh Nagar','House 31, Market Road','Urdu',['call before'],'call',[['p_papaya',2],['p_guava',1]],'cod','st_r3',3,0,0,'12:55 PM'],
+ ['SF-1214','Divya Teja','+91 90000 10024','Gunadala','Flat 2A, Church View','Telugu',[],'whatsapp',[['p_custard',1],['p_orange',1]],'cod','st_r3',4,-16,-10,'1:35 PM'],
+ ['SF-1215','Gopal Krishna','+91 90000 10025','Gunadala','House 6, Station Road','Telugu',['subscriber'],'website',[['p_sub',1]],'upi','st_r3',5,18,14,'8:50 AM']];
+const customers={},orders={},order_items=[],payments0={},deliveries0={};
+ROWS.forEach(([oid,name,phone,area,address,language,tags,source,items,mode,rider,seq,dx,dy,placed])=>{
+ customers[phone]={name,phone,address,area,pincode:AREAS[area].pin,language,tags,x:AREAS[area].x+dx,y:AREAS[area].y+dy};
+ let total=0;items.forEach(([pid,qty])=>{const pr=PRODUCTS[pid].price_paise;order_items.push({order_id:oid,product_id:pid,qty,price_paise:pr});total+=pr*qty});
+ orders[oid]={id:oid,customer_phone:phone,source,status:'confirmed',placed_at:placed,total_paise:total};
+ payments0[oid]={order_id:oid,mode,amount_paise:total,status:mode==='upi'?'paid':'due',collected_via:null,collected_at:null};
+ deliveries0[oid]={id:'DL-'+oid.slice(3),order_id:oid,rider_id:rider,seq,slot:'Today, after 2 PM',status:'assigned',proof:'',missed_reason:'',picked_at:null,done_at:null};
+});
+const REASONS=['Customer not at home','Could not reach customer by phone','Address not found','Customer refused the order','Other'];
+
+// ---------- State (kept in the page only) ----------
+const fresh=()=>({pick:null,rider:null,screen:'login',consent:{},shift:{},pos:{},km:{},clock:840,fast:false,
+ deliveries:JSON.parse(JSON.stringify(deliveries0)),payments:JSON.parse(JSON.stringify(payments0)),trackOrder:'SF-1201'});
+let S=fresh();
+let sheet=null; // {oid, mode, via, reason}
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=p=>'₹'+(p/100).toLocaleString('en-IN');
+const tm=m=>{m=Math.round(m);let h=Math.floor(m/60)%24,mi=m%60;const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(mi).padStart(2,'0')+' '+ap};
+const rider=id=>STAFF.find(s=>s.id===id);
+const stopsOf=rid=>Object.values(S.deliveries).filter(d=>d.rider_id===rid).sort((a,b)=>a.seq-b.seq);
+const cust=oid=>customers[orders[oid].customer_phone];
+const itemsOf=oid=>order_items.filter(i=>i.order_id===oid);
+const itemLine=oid=>itemsOf(oid).map(i=>PRODUCTS[i.product_id].name+(i.qty>1?' ×'+i.qty:'')).join(', ');
+const posOf=rid=>S.pos[rid]||{x:SHOP.x,y:SHOP.y};
+const nextStop=rid=>stopsOf(rid).find(d=>d.status==='picked_up');
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const isDone=d=>d.status==='delivered'||d.status==='missed';
+function eta(oid){
+ const d=S.deliveries[oid];if(d.status!=='picked_up')return null;
+ let p=posOf(d.rider_id),u=0,before=0;
+ for(const s of stopsOf(d.rider_id)){if(s.status!=='picked_up')continue;const c=cust(s.order_id);u+=dist(p,c);p=c;if(s.order_id===oid)break;before++}
+ return Math.max(1,Math.round(u*KM/SPEED*60+before*4));
+}
+const payLabel=oid=>{const p=S.payments[oid];if(p.mode==='upi')return 'Prepaid by UPI';if(p.status==='collected')return 'Collected by '+(p.collected_via==='upi'?'UPI':'cash');return 'Collect '+rs(p.amount_paise)+' (cash or UPI)'};
+const stLabel={assigned:'At shop',picked_up:'Picked up',delivered:'Delivered',missed:'Missed'};
+const SRC={website:'Website',whatsapp:'WhatsApp',call:'Phone call',staff:'Staff'};
+
+// ---------- Map ----------
+function baseMap(){return `<rect class="m-bg" width="1000" height="700"/>
+<path class="m-riv" d="M0,560 C180,520 360,600 520,640 S820,700 1000,668 L1000,700 L0,700Z"/>
+<path class="m-can" d="M420,590 C560,560 760,560 1000,525"/><path class="m-can" d="M430,560 C520,420 700,260 1000,135"/><path class="m-can" d="M405,575 C430,400 470,200 520,0"/>
+<g><path class="m-re" d="M40,235 L215,385 L395,410 L615,440 L725,475 L925,525 L1000,545"/><path class="m-re" d="M385,400 L690,220 L1000,105"/><path class="m-re" d="M680,0 L725,475 L770,700"/><path class="m-re" d="M440,110 L460,410"/><path class="m-re" d="M530,355 L615,440"/></g>
+<g><path class="m-rd" d="M40,235 L215,385 L395,410 L615,440 L725,475 L925,525 L1000,545"/><path class="m-rd" d="M385,400 L690,220 L1000,105"/><path class="m-rd" d="M680,0 L725,475 L770,700"/><path class="m-rd" d="M440,110 L460,410"/><path class="m-rd" d="M530,355 L615,440"/></g>
+<text class="m-rl" x="120" y="640">Krishna river</text>
+${Object.entries(AREAS).map(([n,a])=>`<text class="m-al" x="${a.x}" y="${a.y-34}" text-anchor="middle">${n}</text>`).join('')}
+<g class="m-shop"><rect x="${SHOP.x-38}" y="${SHOP.y-16}" width="76" height="32" rx="8"/><text x="${SHOP.x}" y="${SHOP.y}">Shop</text></g>`}
+function dotSvg(rid){const p=posOf(rid);return `<g data-rider="${rid}"><circle class="m-ring" cx="${p.x}" cy="${p.y}" r="14"/><circle class="m-dot" cx="${p.x}" cy="${p.y}" r="15"/></g>`}
+function riderMap(rid){
+ const st=stopsOf(rid),nx=nextStop(rid),pts=[SHOP,...st.map(d=>cust(d.order_id))];
+ const live=S.shift[rid]?.on;
+ return `<div class="mapwrap"><svg class="map" viewBox="0 0 1000 700" role="img" aria-label="Simulated map of Vijayawada with ${st.length} delivery stops${live?' and your position':''}">${baseMap()}
+<polyline class="m-route" points="${pts.map(p=>p.x+','+p.y).join(' ')}"/>
+${st.map(d=>{const c=cust(d.order_id),cls=nx&&nx.order_id===d.order_id?'next':d.status;return `<g class="m-pin p-${cls}" data-act="open" data-id="${d.order_id}" style="cursor:pointer"><circle cx="${c.x}" cy="${c.y}" r="20"/><text x="${c.x}" y="${c.y}">${d.seq}</text></g>`}).join('')}
+${live?dotSvg(rid):''}</svg><span class="maptag">Simulated map, no map service used</span></div>`}
+function custMap(oid){
+ const d=S.deliveries[oid],c=cust(oid),show=d.status==='picked_up'&&S.shift[d.rider_id]?.on;
+ return `<div class="mapwrap"><svg class="map" viewBox="0 0 1000 700" role="img" aria-label="Map showing the shop, your address${show?' and your rider':''}">${baseMap()}
+<g class="m-home"><circle cx="${c.x}" cy="${c.y}" r="20"/></g><text class="m-al" x="${c.x}" y="${c.y+48}" text-anchor="middle" style="fill:var(--pink)">You</text>
+${show?dotSvg(d.rider_id):''}</svg><span class="maptag">${show?'Rider position is simulated':'Rider position shows once your order is on the way'}</span></div>`}
+function paintDots(){document.querySelectorAll('[data-rider]').forEach(g=>{const p=posOf(g.dataset.rider);g.querySelectorAll('circle').forEach(c=>{c.setAttribute('cx',p.x.toFixed(1));c.setAttribute('cy',p.y.toFixed(1))})})}
+
+// ---------- Rider app screens ----------
+function renderRider(){
+ const ph=$('phone');let h='';
+ if(S.screen==='login'){
+  h=`<div class="pbar"><b>Sivarathri Fruits</b><span>Rider sign-in</span></div><div class="scr">
+<h2>Sign in</h2><p class="mut">Pick your name and type your PIN. <span class="badge">Demo</span> any 4 digits work.</p>
+<div class="riders">${RIDERS.map(r=>`<button class="rcard ${S.pick===r.id?'sel':''}" data-act="pick" data-id="${r.id}" aria-pressed="${S.pick===r.id}"><span class="av">${r.name.split(' ').map(w=>w[0]).join('')}</span><b>${r.name}</b><small>${stopsOf(r.id).filter(d=>!isDone(d)).length} deliveries left today</small></button>`).join('')}</div>
+<label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 digits">
+<button class="pri wide" data-act="login">Sign in</button><p class="err" id="lerr" role="alert"></p></div>`;
+ }else if(S.screen==='consent'){
+  h=`<div class="pbar"><b>${rider(S.rider).name}</b><span>Before your first shift</span></div><div class="scr">
+<h2>Location during shifts</h2>
+<div class="notice"><p>While your shift is on, this app shares your location with Sivarathri Fruits. The shop can see where you are, and each customer sees your position only while you are bringing their order.</p>
+<p>Sharing stops when you end your shift. Your location is not shared when you are off shift, and customers never see your phone number.</p></div>
+<p class="demo">In this demo nothing is shared. The moving dot is simulated.</p>
+<div class="row"><button class="pri" data-act="agree">Agree</button><button data-act="notnow">Not now</button></div></div>`;
+ }else if(S.screen==='summary'){
+  const st=stopsOf(S.rider),dl=st.filter(d=>d.status==='delivered'),ms=st.filter(d=>d.status==='missed');
+  const pays=st.map(d=>S.payments[d.order_id]);
+  const cash=pays.filter(p=>p.collected_via==='cash').reduce((a,p)=>a+p.amount_paise,0),upi=pays.filter(p=>p.collected_via==='upi').reduce((a,p)=>a+p.amount_paise,0);
+  const due=st.filter(d=>d.status!=='delivered'&&S.payments[d.order_id].status==='due').reduce((a,d)=>a+S.payments[d.order_id].amount_paise,0);
+  const sh=S.shift[S.rider]||{};
+  h=`<div class="pbar"><b>${rider(S.rider).name}</b><span>Shift ended, location off</span></div><div class="scr">
+<h2>Today's summary</h2><p class="mut">Shift ${sh.start!=null?tm(sh.start):''} to ${sh.end!=null?tm(sh.end):''} · ${((S.km[S.rider]||0)).toFixed(1)} km on the simulated route</p>
+<div class="sum"><div><b>${dl.length} of ${st.length}</b><span>delivered</span></div><div><b>${ms.length}</b><span>missed</span></div>
+<div><b>${rs(cash)}</b><span>cash to hand in at the shop</span></div><div><b>${rs(upi)}</b><span>collected by UPI at the door</span></div></div>
+${due?`<p class="notice">${rs(due)} cash on delivery was not collected, because those orders were not delivered.</p>`:''}
+${ms.length?`<h3>Missed</h3><ul class="mlist">${ms.map(d=>`<li><b>${cust(d.order_id).name}</b>, ${cust(d.order_id).area}: ${esc(d.missed_reason)}${d.proof?' ('+esc(d.proof)+')':''}</li>`).join('')}</ul>`:''}
+<div class="row" style="margin-top:16px"><button class="pri" data-act="backhome">Back to deliveries</button><button data-act="logout">Sign out</button></div>
+<button class="ghost wide" data-act="reset">Start a new demo day</button></div>`;
+ }else{
+  const rid=S.rider,st=stopsOf(rid),sh=S.shift[rid]||{},on=!!sh.on,nx=nextStop(rid),waiting=st.filter(d=>d.status==='assigned').length,done=st.filter(isDone).length;
+  h=`<div class="pbar"><b>${rider(rid).name}</b><span><span id="clk">${tm(S.clock)}</span> demo clock</span></div>
+<div class="shift ${on?'':'off'}"><span><span class="dotlive"></span>${on?'On shift since '+tm(sh.start)+'. Location shared with the shop.':'Off shift. Location not shared.'}</span>
+${on?`<span class="row"><button data-act="fast" aria-pressed="${S.fast}">${S.fast?'Speed 4×':'Speed 1×'}</button><button class="bad" data-act="endshift">End shift</button></span>`:`<button class="pri" data-act="startshift">Start shift</button>`}</div>
+${riderMap(rid)}
+<div class="next"><span>${nx?`Next: <b>${cust(nx.order_id).name}</b>, ${cust(nx.order_id).area}`:done===st.length?'<b>All stops done.</b> End your shift when you are back.':waiting?'Pick up orders at the shop to start the route.':''}</span>
+${nx?`<span class="chip c-picked_up" id="nxeta">${on?'about '+eta(nx.order_id)+' min':'start shift to move'}</span>`:''}
+${waiting?`<button class="mgo" data-act="pickall">Picked up all ${waiting} at shop</button>`:''}</div>
+<ul class="list">${st.map(d=>{const c=cust(d.order_id),p=S.payments[d.order_id],cls=nx&&nx.order_id===d.order_id?'next':d.status;
+ return `<li><button class="stop s-${cls}" data-act="open" data-id="${d.order_id}"><span class="num">${d.seq}</span>
+<span><span class="nm">${c.name}</span><br><span class="sm mut">${c.area} ${c.pincode} · ${d.slot}</span><br><span class="sm">${itemLine(d.order_id)}</span></span>
+<span class="amt">${rs(p.amount_paise)}<br><span class="chip ${p.status==='due'?'c-due':''}">${p.mode==='upi'?'Prepaid':p.status==='collected'?'Collected':'Collect'}</span><br><span class="chip c-${d.status}">${stLabel[d.status]}</span></span></button></li>`}).join('')}</ul>
+<div class="prog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${st.length}" aria-valuenow="${done}" aria-label="Stops done"><i style="width:${done/st.length*100}%"></i></div><p class="sm mut" style="margin:6px 0 0">${done} of ${st.length} stops done</p></div>
+<div class="foot"><button data-act="logout">Switch rider</button>${on?'':`<button data-act="summary">Day summary</button>`}</div>`;
+ }
+ ph.innerHTML=h;
+}
+
+// ---------- Stop sheet ----------
+function qrSvg(seed){let s=seed,r=()=>(s=(s*9301+49297)%233280)/233280,o='';const n=25;
+ const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;if(r()>.52)o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`}
+ return `<svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true">${o}${fin(0,0)}${fin(18,0)}${fin(0,18)}</svg>`}
+function renderSheet(){
+ const v=$('veil');if(!sheet){v.hidden=true;return}
+ const oid=sheet.oid,d=S.deliveries[oid],c=cust(oid),o=orders[oid],p=S.payments[oid],e=eta(oid);
+ let act='';
+ if(d.status==='assigned')act=`<button class="mgo wide" data-act="pickup">Picked up from shop</button>`;
+ else if(d.status==='picked_up'&&!sheet.mode)act=`<div class="row" style="margin-top:14px"><button class="pri" data-act="mdeliver">Delivered</button><button class="bad" data-act="mmiss">Missed</button></div>`;
+ else if(d.status==='picked_up'&&sheet.mode==='deliver'){
+  const need=p.status==='due';
+  act=`<h3 style="margin-top:16px">Mark delivered</h3>${need?`<p>Collect <b>${rs(p.amount_paise)}</b> before handing over.</p>
+<div class="seg"><button data-act="via" data-v="cash" class="${sheet.via==='cash'?'on':''}" aria-pressed="${sheet.via==='cash'}">Cash</button><button data-act="via" data-v="upi" class="${sheet.via==='upi'?'on':''}" aria-pressed="${sheet.via==='upi'}">UPI QR</button></div>
+${sheet.via==='upi'?`<div class="qr">${qrSvg(parseInt(oid.slice(3)))}<span class="stamp">DEMO</span></div><p class="demo" style="text-align:center">Demo QR. It is not a real payment code and nothing can be paid with it.</p>`:''}
+${sheet.via?`<button class="wide ${sheet.got?'pri':''}" data-act="got" aria-pressed="${!!sheet.got}">${sheet.got?'✓ ':''}${sheet.via==='cash'?'I collected '+rs(p.amount_paise)+' in cash':'Customer shows UPI paid (demo)'}</button>`:''}`:`<p class="mut">Prepaid by UPI, nothing to collect.</p>`}
+<label for="proof">Proof note (optional)</label><textarea id="proof" placeholder="For example: handed to the customer at the gate">${esc(d.proof)}</textarea>
+<div class="row" style="margin-top:14px"><button class="pri" data-act="confirmdel" ${need&&!sheet.got?'disabled':''}>Confirm delivered</button><button data-act="cancelmode">Back</button></div>`;
+ }else if(d.status==='picked_up'&&sheet.mode==='miss'){
+  act=`<h3 style="margin-top:16px">Why was it missed?</h3><div class="reasons">${REASONS.map(r=>`<button data-act="reason" data-v="${r}" class="${sheet.reason===r?'on':''}" aria-pressed="${sheet.reason===r}">${r}</button>`).join('')}</div>
+<label for="proof">Note (optional)</label><textarea id="proof" placeholder="For example: called twice, no answer">${esc(d.proof)}</textarea>
+<div class="row" style="margin-top:14px"><button class="bad" data-act="confirmmiss" ${sheet.reason?'':'disabled'}>Confirm missed</button><button data-act="cancelmode">Back</button></div>`;
+ }else act=`<p class="notice">${d.status==='delivered'?'Delivered at '+tm(d.done_at)+'.':'Missed at '+tm(d.done_at)+': '+esc(d.missed_reason)+'.'}${d.proof?' Note: '+esc(d.proof):''}</p><button class="wide" data-act="undo">Undo this</button>`;
+ $('sheet').innerHTML=`<div class="row" style="justify-content:space-between"><h3 id="sheetTitle">${d.seq}. ${c.name}</h3><button class="ghost" data-act="close" aria-label="Close">Close</button></div>
+<p style="margin:4px 0 0"><span class="chip c-${d.status}">${stLabel[d.status]}</span> ${e!=null&&S.shift[d.rider_id]?.on?`<span class="chip">about ${e} min away</span>`:''}</p>
+<dl class="kv"><dt>Address</dt><dd>${c.address}, ${c.area}, Vijayawada ${c.pincode}</dd><dt>Phone</dt><dd>${c.phone} <span class="demo">(sample)</span></dd>
+<dt>Language</dt><dd>${c.language}</dd>${c.tags.length?`<dt>Notes</dt><dd>${c.tags.join(', ')}</dd>`:''}<dt>Order</dt><dd>${o.id} · ${SRC[o.source]} · placed ${o.placed_at}</dd><dt>Payment</dt><dd>${payLabel(oid)}</dd></dl>
+<ul class="items">${itemsOf(oid).map(i=>`<li><span>${PRODUCTS[i.product_id].name}, ${PRODUCTS[i.product_id].unit} ×${i.qty}</span><span>${rs(i.price_paise*i.qty)}</span></li>`).join('')}<li><b>Total</b><b>${rs(o.total_paise)}</b></li></ul>${act}`;
+ v.hidden=false;
+}
+
+// ---------- Customer tracking ----------
+function renderTrack(){
+ const sel=$('trk');
+ if(!sel.options.length)sel.innerHTML=RIDERS.map(r=>`<optgroup label="${r.name}'s route">${stopsOf(r.id).map(d=>`<option value="${d.order_id}">${d.order_id} · ${cust(d.order_id).name}, ${cust(d.order_id).area}</option>`).join('')}</optgroup>`).join('');
+ sel.value=S.trackOrder;
+ const oid=S.trackOrder,d=S.deliveries[oid],c=cust(oid),o=orders[oid],p=S.payments[oid],r=rider(d.rider_id),on=S.shift[d.rider_id]?.on;
+ const head={assigned:'Being packed at the shop',picked_up:on?'On the way':'Ready to leave the shop',delivered:'Delivered',missed:'We missed you'}[d.status];
+ const e=on?eta(oid):null;
+ const steps=[['Order confirmed',o.placed_at,'done'],['Picked up by rider',d.picked_at!=null?tm(d.picked_at):'',d.status==='assigned'?'now':'done'],
+  ['On the way','',d.status==='assigned'?'':d.status==='picked_up'?'now':'done'],
+  d.status==='missed'?['Delivery missed',tm(d.done_at),'bad']:['Delivered',d.status==='delivered'?tm(d.done_at):'',d.status==='delivered'?'done':'']];
+ $('trackBody').innerHTML=`<div class="tcard"><div class="thead"><div><p class="mut sm" style="margin:0">Hi ${c.name.split(' ')[0]}, order ${o.id} from Sivarathri Fruits</p><div class="st">${head}</div></div>
+<div class="eta">${d.status==='delivered'?`<div class="big">${tm(d.done_at)}</div><span class="sm mut">delivered</span>`:e!=null?`<div class="big" id="tketa">${e} min</div><span class="sm mut">estimated arrival</span>`:`<div class="big">${d.slot.replace('Today, ','')}</div><span class="sm mut">today</span>`}</div></div>
+<div class="tgrid"><div>${custMap(oid)}</div><div class="tside"><ol class="steps">${steps.map(([t,w,s])=>`<li class="${s}"><i></i><span>${t}</span><span class="sm">${w}</span></li>`).join('')}</ol>
+<ul class="items">${itemsOf(oid).map(i=>`<li><span>${PRODUCTS[i.product_id].name} ×${i.qty}</span><span>${rs(i.price_paise*i.qty)}</span></li>`).join('')}<li><b>Total</b><b>${rs(o.total_paise)}</b></li></ul>
+<p class="sm" style="margin:8px 0 0">${p.mode==='upi'?'Paid by UPI.':p.status==='collected'?'Paid at the door by '+(p.collected_via==='upi'?'UPI':'cash')+'.':'Pay '+rs(p.amount_paise)+' at the door by cash or UPI.'}</p>
+${d.status==='missed'?`<p class="notice sm">The shop will call you to set a new time.</p>`:''}</div></div>
+<div class="tfoot"><span>${d.status==='picked_up'?r.name.split(' ')[0]+' is bringing your order.':d.status==='delivered'?'Delivered by '+r.name.split(' ')[0]+'.':'Your rider is '+r.name.split(' ')[0]+'.'}</span><span class="sm mut">Questions? Call the shop on ${SHOP.phone} (sample number)</span></div></div>
+<p class="demo">Demo: the rider's phone number and other customers' stops are never shown on this page.</p>`;
+}
+
+// ---------- Actions ----------
+const render=()=>{renderRider();renderSheet();renderTrack();paintDots()};
+function setOrderStatus(oid){const d=S.deliveries[oid];orders[oid].status={assigned:'confirmed',picked_up:'out_for_delivery',delivered:'delivered',missed:'missed'}[d.status]}
+function pick(oid){const d=S.deliveries[oid];if(d.status!=='assigned')return;d.status='picked_up';d.picked_at=S.clock;setOrderStatus(oid)}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==='pick'){S.pick=id;renderRider();$('pin').focus();return}
+ if(a==='login'){const pin=$('pin').value.trim();if(!S.pick){$('lerr').textContent='Pick your name first.';return}if(!/^\d{4}$/.test(pin)){$('lerr').textContent='Type any 4 digits. This is a demo.';return}
+  S.rider=S.pick;S.screen=S.consent[S.rider]?'home':'consent';S.trackOrder=stopsOf(S.rider)[0].order_id;render();return}
+ if(a==='agree'){S.consent[S.rider]=true;S.screen='home';if(S._startAfter){S._startAfter=false;startShift()}render();return}
+ if(a==='notnow'){S._startAfter=false;S.screen='home';render();return}
+ if(a==='startshift'){if(!S.consent[S.rider]){S._startAfter=true;S.screen='consent';render();return}startShift();render();return}
+ if(a==='endshift'){const sh=S.shift[S.rider];sh.on=false;sh.end=S.clock;S.screen='summary';sheet=null;render();return}
+ if(a==='summary'){S.screen='summary';render();return}
+ if(a==='backhome'){S.screen='home';render();return}
+ if(a==='fast'){S.fast=!S.fast;renderRider();paintDots();return}
+ if(a==='logout'){S.rider=null;S.pick=null;S.screen='login';sheet=null;render();return}
+ if(a==='reset'){S=fresh();sheet=null;Object.values(orders).forEach(o=>o.status='confirmed');render();return}
+ if(a==='pickall'){stopsOf(S.rider).forEach(d=>pick(d.order_id));render();return}
+ if(a==='open'){if(!S.rider)return;sheet={oid:id};S.trackOrder=id;render();$('sheet').querySelector('button')?.focus();return}
+ if(a==='close'){const oid=sheet?.oid;sheet=null;render();if(oid)document.querySelector(`.stop[data-id="${oid}"]`)?.focus();return}
+ if(!sheet)return;const oid=sheet.oid,d=S.deliveries[oid],p=S.payments[oid];
+ const keepNote=()=>{const t=$('proof');if(t)d.proof=t.value.slice(0,200)};
+ if(a==='pickup'){pick(oid);renderAll();return}
+ if(a==='mdeliver'){sheet.mode='deliver';renderSheet();return}
+ if(a==='mmiss'){sheet.mode='miss';renderSheet();return}
+ if(a==='cancelmode'){keepNote();sheet={oid};renderSheet();return}
+ if(a==='via'){keepNote();sheet.via=b.dataset.v;sheet.got=false;renderSheet();return}
+ if(a==='got'){keepNote();sheet.got=!sheet.got;renderSheet();return}
+ if(a==='reason'){keepNote();sheet.reason=b.dataset.v;renderSheet();return}
+ if(a==='confirmdel'){keepNote();if(p.status==='due'){if(!sheet.got)return;p.status='collected';p.collected_via=sheet.via;p.collected_at=S.clock}
+  d.status='delivered';d.done_at=S.clock;setOrderStatus(oid);sheet={oid};renderAll();return}
+ if(a==='confirmmiss'){keepNote();d.status='missed';d.missed_reason=sheet.reason;d.done_at=S.clock;setOrderStatus(oid);sheet={oid};renderAll();return}
+ if(a==='undo'){d.status='picked_up';d.done_at=null;d.missed_reason='';if(p.mode==='cod'){p.status='due';p.collected_via=null;p.collected_at=null}setOrderStatus(oid);sheet={oid};renderAll();return}
+});
+function renderAll(){render()}
+function startShift(){const r=S.rider;S.shift[r]={on:true,start:S.clock,end:null};if(!S.pos[r])S.pos[r]={x:SHOP.x,y:SHOP.y}}
+$('veil').addEventListener('click',e=>{if(e.target.id==='veil'){sheet=null;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet){sheet=null;render()}});
+$('trk').addEventListener('change',e=>{S.trackOrder=e.target.value;renderTrack();paintDots()});
+document.addEventListener('input',e=>{if(e.target.id==='proof'&&sheet)S.deliveries[sheet.oid].proof=e.target.value.slice(0,200)});
+
+// ---------- Views (narrow screens) ----------
+function route(){const v=location.hash==='#track'?'track':'rider';$('main').className='v-'+v;$('tabRider').className=v==='rider'?'on':'';$('tabTrack').className=v==='track'?'on':''}
+addEventListener('hashchange',route);
+
+// ---------- Simulation loop ----------
+const UPM=SPEED/60/KM; // map units per demo minute
+let last=performance.now(),acc=0,lastNext={};
+function tick(t){
+ const dt=Math.min((t-last)/1000,.5);last=t;
+ const anyOn=RIDERS.some(r=>S.shift[r.id]?.on);
+ if(anyOn){const m=dt*(S.fast?4:1);S.clock+=m;
+  for(const r of RIDERS){if(!S.shift[r.id]?.on)continue;const nx=nextStop(r.id);const p=posOf(r.id);S.pos[r.id]=p;
+   const tgt=nx?cust(nx.order_id):null;
+   if(tgt){const dd=dist(p,tgt),step=UPM*m;if(dd>0.5){const f=Math.min(1,step/dd);p.x+=(tgt.x-p.x)*f;p.y+=(tgt.y-p.y)*f;S.km[r.id]=(S.km[r.id]||0)+Math.min(step,dd)*KM}}
+  }
+  paintDots();acc+=dt;
+  if(acc>.4){acc=0;const c=$('clk');if(c)c.textContent=tm(S.clock);
+   if(S.rider){const nx=nextStop(S.rider),el=$('nxeta');if(nx&&el&&S.shift[S.rider]?.on){const e=eta(nx.order_id),dd=dist(posOf(S.rider),cust(nx.order_id));el.textContent=dd<1?'arrived':'about '+e+' min'}}
+   const te=$('tketa');if(te){const e=eta(S.trackOrder);if(e!=null)te.textContent=(dist(posOf(S.deliveries[S.trackOrder].rider_id),cust(S.trackOrder))<1?'Here':e+' min')}}
+ }
+ requestAnimationFrame(tick)}
+
+// ---------- Boot, keeping state across page reloads ----------
+function start(data){
+ if(data&&data.S&&data.S.deliveries){S=Object.assign(fresh(),data.S);Object.keys(orders).forEach(setOrderStatus)}
+ if(S.screen!=='login'&&!S.rider)S.screen='login';
+ window.claude?.hot?.snapshot?.(()=>({S}));
+ route();render();requestAnimationFrame(tick)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

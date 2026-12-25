@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivarathri Fruits CRM demo</title>
+<meta name="claude:search" content="A working CRM demo for a fruit shop with same-day home delivery and fruit box subscriptions, running on sample data. Staff see today's orders, deliveries and collections, search customers by area and dues, open a customer's orders, subscription, payments, notes and WhatsApp and call history, move orders across a board by status and source, pause or skip subscriptions, record payments and read simple sales reports. Looks like a mango-yellow and leaf-green shop dashboard with tabs. Also called a customer database, order desk, dues ledger or back office.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5ee,#0f120c);--pan:light-dark(#ffffff,#181c14);--ink:light-dark(#1f2414,#f1efe4);--soft:light-dark(#5e6450,#b0b4a2);--line:light-dark(#e6e0cd,#2c3124);--card:light-dark(#faf6ea,#20251a);--leaf:#1f5a2c;--green:light-dark(#1f5a2c,#9fd6a6);--mint:light-dark(#e5f3e3,#15291a);--amb:light-dark(#fff3d1,#33290d);--ambink:light-dark(#7a5200,#ffd98a);--red:#c8283c;--redbg:light-dark(#fde5e8,#3a1418);--redink:light-dark(#a11d2f,#ffadb8);--blu:light-dark(#e3ecf7,#1b2735);--bluink:light-dark(#1f4f8a,#9cc3f2);--pur:light-dark(#efe6f7,#2a1f33);--purink:light-dark(#5b2f86,#d2b3f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Tammudu 2",Manrope,sans-serif;line-height:1.05;margin:0 0 .35em;font-weight:800}
+h1{font-size:clamp(30px,4vw,42px)}h2{font-size:clamp(22px,2.6vw,28px)}h3{font-size:19px}
+p{margin:0 0 .8em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{background:#ffb21e;color:#20240f}
+.top .in{max-width:1320px;margin:0 auto;padding:12px max(3vw,16px) 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.logo{font:800 24px "Baloo Tammudu 2",sans-serif;display:flex;gap:10px;align-items:center}
+.logo svg{width:38px;height:38px}
+.demo{background:#20240f;color:#ffe7a8;font-size:13px;font-weight:800;border-radius:999px;padding:3px 12px}
+.saved{margin-left:auto;font-size:14px;font-weight:700}
+.tabs{display:flex;gap:4px;width:100%;margin-top:6px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#20240f;text-decoration:none;padding:12px 16px;border-radius:14px 14px 0 0;font-weight:800;min-height:46px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{max-width:1320px;margin:0 auto;padding:22px max(3vw,16px) 40px}
+section[hidden]{display:none}
+.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.head p{color:var(--soft);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:0 0 18px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kpi b{display:block;font:800 34px/1.1 "Baloo Tammudu 2",sans-serif;color:var(--green)}
+.kpi span{color:var(--soft);font-size:14px;font-weight:700}
+.kpi.hero{background:#1f5a2c;border-color:#1f5a2c}.kpi.hero b{color:#ffd166;font-size:42px}.kpi.hero span{color:#d9ecd7}
+.kpi.r b{color:var(--red)}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;align-items:start}
+.cols+.cols{margin-top:16px}
+@media(max-width:960px){.cols{grid-template-columns:1fr}}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--leaf);color:#fff;font-weight:800}
+.btn.y{background:#ffb21e;color:#20240f}
+.btn.o{background:var(--pan);border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.x{background:none;border:1.5px solid var(--line);color:var(--redink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools input,.tools select,dialog input,dialog select,dialog textarea,.pan textarea{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--pan);padding:0 12px;font-size:16px}
+.tools input[type=search]{flex:1 1 220px}
+textarea{padding:10px 12px!important;width:100%;min-height:70px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--pan)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--soft);font-weight:800;background:var(--card)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.who b{display:block}.who small{color:var(--soft)}
+.lnk{background:none;border:0;padding:0;font-weight:800;color:var(--green);text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.b{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--mint);color:var(--green);white-space:nowrap}
+.b.website{background:var(--blu);color:var(--bluink)}.b.whatsapp{background:var(--mint);color:var(--green)}.b.call{background:var(--amb);color:var(--ambink)}.b.staff{background:var(--card);color:var(--soft);border:1px solid var(--line)}.b.subscription{background:var(--pur);color:var(--purink)}
+.b.new{background:var(--blu);color:var(--bluink)}.b.confirmed{background:var(--pur);color:var(--purink)}.b.packed{background:var(--amb);color:var(--ambink)}.b.out_for_delivery{background:#ffb21e;color:#20240f}.b.delivered{background:var(--mint);color:var(--green)}.b.cancelled,.b.paused{background:var(--redbg);color:var(--redink)}
+.due{font-weight:800;color:var(--redink)}.due.z{color:var(--soft);font-weight:500}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--card);border-radius:18px;padding:10px;display:grid;gap:8px;align-content:start;min-height:200px}
+.col h3{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 2px;margin:0;font-size:18px}
+.col h3 small{font:700 13px Manrope,sans-serif;color:var(--soft)}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;font-size:14px}
+.card .r1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card .r1 b{font-size:15px}
+.card .it{color:var(--soft)}
+.card .r3{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.card select{min-height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--pan);padding:0 8px;font-size:14px}
+.rides{display:grid;gap:14px}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.stops li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.stops li:last-child{border:0}
+.stops small{color:var(--soft);display:block}
+.log{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-height:460px;overflow:auto}
+.log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px}
+.log time{color:var(--soft);font-size:13px;white-space:nowrap;padding-top:2px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(80px,140px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar div{height:14px;border-radius:7px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--leaf);border-radius:7px}
+.bar i.y{background:#ffb21e}.bar i.r{background:var(--red)}
+.bar em{font-style:normal;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.empty{color:var(--soft);padding:10px 0}
+dialog{border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);width:min(720px,calc(100vw - 20px));max-height:calc(100dvh - 30px)}
+dialog.wide{width:min(1080px,calc(100vw - 20px))}
+dialog::backdrop{background:rgba(15,18,12,.55)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px;background:#ffb21e;color:#20240f;position:sticky;top:0;z-index:2}
+.dh h2{margin:0;color:#20240f}.dh p{margin:2px 0 0;font-size:14px;color:#4a3d14}
+.dh .close{min-height:44px;min-width:44px;border-radius:12px;border:0;background:#20240f;color:#ffe7a8;font-weight:800}
+.db{padding:16px 18px;display:grid;gap:14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+label{display:grid;gap:4px;font-size:13px;font-weight:800;color:var(--soft)}
+label input,label select{width:100%}
+.items{display:grid;gap:8px}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) 100px auto auto;gap:8px;align-items:center}
+.irow output{font-weight:800;min-width:70px;text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:14px;padding:12px 14px}
+.tot b{font:800 30px/1 "Baloo Tammudu 2",sans-serif;color:var(--green)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.pgrid .pan h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mini{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.mini li{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.mini li:last-child{border:0}
+.chat{display:grid;gap:6px;max-height:260px;overflow:auto;background:light-dark(#efe7dc,#1d211a);border-radius:14px;padding:10px}
+.m{max-width:85%;padding:6px 10px;border-radius:10px;background:var(--pan);font-size:14px;white-space:pre-wrap}
+.m.out{justify-self:end;background:light-dark(#d9fdd3,#1f3a24)}
+.m small{display:block;color:var(--soft);font-size:12px;text-align:right}
+.foot{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px) 40px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--soft);font-size:14px}
+details{border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin-top:16px}
+summary{font-weight:800;cursor:pointer}
+code{overflow-wrap:anywhere;font-size:14px}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;color:var(--soft);font-size:13px;font-weight:700}.stack td:empty{display:none}.irow{grid-template-columns:minmax(0,1fr) 80px auto}.irow output{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Manrope,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real business. Names, numbers and prices are made up. <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
+<header class="top"><div class="in">
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="23" r="14" fill="#ff7a1a"/><circle cx="15" cy="19" r="4" fill="#ffb066" opacity=".7"/><path d="M20 9c1-4 4-6 8-6-1 4-4 6-8 6z" fill="#1f5a2c"/><path d="M20 9v4" stroke="#1f5a2c" stroke-width="2"/></svg>Sivarathri Fruits CRM</div>
+  <span class="demo">Demo · sample data</span>
+  <span class="saved" id="saved" role="status">Changes are saved in this browser</span>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#today">Today</a><a href="#customers">Customers</a><a href="#orders">Orders</a><a href="#subscriptions">Subscriptions</a><a href="#dues">Dues and collections</a><a href="#reports">Reports</a>
+  </nav>
+</div></header>
+
+<main>
+  <section id="v-today" hidden>
+    <div class="head"><div><h1>Today in Vijayawada</h1><p id="t-sub"></p></div>
+      <div class="acts"><button class="btn" data-act="new-order">New order</button><button class="btn y" data-act="sim-wa">Simulate a WhatsApp order</button><button class="btn o" data-act="sim-call">Simulate a call order</button></div></div>
+    <div class="kpis" id="t-kpis"></div>
+    <div class="cols">
+      <div class="pan"><h2>Deliveries today</h2><div class="rides" id="t-rides"></div></div>
+      <div class="pan"><h2>Activity</h2><ul class="log" id="t-log"></ul></div>
+    </div>
+    <div class="cols">
+      <div class="pan"><h2>Collections today</h2><div id="t-coll"></div></div>
+      <div class="pan"><h2>Waiting to be packed</h2><div id="t-wait"></div></div>
+    </div>
+  </section>
+
+  <section id="v-customers" hidden>
+    <div class="head"><div><h1>Customers</h1><p id="c-sub"></p></div><div class="acts"><button class="btn" data-act="add-cust">Add customer</button></div></div>
+    <div class="tools">
+      <input id="c-q" type="search" placeholder="Search name, phone or area" aria-label="Search customers">
+      <select id="c-area" aria-label="Filter by area"></select>
+      <select id="c-due" aria-label="Filter by dues"><option value="">Any dues</option><option value="due">With dues</option><option value="big">Dues over ₹1,000</option><option value="clear">No dues</option></select>
+      <select id="c-plan" aria-label="Filter by subscription"><option value="">Any plan</option><option value="sub">Subscribed</option><option value="paused">Paused</option><option value="none">No subscription</option></select>
+    </div>
+    <div class="tw"><table class="stack"><thead><tr><th>Customer</th><th>Area</th><th>Subscription</th><th>Last order</th><th class="n">Dues</th><th></th></tr></thead><tbody id="c-rows"></tbody></table></div>
+  </section>
+
+  <section id="v-orders" hidden>
+    <div class="head"><div><h1>Orders</h1><p id="o-sub"></p></div><div class="acts"><button class="btn" data-act="new-order">New order</button></div></div>
+    <div class="tools">
+      <select id="o-day" aria-label="Delivery day"><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="week">Last 7 days</option><option value="all">All days</option></select>
+      <span id="o-src" class="acts"></span>
+    </div>
+    <div class="board" id="o-board"></div>
+  </section>
+
+  <section id="v-subscriptions" hidden>
+    <div class="head"><div><h1>Subscriptions</h1><p>Weekly and monthly fruit boxes. Pausing or skipping changes which orders get made.</p></div><div class="acts"><button class="btn" data-act="gen-subs">Create tomorrow's box orders</button></div></div>
+    <div class="kpis" id="s-kpis"></div>
+    <div class="tw"><table class="stack"><thead><tr><th>Customer</th><th>Plan</th><th>Delivery days</th><th class="n">Per box</th><th>Status</th><th>Next box</th><th></th></tr></thead><tbody id="s-rows"></tbody></table></div>
+    <p class="note" id="s-note" role="status"></p>
+  </section>
+
+  <section id="v-dues" hidden>
+    <div class="head"><div><h1>Dues and collections</h1><p>Dues are delivered orders minus payments received.</p></div><div class="acts"><button class="btn" data-act="pay">Record a payment</button></div></div>
+    <div class="kpis" id="d-kpis"></div>
+    <div class="cols">
+      <div><h2>Who owes</h2><div class="tw"><table class="stack"><thead><tr><th>Customer</th><th class="n">Billed</th><th class="n">Paid</th><th class="n">Due</th><th>Last paid</th><th></th></tr></thead><tbody id="d-rows"></tbody></table></div></div>
+      <div class="pan"><h2>Recent payments</h2><ul class="mini" id="d-pays"></ul></div>
+    </div>
+  </section>
+
+  <section id="v-reports" hidden>
+    <div class="head"><div><h1 id="r-title">Reports</h1><p>Delivered sales, by day, source, product and area. Sample data.</p></div></div>
+    <div class="kpis" id="r-kpis"></div>
+    <div class="grid2">
+      <div class="pan"><h2>Sales, last 14 days</h2><div class="bars" id="r-days"></div></div>
+      <div class="pan"><h2>Where orders come from</h2><div class="bars" id="r-src"></div><p class="note">Share of delivered sales in the last 14 days.</p></div>
+      <div class="pan"><h2>Top products</h2><div class="bars" id="r-prod"></div></div>
+      <div class="pan"><h2>Dues by area</h2><div class="bars" id="r-area"></div></div>
+    </div>
+    
+  </section>
+</main>
+
+<div class="foot"><span>Demo built by Sivarathri Creative Space. All customers, phone numbers and prices are invented samples. Nothing here sends messages or takes payments. Your changes stay in this browser for the day, and the sample data starts fresh each morning.</span><button class="btn o sm" data-act="reset">Reset demo data</button></div>
+
+<dialog id="dlg-order" aria-labelledby="do-h"><form id="f-order">
+  <div class="dh"><div><h2 id="do-h">New order</h2><p>Goes onto the orders board as New.</p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div>
+  <div class="db">
+    <div class="fg">
+      <label>Customer<select id="fo-cust"></select></label>
+      <label>Order came from<select id="fo-src"><option value="staff">Staff (shop counter)</option><option value="call">Phone call</option><option value="whatsapp">WhatsApp</option><option value="website">Website</option></select></label>
+      <label>Delivery day<select id="fo-day"><option value="0">Today</option><option value="1">Tomorrow</option></select></label>
+      <label>Slot<select id="fo-slot"><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option></select></label>
+    </div>
+    <div class="fg" id="fo-newc" hidden>
+      <label>New customer name<input id="fo-nname" autocomplete="off"></label>
+      <label>Phone (10 digits)<input id="fo-nphone" inputmode="numeric" autocomplete="off" placeholder="90000 12345"></label>
+      <label>Area<select id="fo-narea"></select></label>
+    </div>
+    <div><h3>Items</h3><div class="items" id="fo-items"></div><button type="button" class="btn o sm" id="fo-add" style="margin-top:8px">Add item</button></div>
+    <div class="fg">
+      <label>Payment<select id="fo-pay"><option value="cod">Cash on delivery</option><option value="upi">UPI on delivery</option><option value="card">Card</option><option value="credit">Add to account (dues)</option></select></label>
+      <label>Delivery fee, ₹<input id="fo-fee" type="number" min="0" step="1" value="0"></label>
+      <label>Note<input id="fo-note" autocomplete="off"></label>
+    </div>
+    <div class="tot"><span>Order total</span><b id="fo-total">₹0</b></div>
+    <p class="note" id="fo-err" role="alert"></p>
+    <div class="acts"><button class="btn" type="submit">Save order</button><button class="btn o" type="button" data-close>Cancel</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="dlg-pay" aria-labelledby="dp-h"><form id="f-pay">
+  <div class="dh"><div><h2 id="dp-h">Record a payment</h2><p>Takes it off the customer's dues.</p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div>
+  <div class="db">
+    <div class="fg">
+      <label>Customer<select id="fp-cust"></select></label>
+      <label>Amount, ₹<input id="fp-amt" type="number" min="1" step="1" required></label>
+      <label>Method<select id="fp-meth"><option value="cash">Cash</option><option value="upi">UPI</option><option value="card">Card</option><option value="bank">Bank transfer</option></select></label>
+      <label>Reference (optional)<input id="fp-ref" autocomplete="off" placeholder="UPI ref"></label>
+    </div>
+    <p class="note" id="fp-due"></p>
+    <div class="acts"><button class="btn" type="submit">Save payment</button><button class="btn o" type="button" data-close>Cancel</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="dlg-pause" aria-labelledby="dz-h"><form id="f-pause">
+  <div class="dh"><div><h2 id="dz-h">Pause subscription</h2><p id="dz-sub"></p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div>
+  <div class="db">
+    <div class="fg"><label>Pause from<input id="fz-from" type="date" required></label><label>Back on<input id="fz-to" type="date" required></label></div>
+    <p class="note">No box orders are made between these days. It restarts by itself after the last day.</p>
+    <div class="acts"><button class="btn" type="submit">Pause</button><button class="btn o" type="button" data-close>Cancel</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="dlg-addc" aria-labelledby="da-h"><form id="f-addc">
+  <div class="dh"><div><h2 id="da-h">Add customer</h2><p>Phone number is the customer's key in every channel.</p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div>
+  <div class="db">
+    <div class="fg">
+      <label>Name<input id="fa-name" required autocomplete="off"></label>
+      <label>Phone (10 digits)<input id="fa-phone" required inputmode="numeric" autocomplete="off" placeholder="90000 12345"></label>
+      <label>Area<select id="fa-area"></select></label>
+      <label>Language<select id="fa-lang"><option value="te">Telugu</option><option value="en">English</option><option value="hi">Hindi</option></select></label>
+      <label>Address<input id="fa-addr" autocomplete="off"></label>
+    </div>
+    <p class="note" id="fa-err" role="alert"></p>
+    <div class="acts"><button class="btn" type="submit">Add customer</button><button class="btn o" type="button" data-close>Cancel</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="dlg-cust" class="wide" aria-labelledby="dc-h">
+  <div class="dh"><div><h2 id="dc-h"></h2><p id="dc-sub"></p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div>
+  <div class="db" id="dc-body"></div>
+</dialog>
+
+<script>
+{
+const KEY='sf-crm-demo-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=p=>'₹'+Math.round(p/100).toLocaleString('en-IN');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>{const x=new Date(d);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const TODAY=ymd(new Date()), TOM=addDays(TODAY,1);
+const isoDow=s=>parse(s).getDay()||7;
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=s=>{if(!s)return '';if(s===TODAY)return 'Today';if(s===TOM)return 'Tomorrow';if(s===addDays(TODAY,-1))return 'Yesterday';const d=parse(s);return d.getDate()+' '+MON[d.getMonth()]};
+const ft=iso=>{const d=new Date(iso);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const fdt=iso=>fd(ymd(iso))+', '+ft(iso);
+const fph=p=>p.replace(/^\+91(\d{5})(\d{5})$/,'+91 $1 $2');
+const DAYN=['','Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const STAT=['new','confirmed','packed','out_for_delivery','delivered','cancelled'];
+const STATN={new:'New',confirmed:'Confirmed',packed:'Packed',out_for_delivery:'Out for delivery',delivered:'Delivered',cancelled:'Cancelled'};
+const SRC=['website','whatsapp','call','staff','subscription'];
+const SRCN={website:'Website',whatsapp:'WhatsApp',call:'Call',staff:'Staff',subscription:'Subscription'};
+const AREAS=['Benz Circle','Patamata','Governorpet','Labbipet','Moghalrajpuram','Gunadala','Bhavanipuram','Ajit Singh Nagar'];
+const PRODUCTS=[
+ {id:'guava',sku:'GUAVA-KG',name:'Guava',unit:'kg',category:'fruit',price_paise:8000},
+ {id:'papaya',sku:'PAPAYA-KG',name:'Papaya',unit:'kg',category:'fruit',price_paise:5000},
+ {id:'sapota',sku:'SAPOTA-KG',name:'Sapota',unit:'kg',category:'fruit',price_paise:9000},
+ {id:'orange',sku:'ORANGE-KG',name:'Orange',unit:'kg',category:'fruit',price_paise:12000},
+ {id:'pomeg',sku:'POMEG-KG',name:'Pomegranate',unit:'kg',category:'fruit',price_paise:22000},
+ {id:'banana',sku:'BANANA-DZ',name:'Banana',unit:'dozen',category:'fruit',price_paise:6000},
+ {id:'apple',sku:'APPLE-KG',name:'Apple',unit:'kg',category:'fruit',price_paise:20000},
+ {id:'custard',sku:'CUSTARD-KG',name:'Custard apple',unit:'kg',category:'fruit',price_paise:15000},
+ {id:'boxfam',sku:'BOX-FAMILY',name:'Family fruit box 5 kg',unit:'box',category:'box',price_paise:69900},
+ {id:'boxoff',sku:'BOX-OFFICE',name:'Office fruit box',unit:'box',category:'box',price_paise:119900},
+ {id:'subw',sku:'SUB-WEEKLY',name:'Weekly fruit box',unit:'box',category:'subscription_box',price_paise:54900},
+ {id:'subm',sku:'SUB-MONTHLY',name:'Monthly mega box',unit:'box',category:'subscription_box',price_paise:189900}];
+const P=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+const SALE=PRODUCTS.filter(p=>p.category!=='subscription_box');
+const STAFF=[{id:'st-desk',name:'Anitha',role:'desk'},{id:'st-r1',name:'Suresh',role:'rider'},{id:'st-r2',name:'Kiran',role:'rider'}];
+const RIDERS=STAFF.filter(s=>s.role==='rider');
+const SN=Object.fromEntries(STAFF.map(s=>[s.id,s.name]));
+const NAMES=['Lakshmi Prasanna','Ravi Teja','Farah Begum','Srinivas Rao','Padmaja Devi','Kiran Kumar','Anusha Reddy','Venkatesh Babu','Sowmya Sri','Mahesh Chowdary','Hima Bindu','Naresh Varma','Divya Teja','Rajesh Naidu','Swathi Kiranmai','Prakash Raju','Ayesha Siddiqui','Gopala Krishna','Bhavani Shankar','Madhavi Latha','Suresh Chandra','Harika Sai'];
+const unitTxt=(p,q)=>p.unit==='kg'?q+' kg':p.unit==='dozen'?q+' dozen':q+' box';
+
+let S;
+const tot=o=>o.items.reduce((a,i)=>a+Math.round(i.qty*i.unit_price_paise),0)+(o.delivery_fee_paise||0)-(o.discount_paise||0);
+const itemsTxt=o=>o.items.map(i=>P[i.product_id].name+' '+unitTxt(P[i.product_id],i.qty).replace(/^.* box$/,i.qty>1?'×'+i.qty:'')).join(', ');
+const cust=ph=>S.customers.find(c=>c.phone===ph);
+const bal=ph=>{const billed=S.orders.filter(o=>o.customer_phone===ph&&o.status==='delivered').reduce((a,o)=>a+tot(o),0);const paid=S.payments.filter(p=>p.customer_phone===ph&&p.status==='received').reduce((a,p)=>a+p.amount_paise,0);return {billed,paid,due:billed-paid}};
+const subOf=ph=>S.subscriptions.find(s=>s.customer_phone===ph&&s.status!=='cancelled');
+const inPause=(s,d)=>s.paused_from&&d>=s.paused_from&&(!s.paused_until||d<=s.paused_until);
+const dueOn=(s,d)=>(s.status==='active'||(s.status==='paused'&&s.paused_until&&d>s.paused_until))&&!inPause(s,d)&&d>=s.start_date&&s.delivery_days.includes(isoDow(d))&&(s.plan==='weekly'||parse(d).getDate()<=7)&&!S.skips.some(k=>k.subscription_id===s.id&&k.skip_date===d);
+const nextDue=(s,from)=>{for(let i=0;i<70;i++){const d=addDays(from,i);if(dueOn(s,d))return d}return null};
+const subState=s=>s.status==='paused'&&s.paused_until&&TODAY>s.paused_until?'active':s.status;
+const uid=p=>p+'-'+Math.random().toString(36).slice(2,9);
+const ev=(text,src)=>{S.events.unshift({at:new Date().toISOString(),text,src});S.events.length=Math.min(S.events.length,80)};
+
+function seed(){
+  let x=20261225;const r=()=>{x|=0;x=x+0x6D2B79F5|0;let t=Math.imul(x^x>>>15,1|x);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const pick=a=>a[Math.floor(r()*a.length)];
+  const at=(d,h,m)=>{const t=parse(d);t.setHours(h,m||Math.floor(r()*60));return t.toISOString()};
+  const s={seeded_on:TODAY,customers:[],subscriptions:[],skips:[],orders:[],payments:[],calls:[],wa:[],notes:[],events:[],next_no:1001};
+  NAMES.forEach((n,i)=>s.customers.push({phone:'+9190000'+(10001+i),name:n,area:AREAS[i%AREAS.length],address:'Sample address '+(i+1),language:n.includes('Farah')||n.includes('Ayesha')?'hi':i%5===3?'en':'te',whatsapp_opt_in:i%4!==2,first_source:pick(['website','whatsapp','call','staff']),created_at:at(addDays(TODAY,-60-i),10)}));
+  const C=s.customers;
+  const subPlan=[[0,'weekly',[2,5]],[3,'weekly',[1,4]],[5,'weekly',[3,6]],[8,'weekly',[2,5]],[11,'monthly',[7]],[14,'weekly',[1,4]],[17,'monthly',[6]],[20,'weekly',[3,6]]];
+  subPlan.forEach(([ci,plan,days],k)=>s.subscriptions.push({id:'sub-'+(k+1),customer_phone:C[ci].phone,product_id:plan==='weekly'?'subw':'subm',plan,qty:1,delivery_days:days,slot:'morning',price_paise:P[plan==='weekly'?'subw':'subm'].price_paise,status:k===5?'paused':'active',start_date:addDays(TODAY,-40),paused_from:k===5?addDays(TODAY,-2):null,paused_until:k===5?addDays(TODAY,5):null,created_at:at(addDays(TODAY,-40),11)}));
+  s.skips.push({id:'skip-1',subscription_id:'sub-4',skip_date:nextDueSeed(s,s.subscriptions[3],TOM),reason:'Out of town',source:'whatsapp',created_at:at(addDays(TODAY,-1),19)});
+  const credit=new Set([C[1].phone,C[4].phone,C[9].phone,C[12].phone,C[15].phone,C[18].phone]);
+  const mk=(d,ph,src,status,items,extra={})=>{const o={id:uid('ord'),order_no:s.next_no++,customer_phone:ph,source:src,status,delivery_date:d,slot:pick(['morning','morning','afternoon','evening']),subscription_id:null,payment_mode:credit.has(ph)?'credit':pick(['cod','cod','upi','upi','card']),items,delivery_fee_paise:0,discount_paise:0,notes:'',created_at:at(addDays(d,src==='website'?-1:0),src==='website'?20:7+Math.floor(r()*4)),rider_id:null,delivered_at:null,...extra};s.orders.push(o);return o};
+  const randItems=()=>{if(r()<.15){const b=pick(['boxfam','boxfam','boxoff']);return[{product_id:b,qty:1,unit_price_paise:P[b].price_paise}]}const n=1+Math.floor(r()*3),used=new Set(),out=[];for(let i=0;i<n;i++){let p;do p=pick(SALE.filter(q=>q.category==='fruit'));while(used.has(p.id));used.add(p.id);out.push({product_id:p.id,qty:p.unit==='dozen'?pick([1,1,2]):pick([1,1,1.5,2,2,3]),unit_price_paise:p.price_paise})}return out};
+  const logFor=(o,ago)=>{const c=C.find(c=>c.phone===o.customer_phone);if(o.source==='whatsapp'){s.wa.push({id:uid('wa'),customer_phone:o.customer_phone,direction:'in',body:'Hi, please send '+itemsTxt(o)+(o.delivery_date===TODAY?' today':''),status:'received',sent_by:'customer',order_id:o.id,created_at:o.created_at});s.wa.push({id:uid('wa'),customer_phone:o.customer_phone,direction:'out',body:'Thank you '+c.name.split(' ')[0]+'! Order #'+o.order_no+': '+itemsTxt(o)+'. Total '+rs(tot(o))+'. Delivery '+fd(o.delivery_date).toLowerCase()+' '+o.slot+'.',status:'read',sent_by:'bot',order_id:o.id,created_at:new Date(new Date(o.created_at).getTime()+40000).toISOString()})}
+    if(o.source==='call')s.calls.push({id:uid('call'),customer_phone:o.customer_phone,caller_phone:o.customer_phone,direction:'in',handled_by:'ai',started_at:o.created_at,duration_sec:60+Math.floor(r()*120),language:c.language,summary:'Ordered '+itemsTxt(o)+' for '+o.slot+' delivery. Read back total '+rs(tot(o))+'.',outcome:'order',order_id:o.id})};
+  for(let d=-13;d<=0;d++){
+    const day=addDays(TODAY,d);
+    s.subscriptions.forEach(sb=>{if(dueOn2(s,sb,day)){const o=mk(day,sb.customer_phone,'subscription',d<0?'delivered':'confirmed',[{product_id:sb.product_id,qty:1,unit_price_paise:sb.price_paise}],{subscription_id:sb.id,payment_mode:'credit',slot:'morning'});if(d<0){o.rider_id=pick(RIDERS).id;o.delivered_at=at(day,9)}}});
+    const n=d===0?10:3+Math.floor(r()*4);
+    for(let k=0;k<n;k++){
+      const c=pick(C),src=pick(['website','whatsapp','whatsapp','whatsapp','call','call','staff']);
+      let st='delivered';if(d<0&&r()<.06)st='cancelled';
+      if(d===0)st=['new','new','confirmed','confirmed','packed','packed','out_for_delivery','out_for_delivery','delivered','delivered'][k];
+      const o=mk(day,c.phone,src,st,randItems());
+      if(o.items.reduce((a,i)=>a+i.qty*i.unit_price_paise,0)<30000)o.delivery_fee_paise=3000;
+      if(st==='delivered'||st==='out_for_delivery'){o.rider_id=pick(RIDERS).id}
+      if(st==='delivered'){o.delivered_at=at(day,10+Math.floor(r()*8));if(o.payment_mode!=='credit')s.payments.push({id:uid('pay'),customer_phone:o.customer_phone,order_id:o.id,amount_paise:tot(o),method:o.payment_mode==='cod'?'cash':o.payment_mode,status:'received',reference:o.payment_mode==='upi'?'SAMPLE-UPI-'+o.order_no:'',collected_by:o.payment_mode==='cod'?o.rider_id:null,received_at:o.delivered_at})}
+      logFor(o);
+    }
+  }
+  // part payments against dues on account customers
+  C.forEach((c,i)=>{const b=s.orders.filter(o=>o.customer_phone===c.phone&&o.status==='delivered').reduce((a,o)=>a+tot(o),0)-s.payments.filter(p=>p.customer_phone===c.phone).reduce((a,p)=>a+p.amount_paise,0);if(b>0&&i%3!==1){const amt=Math.round(b*(i%2?0.6:1)/10000)*10000;if(amt>0)s.payments.push({id:uid('pay'),customer_phone:c.phone,order_id:null,amount_paise:amt,method:pick(['upi','cash','bank']),status:'received',reference:'',collected_by:null,received_at:at(addDays(TODAY,-(1+i%6)),18)})}});
+  s.calls.push({id:uid('call'),customer_phone:C[2].phone,caller_phone:C[2].phone,direction:'in',handled_by:'ai',started_at:at(TODAY,8,12),duration_sec:74,language:'hi',summary:'Asked if custard apple is in stock this week. Told yes, ₹150 a kg.',outcome:'enquiry',order_id:null});
+  s.calls.push({id:uid('call'),customer_phone:C[6].phone,caller_phone:C[6].phone,direction:'in',handled_by:'staff',staff_id:'st-desk',started_at:at(addDays(TODAY,-2),17,40),duration_sec:190,language:'te',summary:'Said papaya was overripe. Desk promised a replacement with the next order.',outcome:'complaint',order_id:null});
+  s.notes.push({id:uid('note'),customer_phone:C[2].phone,body:'Prefers evening delivery. Call before coming, gate is locked.',pinned:true,created_at:at(addDays(TODAY,-20),12)});
+  s.notes.push({id:uid('note'),customer_phone:C[6].phone,body:'Send one extra papaya free with next order (complaint).',pinned:true,created_at:at(addDays(TODAY,-2),17,50)});
+  s.notes.push({id:uid('note'),customer_phone:C[0].phone,body:'Likes the weekly box without bananas.',pinned:false,created_at:at(addDays(TODAY,-30),12)});
+  s.wa.push({id:uid('wa'),customer_phone:s.subscriptions[3].customer_phone,direction:'in',body:'Please skip my next box, I am out of town',status:'received',sent_by:'customer',created_at:at(addDays(TODAY,-1),19)},{id:uid('wa'),customer_phone:s.subscriptions[3].customer_phone,direction:'out',body:'Done, your next box is skipped. It starts again after that.',status:'read',sent_by:'bot',created_at:at(addDays(TODAY,-1),19,2)});
+  s.events=[...s.orders.filter(o=>o.delivery_date===TODAY&&o.source!=='subscription').map(o=>({at:o.created_at,text:'Order #'+o.order_no+' from '+C.find(c=>c.phone===o.customer_phone).name+', '+rs(tot(o)),src:o.source}))].sort((a,b)=>b.at.localeCompare(a.at));
+  return s;
+}
+function dueOn2(s,sb,d){return (sb.status==='active'||(sb.status==='paused'&&sb.paused_until&&d>sb.paused_until))&&!inPause(sb,d)&&d>=sb.start_date&&sb.delivery_days.includes(isoDow(d))&&(sb.plan==='weekly'||parse(d).getDate()<=7)&&!s.skips.some(k=>k.subscription_id===sb.id&&k.skip_date===d)}
+function nextDueSeed(s,sb,from){for(let i=0;i<70;i++){const d=addDays(from,i);if(dueOn2(s,sb,d))return d}return from}
+
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1&&j.state&&j.state.seeded_on===TODAY)return j.state}catch(e){}return null}
+let saveMsg;
+function save(){window.claude?.hot?.snapshot?.(()=>({state:S}));try{localStorage.setItem(KEY,JSON.stringify({v:1,state:S}));$('#saved').textContent='Saved in this browser · '+ft(new Date().toISOString())}catch(e){$('#saved').textContent='Not saved: this browser blocks storage'}}
+function commit(){save();render()}
+
+// ---------- views ----------
+const VIEWS=['today','customers','orders','subscriptions','dues','reports'];
+let view='today',srcF='',openPh=null;
+function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'today';VIEWS.forEach(v=>{$('#v-'+v).hidden=v!==view});document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));render()}
+function render(){({today:rToday,customers:rCust,orders:rOrders,subscriptions:rSubs,dues:rDues,reports:rReports})[view]();if(openPh&&$('#dlg-cust').open)rProfile(openPh)}
+const kpi=(v,l,c='')=>'<div class="kpi '+c+'"><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>';
+const badge=(k,t)=>'<span class="b '+esc(k)+'">'+esc(t)+'</span>';
+const totalDues=()=>S.customers.reduce((a,c)=>{const d=bal(c.phone).due;return d>0?a+d:a},0);
+const paidOn=d=>S.payments.filter(p=>p.status==='received'&&ymd(p.received_at)===d);
+
+function rToday(){
+  const to=S.orders.filter(o=>o.delivery_date===TODAY&&o.status!=='cancelled');
+  const dl=to.filter(o=>o.status==='delivered'),out=to.filter(o=>o.status==='out_for_delivery');
+  const coll=paidOn(TODAY),collT=coll.reduce((a,p)=>a+p.amount_paise,0);
+  const dueN=S.customers.filter(c=>bal(c.phone).due>0).length;
+  const d=new Date();$('#t-sub').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+' · '+to.length+' orders for today, '+dl.length+' delivered';
+  $('#t-kpis').innerHTML=kpi(rs(collT),'Collected today','hero')+kpi(to.length,'Orders today')+kpi(out.length,'Out for delivery now')+kpi(to.length-dl.length-out.length,'Still to pack or send')+kpi(rs(totalDues()),dueN+' customers with dues','r')+kpi(S.subscriptions.filter(s=>subState(s)==='active').length,'Active subscriptions');
+  $('#t-rides').innerHTML=[...RIDERS.map(rd=>({rd,list:to.filter(o=>o.rider_id===rd.id)})),{rd:{id:'',name:'Not assigned yet'},list:to.filter(o=>!o.rider_id)}].map(({rd,list})=>{const done=list.filter(o=>o.status==='delivered').length;return '<div><h3>'+esc(rd.name)+' <small style="font:600 14px Manrope;color:var(--soft)">· '+done+' of '+list.length+' delivered</small></h3><ul class="stops">'+(list.length?list.map(o=>{const c=cust(o.customer_phone);return '<li><div><button class="lnk" data-act="open-cust" data-id="'+esc(c.phone)+'">#'+o.order_no+' '+esc(c.name)+'</button><small>'+esc(c.area)+' · '+esc(o.slot)+' · '+esc(itemsTxt(o))+' · '+rs(tot(o))+'</small></div><div class="acts">'+badge(o.status,STATN[o.status])+orderBtns(o)+'</div></li>'}).join(''):'<li class="empty">Nothing yet.</li>')+'</ul></div>'}).join('');
+  $('#t-log').innerHTML=S.events.filter(e=>ymd(e.at)===TODAY).slice(0,30).map(e=>'<li><time>'+ft(e.at)+'</time><span>'+(e.src?badge(e.src,SRCN[e.src]||e.src)+' ':'')+esc(e.text)+'</span></li>').join('')||'<li class="empty">No activity yet today.</li>';
+  $('#t-coll').innerHTML=coll.length?'<ul class="mini">'+coll.map(p=>'<li><span>'+esc(cust(p.customer_phone).name)+' · '+esc(p.method.toUpperCase())+(p.collected_by?' · '+esc(SN[p.collected_by]):'')+'</span><b>'+rs(p.amount_paise)+'</b></li>').join('')+'</ul><p class="note">Cash with riders: '+rs(coll.filter(p=>p.method==='cash').reduce((a,p)=>a+p.amount_paise,0))+'</p>':'<p class="empty">No payments yet today.</p>';
+  const wait=to.filter(o=>o.status==='new'||o.status==='confirmed');
+  $('#t-wait').innerHTML=wait.length?'<ul class="stops">'+wait.map(o=>{const c=cust(o.customer_phone);return '<li><div><b>#'+o.order_no+' '+esc(c.name)+'</b><small>'+badge(o.source,SRCN[o.source])+' '+esc(itemsTxt(o))+'</small></div><div class="acts">'+orderBtns(o)+'</div></li>'}).join('')+'</ul>':'<p class="empty">All of today\'s orders are packed.</p>';
+}
+function orderBtns(o){
+  const i=STAT.indexOf(o.status);
+  if(o.status==='packed')return '<select id="rd-'+o.id+'" aria-label="Rider for order '+o.order_no+'">'+RIDERS.map(r=>'<option value="'+r.id+'"'+(o.rider_id===r.id?' selected':'')+'>'+esc(r.name)+'</option>').join('')+'</select><button class="btn sm" data-act="adv" data-id="'+o.id+'">Send out</button>';
+  if(o.status==='out_for_delivery')return (o.payment_mode==='credit'?'':'<button class="btn sm" data-act="deliv-paid" data-id="'+o.id+'">Delivered, paid '+(o.payment_mode==='cod'?'cash':o.payment_mode.toUpperCase())+'</button>')+'<button class="btn o sm" data-act="deliv" data-id="'+o.id+'">'+(o.payment_mode==='credit'?'Delivered, on account':'Delivered, not paid')+'</button>';
+  if(i<2)return '<button class="btn sm" data-act="adv" data-id="'+o.id+'">'+(o.status==='new'?'Confirm':'Mark packed')+'</button>';
+  return '';
+}
+
+function rCust(){
+  const sel=$('#c-area');if(!sel.options.length)sel.innerHTML='<option value="">All areas</option>'+AREAS.map(a=>'<option>'+esc(a)+'</option>').join('');
+  const q=$('#c-q').value.trim().toLowerCase(),ar=sel.value,du=$('#c-due').value,pl=$('#c-plan').value;
+  const rows=S.customers.map(c=>{const b=bal(c.phone),s=subOf(c.phone),os=S.orders.filter(o=>o.customer_phone===c.phone&&o.status!=='cancelled').sort((a,b)=>b.delivery_date.localeCompare(a.delivery_date));return {c,b,s,last:os[0]}})
+    .filter(({c,b,s})=>(!q||(c.name+' '+c.phone+' '+c.area).toLowerCase().includes(q)||c.phone.replace(/\D/g,'').includes(q.replace(/\D/g,'')||'x'))&&(!ar||c.area===ar)&&(!du||(du==='due'&&b.due>0)||(du==='big'&&b.due>100000)||(du==='clear'&&b.due<=0))&&(!pl||(pl==='sub'&&s&&subState(s)==='active')||(pl==='paused'&&s&&subState(s)==='paused')||(pl==='none'&&!s)))
+    .sort((a,b)=>b.b.due-a.b.due||a.c.name.localeCompare(b.c.name));
+  $('#c-sub').textContent=rows.length+' of '+S.customers.length+' customers · dues on this list '+rs(rows.reduce((a,r)=>a+Math.max(0,r.b.due),0));
+  $('#c-rows').innerHTML=rows.map(({c,b,s,last})=>'<tr><td class="who"><button class="lnk" data-act="open-cust" data-id="'+esc(c.phone)+'">'+esc(c.name)+'</button><small>'+esc(fph(c.phone))+'</small></td><td>'+esc(c.area)+'</td><td>'+(s?badge(subState(s)==='paused'?'paused':'delivered',(s.plan==='weekly'?'Weekly':'Monthly')+(subState(s)==='paused'?', paused':'')):'<span class="due z">None</span>')+'</td><td>'+(last?esc(fd(last.delivery_date))+' · '+rs(tot(last)):'')+'</td><td class="n"><span class="due'+(b.due>0?'':' z')+'">'+(b.due>0?rs(b.due):'Clear')+'</span></td><td><div class="acts"><button class="btn o sm" data-act="new-order" data-id="'+esc(c.phone)+'">Order</button>'+(b.due>0?'<button class="btn sm" data-act="pay" data-id="'+esc(c.phone)+'">Payment</button>':'')+'</div></td></tr>').join('')||'<tr><td colspan="6" class="empty">No customers match.</td></tr>';
+}
+
+function rOrders(){
+  const day=$('#o-day').value;
+  $('#o-src').innerHTML=['',...SRC].map(s=>'<button class="chip" data-act="src" data-id="'+s+'" aria-pressed="'+(srcF===s)+'">'+(s?SRCN[s]:'All sources')+'</button>').join('');
+  const inDay=o=>day==='all'||(day==='today'&&o.delivery_date===TODAY)||(day==='tomorrow'&&o.delivery_date===TOM)||(day==='week'&&o.delivery_date>addDays(TODAY,-7)&&o.delivery_date<=TODAY);
+  const list=S.orders.filter(o=>inDay(o)&&(!srcF||o.source===srcF)).sort((a,b)=>b.order_no-a.order_no);
+  $('#o-sub').textContent=list.length+' orders · '+rs(list.filter(o=>o.status!=='cancelled').reduce((a,o)=>a+tot(o),0))+' · '+SRC.map(s=>SRCN[s]+' '+list.filter(o=>o.source===s).length).join(', ');
+  $('#o-board').innerHTML=STAT.map(st=>{const l=list.filter(o=>o.status===st);return '<div class="col"><h3>'+STATN[st]+' <small>'+l.length+'</small></h3>'+l.slice(0,40).map(o=>{const c=cust(o.customer_phone);return '<div class="card"><div class="r1"><b>#'+o.order_no+'</b>'+badge(o.source,SRCN[o.source])+'</div><button class="lnk" data-act="open-cust" data-id="'+esc(c.phone)+'">'+esc(c.name)+'</button><div class="it">'+esc(c.area)+' · '+esc(fd(o.delivery_date))+' '+esc(o.slot)+'<br>'+esc(itemsTxt(o))+'</div><div class="r1"><b>'+rs(tot(o))+'</b><span class="it">'+(o.payment_mode==='credit'?'On account':o.payment_mode.toUpperCase())+(o.rider_id?' · '+esc(SN[o.rider_id]):'')+'</span></div><div class="r3">'+orderBtns(o)+(st!=='delivered'&&st!=='cancelled'?'<button class="btn x sm" data-act="cancel" data-id="'+o.id+'">Cancel</button>':'')+'</div></div>'}).join('')+(l.length>40?'<p class="note">'+(l.length-40)+' more</p>':'')+(l.length?'':'<p class="empty">None</p>')+'</div>'}).join('');
+}
+
+function rSubs(){
+  const subs=S.subscriptions.filter(s=>s.status!=='cancelled');
+  const act=subs.filter(s=>subState(s)==='active'),tomN=subs.filter(s=>dueOn(s,TOM)).length;
+  const perWeek=act.reduce((a,s)=>a+(s.plan==='weekly'?s.delivery_days.length*s.price_paise*4.33:s.price_paise),0);
+  $('#s-kpis').innerHTML=kpi(act.length,'Active')+kpi(subs.length-act.length,'Paused')+kpi(tomN,'Boxes due tomorrow')+kpi(rs(perWeek),'Box sales a month','hero');
+  $('#s-rows').innerHTML=subs.map(s=>{const c=cust(s.customer_phone),st=subState(s),nx=nextDue(s,TODAY),sk=S.skips.filter(k=>k.subscription_id===s.id&&k.skip_date>=TODAY);return '<tr><td class="who"><button class="lnk" data-act="open-cust" data-id="'+esc(c.phone)+'">'+esc(c.name)+'</button><small>'+esc(c.area)+'</small></td><td>'+esc(P[s.product_id].name)+'</td><td>'+(s.plan==='monthly'?'First '+DAYN[s.delivery_days[0]]+' of the month':s.delivery_days.map(d=>DAYN[d]).join(', '))+'</td><td class="n">'+rs(s.price_paise)+'</td><td>'+(st==='paused'?badge('paused','Paused'+(s.paused_until?' until '+fd(s.paused_until):'')):badge('delivered','Active'))+(sk.length?' <small>Skipping '+sk.map(k=>esc(fd(k.skip_date))).join(', ')+'</small>':'')+'</td><td>'+(nx?esc(fd(nx)):'None')+'</td><td><div class="acts">'+(nx?'<button class="btn o sm" data-act="skip" data-id="'+s.id+'">Skip next</button>':'')+(sk.length?'<button class="btn o sm" data-act="unskip" data-id="'+s.id+'">Undo skip</button>':'')+(st==='paused'?'<button class="btn sm" data-act="resume" data-id="'+s.id+'">Resume</button>':'<button class="btn o sm" data-act="pause" data-id="'+s.id+'">Pause</button>')+'</div></td></tr>'}).join('');
+}
+
+function rDues(){
+  const rows=S.customers.map(c=>({c,b:bal(c.phone),lp:S.payments.filter(p=>p.customer_phone===c.phone&&p.status==='received').sort((a,b)=>b.received_at.localeCompare(a.received_at))[0]})).filter(r=>r.b.due>0).sort((a,b)=>b.b.due-a.b.due);
+  const wk=S.payments.filter(p=>p.status==='received'&&ymd(p.received_at)>addDays(TODAY,-7));
+  $('#d-kpis').innerHTML=kpi(rs(rows.reduce((a,r)=>a+r.b.due,0)),'Total dues','r')+kpi(rows.length,'Customers who owe')+kpi(rs(paidOn(TODAY).reduce((a,p)=>a+p.amount_paise,0)),'Collected today','hero')+kpi(rs(wk.reduce((a,p)=>a+p.amount_paise,0)),'Collected in 7 days');
+  $('#d-rows').innerHTML=rows.map(({c,b,lp})=>'<tr><td class="who"><button class="lnk" data-act="open-cust" data-id="'+esc(c.phone)+'">'+esc(c.name)+'</button><small>'+esc(c.area)+'</small></td><td class="n">'+rs(b.billed)+'</td><td class="n">'+rs(b.paid)+'</td><td class="n"><span class="due">'+rs(b.due)+'</span></td><td>'+(lp?esc(fd(ymd(lp.received_at))):'Never')+'</td><td><button class="btn sm" data-act="pay" data-id="'+esc(c.phone)+'">Record payment</button></td></tr>').join('')||'<tr><td colspan="6" class="empty">Nobody owes anything.</td></tr>';
+  $('#d-pays').innerHTML=S.payments.filter(p=>p.status==='received').sort((a,b)=>b.received_at.localeCompare(a.received_at)).slice(0,20).map(p=>'<li><span>'+esc(cust(p.customer_phone).name)+' · '+esc(p.method.toUpperCase())+' · '+esc(fdt(p.received_at))+'</span><b>'+rs(p.amount_paise)+'</b></li>').join('');
+}
+
+const bars=(rows,cls='')=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,v,t])=>'<div class="bar"><span>'+esc(l)+'</span><div><i class="'+cls+'" style="width:'+(v/m*100).toFixed(1)+'%"></i></div><em>'+esc(t??rs(v))+'</em></div>').join('')};
+function rReports(){
+  const from=addDays(TODAY,-13),dl=S.orders.filter(o=>o.status==='delivered'&&o.delivery_date>=from);
+  const sales=dl.reduce((a,o)=>a+tot(o),0);
+  const days=[...Array(14)].map((_,i)=>addDays(from,i));
+  const byDay=days.map(d=>[fd(d),dl.filter(o=>o.delivery_date===d).reduce((a,o)=>a+tot(o),0)]);
+  const best=byDay.reduce((a,b)=>b[1]>a[1]?b:a);
+  $('#r-title').textContent='Delivered sales of '+rs(sales)+' in 14 days';
+  $('#r-kpis').innerHTML=kpi(rs(sales),'Delivered sales, 14 days','hero')+kpi(dl.length,'Orders delivered')+kpi(rs(dl.length?sales/dl.length:0),'Average order')+kpi(best[0],'Best day, '+rs(best[1]));
+  $('#r-days').innerHTML=bars(byDay);
+  $('#r-src').innerHTML=bars(SRC.map(s=>{const v=dl.filter(o=>o.source===s).reduce((a,o)=>a+tot(o),0);return [SRCN[s],v,rs(v)+' · '+Math.round(v/Math.max(1,sales)*100)+'%']}).sort((a,b)=>b[1]-a[1]),'y');
+  const pm={};dl.forEach(o=>o.items.forEach(i=>{pm[i.product_id]=(pm[i.product_id]||0)+Math.round(i.qty*i.unit_price_paise)}));
+  $('#r-prod').innerHTML=bars(Object.entries(pm).sort((a,b)=>b[1]-a[1]).slice(0,7).map(([k,v])=>[P[k].name,v]));
+  $('#r-area').innerHTML=bars(AREAS.map(a=>[a,S.customers.filter(c=>c.area===a).reduce((s,c)=>s+Math.max(0,bal(c.phone).due),0)]).sort((a,b)=>b[1]-a[1]),'r');
+}
+
+function rProfile(ph){
+  const c=cust(ph);if(!c)return;const b=bal(ph),s=subOf(ph);
+  const os=S.orders.filter(o=>o.customer_phone===ph).sort((a,b)=>b.order_no-a.order_no);
+  const ps=S.payments.filter(p=>p.customer_phone===ph).sort((a,b)=>b.received_at.localeCompare(a.received_at));
+  const wa=S.wa.filter(m=>m.customer_phone===ph).sort((a,b)=>a.created_at.localeCompare(b.created_at));
+  const calls=S.calls.filter(m=>m.customer_phone===ph).sort((a,b)=>b.started_at.localeCompare(a.started_at));
+  const notes=S.notes.filter(n=>n.customer_phone===ph).sort((a,b)=>(b.pinned-a.pinned)||b.created_at.localeCompare(a.created_at));
+  $('#dc-h').textContent=c.name;
+  $('#dc-sub').textContent=fph(c.phone)+' · '+c.area+' · '+(c.address||'')+' · '+({te:'Telugu',en:'English',hi:'Hindi'})[c.language]+' · '+(c.whatsapp_opt_in?'WhatsApp on':'No WhatsApp');
+  const st=s&&subState(s),nx=s&&nextDue(s,TODAY);
+  $('#dc-body').innerHTML='<div class="kpis" style="margin:0">'+kpi(b.due>0?rs(b.due):'Clear','Balance due',b.due>0?'r':'')+kpi(rs(b.billed),'Billed so far')+kpi(os.filter(o=>o.status!=='cancelled').length,'Orders')+kpi(ps[0]?fd(ymd(ps[0].received_at)):'Never','Last payment')+'</div>'
+   +'<div class="acts"><button class="btn" data-act="new-order" data-id="'+esc(ph)+'">New order</button><button class="btn y" data-act="pay" data-id="'+esc(ph)+'">Record payment</button></div>'
+   +'<div class="pgrid">'
+   +'<div class="pan"><h3>Orders <small class="b staff">'+os.length+'</small></h3><ul class="mini">'+(os.slice(0,10).map(o=>'<li><span>#'+o.order_no+' · '+esc(fd(o.delivery_date))+' '+badge(o.source,SRCN[o.source])+'<br><small>'+esc(itemsTxt(o))+'</small></span><span>'+badge(o.status,STATN[o.status])+' <b>'+rs(tot(o))+'</b></span></li>').join('')||'<li class="empty">No orders yet.</li>')+'</ul></div>'
+   +'<div class="pan"><h3>Subscription</h3>'+(s?'<p><b>'+esc(P[s.product_id].name)+'</b>, '+(s.plan==='monthly'?'first '+DAYN[s.delivery_days[0]]+' of each month':'every '+s.delivery_days.map(d=>DAYN[d]).join(' and '))+', '+rs(s.price_paise)+' a box.</p><p>'+(st==='paused'?badge('paused','Paused'+(s.paused_until?' until '+fd(s.paused_until):'')):badge('delivered','Active'))+' Next box: <b>'+(nx?esc(fd(nx)):'none')+'</b></p><div class="acts">'+(nx?'<button class="btn o sm" data-act="skip" data-id="'+s.id+'">Skip next</button>':'')+(st==='paused'?'<button class="btn sm" data-act="resume" data-id="'+s.id+'">Resume</button>':'<button class="btn o sm" data-act="pause" data-id="'+s.id+'">Pause</button>')+'</div>':'<p class="empty">No subscription.</p><button class="btn o sm" data-act="add-sub" data-id="'+esc(ph)+'">Start weekly box</button>')+'</div>'
+   +'<div class="pan"><h3>Payments</h3><ul class="mini">'+(ps.slice(0,10).map(p=>'<li><span>'+esc(fdt(p.received_at))+' · '+esc(p.method.toUpperCase())+(p.order_id?'':' · against dues')+'</span><b>'+rs(p.amount_paise)+'</b></li>').join('')||'<li class="empty">No payments yet.</li>')+'</ul></div>'
+   +'<div class="pan"><h3>Notes</h3><ul class="mini">'+(notes.map(n=>'<li><span>'+(n.pinned?'<b>Pinned:</b> ':'')+esc(n.body)+'</span><small>'+esc(fd(ymd(n.created_at)))+'</small></li>').join('')||'<li class="empty">No notes.</li>')+'</ul><form id="f-note" style="margin-top:10px;display:grid;gap:8px"><textarea id="fn-body" aria-label="New note" placeholder="Add a note for the team"></textarea><button class="btn sm" type="submit">Add note</button></form></div>'
+   +'<div class="pan"><h3>WhatsApp</h3>'+(wa.length?'<div class="chat">'+wa.slice(-12).map(m=>'<div class="m '+m.direction+'">'+esc(m.body)+'<small>'+esc(fdt(m.created_at))+(m.direction==='out'?' · '+esc(m.sent_by):'')+'</small></div>').join('')+'</div>':'<p class="empty">No WhatsApp messages.</p>')+'</div>'
+   +'<div class="pan"><h3>Calls</h3><ul class="mini">'+(calls.map(k=>'<li><span>'+esc(fdt(k.started_at))+' · '+(k.handled_by==='ai'?'AI agent':'Desk')+' · '+Math.round(k.duration_sec/60*10)/10+' min<br><small>'+esc(k.summary)+'</small></span>'+badge(k.outcome==='order'?'delivered':k.outcome==='complaint'?'cancelled':'new',k.outcome)+'</li>').join('')||'<li class="empty">No calls.</li>')+'</ul></div>'
+   +'</div>';
+}
+
+// ---------- actions ----------
+const byId=id=>S.orders.find(o=>o.id===id);
+const subById=id=>S.subscriptions.find(s=>s.id===id);
+function openDlg(id){const d=$(id);if(!d.open)d.showModal()}
+function act(a,id){
+  const o=byId(id);
+  if(a==='adv'&&o){const i=STAT.indexOf(o.status);const nxt=STAT[i+1];if(nxt==='out_for_delivery'){const sel=document.getElementById('rd-'+o.id);o.rider_id=sel?sel.value:RIDERS[0].id}o.status=nxt;ev('Order #'+o.order_no+' '+STATN[nxt].toLowerCase()+(nxt==='out_for_delivery'?' with '+SN[o.rider_id]:''),'staff');return commit()}
+  if((a==='deliv-paid'||a==='deliv')&&o){o.status='delivered';o.delivered_at=new Date().toISOString();let t='Order #'+o.order_no+' delivered';if(a==='deliv-paid'){S.payments.push({id:uid('pay'),customer_phone:o.customer_phone,order_id:o.id,amount_paise:tot(o),method:o.payment_mode==='cod'?'cash':o.payment_mode,status:'received',reference:'',collected_by:o.payment_mode==='cod'?o.rider_id:null,received_at:o.delivered_at});t+=', '+rs(tot(o))+' collected'}else t+=', '+rs(tot(o))+' added to dues';ev(t,'staff');return commit()}
+  if(a==='cancel'&&o){o.status='cancelled';ev('Order #'+o.order_no+' cancelled','staff');return commit()}
+  if(a==='src'){srcF=id;return render()}
+  if(a==='open-cust'){openPh=id;rProfile(id);openDlg('#dlg-cust');return}
+  if(a==='new-order')return openOrder(id);
+  if(a==='pay')return openPay(id);
+  if(a==='add-cust'){$('#fa-area').innerHTML=AREAS.map(x=>'<option>'+esc(x)+'</option>').join('');$('#f-addc').reset();$('#fa-err').textContent='';return openDlg('#dlg-addc')}
+  if(a==='pause'){const s=subById(id);pauseId=id;$('#dz-sub').textContent=cust(s.customer_phone).name+' · '+P[s.product_id].name;$('#fz-from').value=TOM;$('#fz-to').value=addDays(TODAY,8);return openDlg('#dlg-pause')}
+  if(a==='resume'){const s=subById(id);s.status='active';s.paused_from=s.paused_until=null;ev('Subscription resumed for '+cust(s.customer_phone).name,'staff');return commit()}
+  if(a==='skip'){const s=subById(id);const d=nextDue(s,TOM);if(d){S.skips.push({id:uid('skip'),subscription_id:id,skip_date:d,reason:'Asked by customer',source:'staff',created_at:new Date().toISOString()});ev('Skipped '+fd(d)+' box for '+cust(s.customer_phone).name,'staff')}return commit()}
+  if(a==='unskip'){S.skips=S.skips.filter(k=>!(k.subscription_id===id&&k.skip_date>=TODAY));ev('Skip undone for '+cust(subById(id).customer_phone).name,'staff');return commit()}
+  if(a==='add-sub'){const n=S.subscriptions.length+1;S.subscriptions.push({id:'sub-'+n+'-'+Date.now(),customer_phone:id,product_id:'subw',plan:'weekly',qty:1,delivery_days:[2,5],slot:'morning',price_paise:P.subw.price_paise,status:'active',start_date:TODAY,paused_from:null,paused_until:null,created_at:new Date().toISOString()});ev('Weekly box started for '+cust(id).name,'staff');return commit()}
+  if(a==='gen-subs'){let n=0;S.subscriptions.forEach(s=>{if(dueOn(s,TOM)&&!S.orders.some(o=>o.subscription_id===s.id&&o.delivery_date===TOM)){S.orders.push({id:uid('ord'),order_no:S.next_no++,customer_phone:s.customer_phone,source:'subscription',status:'confirmed',delivery_date:TOM,slot:s.slot,subscription_id:s.id,payment_mode:'credit',items:[{product_id:s.product_id,qty:s.qty,unit_price_paise:s.price_paise}],delivery_fee_paise:0,discount_paise:0,notes:'',created_at:new Date().toISOString(),rider_id:null,delivered_at:null});n++}});$('#s-note').textContent=n?n+' box orders made for tomorrow. They are on the orders board under Tomorrow.':'Tomorrow\'s box orders already exist, or none are due.';if(n)ev(n+' subscription orders made for tomorrow','subscription');return commit()}
+  if(a==='sim-wa'||a==='sim-call')return simulate(a==='sim-wa'?'whatsapp':'call');
+  if(a==='reset'){if(resetArm){resetArm=false;S=seed();openPh=null;ev('Demo data reset','staff');commit();document.querySelector('[data-act=reset]').textContent='Reset demo data'}else{resetArm=true;document.querySelector('[data-act=reset]').textContent='Tap again to reset'}return}
+}
+let pauseId=null,resetArm=false;
+function simulate(src){
+  const pool=S.customers.filter(c=>src!=='whatsapp'||c.whatsapp_opt_in),c=pool[Math.floor(Math.random()*pool.length)];
+  const fr=SALE.filter(p=>p.category==='fruit').sort(()=>Math.random()-.5).slice(0,1+Math.floor(Math.random()*2));
+  const o={id:uid('ord'),order_no:S.next_no++,customer_phone:c.phone,source:src,status:src==='call'?'confirmed':'new',delivery_date:TODAY,slot:new Date().getHours()<12?'afternoon':'evening',subscription_id:null,payment_mode:Math.random()<.5?'upi':'cod',items:fr.map(p=>({product_id:p.id,qty:p.unit==='dozen'?1:2,unit_price_paise:p.price_paise})),delivery_fee_paise:0,discount_paise:0,notes:'',created_at:new Date().toISOString(),rider_id:null,delivered_at:null};
+  if(tot(o)<30000)o.delivery_fee_paise=3000;
+  S.orders.push(o);const now=Date.now();
+  if(src==='whatsapp'){S.wa.push({id:uid('wa'),customer_phone:c.phone,direction:'in',body:'Hi, please send '+itemsTxt(o)+' today',status:'received',sent_by:'customer',order_id:o.id,created_at:new Date(now).toISOString()},{id:uid('wa'),customer_phone:c.phone,direction:'out',body:'Thank you '+c.name.split(' ')[0]+'! Order #'+o.order_no+': '+itemsTxt(o)+'. Total '+rs(tot(o))+'. Delivery today '+o.slot+'.',status:'sent',sent_by:'bot',order_id:o.id,created_at:new Date(now+30000).toISOString()})}
+  else S.calls.push({id:uid('call'),customer_phone:c.phone,caller_phone:c.phone,direction:'in',handled_by:'ai',started_at:new Date(now).toISOString(),duration_sec:95,language:c.language,summary:'Ordered '+itemsTxt(o)+' for '+o.slot+'. Total read back: '+rs(tot(o))+'.',outcome:'order',order_id:o.id});
+  ev('Order #'+o.order_no+' from '+c.name+', '+rs(tot(o))+(src==='call'?' (AI call agent)':' (WhatsApp bot)'),src);commit();
+}
+
+// order form
+function itemRow(pid='guava',qty=1){return '<div class="irow"><select aria-label="Product">'+SALE.map(p=>'<option value="'+p.id+'"'+(p.id===pid?' selected':'')+'>'+esc(p.name)+' · '+rs(p.price_paise)+'/'+p.unit+'</option>').join('')+'</select><input type="number" min="0.5" step="0.5" value="'+qty+'" aria-label="Quantity"><output></output><button type="button" class="btn x sm" data-rm aria-label="Remove item">✕</button></div>'}
+function custOpts(sel,withNew){sel.innerHTML=(withNew?'<option value="__new">New customer…</option>':'')+[...S.customers].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>'<option value="'+esc(c.phone)+'">'+esc(c.name)+' · '+esc(c.area)+'</option>').join('')}
+function openOrder(ph){
+  const f=$('#f-order');f.reset();custOpts($('#fo-cust'),true);$('#fo-narea').innerHTML=AREAS.map(x=>'<option>'+esc(x)+'</option>').join('');
+  $('#fo-cust').value=ph||S.customers[0].phone;$('#fo-items').innerHTML=itemRow();$('#fo-err').textContent='';
+  if(ph){if(bal(ph).due>0||S.orders.some(o=>o.customer_phone===ph&&o.payment_mode==='credit'))$('#fo-pay').value='credit'}
+  syncOrder();openDlg('#dlg-order');
+}
+function readItems(){return [...document.querySelectorAll('#fo-items .irow')].map(r=>{const p=P[r.querySelector('select').value],q=parseFloat(r.querySelector('input').value)||0;return {product_id:p.id,qty:q,unit_price_paise:p.price_paise}}).filter(i=>i.qty>0)}
+function syncOrder(){
+  $('#fo-newc').hidden=$('#fo-cust').value!=='__new';
+  document.querySelectorAll('#fo-items .irow').forEach(r=>{const p=P[r.querySelector('select').value],q=parseFloat(r.querySelector('input').value)||0;r.querySelector('output').textContent=rs(q*p.price_paise)});
+  $('#fo-total').textContent=rs(tot({items:readItems(),delivery_fee_paise:Math.round((parseFloat($('#fo-fee').value)||0)*100)}));
+}
+const normPhone=v=>{const d=String(v).replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');return /^[6-9]\d{9}$/.test(d)?'+91'+d:null};
+$('#f-order').addEventListener('input',syncOrder);
+$('#f-order').addEventListener('change',syncOrder);
+$('#fo-add').addEventListener('click',()=>{$('#fo-items').insertAdjacentHTML('beforeend',itemRow('banana',1));syncOrder()});
+$('#fo-items').addEventListener('click',e=>{if(e.target.closest('[data-rm]')){e.target.closest('.irow').remove();syncOrder()}});
+$('#f-order').addEventListener('submit',e=>{
+  e.preventDefault();let ph=$('#fo-cust').value;const items=readItems(),err=$('#fo-err');
+  if(!items.length){err.textContent='Add at least one item.';return}
+  if(ph==='__new'){const n=$('#fo-nname').value.trim(),p=normPhone($('#fo-nphone').value);if(!n||!p){err.textContent='Give the new customer a name and a 10-digit mobile number.';return}if(cust(p)){err.textContent='That number already belongs to '+cust(p).name+'. Pick them from the list.';return}S.customers.push({phone:p,name:n,area:$('#fo-narea').value,address:'',language:'te',whatsapp_opt_in:false,first_source:$('#fo-src').value,created_at:new Date().toISOString()});ph=p}
+  const o={id:uid('ord'),order_no:S.next_no++,customer_phone:ph,source:$('#fo-src').value,status:'new',delivery_date:$('#fo-day').value==='1'?TOM:TODAY,slot:$('#fo-slot').value,subscription_id:null,payment_mode:$('#fo-pay').value,items,delivery_fee_paise:Math.round((parseFloat($('#fo-fee').value)||0)*100),discount_paise:0,notes:$('#fo-note').value.trim(),created_at:new Date().toISOString(),rider_id:null,delivered_at:null};
+  S.orders.push(o);ev('Order #'+o.order_no+' from '+cust(ph).name+', '+rs(tot(o)),o.source);$('#dlg-order').close();commit();
+});
+// payment form
+function openPay(ph){custOpts($('#fp-cust'),false);$('#f-pay').reset();$('#fp-cust').value=ph||[...S.customers].sort((a,b)=>bal(b.phone).due-bal(a.phone).due)[0].phone;syncPay(true);openDlg('#dlg-pay')}
+function syncPay(fill){const d=bal($('#fp-cust').value).due;$('#fp-due').textContent=d>0?'Owes '+rs(d)+' now.':'Nothing owed now. A payment here is kept as an advance.';if(fill)$('#fp-amt').value=d>0?Math.round(d/100):''}
+$('#fp-cust').addEventListener('change',()=>syncPay(true));
+$('#f-pay').addEventListener('submit',e=>{e.preventDefault();const ph=$('#fp-cust').value,amt=Math.round((parseFloat($('#fp-amt').value)||0)*100);if(amt<=0)return;S.payments.push({id:uid('pay'),customer_phone:ph,order_id:null,amount_paise:amt,method:$('#fp-meth').value,status:'received',reference:$('#fp-ref').value.trim(),collected_by:null,received_at:new Date().toISOString()});ev('Payment of '+rs(amt)+' from '+cust(ph).name+' ('+$('#fp-meth').value.toUpperCase()+')','staff');$('#dlg-pay').close();commit()});
+// pause form
+$('#f-pause').addEventListener('submit',e=>{e.preventDefault();const s=subById(pauseId),f=$('#fz-from').value,t=$('#fz-to').value;if(!f||!t||t<f)return;s.status='paused';s.paused_from=f;s.paused_until=addDays(t,-1)<f?f:addDays(t,-1);ev('Subscription paused for '+cust(s.customer_phone).name+' until '+fd(t),'staff');$('#dlg-pause').close();commit()});
+// add customer
+$('#f-addc').addEventListener('submit',e=>{e.preventDefault();const n=$('#fa-name').value.trim(),p=normPhone($('#fa-phone').value);if(!n||!p){$('#fa-err').textContent='Give a name and a 10-digit mobile number.';return}if(cust(p)){$('#fa-err').textContent='That number already belongs to '+cust(p).name+'.';return}S.customers.push({phone:p,name:n,area:$('#fa-area').value,address:$('#fa-addr').value.trim(),language:$('#fa-lang').value,whatsapp_opt_in:false,first_source:'staff',created_at:new Date().toISOString()});ev('New customer '+n+' added','staff');$('#dlg-addc').close();commit()});
+// notes (inside profile)
+document.addEventListener('submit',e=>{if(e.target.id!=='f-note')return;e.preventDefault();const b=$('#fn-body').value.trim();if(!b)return;S.notes.push({id:uid('note'),customer_phone:openPh,body:b,pinned:false,created_at:new Date().toISOString()});ev('Note added for '+cust(openPh).name,'staff');commit()});
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act!=='reset'&&resetArm){resetArm=false;document.querySelector('[data-act=reset]').textContent='Reset demo data'}
+  act(b.dataset.act,b.dataset.id||'');
+});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('#dlg-cust').addEventListener('close',()=>{openPh=null});
+['#c-q','#c-area','#c-due','#c-plan','#o-day'].forEach(s=>$(s).addEventListener('input',render));
+addEventListener('hashchange',route);
+
+function start(d){
+  S=(d&&d.state&&d.state.seeded_on===TODAY&&d.state)||load()||seed();
+  route();save();
+}
+const h=window.claude?.hot;
+if(h&&h.ready)h.ready(start);else start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

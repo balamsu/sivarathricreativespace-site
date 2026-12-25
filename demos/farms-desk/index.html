@@ -142,7 +142,7 @@ form.add input,form.add select{min-height:44px;border-radius:10px;border:1.5px s
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
-<body>
+<body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Manrope,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real business. Names, numbers and prices are made up. <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
 <div class="app">
   <aside>
     <div class="brand"><i></i>Sivarathri Farms desk</div>
@@ -166,7 +166,7 @@ form.add input,form.add select{min-height:44px;border-radius:10px;border:1.5px s
         <div class="panel"><h2>Tomorrow's loading sheet</h2><div class="bars" id="needbars"></div><p class="note">Counted from active plans, skips and extra orders. Changes from WhatsApp and calls show here at once.</p></div>
         <div class="panel"><h2>Activity</h2><ul class="log" id="log"></ul></div>
       </div>
-      <div class="prod"><b>What the live version needs</b>A hosted database (for example Supabase or Firebase) in place of this page's saved data, staff logins, and webhooks from WhatsApp, the phone line and the payment gateway writing into the same tables.</div>
+      
     </section>
 
     <section id="v-customers" hidden>
@@ -201,7 +201,7 @@ form.add input,form.add select{min-height:44px;border-radius:10px;border:1.5px s
           <h2>Try a customer message</h2>
           <div class="quick" id="wq"></div>
           <div class="panel cust" id="wcard"></div>
-          <div class="prod"><b>What the live version needs</b>The WhatsApp Business Platform (Cloud API through Meta, or a provider such as Interakt, AiSensy, Gupshup or WATI), a verified business number, approved message templates for bills and reminders, and a webhook that runs these same rules on your server. Customers must opt in before you send offers.</div>
+          
         </div>
       </div>
     </section>
@@ -223,7 +223,7 @@ form.add input,form.add select{min-height:44px;border-radius:10px;border:1.5px s
           <p class="sub" style="margin-bottom:12px">Claude answers as the dairy's phone assistant. It says it is an AI, looks the caller up by phone number and can skip a delivery, change the daily quantity, add an extra item or read out the bill. Every change lands in the CRM and the route.</p>
           <div class="panel cust" id="ccard"></div>
           <p class="note" id="cmode"></p>
-          <div class="prod"><b>What the live version needs</b>An Indian phone number from a telephony provider (Exotel, Plivo or Twilio), a voice-agent platform (Vapi, Retell, Bolna or your own) with speech in local languages, the same tools wired to your database, a human hand-off number, and call-recording consent and disclosure that follow Indian rules.</div>
+          
         </div>
       </div>
     </section>
@@ -236,7 +236,7 @@ form.add input,form.add select{min-height:44px;border-radius:10px;border:1.5px s
         <div class="legend" id="legend"></div><p class="eta" id="eta" role="status" aria-live="polite"></p>
         <p class="note">Simulated tracking on a drawn map of Vijayawada, not to scale. In the live version each rider's phone sends its GPS position, and the map uses Google Maps or OpenStreetMap.</p></div>
       <div class="route" id="riders"></div>
-      <div class="prod"><b>What the live version needs</b>A rider app (Flutter or React Native) with login, Google Maps or a similar routing API to order stops, offline mode for poor signal at 5 am, proof of delivery, and a WhatsApp message to the customer when the order is on the way.</div>
+      
     </section>
   </main>
 </div>

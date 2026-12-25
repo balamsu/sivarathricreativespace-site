@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, follow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sivarathri Fruits order flow demo</title>
+<meta name="claude:search" content="A demo of order collection and payments for a fruit shop with same-day delivery. Orders from a website, WhatsApp and a phone call land in one queue stored in a shared order model with amounts in paise, get paid through a test-mode style checkout that charges nothing, and produce a sample GST invoice. It also shows a UPI Autopay subscription mock, a 2 PM cut-off rule, a webhook log and the shared order record. Like a Razorpay checkout and order dashboard mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a13);--ink:light-dark(#16201a,#eef3ee);--leaf:light-dark(#1f5f3a,#2f7d4f);--mango:#f59e0b;--soft:light-dark(#f3f7f2,#16241b);--line:light-dark(#dbe5dc,#2a3a2f);--mut:light-dark(#566159,#a9b6ac);--red:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,30px);margin-bottom:10px}
+header{background:var(--leaf);color:#fff;padding:28px 16px 34px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+header p{max-width:70ch;margin:10px 0 0;color:#e3f0e6}
+.note{display:inline-block;margin-top:14px;background:var(--mango);color:#1b1300;font-weight:600;padding:6px 12px;border-radius:8px;font-size:14px}
+section{padding:26px 0;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+button,select{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button.p{background:var(--mango);border-color:var(--mango);color:#1b1300;font-weight:600}
+button.g{background:var(--leaf);border-color:var(--leaf);color:#fff}
+button:focus-visible,select:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+tr.sel{background:var(--soft)}
+tbody tr{cursor:pointer}
+.ch{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600}
+.web{background:#e8f1ff;color:#1d4ed8}.whatsapp{background:#dcfce7;color:#166534}.call{background:#fdecc8;color:#8a4b00}
+.st{font-weight:600}.paid{color:var(--leaf)}.unpaid{color:var(--mango)}.failed{color:var(--red)}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px}
+pre{overflow-x:auto;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0 0}
+.log{font-size:14px;max-height:260px;overflow:auto}
+.log div{padding:6px 0;border-bottom:1px dashed var(--line)}
+.mut{color:var(--mut);font-size:14px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.steps{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.steps div{padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:15px}
+.steps .done{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+dialog{border:0;border-radius:16px;padding:0;max-width:420px;width:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+.ck h3{margin:0;background:#0b2d5c;color:#fff;padding:14px 16px;font-size:17px}
+.ck .b{padding:16px}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button[aria-pressed=true]{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.inv{background:#fff;color:#111;border-radius:12px;padding:18px;font-size:14px}
+.inv table{font-size:13px}.inv th{color:#555}
+.inv .tot{font-size:17px;font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Manrope,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real business. Names, numbers and prices are made up. <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
+<header><div class="w">
+<h1>Sivarathri Fruits order flow</h1>
+<p>Orders from the website, WhatsApp and phone calls land in one queue, get paid by UPI or card, and produce a GST invoice. Fruit shop with same-day delivery in Vijayawada.</p>
+<span class="note">Demo with sample data. Test-mode style checkout: nothing is charged, sent or saved.</span>
+</div></header>
+<main class="w">
+<section><div class="grid">
+<div>
+<h2>Order queue</h2>
+<div class="bar">
+<button class="p" id="nWeb">New website order</button>
+<button class="p" id="nWa">New WhatsApp order</button>
+<button class="p" id="nCall">New call order</button>
+<label class="mut" for="clock">Time now</label>
+<select id="clock"><option value="10:30">10:30 AM</option><option value="13:45">1:45 PM</option><option value="15:10">3:10 PM</option></select>
+</div>
+<p class="mut" id="cut"></p>
+<table class="stack"><thead><tr><th>Order</th><th>Channel</th><th>Customer</th><th>Items</th><th>Total</th><th>Delivery</th><th>Payment</th></tr></thead><tbody id="q"></tbody></table>
+</div>
+<div class="card">
+<h2>Selected order</h2>
+<div id="det"></div>
+</div>
+</div></section>
+
+<section><div class="three">
+<div><h2>UPI Autopay subscription</h2><p class="mut">Weekly fruit box, ₹549 a week (sample price). The customer approves the mandate once in their UPI app; each week's charge then runs on its own.</p>
+<div class="steps" id="subSteps"></div>
+<div class="bar"><button class="g" id="subNext">Next step</button><button id="subSkip">Skip next week</button><button id="subPause">Pause</button></div>
+<div class="log" id="subLog"></div><pre id="subRec" hidden></pre></div>
+<div><h2>Payment updates</h2><p class="mut">What the payment company tells the shop. Each update is checked before the order changes.</p><div class="log" id="hook"></div></div>
+<div><h2>Sample GST invoice</h2><p class="mut">Made after a payment succeeds. Pick a paid order to see its invoice.</p><div id="inv"><p class="mut">No paid order selected yet.</p></div></div>
+</div></section>
+
+<section>
+<h2>Products and rules used here</h2>
+<p class="mut">All prices, the GSTIN and the pincodes are sample data. Fresh fruit is usually GST-exempt and delivery is usually taxed at 18%; the accountant confirms the real rates.</p>
+<table class="stack"><thead><tr><th>Product</th><th>Price</th><th>HSN/SAC</th><th>GST</th></tr></thead><tbody id="prods"></tbody></table>
+<p class="mut">Cut-off 2:00 PM for same-day delivery; later orders go to tomorrow's first slot. Delivery pincodes: 520002, 520008, 520010, 520015. Delivery fee ₹40 under ₹499.</p>
+</section>
+</main>
+
+<dialog id="dlg"><div class="ck"><h3 id="ckT">Test checkout</h3><div class="b">
+<p class="mut" style="margin-top:0">Test mode. No real money moves.</p>
+<div class="tabs"><button id="tUpi" aria-pressed="true">UPI</button><button id="tCard" aria-pressed="false">Card</button></div>
+<p id="ckM"></p>
+<div class="bar"><button class="p" id="ckOk">Pay (test)</button><button id="ckFail">Simulate failure</button><button id="ckX">Close</button></div>
+</div></div></dialog>
+
+<script>
+{
+const P=[
+{id:'mango',n:'Banganapalli mango',u:'kg',pr:120,h:'0804',g:0},
+{id:'banana',n:'Bananas',u:'dozen',pr:60,h:'0803',g:0},
+{id:'guava',n:'Guava',u:'kg',pr:80,h:'0804',g:0},
+{id:'sapota',n:'Sapota',u:'kg',pr:90,h:'0810',g:0},
+{id:'box',n:'Family fruit box (5 kg)',u:'box',pr:599,h:'0810',g:0},
+{id:'weekly',n:'Weekly box subscription',u:'week',pr:549,h:'0810',g:0},
+{id:'fee',n:'Delivery fee',u:'order',pr:40,h:'SAC 9968',g:18}];
+const pm=Object.fromEntries(P.map(p=>[p.id,p]));
+const names=['Lakshmi R.','Ravi K.','Sravani P.','Kiran M.','Anil T.','Divya S.','Prasad V.','Meena G.'];
+const pins=['520002','520008','520010','520015'];
+const phone=i=>'+9199999000'+String(10+i%90);
+const src={web:'website',whatsapp:'whatsapp',call:'call'};
+const pa=r=>Math.round(r*100);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const inr=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+const $=i=>document.getElementById(i);
+let S=window.claude?.hot?.data, seq=1001;
+if(!S||!S.orders){S={orders:[],hooks:[],sel:null,clock:'10:30',sub:0,subLog:[],tab:'upi',seq:1001,ni:0}}
+seq=S.seq;
+window.claude?.hot?.snapshot?.(()=>S);
+const stamp=()=>S.clock;
+function hook(e,id){S.hooks.unshift({t:stamp(),e,id})}
+function slot(){const[h,m]=S.clock.split(':').map(Number);return h*60+m<840?'Today, 5–8 PM':'Tomorrow, 9–12 AM'}
+function mk(ch,items){
+ const sub=items.reduce((a,[k,q])=>a+pm[k].pr*q,0);
+ const lines=items.map(([k,q])=>({k,q}));
+ if(sub<499)lines.push({k:'fee',q:1});
+ const total=Math.round(lines.reduce((a,l)=>a+pm[l.k].pr*l.q*(1+pm[l.k].g/100),0)*100)/100;
+ const n=seq++;const o={id:'ord_'+n,order_no:'SF-'+n,phone:phone(S.ni),fs:'new',channel:ch,customer:names[S.ni%names.length],pincode:pins[S.ni%pins.length],lines,total,slot:slot(),status:'unpaid',payment:null,placed:S.clock};
+ S.ni++;S.seq=seq;S.orders.unshift(o);S.sel=o.id;hook('order.created',o.id);
+ if(ch!=='web')hook('payment_link.sent ('+(ch==='call'?'SMS':'WhatsApp')+')',o.id);
+}
+const sets={web:[[['mango',2],['guava',1]],[['box',1]],[['sapota',1],['banana',1]]],whatsapp:[[['banana',2],['mango',1]],[['box',1]],[['guava',2]]],call:[[['mango',3]],[['sapota',2],['banana',1]],[['box',1]]]};
+let ci={web:0,whatsapp:0,call:0};
+function add(ch){mk(ch,sets[ch][ci[ch]++%3]);draw()}
+if(!S.orders.length){mk('call',[['mango',3]]);mk('whatsapp',[['banana',2],['mango',1]]);mk('web',[['box',1]]);}
+function draw(){
+ $('clock').value=S.clock;
+ $('cut').textContent=slot().startsWith('Today')?'Before the 2:00 PM cut-off: new orders go out today.':'After the 2:00 PM cut-off: new orders roll to tomorrow morning.';
+ $('q').innerHTML=S.orders.map(o=>`<tr data-id="${esc(o.id)}" class="${o.id===S.sel?'sel':''}"><td>${esc(o.order_no)}</td><td><span class="ch ${o.channel}">${o.channel==='web'?'Website':o.channel==='whatsapp'?'WhatsApp':'Call'}</span></td><td>${esc(o.customer)}</td><td>${o.lines.filter(l=>l.k!=='fee').map(l=>esc(pm[l.k].n)+' × '+l.q).join(', ')}</td><td>${inr(o.total)}</td><td>${esc(o.slot)}</td><td class="st ${o.status}">${o.status==='paid'?'Paid':o.status==='failed'?'Failed':'Unpaid'}</td></tr>`).join('');
+ const o=S.orders.find(x=>x.id===S.sel);
+ if(o){
+  const items=o.lines.filter(l=>l.k!=='fee'),sub=items.reduce((a,l)=>a+pa(pm[l.k].pr)*l.q,0),fee=o.lines.some(l=>l.k==='fee')?pa(o.total)-sub:0;
+  const rec={orders:{id:o.id,order_no:o.order_no,customer_phone:o.phone,source:src[o.channel],status:o.fs,delivery_date:o.slot.startsWith('Today')?'2026-12-25':'2026-12-26',slot:o.slot.split(', ')[1],subscription_id:null,payment_mode:o.method?o.method.toLowerCase():(o.channel==='web'?'online':'payment_link'),subtotal_paise:sub,delivery_fee_paise:fee,discount_paise:0,total_paise:pa(o.total),notes:null,external_ref:o.channel==='web'?'rzp_order_TEST_'+o.id.slice(4):'plink_TEST_'+o.id.slice(4),delivered_at:null},
+   order_items:items.map(l=>({order_id:o.id,product_id:'prd_'+l.k,qty:l.q,unit_price_paise:pa(pm[l.k].pr),line_total_paise:pa(pm[l.k].pr)*l.q})),
+   payments:o.payment?[{customer_phone:o.phone,order_id:o.id,amount_paise:pa(o.total),method:o.method.toLowerCase(),status:o.status==='refunded'?'refunded':'captured',reference:o.payment,collected_by:'gateway',received_at:'2026-12-25T'+o.paidAt+':00+05:30'}]:[]};
+  $('det').innerHTML=`<p style="margin-top:0"><b>${esc(o.order_no)}</b> · ${esc(o.phone)} · ${esc(o.fs)} · ${inr(o.total)} · <span class="st ${o.status}">${o.status}</span></p>
+  <div class="bar"><button class="p" id="pay" ${o.status==='paid'?'disabled':''}>${o.channel==='web'?'Open checkout':'Customer opens payment link'}</button><button id="ref" ${o.status!=='paid'?'disabled':''}>Refund (test)</button></div>
+  `;
+  $('pay').onclick=()=>openCk(o);
+  $('ref').onclick=()=>{o.status='refunded';o.fs='cancelled';hook('refund.processed',o.id);draw()};
+ }
+ $('hook').innerHTML=S.hooks.map(h=>`<div><b>${esc(h.t)}</b> ${esc(({'order.created':'New order received','refund.processed':'Refund sent back','subscription.created':'Weekly box set up','subscription.authenticated':'Customer approved autopay','subscription.activated':'Weekly box started','subscription.charged':'This week\'s box paid','subscription.paused':'Weekly box paused','invoice.generated':'Bill made','payment.captured':'Payment received','payment.failed':'Payment did not go through'})[h.e]||'Update received')} <span class="mut">checked</span></div>`).join('');
+ drawInv(o);drawSub();
+}
+function drawInv(o){
+ if(!o||o.status!=='paid'){$('inv').innerHTML='<p class="mut">Pick a paid order to see its invoice.</p>';return}
+ let taxable=0,tax=0;
+ const rows=o.lines.map(l=>{const p=pm[l.k],amt=p.pr*l.q,t=amt*p.g/100;taxable+=amt;tax+=t;return`<tr><td>${esc(p.n)}</td><td>${esc(p.h)}</td><td>${l.q}</td><td>${inr(amt)}</td><td>${p.g}%</td></tr>`}).join('');
+ $('inv').innerHTML=`<div class="inv"><b>Tax invoice</b> · SF/2026-27/${esc(o.order_no.slice(3))}<br>Sivarathri Fruits, Vijayawada, Andhra Pradesh<br>GSTIN 37SAMPLE0000X1Z0 (sample)<br>Bill to ${esc(o.customer)}, ${esc(o.pincode)} · Place of supply: Andhra Pradesh
+ <table><thead><tr><th>Item</th><th>HSN</th><th>Qty</th><th>Amount</th><th>GST</th></tr></thead><tbody>${rows}</tbody></table>
+ <p>Taxable value ${inr(taxable)}<br>CGST 9% on delivery ${inr(tax/2)} · SGST 9% on delivery ${inr(tax/2)}</p>
+ <p class="tot">Total ${inr(o.total)}</p><p style="margin:0;color:#555">Paid by ${esc(o.method||'UPI')} · ${esc(o.payment)} (test)</p></div>`;
+}
+const subS=['Plan created: Weekly box, ₹549','Customer approves UPI Autopay mandate (test)','Mandate active','Week 1 charged ₹549 (test)','Week 2 charged ₹549 (test)'];
+function drawSub(){
+ $('subSteps').innerHTML=subS.map((s,i)=>`<div class="${i<S.sub?'done':''}">${esc(s)}</div>`).join('');
+ $('subNext').disabled=S.sub>=subS.length;
+ const st=S.paused?'paused':S.sub>=3?'active':'pending';$('subRec').textContent=JSON.stringify({subscriptions:{id:'sub_TEST_weekly',customer_phone:'+919999900010',product_id:'prd_weekly',plan:'weekly',qty:1,delivery_days:['sat'],slot:'9–12 AM',price_paise:54900,status:st,start_date:'2026-12-26',end_date:null,paused_from:S.paused?'2027-01-02':null,paused_until:null}},null,2);
+ $('subLog').innerHTML=S.subLog.map(t=>`<div>${esc(t)}</div>`).join('');
+}
+$('subNext').onclick=()=>{S.sub++;const ev=['subscription.created','subscription.authenticated','subscription.activated','subscription.charged','subscription.charged'][S.sub-1];hook(ev,'sub_TEST_weekly');draw()};
+$('subSkip').onclick=()=>{S.subLog.unshift('Next week skipped. No charge that week, mandate stays active.');draw()};
+$('subPause').onclick=()=>{S.paused=true;S.subLog.unshift('Subscription paused. Charges stop until resumed.');hook('subscription.paused','sub_TEST_weekly');draw()};
+let cur=null;
+function setTab(t){S.tab=t;$('tUpi').setAttribute('aria-pressed',t==='upi');$('tCard').setAttribute('aria-pressed',t==='card');$('ckM').innerHTML=t==='upi'?'UPI ID: <b>success@razorpay</b> (Razorpay test UPI ID)':'Card: <b>4111 1111 1111 1111</b> (public test card number)'}
+function openCk(o){cur=o;$('ckT').textContent='Test checkout · '+o.order_no+' · '+inr(o.total);setTab(S.tab||'upi');$('dlg').showModal()}
+$('tUpi').onclick=()=>setTab('upi');$('tCard').onclick=()=>setTab('card');
+$('ckOk').onclick=()=>{cur.status='paid';cur.fs='confirmed';cur.paidAt=S.clock;cur.method=S.tab==='upi'?'UPI':'Card';cur.payment='pay_TEST'+Math.random().toString(36).slice(2,10).toUpperCase();hook('payment.captured',cur.id);hook('invoice.generated',cur.id);$('dlg').close();draw()};
+$('ckFail').onclick=()=>{cur.status='failed';hook('payment.failed',cur.id);$('dlg').close();draw()};
+$('ckX').onclick=()=>$('dlg').close();
+$('nWeb').onclick=()=>add('web');$('nWa').onclick=()=>add('whatsapp');$('nCall').onclick=()=>add('call');
+$('clock').onchange=e=>{S.clock=e.target.value;draw()};
+$('q').onclick=e=>{const r=e.target.closest('tr');if(r){S.sel=r.dataset.id;draw()}};
+$('prods').innerHTML=P.map(p=>`<tr><td>${esc(p.n)}</td><td>${inr(p.pr)} / ${esc(p.u)}</td><td>${esc(p.h)}</td><td>${p.g}%</td></tr>`).join('');
+if(!S.orders[0].order_no){S.orders=[];S.hooks=[];mk('call',[['mango',3]]);mk('whatsapp',[['banana',2],['mango',1]]);mk('web',[['box',1]]);}
+draw();
+}
+</script>
+</body></html>
