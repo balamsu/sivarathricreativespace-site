@@ -151,6 +151,11 @@ body.busy{cursor:progress}
   <div class="gate" id="gate">
     <div class="pan" id="g-loading"><h2>Opening the CRM…</h2><p class="note" style="margin:0">Connecting to the database.</p></div>
     <div class="pan" id="g-config" hidden><h2>The CRM is not connected yet</h2><p>Open <code>crm/config.js</code> in the website repository and fill in the Project URL and the anon (or publishable) key from Supabase, under Project Settings, then API Keys. Both are safe to put on a public page.</p><p class="warn">Never put the service_role or secret key in this file. It would give anyone full access to the database.</p></div>
+    <div class="pan" id="g-key" hidden><h2>Connect this device to the CRM</h2>
+      <p>Paste the CRM's public key once. In Supabase, open Project Settings, then API Keys, and copy the <b>publishable</b> key (starts with <code>sb_publishable_</code>) or the legacy <b>anon public</b> key.</p>
+      <form id="f-key"><label>Publishable or anon key<input id="gk-key" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><p class="note" id="gk-err" role="alert" style="margin:0"></p><button class="btn" type="submit">Save on this device</button></form>
+      <p class="warn">Never paste the secret or service_role key here. The page refuses it.</p>
+      <p class="note" style="margin:0">The key is saved only in this browser. Every other phone, tablet or computer that opens the CRM asks for it once too, until the key is put in <code>crm/config.js</code> in the website repository.</p></div>
     <div class="pan" id="g-secret" hidden><h2>Wrong key in config.js</h2><p class="warn">The key in <code>crm/config.js</code> is a secret (service_role) key. The CRM refuses to use it. Replace it with the anon or publishable key, and rotate the secret key in Supabase, since it has been on a public page.</p></div>
     <div class="pan" id="g-login" hidden>
       <h2 id="gl-h">Sign in</h2>
@@ -161,6 +166,7 @@ body.busy{cursor:progress}
         <p class="note" id="gl-err" role="alert" style="margin:0"></p>
         <div class="acts"><button class="btn" type="submit" id="gl-go">Sign in</button><button class="btn o" type="button" data-act="login-mode">Create a login</button><button class="lnk" type="button" data-act="forgot">Forgot password</button></div>
       </form>
+      <p class="note" id="gl-key" hidden style="margin:0">This device uses a key pasted into the page. <button class="lnk" type="button" data-act="forget-key">Use a different key</button></p>
     </div>
     <div class="pan" id="g-check" hidden><h2>Check your email</h2><p id="gc-t"></p><div class="acts"><button class="btn o" data-act="to-login">Back to sign in</button></div></div>
     <div class="pan" id="g-newpass" hidden><h2>Choose a new password</h2><form id="f-newpass"><label>New password (8 or more characters)<input id="gn-pass" type="password" autocomplete="new-password" minlength="8" required></label><p class="note" id="gn-err" role="alert" style="margin:0"></p><button class="btn" type="submit">Save password</button></form></div>
@@ -596,6 +602,7 @@ async function act(a,id){
   if(a==='forgot'){const em=$('#gl-email').value.trim();if(!em){$('#gl-err').textContent='Type your email first, then press Forgot password.';return}
     const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:HOME});if(r.error){$('#gl-err').textContent=errText(r.error);return}
     $('#gc-t').textContent='If '+em+' has a CRM login, an email with a link to choose a new password is on its way.';return gate('g-check')}
+  if(a==='forget-key'){try{localStorage.removeItem(KEYSTORE)}catch(e){}location.reload();return}
   if(a==='add-lead')return openAddLead();
   if(a==='new-quote')return openQuote(id);
   if(a==='pay')return openPay(id);
@@ -690,6 +697,11 @@ const closeF=f=>f.closest('dialog')?.close();
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;
   if(f.id==='f-login')return doLogin();
+  if(f.id==='f-key'){const k=$('#gk-key').value.replace(/\s+/g,'');
+    if(isSecretKey(k)){$('#gk-err').textContent='That is a secret key. Use the publishable or anon key instead, and keep the secret key private.';return}
+    if(!isPublicKey(k)){$('#gk-err').textContent='That does not look like a publishable or anon key. It starts with sb_publishable_ or with eyJ.';return}
+    try{localStorage.setItem(KEYSTORE,k)}catch(e2){$('#gk-err').textContent='This browser does not allow saving. Put the key in crm/config.js instead.';return}
+    location.reload();return}
   if(f.id==='f-newpass'){const r=await sb.auth.updateUser({password:$('#gn-pass').value});if(r.error){$('#gn-err').textContent=errText(r.error);return}toast('New password saved.');history.replaceState(null,'',HOME);return afterAuth((await sb.auth.getSession()).data.session,true)}
   if(busy)return;
   if(f.id==='f-addl'){
@@ -733,7 +745,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 // ---------- sign-in ----------
 const HOME=location.origin+location.pathname;
-function gate(id){['g-loading','g-config','g-secret','g-login','g-check','g-newpass','g-nostaff','g-error'].forEach(g=>$('#'+g).hidden=g!==id);
+function gate(id){['g-loading','g-config','g-key','g-secret','g-login','g-check','g-newpass','g-nostaff','g-error'].forEach(g=>$('#'+g).hidden=g!==id);
   const app=!id;$('#gate').hidden=app;$('#tabs').hidden=!app;$('#me').hidden=!app;$('#foot').hidden=!app;
   if(!app){VIEWS.forEach(v=>$('#v-'+v).hidden=true);document.querySelectorAll('dialog[open]').forEach(d=>d.close())}}
 function showLogin(msg){const up=loginMode==='up';$('#gl-h').textContent=up?'Create your CRM login':'Sign in';
@@ -746,6 +758,9 @@ async function doLogin(){const email=$('#gl-email').value.trim(),password=$('#gl
     else{const r=await sb.auth.signInWithPassword({email,password});if(r.error)throw r.error}}
   catch(e){$('#gl-err').textContent=/Invalid login/i.test(e.message)?'That email and password do not match a login.':/not confirmed/i.test(e.message)?'Confirm your email first: open the link Supabase sent you.':errText(e)}
   finally{$('#gl-go').disabled=false}}
+const KEYSTORE='scs-crm-anon-key';
+const jwtRole=k=>{try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch(e){return null}};
+const isPublicKey=k=>/^sb_publishable_[A-Za-z0-9_-]+$/.test(k)||jwtRole(k)==='anon';
 function isSecretKey(k){if(/^sb_secret_/.test(k))return true;try{const p=JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));return p.role==='service_role'}catch(e){return false}}
 async function afterAuth(session,force){
   if(!session){ME=null;S=null;lastUid=null;return showLogin()}
@@ -764,9 +779,13 @@ function start(){
   // if the CDN copy of supabase-js did not load, use the copy kept next to this page
   if(!window.supabase?.createClient&&!start.tried){start.tried=true;const sc=document.createElement('script');sc.src='vendor/supabase-2.121.0.js';sc.onload=sc.onerror=start;document.head.appendChild(sc);return}
   if(!window.supabase?.createClient){$('#ge-t').textContent='The database library did not load. Check the internet connection and reload the page.';$('#me').hidden=true;return gate('g-error')}
-  const url=String(CFG.url||''),key=String(CFG.anonKey||'');
-  if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?$/.test(url)&&!CFG.allowCustomUrl||!key||/PASTE|YOUR/.test(key))return gate('g-config');
+  const url=String(CFG.url||'');let key=String(CFG.anonKey||'');
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?$/.test(url)&&!CFG.allowCustomUrl||/YOUR-PROJECT/.test(url))return gate('g-config');
   if(isSecretKey(key))return gate('g-secret');
+  // no key in config.js yet: use one pasted on this device, or ask for it
+  if(!key||/PASTE|YOUR/.test(key)){let saved='';try{saved=localStorage.getItem(KEYSTORE)||''}catch(e){}
+    if(!saved||isSecretKey(saved)||!isPublicKey(saved)){try{localStorage.removeItem(KEYSTORE)}catch(e){}return gate('g-key')}
+    key=saved;$('#gl-key').hidden=false}
   sb=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
   const err=/error_description=([^&]+)/.exec(H0);
   sb.auth.onAuthStateChange((ev,session)=>{
