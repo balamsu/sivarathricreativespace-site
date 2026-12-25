@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivarathri Farms demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d4f5c%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22none%22 stroke=%22%23ffd84a%22 stroke-width=%224%22/%3E%3C/svg%3E">
+<meta name="description" content="Sivarathri Farms: a demo dairy website by Sivarathri Creative Space. Sample business, names and prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Manrope:wght@400;500;700&family=Noto+Sans+Telugu:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1612);--ink:light-dark(#1b2a21,#eef4ef);--soft:light-dark(#5d6b62,#a9b8ad);--deep:#0f3d27;--green:light-dark(#0f3d27,#8fd1a6);--mint:light-dark(#e4f5ea,#18291f);--cream:light-dark(#fbeee0,#231c14);--card:light-dark(#f4f5f3,#18201b);--line:light-dark(#e3e8e4,#2a352e);--red:#a8233a;--gold:#f2b33d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Quicksand,Manrope,sans-serif;line-height:1.1;margin:0 0 .35em;color:var(--green);font-weight:700}
+h1{font-size:clamp(36px,5vw,60px)}h2{font-size:clamp(26px,3.2vw,38px)}h3{font-size:18px}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.ey{font-size:14px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--deep);color:#fff;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bar{background:var(--deep);color:#fff;font-size:14px}
+.bar .wrap{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-block:9px}
+header{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:18px;padding-block:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:48px;height:48px}
+.logo b{display:block;font:700 22px/1 Quicksand,sans-serif;color:var(--green)}
+.logo small{font-size:11px;font-weight:700;color:var(--soft)}
+.search{flex:1 1 260px;max-width:440px;display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:0 6px 0 18px;min-height:46px;background:var(--bg)}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);min-height:44px;outline:none}
+.search button{width:40px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:50%}
+.deliver{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--green);color:var(--green);background:none;font:600 15px Manrope,sans-serif;cursor:pointer}
+.icons{display:flex;gap:14px;margin-left:auto;align-items:center}
+.icons button{display:flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer;padding:0 4px}
+.icons svg{width:24px;height:24px}
+.cnt{background:var(--deep);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 5px}
+nav.cats{display:flex;gap:6px 22px;align-items:center;padding-block:8px 12px;overflow-x:auto;scrollbar-width:none}
+nav.cats a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px;white-space:nowrap}
+nav.cats .pill{background:var(--deep);color:#fff;padding:8px 16px;border-radius:999px}
+nav.cats .new{border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;display:grid;justify-items:center;line-height:1.2;color:var(--red)}
+nav.cats .new small{background:var(--red);color:#fff;font-size:11px;border-radius:999px;padding:1px 8px}
+@media(max-width:760px){.icons span.l{display:none}.search{order:3;max-width:none;flex-basis:100%}}
+.hero{background:var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;padding-block:clamp(30px,5vw,64px)}
+.hero p{font-size:18px;color:var(--soft)}
+.te{font-family:"Noto Sans Telugu",sans-serif;font-size:18px;color:var(--red);margin-bottom:10px}
+.dots{display:flex;gap:8px;margin-top:30px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i:first-child{background:var(--deep)}
+.heroimg{margin:0;position:relative}.heroimg img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:28px}.heroimg figcaption{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.94);color:#1b2a21;border-radius:16px;padding:10px 14px;display:grid;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.15)}.heroimg b{font-size:15px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:14px}
+.tile{background:var(--card);border-radius:16px;padding:14px 10px 12px;text-align:center;text-decoration:none;display:grid;gap:8px;justify-items:center;font-weight:600;font-size:15px}
+.tile svg{width:76px;height:76px}.tile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.need{background:var(--deep);color:#fff;border-radius:28px;padding:clamp(22px,3vw,40px);max-width:1180px;margin:0 max(4vw,16px)}
+@media(min-width:1290px){.need{margin-inline:auto}}
+.need h2{color:#fff}.need p{color:#cfe3d6}
+.need .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:18px;margin-top:18px}
+.need a{display:grid;justify-items:center;gap:10px;text-decoration:none;font-weight:600;color:#fff;font-size:15px;text-align:center}
+.need a span{width:82px;height:82px;border-radius:50%;background:#eef6f0;display:grid;place-items:center}
+.need a svg{width:34px;height:34px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+.prod{border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;position:relative;background:var(--bg)}
+.prod .vis{background:var(--card);border-radius:14px;height:170px;display:grid;place-items:center;overflow:hidden}.prod .vis img{width:100%;height:100%;object-fit:cover}
+.prod .vis svg{width:110px;height:110px}
+.off{position:absolute;top:22px;left:22px;background:var(--deep);color:#fff;border-radius:999px;font-size:13px;font-weight:700;padding:3px 10px}
+.heart{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.heart svg{width:18px;height:18px}
+.heart[aria-pressed=true] path{fill:var(--red);stroke:var(--red)}
+.prod h3{color:var(--ink);font-family:Manrope,sans-serif;font-weight:600;font-size:16px;margin:6px 0 0}
+.pr{font-weight:700;font-size:19px}.pr s{color:var(--soft);font-weight:400;font-size:14px;margin-left:6px}
+.mem{background:var(--mint);border-radius:10px;padding:6px 10px;font-weight:700;color:var(--green);font-size:15px}
+.mem small{font-weight:500}
+.sizes{display:flex;gap:6px;flex-wrap:wrap}
+.sizes button{min-height:36px;padding:0 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.sizes button[aria-pressed=true]{border-color:var(--green);background:var(--mint);color:var(--green)}
+.add{margin-top:auto;min-height:44px;border-radius:999px;border:1.5px solid var(--green);background:none;color:var(--green);font:700 15px Manrope,sans-serif;cursor:pointer}
+.add:hover{background:var(--deep);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.sub{background:var(--mint)}
+.builder{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;margin-top:18px}
+@media(max-width:860px){.builder{grid-template-columns:1fr}}
+.panel{background:var(--bg);border-radius:20px;padding:clamp(16px,3vw,26px);border:1px solid var(--line)}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.r small{color:var(--soft);display:block}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.qty output{width:46px;text-align:center;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+label{font-weight:700;display:grid;gap:6px;font-size:14px}
+select,.in{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px;max-width:420px}
+.cal span{font-size:12px;text-align:center;color:var(--soft)}
+.cal button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.cal button.off2{background:#fde3e6;color:var(--red);border-color:#f1b5bd;text-decoration:line-through}
+.cal button:disabled{opacity:.35;cursor:default}
+.big{font:700 clamp(36px,5vw,50px)/1 Quicksand,sans-serif;color:var(--green);margin:6px 0}
+.sum ul{list-style:none;padding:0;margin:14px 0}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.club{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media(max-width:860px){.club{grid-template-columns:1fr}}
+.club .hero2{background:var(--deep);color:#fff;border-radius:24px;padding:28px}
+.club .hero2 h2{color:#fff}.club .hero2 p{color:#cfe3d6}
+.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.benefits{grid-template-columns:1fr}}
+.benefits>div{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.benefits svg{width:28px;height:28px}
+.benefits p{margin:0;color:var(--soft);font-size:15px}
+.benefits b{display:block;color:var(--ink)}
+.revs{background:var(--mint)}
+.rv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.rv div{background:var(--bg);border:1px dashed var(--line);border-radius:18px;padding:20px;color:var(--soft)}
+.rv .st{color:var(--gold);letter-spacing:2px;font-size:18px;border:0;padding:0}
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:800px){.area .wrap{grid-template-columns:1fr}}
+.pin{display:flex;gap:10px;flex-wrap:wrap}.pin .in{flex:1 1 180px}
+#pinout{font-weight:700;margin-top:10px;min-height:1.6em;color:var(--green)}
+.chat{background:#efe7dc;border-radius:22px;padding:16px;display:grid;gap:8px;color:#1b2a21}
+.msg{padding:8px 12px;border-radius:12px;max-width:85%;font-size:15px;background:#fff}
+.msg.me{background:#d9fdd3;justify-self:end}
+.ess{background:var(--mint);border-radius:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);overflow:hidden;align-items:center}
+@media(max-width:800px){.ess{grid-template-columns:1fr}}
+.ess>div{padding:clamp(22px,4vw,48px)}
+.sf{display:flex;flex-wrap:wrap;background:var(--bg);border-radius:28px;padding:6px;gap:6px;max-width:520px}
+.sf input{flex:1 1 180px;border:0;background:none;font:inherit;font-size:16px;padding:0 14px;color:var(--ink);min-height:44px;outline:none}
+.ess>img{align-self:stretch}
+.farm{background:var(--cream)}
+.farm .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:800px){.farm .wrap{grid-template-columns:1fr}}
+.rep{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--line)}
+.rep small{color:var(--soft)}
+footer{background:var(--deep);color:#d7e7dc;font-size:15px}
+footer h3{color:#fff;font-size:17px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:26px;padding-block:44px 26px}
+@media(max-width:800px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer .base{border-top:1px solid rgba(255,255,255,.15);padding-block:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
+.track{background:var(--mint)}.track .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media(max-width:860px){.track .wrap{grid-template-columns:1fr}}
+.tk{background:var(--bg);border-radius:20px;padding:20px}.tk .big{font:700 30px/1.1 Quicksand,Manrope,sans-serif;color:var(--green);margin:4px 0 6px}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}.steps li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;color:var(--soft)}
+.steps li i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:block}.steps li.on{color:var(--ink);font-weight:700}.steps li.on i{background:var(--deep);border-color:var(--deep)}
+.steps li.now i{background:#f2b33d;border-color:#f2b33d;box-shadow:0 0 0 5px rgba(242,179,61,.3)}.steps time{font-size:13px}
+#tmap{display:block;width:100%;height:auto;border-radius:20px;background:light-dark(#f2f5ee,#1b2119)}#tmap text{font:700 12px Manrope,sans-serif}
+.sample{font-size:13px;color:var(--soft)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:calc(100% - 32px);text-align:center}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><b>Fresh milk by 6:30 am in Vijayawada and Guntur · Free delivery on monthly plans</b><span>Need help? WhatsApp or call: +91 your number</span></div></div>
+<header>
+  <div class="wrap hrow">
+    <a class="logo" href="#top" aria-label="Sivarathri Farms home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0f3d27"/><circle cx="24" cy="24" r="19" fill="#f6b13f"/><circle cx="24" cy="27" r="7" fill="#fff4c8"/><path d="M5 30q19-6 38 0v2a19 19 0 0 1-38 0z" fill="#3f7a2c"/><path d="M14 30h14l3-3 3 1-1 3v4h-2v-2h-3v2h-2v-2h-8v2h-2v-2q-3 0-2-3z" fill="#1b130a"/></svg>
+      <span><b>Sivarathri Farms</b><small>PURE MILK · ANDHRA PRADESH</small></span>
+    </a>
+    <form class="search" role="search" id="sform"><input id="sq" placeholder="Search for desi cow milk" aria-label="Search products"><button aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+    <button class="deliver" type="button" id="dlv"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="dlvt">Deliver to</span> ▾</button>
+    <div class="icons">
+      <button type="button" id="wishb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span class="l">Wishlist</span> <span class="cnt" id="wn">0</span></button>
+      <button type="button" id="cartb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/></svg><span class="l">Cart</span> <span class="cnt" id="cn">0</span></button>
+      <button type="button" id="logb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="l">Log in</span></button>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="cats" aria-label="Sections">
+      <a href="#cat">Shop by category</a>
+      <a href="#subscribe" class="pill">Daily milk plan</a>
+      <a href="#fresh" class="new"><small>Newly launched</small>A2 Gir milk</a>
+      <a href="#club">Family plan</a>
+      <a href="#farm">Visit our farm</a>
+      <a href="#farm">Lab reports</a>
+      <a href="#area">Delivery areas</a>
+      <a href="#track">Track my milk</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="te" lang="te">స్వచ్ఛమైన పాలు, ప్రతి ఉదయం</div>
+      <h1>Milked at dawn, at your door by 6:30</h1>
+      <p>Desi cow and buffalo milk from our own herd near Vijayawada, chilled within an hour and delivered in glass bottles. Pause or skip any day on WhatsApp.</p>
+      <a class="btn" href="#subscribe">Start my daily milk</a>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <figure class="heroimg"><img src="img/cow.jpg" alt="A brown desi cow with a rope halter in a green field" width="1200" height="900"><figcaption><b>Fresh from our herd</b><span>Milked at 4:30 am, at your door by 6:30</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="cat">
+  <div class="wrap">
+    <div class="ey">Browse</div>
+    <h2>Shop by category</h2>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<section class="need" aria-labelledby="needh">
+  <h2 id="needh">Shop by need</h2><p>Picks for the people at your table.</p>
+  <div class="row" id="needs"></div>
+</section>
+
+<section class="band" id="fresh">
+  <div class="wrap">
+    <div class="ey">Shop</div>
+    <h2>Fresh tomorrow morning</h2>
+    <div class="chips" id="chips"></div>
+    <div class="prods" id="prods"></div>
+    <p class="sample" style="margin-top:14px">Sample products and prices for this demo. Family plan members see the green price.</p>
+  </div>
+</section>
+
+<section class="band sub" id="subscribe">
+  <div class="wrap">
+    <div class="ey">Subscribe</div>
+    <h2>Build your daily milk plan</h2>
+    <p style="color:var(--soft)">Choose what comes every morning. Change it any day before 9 pm.</p>
+    <div class="builder">
+      <div class="panel">
+        <div id="rows"></div>
+        <div class="two">
+          <label>Delivery time<select id="slot"><option>5:00 to 6:00 am</option><option>6:00 to 6:30 am</option></select></label>
+          <label>Days<select id="days"><option value="30">Every day</option><option value="26">Skip Sundays</option><option value="15">Alternate days</option></select></label>
+        </div>
+        <h3 style="margin-top:20px">Skip days this month</h3>
+        <p style="color:var(--soft);font-size:15px;margin:0">Tap a date to skip it, or send "skip tomorrow" on WhatsApp.</p>
+        <div class="cal" id="cal" aria-label="This month's delivery calendar"></div>
+      </div>
+      <div class="panel sum">
+        <div style="color:var(--soft);font-weight:700">Monthly estimate</div>
+        <div class="big" id="total">₹0</div>
+        <div id="perday" style="color:var(--soft)"></div>
+        <ul id="lines"></ul>
+        <p style="font-size:15px;color:var(--soft)">Billed on the 1st with a UPI link on WhatsApp. Skipped days are not charged.</p>
+        <button class="btn" id="go" type="button" style="width:100%">Confirm on WhatsApp</button>
+        <p id="goout" role="status" aria-live="polite" style="margin:12px 0 0;font-weight:600"></p>
+      </div>
+    </div>
+    <p class="sample" style="margin-top:14px">Demo only: no order is placed and nothing is charged.</p>
+  </div>
+</section>
+
+<section class="band" id="club">
+  <div class="wrap club">
+    <div class="hero2">
+      <h2>Sivarathri Family Plan</h2>
+      <p>For homes on a monthly milk plan. One sign-up on WhatsApp, and the benefits start with your next bill.</p>
+      <button class="btn" type="button" id="joinb" style="background:#f2b33d;color:#0f3d27">Join the family plan</button>
+    </div>
+    <div class="benefits" id="benefits"></div>
+  </div>
+</section>
+
+<section class="band revs" id="reviews">
+  <div class="wrap">
+    <div class="ey">Reviews</div>
+    <h2>What families say</h2>
+    <div class="rv">
+      <div><div class="st">☆☆☆☆☆</div><p>Real Google reviews appear here once the dairy starts collecting them.</p></div>
+      <div><div class="st">☆☆☆☆☆</div><p>After a customer's first month, the WhatsApp bot asks for a review with one tap.</p></div>
+      <div><div class="st">☆☆☆☆☆</div><p>Only verified reviews are shown, with the customer's first name and area.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band track" id="track">
+  <div class="wrap">
+    <div class="tk">
+      <div class="ey">Track my milk</div>
+      <div class="big" id="tketa">Arriving in about 9 min</div>
+      <p style="margin:0;color:var(--soft)" id="tkwho">Ravi is 2 stops away with your 1 L cow milk and curd.</p>
+      <ol class="steps" id="tksteps"></ol>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" type="button" id="tkgo">Replay tracking</button></div>
+      <p class="sample" style="margin-top:12px">Simulated for the demo. In the live app this follows the rider's phone GPS, and the link comes to you on WhatsApp when your order leaves.</p>
+    </div>
+    <svg id="tmap" viewBox="0 0 600 420" role="img" aria-label="Map showing the rider on the way to your home"></svg>
+  </div>
+</section>
+
+<section class="band area" id="area">
+  <div class="wrap">
+    <div>
+      <div class="ey">Delivery</div>
+      <h2>Do we deliver to you?</h2>
+      <p style="color:var(--soft)">Morning delivery covers these PIN codes today, with more areas added every month.</p>
+      <div class="pin"><input class="in" id="pinin" inputmode="numeric" maxlength="6" placeholder="Enter your PIN code" aria-label="PIN code"><button class="btn" id="pinbtn" type="button">Check</button></div>
+      <div id="pinout" role="status" aria-live="polite"></div>
+      <p class="sample">Demo PIN codes: 520010, 520007, 520008, 522002.</p>
+    </div>
+    <div class="chat" aria-label="Example WhatsApp conversation">
+      <div class="msg">Namaskaram! Your 1 L cow milk and curd are on the way. Rider Ravi will reach you by 6:15 am.</div>
+      <div class="msg me">Repu paalu vaddu, we are going to Tirupati</div>
+      <div class="msg">Done. Tomorrow is skipped and your bill drops by ₹78. Deliveries restart on Friday.</div>
+      <div class="msg me">Bill?</div>
+      <div class="msg">Your December bill is ₹1,872 for 24 deliveries. Pay by UPI here: (payment link)</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="ess">
+      <div>
+        <h2>Daily milk, delivered</h2>
+        <p style="color:var(--soft)">Leave your WhatsApp number and we'll send the price list and a trial bottle offer.</p>
+        <form class="sf" id="sfm"><input id="wa" type="tel" placeholder="Your WhatsApp number" aria-label="WhatsApp number"><button class="btn">Send me details</button></form>
+        <p id="sfo" role="status" aria-live="polite" style="font-weight:600;margin-top:10px"></p>
+      </div>
+      <img src="img/bottles.jpg" alt="Glass milk bottles in a wicker carrier" style="width:100%;height:100%;min-height:260px;object-fit:cover;display:block">
+    </div>
+  </div>
+</section>
+
+<section class="band farm" id="farm">
+  <div class="wrap">
+    <div>
+      <div class="ey">From our farm to your kitchen</div>
+      <h2>Come see where your milk comes from</h2>
+      <p style="color:var(--soft)">Open farm mornings every Sunday from 7 to 10 am near Vijayawada. Meet the Ongole and Gir cows, watch milking and taste fresh butter. Book a slot on WhatsApp.</p>
+      <a class="btn" href="#area">Book a farm visit</a>
+    </div>
+    <div>
+      <h3>Lab reports</h3>
+      <div class="rep"><div><b>Cow milk: fat, SNF and adulteration</b><br><small>The dairy uploads the lab's PDF each month</small></div><span>View</span></div>
+      <div class="rep"><div><b>Buffalo milk: fat, SNF and adulteration</b><br><small>The dairy uploads the lab's PDF each month</small></div><span>View</span></div>
+      <div class="rep"><div><b>FSSAI licence</b><br><small>Licence number goes here</small></div><span>View</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div><h3>Sivarathri Farms</h3><p>Fresh milk from our own herd, delivered every morning in glass bottles.</p><p>Farm address goes here<br>WhatsApp: +91 your number<br>hello@sivarathrifarms.example</p></div>
+    <div><h3>Shop</h3><ul><li><a href="#fresh">Milk</a></li><li><a href="#fresh">Curd and paneer</a></li><li><a href="#fresh">Ghee and butter</a></li><li><a href="#subscribe">Daily milk plan</a></li></ul></div>
+    <div><h3>Learn</h3><ul><li><a href="#farm">Visit our farm</a></li><li><a href="#farm">Lab reports</a></li><li><a href="#club">Family plan</a></li><li><a href="#area">Delivery areas</a></li></ul></div>
+    <div><h3>Policies</h3><ul><li>Missed delivery and refunds</li><li>Privacy</li><li>Terms</li></ul></div>
+  </div>
+  <div class="wrap base"><span>Payments by UPI, cards and net banking</span><span>Demo client site built by Sivarathri Creative Space. Prices, areas and contacts are placeholders. Photos from Unsplash, free to use under the Unsplash License.</span></div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const rupee = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(()=>el.classList.remove('on'), 2600); };
+const bottle = (c, cap='#0f3d27') => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 10h24l-5 14v58a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8V24z" fill="#fff" stroke="#9fb0a6" stroke-width="2"/><path d="M41 38h18v44a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5z" fill="${c}"/><rect x="36" y="4" width="28" height="9" rx="3" fill="${cap}"/></svg>`;
+const tub = (c,label) => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 38h60l-6 46a6 6 0 0 1-6 5H32a6 6 0 0 1-6-5z" fill="#fff" stroke="#9fb0a6" stroke-width="2"/><rect x="16" y="30" width="68" height="12" rx="5" fill="${c}"/><text x="50" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d27">${label}</text></svg>`;
+const jar = c => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="28" y="28" width="44" height="60" rx="10" fill="${c}" stroke="#b07820" stroke-width="2"/><rect x="26" y="16" width="48" height="14" rx="4" fill="#0f3d27"/><rect x="32" y="48" width="36" height="20" rx="3" fill="#fff8e6"/><text x="50" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#0f3d27">GHEE</text></svg>`;
+const block = c => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 50l30-14 34 14-30 16z" fill="#fffdf4" stroke="#c9b98f" stroke-width="2"/><path d="M18 50v18l34 16V66z" fill="${c}" stroke="#c9b98f" stroke-width="2"/><path d="M52 66v18l30-16V50z" fill="#efe3bf" stroke="#c9b98f" stroke-width="2"/></svg>`;
+const sweet = `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="72" rx="36" ry="10" fill="#e6d3b3"/>${[[34,58],[54,58],[44,46],[64,48]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="#e8c07d" stroke="#b98a3e" stroke-width="2"/>`).join('')}</svg>`;
+const PHOTO = {cow:'img/pour.jpg',buf:'img/bottles.jpg',a2:'img/pour.jpg',curd:'img/curd.jpg',paneer:'img/paneer.jpg',ghee:'img/ghee.jpg',butter:'img/butter.jpg',butterm:'img/bottles.jpg'};
+const pic = (k,alt) => PHOTO[k] ? `<img src="${PHOTO[k]}" alt="${alt}" loading="lazy">` : ART[k];
+const ART = {cow:bottle('#fffaf0'),buf:bottle('#fffdf8','#a8233a'),a2:bottle('#fff7e0','#c98f2e'),curd:tub('#f2b33d','CURD'),paneer:block('#fff6dc'),butter:tub('#ffe7a3','BUTTER'),ghee:jar('#f5c451'),butterm:bottle('#f1f6ec','#4f9d3a'),sweet};
+
+const cats = [['Cow milk','cow'],['Buffalo milk','buf'],['A2 milk','a2'],['Curd','curd'],['Paneer','paneer'],['Ghee','ghee'],['Butter','butter'],['Buttermilk','butterm']];
+$('tiles').innerHTML = cats.map(([n,k]) => `<a class="tile" href="#fresh" data-k="${k}">${pic(k,n)}${n}</a>`).join('');
+const ic = {kid:'<circle cx="17" cy="10" r="5"/><path d="M7 30c1-7 5-11 10-11s9 4 10 11"/>',old:'<circle cx="15" cy="9" r="5"/><path d="M8 30l3-12h8l2 6M24 18v12"/>',pro:'<path d="M9 14h16l-2 16H11z"/><path d="M13 14V9h8v5"/>',fest:'<path d="M17 4c3 4 3 7 0 10-3-3-3-6 0-10zM10 22h14l-2 8H12z"/><path d="M17 14v8"/>',tea:'<path d="M7 13h16v8a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M23 15h3a3 3 0 0 1 0 6h-3M12 4v5M17 4v5"/>',fast:'<circle cx="17" cy="17" r="11"/><path d="M17 10v7l5 3"/>'};
+const needs = [['kid','Kids'],['old','Seniors'],['pro','High protein'],['fest','Festivals and poojas'],['tea','Morning tea'],['fast','Fasting days']];
+$('needs').innerHTML = needs.map(([k,n]) => `<a href="#fresh"><span><svg viewBox="0 0 34 34" fill="none" stroke="#0f3d27" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></span>${n}</a>`).join('');
+
+const shop = [
+  {k:'cow',cat:'Milk',n:'Desi cow milk',v:[['500 ml',34,32],['1 L',64,60]],mem:.92},
+  {k:'buf',cat:'Milk',n:'Buffalo milk',v:[['500 ml',42,40],['1 L',80,76]],mem:.92},
+  {k:'a2',cat:'Milk',n:'A2 Gir cow milk',tag:'New',v:[['500 ml',55,55],['1 L',105,105]],mem:.9},
+  {k:'curd',cat:'Curd and paneer',n:'Thick set curd',v:[['200 g',20,18],['500 g',45,42]],mem:.9},
+  {k:'paneer',cat:'Curd and paneer',n:'Malai paneer',v:[['200 g',100,90],['500 g',240,215]],mem:.9},
+  {k:'butterm',cat:'Curd and paneer',n:'Spiced majjiga',v:[['200 ml',12,12],['1 L',48,45]],mem:.92},
+  {k:'ghee',cat:'Ghee and butter',n:'Bilona cow ghee',v:[['250 ml',420,380],['500 ml',800,720]],mem:.9},
+  {k:'butter',cat:'Ghee and butter',n:'White butter (venna)',v:[['200 g',150,140]],mem:.9}
+];
+const chips = ['All',...new Set(shop.map(x=>x.cat))];
+let cur='All', cart=0, q=''; const wish=new Set();
+const sel = shop.map(()=>0);
+function draw(){
+  $('chips').innerHTML = chips.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${c}</button>`).join('');
+  const list = shop.map((x,i)=>[x,i]).filter(([x])=>(cur==='All'||x.cat===cur) && (!q || x.n.toLowerCase().includes(q)));
+  $('prods').innerHTML = list.map(([x,i])=>{ const [sz,mrp,pr]=x.v[sel[i]]; const pct=Math.round((1-pr/mrp)*100); return `<div class="prod">${pct>0?`<span class="off">${pct}% off</span>`:x.tag?`<span class="off">${x.tag}</span>`:''}<button class="heart" type="button" data-w="${i}" aria-pressed="${wish.has(i)}" aria-label="Save ${x.n}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="none" stroke="#1b2a21" stroke-width="1.8"/></svg></button><div class="vis">${pic(x.k,x.n)}</div><h3>${x.n}</h3><div class="pr">${rupee(pr)}${pr<mrp?`<s>${rupee(mrp)}</s>`:''}</div><div class="mem">${rupee(pr*x.mem)} <small>Family plan price</small></div><div class="sizes">${x.v.map((v,j)=>`<button type="button" data-i="${i}" data-j="${j}" aria-pressed="${j===sel[i]}">${v[0]}</button>`).join('')}</div><button class="add" type="button" data-a="${i}">Add</button></div>`; }).join('') || '<p class="sample">Nothing matches that search.</p>';
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cur=b.dataset.c;draw();}});
+$('tiles').addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(!t)return;const x=shop.find(s=>s.k===t.dataset.k);cur=x?x.cat:'All';q='';draw();});
+$('prods').addEventListener('click',e=>{
+  const s=e.target.closest('[data-j]'); if(s){sel[+s.dataset.i]=+s.dataset.j;draw();return;}
+  const w=e.target.closest('[data-w]'); if(w){const i=+w.dataset.w; wish.has(i)?wish.delete(i):wish.add(i); $('wn').textContent=wish.size; draw(); return;}
+  const a=e.target.closest('[data-a]'); if(a){const x=shop[+a.dataset.a]; cart++; $('cn').textContent=cart; toast(`Added ${x.n}, ${x.v[sel[+a.dataset.a]][0]}, for tomorrow morning`);}
+});
+$('sform').addEventListener('submit',e=>{e.preventDefault();q=$('sq').value.trim().toLowerCase();cur='All';draw();$('fresh').scrollIntoView();});
+$('cartb').addEventListener('click',()=>toast(cart?`${cart} item${cart>1?'s':''} for tomorrow. Demo: checkout sends a UPI link on WhatsApp.`:'Your cart is empty'));
+$('wishb').addEventListener('click',()=>toast(wish.size?`${wish.size} saved item${wish.size>1?'s':''}`:'Tap the heart on a product to save it'));
+$('logb').addEventListener('click',()=>toast('Demo: customers log in with a one-time code on WhatsApp'));
+$('dlv').addEventListener('click',()=>{$('area').scrollIntoView();$('pinin').focus();});
+draw();
+
+const plan = [{id:'cow',n:'Desi cow milk',u:'1 L',p:60,step:.5,q:1},{id:'buf',n:'Buffalo milk',u:'1 L',p:76,step:.5,q:0},{id:'curd',n:'Thick set curd',u:'200 g',p:18,step:1,q:1},{id:'paneer',n:'Malai paneer',u:'200 g',p:90,step:1,q:0},{id:'ghee',n:'Bilona cow ghee',u:'500 ml, weekly',p:720,step:1,q:0,weekly:true}];
+$('rows').innerHTML = plan.map(p=>`<div class="r"><div><b>${p.n}</b><small>${rupee(p.p)} per ${p.u}</small></div><div class="qty"><button type="button" data-d="-1" data-id="${p.id}" aria-label="Less ${p.n}">−</button><output id="q-${p.id}">${p.q}</output><button type="button" data-d="1" data-id="${p.id}" aria-label="More ${p.n}">+</button></div></div>`).join('');
+const now=new Date(), y=now.getFullYear(), m=now.getMonth(), dim=new Date(y,m+1,0).getDate(), first=(new Date(y,m,1).getDay()+6)%7, today=now.getDate();
+const skipped=new Set();
+$('cal').innerHTML=['Mo','Tu','We','Th','Fr','Sa','Su'].map(d=>`<span>${d}</span>`).join('')+'<i></i>'.repeat(first)+Array.from({length:dim},(_,i)=>`<button type="button" data-day="${i+1}" ${i+1<=today?'disabled':''} aria-pressed="false">${i+1}</button>`).join('');
+const st = window.claude?.hot?.data ?? {};
+if (st.q) st.q.forEach((v,i)=>{ if(plan[i]) plan[i].q=v; }); if (st.s) st.s.forEach(d=>skipped.add(d)); if (st.d) $('days').value=st.d; if (st.t) $('slot').value=st.t;
+function calc(){
+  const left=dim-today, deliveries=Math.max(0,Math.round(left*(+$('days').value/30))-skipped.size);
+  let daily=0, weekly=0; const lines=[];
+  for(const p of plan){ $('q-'+p.id).textContent=p.q; if(!p.q) continue; if(p.weekly){const w=Math.ceil(left/7)*p.q*p.p; weekly+=w; lines.push([`${p.q} × ${p.n}, weekly`,w]);} else {daily+=p.q*p.p; lines.push([`${p.q} × ${p.n} a day`,p.q*p.p*deliveries]);} }
+  $('total').textContent=rupee(daily*deliveries+weekly);
+  $('perday').textContent=`${rupee(daily)} a day · ${deliveries} deliveries left this month`;
+  $('lines').innerHTML=lines.map(([a,b])=>`<li><span>${a}</span><strong>${rupee(b)}</strong></li>`).join('')||'<li><span>Add a product to start</span></li>';
+  $('cal').querySelectorAll('[data-day]').forEach(b=>{const on=skipped.has(+b.dataset.day);b.classList.toggle('off2',on);b.setAttribute('aria-pressed',on);});
+  window.claude?.hot?.snapshot?.(()=>({q:plan.map(p=>p.q),s:[...skipped],d:$('days').value,t:$('slot').value}));
+}
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const p=plan.find(x=>x.id===b.dataset.id);p.q=Math.max(0,Math.min(10,+(p.q+p.step*+b.dataset.d).toFixed(1)));calc();});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b||b.disabled)return;const d=+b.dataset.day;skipped.has(d)?skipped.delete(d):skipped.add(d);calc();});
+$('days').addEventListener('change',calc); $('slot').addEventListener('change',calc);
+$('go').addEventListener('click',()=>{$('goout').textContent=`Demo: the live site opens WhatsApp with this plan (${$('slot').value}) ready to send, and the dairy's CRM creates the subscription.`;});
+calc();
+
+const ck='<circle cx="14" cy="14" r="13" fill="#e4f5ea"/><path d="M8 14l4 4 8-8" fill="none" stroke="#0f3d27" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+$('benefits').innerHTML=[['8% off every bottle','The green price on every product, for as long as your plan runs.'],['Free farm visits','Bring the family any Sunday morning, with fresh butter to taste.'],['Festival priority','Ghee and paneer set aside for Sankranti, Ugadi and Diwali orders.'],['One bill a month','A single UPI link on the 1st, and nothing charged for skipped days.']].map(([t,d])=>`<div><svg viewBox="0 0 28 28" aria-hidden="true">${ck}</svg><div><b>${t}</b><p>${d}</p></div></div>`).join('');
+$('joinb').addEventListener('click',()=>toast('Demo: joining sends a WhatsApp confirmation and updates the CRM'));
+
+const pins=['520010','520007','520008','522002'];
+const check=()=>{const v=$('pinin').value.trim(); $('pinout').textContent=!/^\d{6}$/.test(v)?'Please enter a 6-digit PIN code.':pins.includes(v)?`Yes, we deliver to ${v}. Your first bottle can come tomorrow.`:`Not yet. Leave your number below and we'll tell you when we reach ${v}.`; if(pins.includes(v)) $('dlvt').textContent='Deliver to '+v;};
+$('pinbtn').addEventListener('click',check); $('pinin').addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+$('sfm').addEventListener('submit',e=>{e.preventDefault(); $('sfo').textContent=/\d{10}/.test($('wa').value.replace(/\D/g,''))?'Demo: nothing was sent. On the live site this adds the number to the CRM as a new lead and sends a welcome message once the customer opts in.':'Please enter a 10-digit mobile number.';});
+}
+
+// ---------- Track my milk (simulated) ----------
+{
+const $ = id => document.getElementById(id);
+const PTS=[{x:70,y:360},{x:180,y:300},{x:260,y:250},{x:330,y:200},{x:420,y:170},{x:500,y:120}];
+const STOPS=[2,3]; // other customers' doors before yours
+const HOME=PTS[PTS.length-1];
+const steps=[['Packed at the dairy','4:45 am'],['Out for delivery','5:05 am'],['Near you',''],['Delivered','']];
+const segLen=PTS.slice(1).map((p,i)=>Math.hypot(p.x-PTS[i].x,p.y-PTS[i].y)); const total=segLen.reduce((a,b)=>a+b,0);
+let raf=0,t0=0,pause=0,dur=16000;
+function base(){
+  let g=`<rect width="600" height="420" fill="none"/><path d="M0 400 C140 370 200 330 300 340 S470 400 600 380 L600 420 L0 420Z" fill="light-dark(#bcd9ea,#1d3442)"/>`;
+  g+=`<path d="M20 250 L590 150" stroke="light-dark(#fff,#3a4236)" stroke-width="10" stroke-linecap="round"/><path d="M230 20 L330 410" stroke="light-dark(#fff,#3a4236)" stroke-width="10" stroke-linecap="round"/>`;
+  g+=`<polyline points="${PTS.map(p=>p.x+','+p.y).join(' ')}" fill="none" stroke="#0f3d27" stroke-width="4" stroke-dasharray="8 7" opacity=".6"/>`;
+  for(const i of STOPS) g+=`<circle cx="${PTS[i].x}" cy="${PTS[i].y}" r="7" fill="light-dark(#9fb4a6,#55705f)" id="tk-s${i}"/>`;
+  g+=`<g transform="translate(${HOME.x},${HOME.y})"><circle r="22" fill="#f2b33d" opacity=".35"/><path d="M-11 2 L0 -10 L11 2 V12 H-11Z" fill="#0f3d27"/><text x="0" y="38" text-anchor="middle" fill="currentColor" style="fill:var(--ink)">Your home</text></g>`;
+  g+=`<g transform="translate(${PTS[0].x},${PTS[0].y})"><rect x="-40" y="-13" width="80" height="26" rx="13" fill="#0f3d27"/><text y="4" text-anchor="middle" style="fill:#fff">Dairy</text></g>`;
+  g+=`<g id="tkr" transform="translate(${PTS[0].x},${PTS[0].y})"><circle r="16" fill="#e2702f" stroke="#fff" stroke-width="3"/><text y="4" text-anchor="middle" style="fill:#fff">R</text></g>`;
+  $('tmap').innerHTML=g;
+}
+function at(f){let d=f*total;for(let i=0;i<segLen.length;i++){if(d<=segLen[i]){const a=PTS[i],b=PTS[i+1],k=d/segLen[i];return {x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,i};}d-=segLen[i];}return {...HOME,i:segLen.length};}
+function show(f){
+  const p=at(f); $('tkr').setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`);
+  for(const i of STOPS){const el=$('tk-s'+i); if(el) el.setAttribute('fill', p.i>=i?'#3f8f3a':'light-dark(#9fb4a6,#55705f)');}
+  const left=STOPS.filter(i=>p.i<i).length, mins=Math.max(0,Math.ceil((1-f)*9));
+  const done=f>=1, near=!done&&left===0;
+  $('tketa').textContent=done?'Delivered at 6:12 am':`Arriving in about ${mins} min`;
+  $('tkwho').textContent=done?'Ravi left your 1 L cow milk and curd at the door. Enjoy!':left?`Ravi is ${left} stop${left>1?'s':''} away with your 1 L cow milk and curd.`:'Ravi is on your street now.';
+  const cur=done?3:near?2:1;
+  $('tksteps').innerHTML=steps.map(([n,tm],i)=>`<li class="${i<cur||done&&i===3?'on':''} ${i===cur&&!done?'now':''}"><i></i><span>${n}</span><time>${i<=1?tm:(i===3&&done?'6:12 am':'')}</time></li>`).join('');
+}
+function run(){cancelAnimationFrame(raf);t0=performance.now();const tick=now=>{const f=Math.min(1,(now-t0)/dur);show(f);if(f<1)raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);}
+base(); show(0);
+$('tkgo').addEventListener('click',run);
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run();}},{threshold:.4}):null;
+if(io) io.observe($('track')); else run();
+}
+</script>
+<a href="../../" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#0d4f5c;color:#fff;font:700 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Sivarathri Creative Space</a></body>
+</html>

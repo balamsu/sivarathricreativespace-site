@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raktiva team app demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230d4f5c%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22none%22 stroke=%22%23ffd84a%22 stroke-width=%224%22/%3E%3C/svg%3E">
+<meta name="description" content="Raktiva team app: a demo field team app for a diagnostic lab by Sivarathri Creative Space. Sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#08141f);--pan:light-dark(#ffffff,#0f2131);--ink:light-dark(#0c2233,#eaf2f8);--soft:light-dark(#4d6577,#a9bccb);--navy:#0b3b5c;--red:#e5484d;--line:light-dark(#dbe5ec,#22384b);--card:light-dark(#f3f7fa,#132a3d);--mint:light-dark(#e3f6ee,#0f2c24);--mintink:light-dark(#0e6b48,#7fe0b4);--amb:light-dark(#fff4d6,#33280c);--ambink:light-dark(#7a5200,#ffd98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,'Noto Sans Telugu','Noto Sans Devanagari',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4vw,44px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{margin:0 0 .8em}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1300px;margin:0 auto;padding:14px max(4vw,16px) 0;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.logo{font:800 22px Fraunces,Georgia,serif;display:flex;gap:8px;align-items:center}
+.demo{background:#ffd166;color:#2a1d00;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px}
+.sub{color:#c3d8e8;font-size:14px;margin-left:auto}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;width:100%;margin-top:6px}
+.tabs a{color:#dcebf7;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:700;min-height:44px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{max-width:1300px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+section[hidden]{display:none}
+.lead{color:var(--soft);max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:14px 0 18px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:800 32px Fraunces,Georgia,serif;line-height:1.1}
+.kpi span{color:var(--soft);font-size:14px;font-weight:600}
+.kpi.r b{color:var(--red)}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:16px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);font:700 14px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--navy);color:#fff;font:700 15px Manrope,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.r{background:var(--red)}.btn.g{background:var(--mint);color:var(--mintink)}.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--soft);font-size:13px;font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.sel{background:var(--card)}
+td small{color:var(--soft);display:block}
+.st{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.s0{background:var(--card);color:var(--soft)}.s1{background:var(--amb);color:var(--ambink)}.s2{background:#e7ecfb;color:#2d3f8f}.s3{background:#f1e6fb;color:#6331a5}.s4{background:var(--mint);color:var(--mintink)}
+.due{color:var(--red);font-weight:800}.paid{color:var(--mintink);font-weight:800}
+.crm{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:980px){.crm{grid-template-columns:1fr}}
+.det h3{margin-bottom:2px}
+.det .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.det .row span:first-child{color:var(--soft)}
+.tubes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.tube{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700}
+.tube i{width:12px;height:26px;border-radius:4px 4px 6px 6px;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stepper{display:flex;gap:4px;margin:10px 0}
+.stepper span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.stepper span.on{background:var(--mintink)}
+.empty{color:var(--soft)}
+.small{font-size:13px;color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.phone{background:#0b2233;border-radius:36px;padding:12px;max-width:400px;margin:0 auto;width:100%;box-shadow:0 20px 50px rgba(11,59,92,.25)}
+.scr{background:#efe7dc;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:640px}
+.wahd{background:#128c7e;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.wahd i{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.wahd small{display:block;opacity:.85;font-size:12px}
+.chat{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;background:#fff;color:#14213d;border-radius:12px;padding:8px 11px;font-size:14.5px;line-height:1.45;white-space:pre-line}
+.m.me{align-self:flex-end;background:#d6f5cc}
+.m .t{display:block;text-align:right;font-size:11px;color:#6b7c8a;margin-top:2px}
+.m b{display:block}
+.m .pdf{display:flex;gap:8px;align-items:center;background:#f3f5f7;border-radius:8px;padding:6px;margin-top:6px}
+.m .pdf em{width:28px;height:34px;border-radius:4px;background:var(--red);color:#fff;font:800 10px Manrope,sans-serif;font-style:normal;display:grid;place-items:center}
+.qr{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#f6f1ea}
+.qr button{border:1.5px solid #128c7e;color:#0c6b60;background:#fff;border-radius:999px;min-height:38px;padding:0 12px;font:700 13.5px Manrope,sans-serif;cursor:pointer}
+.comp{display:flex;gap:8px;padding:8px;background:#f6f1ea}
+.comp input{flex:1;background:#fff;color:#14213d;border-color:#e0d6c8;border-radius:999px}
+.comp button{width:44px;height:44px;border-radius:50%;border:0;background:#128c7e;color:#fff;font-size:18px;cursor:pointer}
+.tpl{display:grid;gap:10px}
+.tpl div{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tpl b{display:block}
+.tag{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px}
+.tu{background:var(--mint);color:var(--mintink)}.tm{background:var(--amb);color:var(--ambink)}.ta{background:#e7ecfb;color:#2d3f8f}
+.call{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.call{grid-template-columns:1fr}}
+.ln{display:grid;gap:10px;margin-top:12px;min-height:200px}
+.ln div{border-radius:14px;padding:10px 14px;max-width:88%}
+.ln .a{background:var(--card)}
+.ln .c{background:#e7ecfb;color:#14213d;justify-self:end}
+.ln .sys{background:var(--amb);color:var(--ambink);justify-self:center;font-size:14px;font-weight:700;max-width:100%}
+.ln small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+.ln .c small{color:#4d5f8f}
+.who{font-size:12px;font-weight:800;color:var(--soft);margin-bottom:2px}
+.wave{display:flex;gap:3px;align-items:center;height:28px}
+.wave i{width:4px;background:var(--red);border-radius:2px;height:8px}
+.wave.on i{animation:w 1s infinite ease-in-out}
+.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}
+@keyframes w{50%{height:26px}}
+@media(prefers-reduced-motion:reduce){.wave.on i{animation:none;height:18px}}
+.fields .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.fields .row span:first-child{color:var(--soft)}
+.rules{margin:8px 0 0;padding-left:18px;color:var(--soft);font-size:14.5px}
+.app{background:#f4f7fa;color:#0c2233;height:640px;display:flex;flex-direction:column}
+.apphd{background:var(--navy);color:#fff;padding:12px 14px}
+.apphd small{color:#c3d8e8;display:block}
+.appbody{flex:1;overflow-y:auto;padding:10px}
+.map{width:100%;height:auto;border-radius:14px;background:#e5eef5;display:block}
+.stop{background:#fff;border-radius:14px;padding:10px 12px;margin-top:8px;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer;border:2px solid transparent;width:100%;text-align:left;font:inherit;color:inherit}
+.stop.sel{border-color:var(--red)}
+.stop em{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:800 13px Manrope,sans-serif;font-style:normal;display:grid;place-items:center}
+.stop.done em{background:#0e6b48}
+.stop small{color:#4d6577;display:block;font-size:13px}
+.ft{font-size:11px;font-weight:800;background:#fff4d6;color:#7a5200;border-radius:999px;padding:2px 8px}
+.appbar{background:#fff;border-top:1px solid #dbe5ec;padding:10px;display:grid;gap:8px}
+.bc{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13px}
+.bc svg{height:30px;width:90px;flex:none}
+.bc.ok{outline:2px solid #0e6b48}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 0}
+.chk input{width:22px;height:22px;min-height:0}
+.colside{display:grid;gap:14px}
+.log{font-size:14px;display:grid;gap:6px;max-height:260px;overflow-y:auto}
+.log div{border-bottom:1px solid var(--line);padding-bottom:6px}
+.log time{color:var(--soft);font-size:12.5px;margin-right:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw}
+.toast.show{opacity:1}
+.board{display:grid;grid-template-columns:88px repeat(4,minmax(190px,1fr));gap:8px;min-width:880px}
+.board .h{font-weight:800;font-size:14px;padding:6px 8px;border-bottom:2px solid var(--line)}
+.board .h small{display:block;color:var(--soft);font-weight:600}
+.board .h.open{color:var(--red)}
+.board .sl{font-weight:800;font-size:14px;padding:10px 4px;color:var(--soft)}
+.board .cell{background:var(--card);border-radius:12px;padding:6px;min-height:64px;display:grid;gap:6px;align-content:start}
+.board .cell.open{background:light-dark(#fff0f0,#2a1416)}
+.bk{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:8px 9px;font-size:13.5px;line-height:1.35}
+.bk b{display:block;font-size:14px}
+.bk small{color:var(--soft)}
+.bk select{min-height:36px;font-size:14px;padding:4px 8px;margin-top:6px;width:100%}
+.bk .st{margin-top:4px}
+.live{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:start}
+@media(max-width:900px){.live{grid-template-columns:1fr}}
+.lrow{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.lrow i{width:14px;height:14px;border-radius:50%;margin-top:4px}
+.lrow small{display:block;color:var(--soft)}
+.eta{font:800 40px Fraunces,Georgia,serif;line-height:1;margin:10px 0 2px;color:#0c2233}
+.tsteps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px;font-size:14px}
+.tsteps li{display:flex;gap:8px;align-items:center}
+.tsteps li::before{content:"";width:12px;height:12px;border-radius:50%;background:#c6d4de}
+.tsteps li.d::before{background:#0e6b48}.tsteps li.n::before{background:#e5484d}
+.foot{max-width:1300px;margin:0 auto;padding:0 max(4vw,16px) 30px}
+.foot details{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.foot summary{font-weight:800;cursor:pointer;min-height:32px}
+.foot ul{color:var(--soft);font-size:15px}
+@media(max-width:600px){table{font-size:13px}.scroll .name{position:sticky;inset-inline-start:0;background:var(--pan)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2C15 2 5 13 5 19a10 10 0 0 0 20 0C25 13 15 2 15 2z" fill="#e5484d"/><path d="M10 19a5 5 0 0 0 5 5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Raktiva ops <span class="demo">Demo</span></div>
+  <span class="sub" id="today"></span>
+  <nav class="tabs" aria-label="Sections"><a href="#schedule">Schedule</a><a href="#collector">Collector app</a><a href="#track">Patient tracking</a><a href="#calls">Call desk</a><a href="#crm">Bookings</a><a href="#whatsapp">WhatsApp</a></nav>
+</div></div>
+
+<main>
+<section id="v-schedule">
+  <h1>Today's schedule</h1>
+  <p class="lead">Every home visit and report delivery for the day on one board. New bookings from the website, WhatsApp and the AI call agent arrive in Open. Assign them to a collector, or let the app assign them by area.</p>
+  <div class="kpis" id="skpis"></div>
+  <div class="live"><div class="pan"><h3 style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">Live map <span class="st s1">Simulated</span></h3><div id="lmap"></div></div><div class="pan"><h3>Collectors now</h3><div id="llist"></div><p class="small" style="margin:10px 0 0">Positions move in a simulation. In the real app they come from each collector's phone while they're on shift.</p></div></div>
+  <div class="tools"><button class="btn r" id="auto">Auto-assign by area</button><span class="small">Each collector takes up to 2 homes per hour in this demo.</span></div>
+  <div class="pan scroll"><div class="board" id="board"></div></div>
+  <h2 style="margin-top:26px">Report deliveries</h2>
+  <p class="lead">Signed reports go out on WhatsApp straight away. Patients who ask for a printed copy get it on a collector's evening drop.</p>
+  <div class="pan"><div class="scroll"><table class="stack"><thead><tr><th>Booking</th><th>Patient</th><th>Report</th><th>WhatsApp PDF</th><th>Printed copy</th><th></th></tr></thead><tbody id="reps"></tbody></table></div></div>
+</section>
+
+<section id="v-track" hidden>
+  <h1>Patient tracking</h1>
+  <p class="lead">What a patient sees when they open the link in their WhatsApp message after the collector starts their stop. The link shows a location only while the collector is on the way.</p>
+  <div class="split">
+    <div class="phone"><div class="app"><div class="apphd"><b>Raktiva · Your collector</b><small id="tsub"></small></div><div class="appbody" id="tbody"></div></div></div>
+    <div class="colside">
+      <div class="pan"><h3>Pick a booking to track</h3><select id="tsel" aria-label="Booking to track" style="width:100%"></select><p class="small" style="margin:8px 0 0">Bookings that have a collector and are not collected yet. Movement is simulated.</p></div>
+      <div class="pan"><h3>What the patient sees</h3><ul class="rules"><li>The collector's first name and live position while on the way.</li><li>An arrival estimate that updates as the collector moves.</li><li>A call button that goes through a masked number.</li><li>No location before the collector starts the stop or after the collection.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-crm" hidden>
+  <h1>Today's bookings</h1>
+  <p class="lead">Every booking from the website, WhatsApp and phone lands here with its samples, report and payment. Pick a row to work on it.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="crm">
+    <div class="pan">
+      <div class="tools"><div id="filt" style="display:flex;gap:6px;flex-wrap:wrap"></div><input id="srch" type="search" placeholder="Search patient or ID" aria-label="Search bookings" style="margin-left:auto;flex:1 1 180px;max-width:260px"></div>
+      <div class="scroll"><table><thead><tr><th>Booking</th><th>Patient</th><th>Tests</th><th>Slot</th><th>Status</th><th>Payment</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="small" style="margin:10px 0 0">Sample patients and amounts for a demo. Mobile numbers are masked.</p>
+    </div>
+    <div class="pan det" id="det"></div>
+  </div>
+</section>
+
+<section id="v-whatsapp" hidden>
+  <h1>WhatsApp booking and reports</h1>
+  <p class="lead">Patients book, get fasting reminders and receive their report as a PDF in one chat. Try booking a test with the buttons. The booking appears in the CRM.</p>
+  <div class="split">
+    <div class="phone"><div class="scr">
+      <div class="wahd"><i><svg width="20" height="20" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2C15 2 5 13 5 19a10 10 0 0 0 20 0C25 13 15 2 15 2z" fill="#e5484d"/></svg></i><div><b>Raktiva Diagnostics</b><small>Business account · replies instantly</small></div></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="qr" id="qr"></div>
+      <form class="comp" id="comp"><input id="wain" placeholder="Type a message" aria-label="Message"><button aria-label="Send">➤</button></form>
+    </div></div>
+    <div>
+      <h2>Messages the system sends</h2>
+      <p class="lead">Each is an approved WhatsApp template that fires from a CRM event. Category decides the price per message.</p>
+      <div class="tpl" id="tpls"></div>
+      <h3 style="margin-top:18px">Sent today</h3>
+      <div class="pan log" id="walog"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-calls" hidden>
+  <h1>Call desk</h1>
+  <p class="lead">The AI agent answers the lab's number in Telugu, Hindi and English. It books and reschedules collections, answers price and fasting questions, and passes anything about results, or anyone who asks for a person, to the staff queue.</p>
+  <div class="kpis" id="ckpis"></div>
+  <div class="crm">
+    <div class="pan"><h3>Calls today</h3><div class="scroll"><table><thead><tr><th>Time</th><th>Language</th><th>Reason</th><th>Outcome</th><th>Length</th></tr></thead><tbody id="clog"></tbody></table></div><p class="small" style="margin:10px 0 0">Sample calls. Caller numbers are masked.</p></div>
+    <div class="colside">
+      <div class="pan"><h3>Staff callback queue</h3><div id="hq"></div></div>
+      <div class="pan"><h3>Agent rules</h3><ul class="rules"><li>Says it's an automated assistant at the start of the call.</li><li>Books, reschedules and gives fasting and price information from the lab's own list.</li><li>Never reads out or explains results.</li><li>Hands over to a person on request, on anger, or when unsure.</li><li>Logs every call and its outcome against the booking.</li></ul></div>
+    </div>
+  </div>
+  <h2 style="margin-top:24px">Listen to a call</h2>
+  <div class="tools" id="langs"></div>
+  <div class="call">
+    <div class="pan">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="cstate">Ready</b><span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" id="mute" aria-pressed="false" title="Turn the call sound on or off"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="mwave" d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path id="mx" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"/></svg><span id="mlbl">Sound on</span></button><button class="btn r" id="play">Play sample call</button></span></div><p class="small" id="snote" style="margin:8px 0 0">The call is read aloud by your browser's own voices. Turn your volume up.</p>
+      <div class="ln" id="lines"></div>
+    </div>
+    <div class="pan fields"><h3>What the agent captured</h3><div id="cap"></div></div>
+  </div>
+</section>
+
+<section id="v-collector" hidden>
+  <h1>Home collection app</h1>
+  <p class="lead">What the phlebotomist sees on their phone: the morning route, what to collect at each home, barcode scanning for each tube, payment, and the handover to the lab. Each step updates the CRM.</p>
+  <div class="split">
+    <div class="phone"><div class="app">
+      <div class="apphd"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>Raktiva Collect</b><select id="agsel" aria-label="Collector" style="min-height:36px;padding:4px 8px;font-size:14px;background:#174f77;color:#fff;border-color:#2f6a94"></select></div><small id="asub"></small></div>
+      <div class="appbody" id="abody"></div>
+      <div class="appbar" id="abar"></div>
+    </div></div>
+    <div class="colside">
+      <div class="pan"><h3>Cold box</h3><p class="small" style="margin:0 0 8px">Samples should stay cool on the way. The app asks for a reading at each stop.</p><div id="temp"></div></div>
+      <div class="pan"><h3>Activity</h3><div class="log" id="alog"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="foot"><details><summary>What this demo is, and what the real system needs</summary><ul>
+<li>This page runs only in your browser with sample data. Nothing is sent to anyone, and the call is a scripted sample.</li>
+<li>The real CRM needs a hosted database and login for lab staff, with access limited by role.</li>
+<li>WhatsApp needs the WhatsApp Business Platform through a provider, a verified business and approved message templates.</li>
+<li>The call agent needs a voice-agent service connected to an Indian phone number through a telephony provider.</li>
+<li>The collection app needs an Android build with the camera barcode scanner, maps and offline sync.</li>
+<li>Reports come from the lab's own analyser or lab software as signed PDFs.</li>
+</ul></details></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2000)};
+const now=()=>new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+$('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+' · Vijayawada branch';
+
+const TUBE={edta:['EDTA','#7b4bc4'],flu:['Fluoride','#8a96a3'],sst:['Serum','#f2b33d'],uri:['Urine','#d9c34a']};
+const TEST={
+cbc:{n:'CBC',p:300,tb:'edta'},hba1c:{n:'HbA1c',p:450,tb:'edta'},fbs:{n:'Fasting sugar',p:120,tb:'flu',f:1},lipid:{n:'Lipid profile',p:550,tb:'sst',f:1},
+tft:{n:'Thyroid profile',p:550,tb:'sst'},lft:{n:'Liver function',p:600,tb:'sst'},kft:{n:'Kidney function',p:650,tb:'sst'},vitd:{n:'Vitamin D',p:1100,tb:'sst'},
+b12:{n:'Vitamin B12',p:850,tb:'sst'},urine:{n:'Urine routine',p:150,tb:'uri'},
+full:{n:'Full body checkup',p:1999,tb:['edta','flu','sst','uri'],f:1},basic:{n:'Basic health check',p:999,tb:['edta','flu','sst','uri'],f:1},dia:{n:'Diabetes care',p:1299,tb:['edta','flu','sst','uri'],f:1}};
+const STS=['Booked','Collected','At lab','Testing','Report sent'];
+const mk=(id,name,age,g,area,pin,tests,slot,col,st,pay,src,print)=>{const tb=[...new Set(tests.flatMap(t=>[].concat(TEST[t].tb)))];return{id,name,age,g,mob:'9'+String(id).slice(-1)+'•••••'+String(400+id%500).slice(-3),area,pin,tests,slot,col,st,pay,src,amt:tests.reduce((a,t)=>a+TEST[t].p,0),fast:tests.some(t=>TEST[t].f),tubes:tb.map((t,i)=>({t,bc:st>0?bcode(id,i):''})),print:!!print,prAg:st===4&&print?col:null,waAt:st===4?'9:5'+String(id).slice(-1)+' AM':''}};
+function bcode(id,i){return 'RK'+String(id).slice(-5)+String(i+1).padStart(2,'0')}
+const AG=[{n:'Ravi',z:'Vijayawada east'},{n:'Imran',z:'Vijayawada west'},{n:'Sravani',z:'Guntur'}];
+const SLOTS=['6–7 AM','7–8 AM','8–9 AM','9–10 AM','10–11 AM'];
+const seed=()=>[
+mk(24811,'Lakshmi R.',54,'F','Benz Circle','520010',['full'],'6–7 AM','Ravi',4,'Paid','Website',1),
+mk(24812,'Srinivas K.',61,'M','Gunadala','520004',['dia'],'6–7 AM','Ravi',3,'Paid','AI call'),
+mk(24813,'Anjali P.',29,'F','Patamata','520010',['tft','cbc'],'7–8 AM','Ravi',2,'Paid','WhatsApp'),
+mk(24814,'Venkata Rao M.',67,'M','Labbipet','520010',['lipid','kft','hba1c'],'7–8 AM','Ravi',1,'Due','AI call',1),
+mk(24815,'Farida S.',42,'F','Moghalrajpuram','520010',['vitd','b12'],'8–9 AM','Ravi',0,'Due','Website'),
+mk(24816,'Kiran T.',35,'M','Brodipet, Guntur','522002',['basic'],'7–8 AM','Sravani',1,'Paid','WhatsApp'),
+mk(24817,'Padma V.',48,'F','Arundelpet, Guntur','522002',['full'],'8–9 AM','Sravani',0,'Due','AI call'),
+mk(24818,'Ramesh B.',39,'M','Auto Nagar','520007',['fbs','urine'],'9–10 AM','Ravi',0,'Due','AI call'),
+mk(24819,'Suneetha G.',58,'F','Bhavanipuram','520012',['dia'],'6–7 AM','Imran',4,'Paid','WhatsApp',1),
+mk(24820,'Mohammed A.',44,'M','Vidyadharapuram','520012',['lipid','lft'],'7–8 AM','Imran',3,'Paid','Website'),
+mk(24821,'Divya N.',31,'F','Kothapet','520001',['tft'],'8–9 AM',null,0,'Due','WhatsApp'),
+mk(24822,'Prasad Ch.',63,'M','Nallapadu, Guntur','522005',['full'],'7–8 AM',null,0,'Due','AI call',1),
+mk(24823,'Rekha J.',37,'F','Governorpet','520002',['cbc','vitd'],'9–10 AM',null,0,'Paid','Website'),
+mk(24824,'Naveen S.',27,'M','Gunadala','520004',['hba1c'],'10–11 AM',null,0,'Due','AI call')];
+let S={b:seed(),sel:24814,f:'All',q:'',chat:[],flow:null,walog:[],alog:[],stop:null,lang:'te',nextId:24825,agent:'Ravi',hq:[0,0]};
+
+/* ---------- views ---------- */
+const views=['schedule','collector','track','calls','crm','whatsapp'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'schedule';views.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)||a.removeAttribute('aria-current'));document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page')});draw()}
+addEventListener('hashchange',route);
+
+/* ---------- CRM ---------- */
+function drawCRM(){
+  const b=S.b;
+  const k=[['Bookings today',b.length],['To collect',b.filter(x=>x.st===0).length],['At lab or testing',b.filter(x=>x.st===2||x.st===3).length],['Reports sent',b.filter(x=>x.st===4).length],['Payments due',rs(b.filter(x=>x.pay==='Due').reduce((a,x)=>a+x.amt,0)),'r']];
+  $('kpis').innerHTML=k.map(x=>`<div class="kpi ${x[2]||''}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+  $('filt').innerHTML=['All',...STS].map(f=>`<button class="chip" data-f="${f}" aria-pressed="${S.f===f}">${f}</button>`).join('');
+  const q=S.q.toLowerCase();
+  const list=b.filter(x=>(S.f==='All'||STS[x.st]===S.f)&&(!q||(x.name+' RKT-'+x.id).toLowerCase().includes(q)));
+  $('rows').innerHTML=list.map(x=>`<tr data-id="${x.id}" class="${x.id===S.sel?'sel':''}"><td class="name"><b>RKT-${x.id}</b><small>${esc(x.src)}</small></td><td>${esc(x.name)}<small>${x.age} ${x.g} · ${esc(x.area)}</small></td><td>${x.tests.map(t=>TEST[t].n).join(', ')}</td><td>${x.slot}<small>${x.col||'Unassigned'}</small></td><td><span class="st s${x.st}">${STS[x.st]}</span></td><td class="${x.pay==='Due'?'due':'paid'}">${x.pay}<small>${rs(x.amt)}</small></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No bookings match.</td></tr>';
+  const x=b.find(y=>y.id===S.sel);
+  if(!x){$('det').innerHTML='<p class="empty">Pick a booking to see its samples, report and payment.</p>';return}
+  const nextLbl=['Mark collected','Received at lab','Start testing','Send report on WhatsApp'][x.st];
+  $('det').innerHTML=`<h3>${esc(x.name)}</h3><p class="small">RKT-${x.id} · ${x.age} years, ${x.g==='F'?'female':'male'} · ${x.mob} · booked by ${esc(x.src)}</p>
+  <div class="stepper">${STS.map((s,i)=>`<span class="${i<=x.st?'on':''}" title="${s}"></span>`).join('')}</div><p style="margin:0"><span class="st s${x.st}">${STS[x.st]}</span></p>
+  <div class="row"><span>Address</span><span>${esc(x.area)}, ${x.pin}</span></div>
+  <div class="row"><span>Slot and collector</span><span>${x.slot}, ${x.col||'not assigned yet'}</span></div>
+  <div class="row"><span>Fasting</span><span>${x.fast?'Yes, 10 to 12 hours':'Not needed'}</span></div>
+  <div class="row"><span>Tests</span><span style="text-align:right">${x.tests.map(t=>TEST[t].n).join(', ')}</span></div>
+  <div class="row"><span>Amount</span><span class="${x.pay==='Due'?'due':'paid'}">${rs(x.amt)} · ${x.pay}</span></div>
+  <p style="margin:12px 0 0;font-weight:800">Samples</p>
+  <div class="tubes">${x.tubes.map(t=>`<span class="tube"><i style="background:${TUBE[t.t][1]}"></i>${TUBE[t.t][0]}<small style="font-weight:600;color:var(--soft)">${t.bc||'not scanned'}</small></span>`).join('')}</div>
+  <div class="row"><span>Report</span><span>${x.st===4?'Sent as PDF on WhatsApp':x.st===3?'Waiting for doctor sign-off':'Not ready'}</span></div>
+  <div class="acts">${x.st<4?`<button class="btn" data-next="${x.id}">${nextLbl}</button>`:''}${x.pay==='Due'?`<button class="btn g" data-paid="${x.id}">Mark paid (UPI)</button><button class="btn o" data-remind="${x.id}">Send payment link</button>`:''}</div>`;
+}
+function advance(id,by){
+  const x=S.b.find(y=>y.id===id);if(!x||x.st>=4)return;
+  x.st++;
+  if(x.st===1)x.tubes.forEach((t,i)=>t.bc=t.bc||bcode(x.id,i));
+  if(x.st===1)wa(x,'Sample collected',`Hi ${x.name.split(' ')[0]}, ${x.tubes.length} sample${x.tubes.length>1?'s':''} collected by ${x.col||'our collector'} and barcoded. We'll message you when the report is ready.`);
+  if(x.st===4)x.waAt=now();
+  if(x.st===4)wa(x,'Report ready',`Hi ${x.name.split(' ')[0]}, your report for ${x.tests.map(t=>TEST[t].n).join(', ')} is ready. Open the PDF with the PIN we sent separately.`,true);
+  alog(`${by||'Lab'}: RKT-${x.id} moved to ${STS[x.st]}`);
+  toast(`RKT-${x.id}: ${STS[x.st]}`);
+  save();draw();
+}
+function wa(x,title,body,pdf){S.walog.unshift({t:now(),to:x.name,title});if(x.id===S.waMe){S.chat.push({me:0,b:`<b>${esc(title)}</b>${esc(body)}${pdf?`<span class="pdf"><em>PDF</em><span>Raktiva-report-RKT-${x.id}.pdf</span></span>`:''}`,t:now()})}}
+function alog(m){S.alog.unshift({t:now(),m});}
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');if(f){S.f=f.dataset.f;draw()}
+  const r=e.target.closest('tr[data-id]');if(r){S.sel=+r.dataset.id;draw()}
+  const n=e.target.closest('[data-next]');if(n)advance(+n.dataset.next,'Front desk');
+  const p=e.target.closest('[data-paid]');if(p){const x=S.b.find(y=>y.id===+p.dataset.paid);x.pay='Paid';alog(`Front desk: RKT-${x.id} paid ${rs(x.amt)} by UPI`);wa(x,'Payment received',`We received ${rs(x.amt)}. Thank you.`);toast('Marked paid');save();draw()}
+  const m=e.target.closest('[data-remind]');if(m){const x=S.b.find(y=>y.id===+m.dataset.remind);wa(x,'Payment link',`Your bill is ${rs(x.amt)}. Pay by UPI with the link in this message.`);toast('Payment link sent on WhatsApp (demo)');save();draw()}
+});
+$('srch').addEventListener('input',e=>{S.q=e.target.value;drawCRM()});
+
+/* ---------- WhatsApp ---------- */
+const TPL=[['Booking confirmed','u','When a booking is saved','Date, slot, booking ID and payment choice.'],['Fasting reminder','u','8 PM the evening before','Fasting hours for the booked tests, water is fine, keep usual medicines.'],['Collector on the way','u','When the collector starts the stop','Collector name and a masked call button.'],['Sample collected','u','When tubes are scanned','Number of samples and the expected report time.'],['Report ready','u','When the doctor signs the report','PDF report, opened with a PIN sent separately.'],['Payment link','u','When a payment is due','UPI payment link and amount.'],['Login code','a','When a patient signs in online','One-time code for the report portal.'],['Repeat test reminder','m','90 days after HbA1c or thyroid tests','Offer to rebook, only for patients who opted in.']];
+$('tpls').innerHTML=TPL.map(t=>`<div><b>${t[0]}<span class="tag ${t[1]==='u'?'tu':t[1]==='m'?'tm':'ta'}">${t[1]==='u'?'Utility':t[1]==='m'?'Marketing':'Authentication'}</span></b><span class="small">${t[2]}. ${t[3]}</span></div>`).join('');
+function bot(b,qr){S.chat.push({me:0,b,t:now()});S.qr=qr||[]}
+function me(b){S.chat.push({me:1,b:esc(b),t:now()})}
+const QR0=['Book a test','Fasting help','My report','Talk to us'];
+function chatStart(){S.chat=[];S.flow=null;bot('<b>Namaskaram 🙏 Welcome to Raktiva</b>Book a home blood test, get fasting help or your report. Choose an option.',QR0)}
+function handle(txt){
+  const t=txt.toLowerCase();me(txt);
+  const F=S.flow;
+  if(F&&F.step==='test'){const k={'full body checkup':'full','diabetes care':'dia','thyroid profile':'tft','vitamin d':'vitd'}[t];if(!k){bot('Please pick one of the tests below.',['Full body checkup','Diabetes care','Thyroid profile','Vitamin D']);return}F.test=k;F.step='pin';bot(`${TEST[k].n}: ${rs(TEST[k].p)}. Please type your 6-digit PIN code.`,[]);return}
+  if(F&&F.step==='pin'){if(!/^\d{6}$/.test(t)){bot('That doesn\'t look like a PIN code. Please type 6 digits, like 520010.');return}if(!/^52(00|20)/.test(t)){bot(`Sorry, we don't collect at ${t} yet. Type another PIN or choose Talk to us.`,['Talk to us']);return}F.pin=t;F.step='slot';bot('We collect there. Pick a slot for tomorrow:',['6–7 AM','7–8 AM','8–9 AM']);return}
+  if(F&&F.step==='slot'){if(!/am/.test(t)){bot('Please choose a slot.',['6–7 AM','7–8 AM','8–9 AM']);return}F.slot=txt;F.step='name';bot('Who is the test for? Type the patient\'s name and age, like Priya 34.',[]);return}
+  if(F&&F.step==='name'){const m=txt.match(/^(.+?)\s+(\d{1,3})$/);if(!m){bot('Please type the name and then the age, like Priya 34.');return}
+    const id=S.nextId++;const x=mk(id,m[1].trim()+' (chat)',+m[2],'F','Labbipet',F.pin,[F.test],F.slot,null,0,'Due','WhatsApp');S.b.push(x);S.waMe=id;S.sel=id;S.flow=null;
+    bot(`<b>Booking confirmed · RKT-${id}</b>${esc(TEST[F.test].n)} tomorrow, ${esc(F.slot)}. Pay ${rs(x.amt)} at collection by UPI or cash.${x.fast?'\n\n<b>Before your test</b>Please don\'t eat for 10 to 12 hours before collection. Water is fine. Keep taking your usual medicines unless your doctor says otherwise.':''}`,['My report','Talk to us']);
+    S.walog.unshift({t:now(),to:x.name,title:'Booking confirmed'});alog(`WhatsApp: new booking RKT-${id} for ${x.name}`);toast(`RKT-${id} added to the CRM`);save();return}
+  if(/book/.test(t)){S.flow={step:'test'};bot('Which test would you like?',['Full body checkup','Diabetes care','Thyroid profile','Vitamin D']);return}
+  if(/fast/.test(t)){bot('<b>Fasting help</b>Sugar (fasting) and lipid tests need 10 to 12 hours without food. Water is fine. Thyroid, CBC and vitamin tests don\'t need fasting. Ask your doctor before stopping any medicine.',QR0);return}
+  if(/report/.test(t)){const x=S.b.find(y=>y.id===S.waMe)||S.b[0];if(x.st===4){bot(`<b>Your report</b>Here is the report for RKT-${x.id}.<span class="pdf"><em>PDF</em><span>Raktiva-report-RKT-${x.id}.pdf</span></span>`,QR0)}else bot(`RKT-${x.id} is at the "${STS[x.st]}" step. We'll send the PDF here as soon as the doctor signs it.`,QR0);return}
+  if(/talk|human|call/.test(t)){bot('A team member will reply here within 15 minutes, 6 AM to 9 PM.',QR0);return}
+  bot('I can help with booking, fasting and reports. Choose an option.',QR0);
+}
+function drawWA(){
+  $('chat').innerHTML=S.chat.map(m=>`<div class="m${m.me?' me':''}">${m.b}<span class="t">${m.t}</span></div>`).join('');
+  $('chat').scrollTop=1e6;
+  $('qr').innerHTML=(S.qr||[]).map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+  $('walog').innerHTML=S.walog.length?S.walog.map(l=>`<div><time>${l.t}</time><b>${esc(l.title)}</b> to ${esc(l.to)}</div>`).join(''):'<p class="empty" style="margin:0">Nothing yet. Book in the chat, or move a booking forward in the CRM.</p>';
+}
+$('qr').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){handle(b.dataset.q);drawWA()}});
+$('comp').addEventListener('submit',e=>{e.preventDefault();const v=$('wain').value.trim();if(!v)return;$('wain').value='';handle(v);drawWA()});
+
+/* ---------- Calls ---------- */
+const CALLS={
+te:{l:'Telugu',cap:[['Intent','Book home collection'],['Test','Fasting blood sugar'],['PIN code','520010'],['Slot','Tomorrow, 7–8 AM'],['Language','Telugu'],['Outcome','Booking created, WhatsApp sent']],ln:[
+['a','నమస్కారం, లాబ్‌టిన్ డయాగ్నోస్టిక్స్. నేను ఆటోమేటెడ్ అసిస్టెంట్‌ని. మీకు ఎలా సహాయం చేయగలను?','Namaskaram, Raktiva Diagnostics. I am an automated assistant. How can I help you?'],
+['c','నాకు ఇంట్లో షుగర్ టెస్ట్ చేయించుకోవాలి.','I want to get a sugar test done at home.'],
+['a','సరే. మీ పిన్ కోడ్ చెప్పండి.','Okay. Please tell me your PIN code.'],
+['c','ఐదు రెండు సున్నా సున్నా ఒకటి సున్నా.','Five two zero zero one zero.'],
+['a','మేము అక్కడికి వస్తాము. రేపు ఉదయం 7 నుండి 8 వరకు సరిపోతుందా?','We come there. Is tomorrow morning 7 to 8 okay?'],
+['c','సరే, సరిపోతుంది.','Yes, that works.'],
+['a','ఫాస్టింగ్ షుగర్ కోసం, టెస్ట్‌కి ముందు 10 గంటలు ఏమీ తినకండి. నీళ్లు తాగవచ్చు. వివరాలు వాట్సాప్‌లో పంపిస్తాను.','For fasting sugar, don\'t eat anything for 10 hours before the test. You can drink water. I\'ll send the details on WhatsApp.'],
+['sys','Booking saved in the CRM · WhatsApp confirmation sent']]},
+hi:{l:'Hindi',cap:[['Intent','Book home collection'],['Test','Thyroid profile'],['PIN code','522002'],['Slot','Day after tomorrow, 8–9 AM'],['Language','Hindi'],['Outcome','Booking created, WhatsApp sent']],ln:[
+['a','नमस्ते, लैबटिन डायग्नोस्टिक्स। मैं एक ऑटोमेटेड असिस्टेंट हूँ। मैं आपकी क्या मदद कर सकती हूँ?','Hello, Raktiva Diagnostics. I am an automated assistant. How can I help you?'],
+['c','मुझे अपनी माँ के लिए थायरॉइड टेस्ट घर पर करवाना है।','I want a thyroid test done at home for my mother.'],
+['a','ज़रूर। आपका पिन कोड क्या है?','Sure. What is your PIN code?'],
+['c','पाँच दो दो शून्य शून्य दो।','Five two two zero zero two.'],
+['a','हम वहाँ सैंपल लेने आते हैं। परसों सुबह 8 से 9 बजे ठीक रहेगा?','We collect samples there. Is the day after tomorrow, 8 to 9 in the morning, okay?'],
+['c','हाँ, ठीक है।','Yes, that is fine.'],
+['a','थायरॉइड प्रोफ़ाइल के लिए उपवास ज़रूरी नहीं है। बुकिंग की जानकारी व्हाट्सऐप पर भेज रही हूँ।','No fasting is needed for a thyroid profile. I am sending the booking details on WhatsApp.'],
+['sys','Booking saved in the CRM · WhatsApp confirmation sent']]},
+en:{l:'English',cap:[['Intent','Question about a report'],['Booking','RKT-24811'],['Asked','Whether a result is high'],['Language','English'],['Outcome','Handed to lab staff for a callback'],['Callback','Within 2 hours']],ln:[
+['a','Hello, Raktiva Diagnostics. I\'m an automated assistant. How can I help?',''],
+['c','I got my report on WhatsApp. Is my cholesterol high? Should I worry?',''],
+['a','I can\'t explain test results, but our lab doctor can. Can I confirm your booking ID, RKT-24811?',''],
+['c','Yes, that\'s mine.',''],
+['a','Thank you. I\'ve asked our team to call you back within two hours. You can also share the report with your own doctor.',''],
+['sys','Handed over to a person · callback task created in the CRM']]}};
+let playing=null;
+function drawCalls(){
+  $('langs').innerHTML=Object.entries(CALLS).map(([k,v])=>`<button class="chip" data-lang="${k}" aria-pressed="${S.lang===k}">${v.l}${k==='en'?' (report question)':' (booking)'}</button>`).join('');
+  if(!playing){$('lines').innerHTML='<p class="empty">Press Play to hear a sample call, shown as a transcript with an English translation.</p>';$('cap').innerHTML='<p class="empty" style="margin:0">Fields fill in as the call goes.</p>';}
+}
+$('langs').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;S.lang=b.dataset.lang;stop();drawCalls()});
+let muted=false,tok=0;
+const SS=window.speechSynthesis,LANG={te:'te-IN',hi:'hi-IN',en:'en-IN'};
+function voiceFor(code){
+  if(!SS)return null;const vs=SS.getVoices()||[];if(!vs.length)return null;
+  const base=code.slice(0,2);const n=v=>(v.lang||'').replace('_','-').toLowerCase();
+  return vs.find(v=>n(v)===code.toLowerCase())||vs.find(v=>n(v).startsWith(base))||(base==='en'?null:undefined)||vs.find(v=>n(v)==='en-in')||vs.find(v=>n(v).startsWith('en'))||vs[0];
+}
+function soundNote(){
+  const c=CALLS[S.lang],code=LANG[S.lang];let t;
+  if(!SS)t='This browser can\'t read the call aloud, so it plays as text only. Try Chrome, Edge or Safari.';
+  else if(muted)t='Sound is off. The call plays as text.';
+  else{const vs=SS.getVoices()||[];const v=voiceFor(code);
+    if(!vs.length)t='Your browser hasn\'t loaded any voices yet. If you hear nothing, the call still plays as text.';
+    else if(v&&(v.lang||'').toLowerCase().replace('_','-').startsWith(code.slice(0,2)))t=`Read aloud with your device's ${c.l} voice (${v.name}). Turn your volume up.`;
+    else t=`Your device has no ${c.l} voice, so the ${c.l} lines are read by another voice and may sound wrong. The real agent speaks ${c.l} properly.`}
+  $('snote').textContent=t;
+}
+if(SS&&SS.addEventListener)SS.addEventListener('voiceschanged',soundNote);
+$('mute').onclick=()=>{muted=!muted;$('mute').setAttribute('aria-pressed',muted);$('mlbl').textContent=muted?'Sound off':'Sound on';$('mwave').style.display=muted?'none':'';$('mx').style.display=muted?'':'none';if(muted&&SS)SS.cancel();soundNote()};
+function stop(){tok++;clearTimeout(playing);playing=null;if(SS)SS.cancel();$('wave').classList.remove('on');$('cstate').textContent='Ready';$('play').disabled=false}
+function say(text,who,lang,done){
+  if(muted||!SS){setTimeout(done,1300);return}
+  let fin=false;const end=()=>{if(!fin){fin=true;clearTimeout(g);setTimeout(done,350)}};
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=voiceFor(lang);if(v)u.voice=v;
+  u.rate=lang==='en-IN'?1:.95;u.pitch=who==='c'?.85:1.1;u.onend=end;u.onerror=end;
+  const g=setTimeout(end,Math.max(2500,text.length*110));
+  try{SS.speak(u)}catch(e){end()}
+}
+$('play').onclick=()=>{
+  stop();const my=tok;
+  const c=CALLS[S.lang];let i=0;$('lines').innerHTML='';$('cap').innerHTML='';$('wave').classList.add('on');$('cstate').textContent='On call · '+c.l;$('play').disabled=true;
+  if(SS&&!muted){SS.cancel();try{SS.resume()}catch(e){}}
+  soundNote();
+  const next=()=>{
+    if(my!==tok)return;
+    if(i>=c.ln.length){playing=null;$('wave').classList.remove('on');$('cstate').textContent='Call ended';$('play').disabled=false;alog(`AI agent: ${c.l} call, ${c.cap.find(r=>r[0]==='Outcome')[1].toLowerCase()}`);save();return}
+    const l=c.ln[i];
+    const d=document.createElement('div');d.className=l[0];
+    d.innerHTML=l[0]==='sys'?esc(l[1]):`<div class="who">${l[0]==='a'?'Agent':'Caller'}</div>${esc(l[1])}${l[2]?`<small>${esc(l[2])}</small>`:''}`;
+    $('lines').appendChild(d);
+    const n=Math.min(c.cap.length,Math.ceil((i+1)/c.ln.length*c.cap.length));
+    $('cap').innerHTML=c.cap.slice(0,n).map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+    i++;
+    if(l[0]==='sys'){playing=setTimeout(next,900);return}
+    say(l[1],l[0],LANG[S.lang],next);
+  };
+  next();
+};
+setTimeout(soundNote,0);
+
+/* ---------- Schedule ---------- */
+const zone=x=>x.pin.startsWith('522')?'Sravani':['520010','520004','520007','520002'].includes(x.pin)?'Ravi':'Imran';
+function load(ag,slot){return S.b.filter(y=>y.col===ag&&y.slot===slot).length}
+function assign(x,ag,by){x.col=ag;alog(`${by}: RKT-${x.id} assigned to ${ag}, ${x.slot}`);if(ag)wa(x,'Booking confirmed',`Your collector ${ag} will come on ${x.slot}.`)}
+function drawSched(){
+  const b=S.b,open=b.filter(x=>!x.col);
+  const k=[['Home visits today',b.length],['Open, not assigned',open.length,open.length?'r':''],['Collected',b.filter(x=>x.st>=1).length],['Reports to deliver',b.filter(x=>x.st===3||(x.print&&x.st===4&&!x.prAg)).length]];
+  $('skpis').innerHTML=k.map(x=>`<div class="kpi ${x[2]||''}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+  const cols=[{n:null,h:'Open',s:'New bookings'},...AG.map(a=>({n:a.n,h:a.n,s:a.z+' · '+b.filter(x=>x.col===a.n).length+' visits'}))];
+  let g='<div></div>'+cols.map(c=>`<div class="h ${c.n?'':'open'}">${c.h}<small>${c.s}</small></div>`).join('');
+  for(const s of SLOTS){
+    g+=`<div class="sl">${s}</div>`;
+    for(const c of cols){
+      const items=b.filter(x=>x.slot===s&&x.col===c.n);
+      g+=`<div class="cell ${c.n?'':'open'}">${items.map(x=>`<div class="bk"><b>${esc(x.name)}</b><small>${esc(x.area)} · ${x.tests.map(t=>TEST[t].n).join(', ')}</small>${x.fast&&x.st<1?' <span class="ft">Fasting</span>':''}<br><span class="st s${x.st}">${STS[x.st]}</span>${x.st<1?`<select data-assign="${x.id}" aria-label="Assign RKT-${x.id}"><option value="">${c.n?'Move to…':'Assign to…'}</option>${AG.filter(a=>a.n!==c.n).map(a=>`<option ${load(a.n,s)>=2?'disabled':''}>${a.n}${load(a.n,s)>=2?' (full)':''}</option>`).join('')}${c.n?'<option value="-">Unassign</option>':''}</select>`:''}</div>`).join('')}</div>`;
+    }
+  }
+  $('board').innerHTML=g;
+  const reps=b.filter(x=>x.st>=2).sort((a,c)=>c.st-a.st||a.id-c.id);
+  $('reps').innerHTML=reps.map(x=>`<tr><td><b>RKT-${x.id}</b></td><td>${esc(x.name)}</td><td><span class="st s${x.st}">${x.st===4?'Signed':x.st===3?'Ready for sign-off':'In testing'}</span></td><td>${x.st===4?`Sent ${x.waAt||''}`:'Waits for sign-off'}</td><td>${!x.print?'<span class="small">Not asked</span>':x.prAg?`${x.prAg}, 5–6 PM drop`:x.st===4?`<select data-print="${x.id}" aria-label="Assign printed copy for RKT-${x.id}"><option value="">Assign drop…</option>${AG.map(a=>`<option>${a.n}</option>`).join('')}</select>`:'After sign-off'}</td><td>${x.st===3?`<button class="btn" data-sign="${x.id}" style="min-height:38px">Sign and send</button>`:''}</td></tr>`).join('');
+}
+$('auto').onclick=()=>{let n=0;S.b.filter(x=>!x.col).forEach(x=>{let ag=zone(x);if(load(ag,x.slot)>=2)ag=AG.map(a=>a.n).find(a=>load(a,x.slot)<2);if(ag){assign(x,ag,'Auto-assign');n++}});toast(n?`${n} booking${n>1?'s':''} assigned by area`:'Nothing left to assign');save();draw()};
+document.addEventListener('change',e=>{
+  const a=e.target.closest('[data-assign]');if(a&&a.value){const x=S.b.find(y=>y.id===+a.dataset.assign);assign(x,a.value==='-'?null:a.value.replace(' (full)',''),'Scheduler');toast(`RKT-${x.id} ${x.col?'assigned to '+x.col:'moved to Open'}`);save();draw()}
+  const p=e.target.closest('[data-print]');if(p&&p.value){const x=S.b.find(y=>y.id===+p.dataset.print);x.prAg=p.value;alog(`Scheduler: printed report for RKT-${x.id} on ${p.value}'s 5–6 PM drop`);toast('Printed copy scheduled');save();draw()}
+  if(e.target.id==='agsel'){S.agent=e.target.value;S.stop=null;drawCol()}
+});
+document.addEventListener('click',e=>{const s=e.target.closest('[data-sign]');if(s)advance(+s.dataset.sign,'Lab doctor')});
+
+/* ---------- Call log ---------- */
+const CL=[['6:12 AM','Telugu','New booking','Booked RKT-24812','2:41','te'],['6:40 AM','Hindi','New booking','Booked RKT-24817','3:05','hi'],['7:05 AM','Telugu','Where is my collector?','Told: 10 minutes away','1:02'],['7:31 AM','English','Question about a report','Sent to staff','1:48','en',0],['8:02 AM','Telugu','Reschedule','Moved to tomorrow, 7–8 AM','1:37'],['8:20 AM','English','Price of vitamin D','Answered from price list','0:54'],['8:47 AM','Telugu','Asked for a person','Sent to staff','0:40',null,1],['9:15 AM','Hindi','Fasting question','Answered: 10 to 12 hours, water is fine','1:10']];
+function drawCallLog(){
+  const hand=CL.filter(c=>c[3]==='Sent to staff');
+  const k=[['Calls answered',CL.length],['Bookings made',CL.filter(c=>c[3].startsWith('Booked')).length],['Sent to staff',hand.length],['Waiting for callback',S.hq.filter(v=>!v).length,S.hq.some(v=>!v)?'r':'']];
+  $('ckpis').innerHTML=k.map(x=>`<div class="kpi ${x[2]||''}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+  $('clog').innerHTML=CL.map(c=>`<tr ${c[5]?`data-call="${c[5]}"`:''}><td class="name">${c[0]}</td><td>${c[1]}</td><td>${c[2]}${c[5]?'<small>Tap to listen</small>':''}</td><td><span class="st ${c[3].startsWith('Booked')?'s4':c[3]==='Sent to staff'?'s1':'s0'}">${c[3]}</span></td><td>${c[4]}</td></tr>`).join('');
+  const q=[['7:31 AM','English','RKT-24811 asks whether a cholesterol result is high','Lab doctor'],['8:47 AM','Telugu','Caller asked for a person, no reason given','Front desk']];
+  $('hq').innerHTML=q.map((r,i)=>`<div class="row" style="display:grid;gap:4px;padding:10px 0;border-bottom:1px dashed var(--line)"><b>${r[2]}</b><span class="small">${r[0]} · ${r[1]} · for ${r[3]}</span>${S.hq[i]?'<span class="paid">Called back</span>':`<button class="btn o" data-hq="${i}" style="min-height:38px;justify-self:start">Mark called back</button>`}</div>`).join('');
+}
+document.addEventListener('click',e=>{
+  const h=e.target.closest('[data-hq]');if(h){S.hq[+h.dataset.hq]=1;alog('Front desk: callback done');toast('Callback marked done');save();drawCallLog()}
+  const c=e.target.closest('tr[data-call]');if(c){S.lang=c.dataset.call;stop();drawCalls();$('play').scrollIntoView({block:'center'});$('play').click()}
+});
+
+/* ---------- Collector ---------- */
+const XY={'Benz Circle':[215,140],'Gunadala':[258,86],'Patamata':[268,160],'Labbipet':[206,176],'Moghalrajpuram':[168,112],'Auto Nagar':[312,182],'Bhavanipuram':[58,104],'Vidyadharapuram':[96,58],'Kothapet':[128,140],'Governorpet':[150,182],'Brodipet, Guntur':[300,268],'Arundelpet, Guntur':[345,252],'Nallapadu, Guntur':[250,283]};
+const LAB=[108,196],AGC={Ravi:'#e5484d',Imran:'#7b4bc4',Sravani:'#0e8a6a'};
+const xyOf=b=>XY[b.area]||[200,150];
+const stopsOf=ag=>S.b.filter(x=>x.col===ag&&x.st<=1).sort((a,b)=>a.slot.localeCompare(b.slot)||a.id-b.id);
+const routeOf=ag=>[LAB,...stopsOf(ag).map(xyOf),LAB];
+const SIM={Ravi:.12,Imran:.42,Sravani:.27,p:0,pid:null};
+function baseMap(extra,label){
+  const areas=Object.entries(XY).map(([n,[x,y]])=>`<text x="${x}" y="${y+16}" text-anchor="middle" font-size="8.5" font-family="Manrope" fill="#6a8091">${n.replace(', Guntur','')}</text>`).join('');
+  return `<svg class="map" viewBox="0 0 400 300" role="img" aria-label="${label}"><rect width="400" height="300" fill="#e9eff3"/>
+  <path d="M20 20h70v50H20zM300 30h80v40h-80zM40 130h40v40H40z" fill="#d7e8d2"/>
+  <g stroke="#fff" stroke-linecap="round" fill="none"><path d="M0 120 C120 110 250 130 400 115" stroke-width="9"/><path d="M180 0 C190 90 210 160 215 215" stroke-width="9"/><path d="M60 0 L140 300" stroke-width="6"/><path d="M0 180 L400 200" stroke-width="5"/><path d="M290 0 C280 80 300 150 330 300" stroke-width="5"/><path d="M0 60 L400 70" stroke-width="4"/></g>
+  <path d="M0 214 C90 200 170 236 250 220 S360 205 400 222 L400 238 C360 222 300 238 250 240 S100 222 0 232z" fill="#a9cfe9"/>
+  <text x="18" y="229" font-size="9" font-family="Manrope" fill="#3f6f91">Krishna river</text>
+  <path d="M213 205 L222 245" stroke="#8a9aa6" stroke-width="5"/>
+  <rect x="226" y="246" width="166" height="48" rx="8" fill="none" stroke="#9fb6c7" stroke-dasharray="4 4"/><text x="388" y="290" text-anchor="end" font-size="8.5" font-family="Manrope" fill="#6a8091">Guntur, not to scale</text>
+  ${areas}
+  <g transform="translate(${LAB[0]} ${LAB[1]})"><rect x="-17" y="-11" width="34" height="22" rx="6" fill="#0b3b5c"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" font-family="Manrope" fill="#fff">LAB</text></g>
+  ${extra}<text x="8" y="12" font-size="9" font-family="Manrope" font-weight="700" fill="#4d6577">Simulated positions on a drawn map</text></svg>`}
+function posOn(pts,f){
+  const seg=[];let L=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}
+  if(!L)return{x:pts[0][0],y:pts[0][1],i:-1,left:0,L:0};
+  let r=f*L;for(let i=0;i<seg.length;i++){if(r<=seg[i]||i===seg.length-1){const k=seg[i]?Math.min(1,r/seg[i]):1;return{x:pts[i][0]+(pts[i+1][0]-pts[i][0])*k,y:pts[i][1]+(pts[i+1][1]-pts[i][1])*k,i,left:seg[i]*(1-k),L}}r-=seg[i]}
+}
+const mins=d=>Math.max(1,Math.round(d/9));
+const marker=(id,c,t)=>`<g id="${id}"><circle r="11" fill="${c}" stroke="#fff" stroke-width="3"/><text y="4" text-anchor="middle" font-size="10" font-weight="800" font-family="Manrope" fill="#fff">${t}</text></g>`;
+function routeSvg(ag,num){const pts=routeOf(ag),st=stopsOf(ag);return `<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${AGC[ag]}" stroke-width="2.5" stroke-dasharray="5 5" opacity=".8"/>${st.map((s,i)=>{const [x,y]=xyOf(s);return `<circle cx="${x}" cy="${y}" r="${num?9:5}" fill="${s.st>=1?'#0e6b48':'#fff'}" stroke="${AGC[ag]}" stroke-width="2.5"/>${num?`<text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="9" font-weight="800" font-family="Manrope" fill="${s.st>=1?'#fff':'#0c2233'}">${i+1}</text>`:''}`}).join('')}`}
+function drawLive(){
+  $('lmap').innerHTML=baseMap(AG.map(a=>routeSvg(a.n,0)).join('')+AG.map(a=>marker('mk-'+a.n,AGC[a.n],a.n[0])).join(''),"Map of the collectors' routes and live positions");
+  $('llist').innerHTML=AG.map(a=>`<div class="lrow"><i style="background:${AGC[a.n]}"></i><span><b>${a.n}</b> · ${a.z}<small id="ls-${a.n}"></small></span></div>`).join('');
+  tick(true);
+}
+function status(ag){
+  const st=stopsOf(ag),p=posOn(routeOf(ag),SIM[ag]);
+  if(!st.length)return{p,t:'At the lab, no open visits'};
+  if(p.i>=st.length)return{p,t:`Returning to the lab · about ${mins(p.left)} min`};
+  const s=st[p.i];return{p,t:`On the way to ${s.name.split(' ')[0]}, ${s.area} · about ${mins(p.left)} min`};
+}
+function place(id,p){const g=document.getElementById(id);if(g&&g.setAttribute)g.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`)}
+function tick(once){
+  for(const a of AG){if(!once)SIM[a.n]=(SIM[a.n]+.0035)%1;const s=status(a.n);place('mk-'+a.n,s.p);const l=document.getElementById('ls-'+a.n);if(l)l.textContent=s.t;if(a.n===S.agent){place('mkc',s.p);const e=document.getElementById('ceta');if(e)e.textContent=s.t}}
+  trackTick(once);
+}
+setInterval(tick,500);
+
+/* ---------- Patient tracking ---------- */
+function trackable(){return S.b.filter(x=>x.col&&x.st===0)}
+function drawTrack(){
+  const list=trackable();
+  if(!list.some(x=>x.id===SIM.pid)){SIM.pid=list[0]?.id??null;SIM.p=0}
+  $('tsel').innerHTML=list.map(x=>`<option value="${x.id}" ${x.id===SIM.pid?'selected':''}>RKT-${x.id} · ${esc(x.name)} · ${x.col}, ${x.slot}</option>`).join('')||'<option>No bookings waiting for collection</option>';
+  const x=S.b.find(y=>y.id===SIM.pid);
+  if(!x){$('tbody').innerHTML='<p class="empty">No booking is waiting for a collector. Assign one on the schedule board.</p>';$('tsub').textContent='';return}
+  const st=stopsOf(x.col),i=st.findIndex(y=>y.id===x.id),from=i>0?xyOf(st[i-1]):LAB,to=xyOf(x);
+  $('tsub').textContent=`RKT-${x.id} · ${x.slot}`;
+  $('tbody').innerHTML=baseMap(`<line x1="${from[0]}" y1="${from[1]}" x2="${to[0]}" y2="${to[1]}" stroke="${AGC[x.col]}" stroke-width="3" stroke-dasharray="5 5"/><g transform="translate(${to[0]} ${to[1]})"><path d="M-10 2 L0 -9 L10 2 V11 H-10z" fill="#0b3b5c" stroke="#fff" stroke-width="2"/></g>${marker('mkp',AGC[x.col],x.col[0])}`,'Map of the collector coming to your home')+
+  `<div class="eta" id="teta"></div><p style="margin:0;color:#4d6577" id="tline"></p>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1" data-callp="1">Call ${x.col}</button><button class="btn o" style="flex:1;color:#0c2233" data-resched="1">Reschedule</button></div>
+  <ul class="tsteps" id="tsteps"></ul>${x.fast?'<p class="ft" style="display:inline-block;margin-top:10px">Please stay fasting until your sample is taken</p>':''}`;
+  trackTick(true);
+}
+function trackTick(once){
+  const x=S.b.find(y=>y.id===SIM.pid);if(!x)return;
+  const st=stopsOf(x.col),i=st.findIndex(y=>y.id===x.id),from=i>0?xyOf(st[i-1]):LAB,to=xyOf(x);
+  if(!once)SIM.p=SIM.p>=1.25?0:SIM.p+.012;
+  const k=Math.min(1,SIM.p),p={x:from[0]+(to[0]-from[0])*k,y:from[1]+(to[1]-from[1])*k};place('mkp',p);
+  const d=Math.hypot(to[0]-from[0],to[1]-from[1])*(1-k),arr=k>=1;
+  const e=document.getElementById('teta'),l=document.getElementById('tline'),s=document.getElementById('tsteps');
+  if(e)e.textContent=arr?'Arrived':`${mins(d)+2} min`;
+  if(l)l.textContent=arr?`${x.col} is at your door.`:`${x.col} is on the way to ${x.area}.`;
+  if(s)s.innerHTML=`<li class="d">Booking confirmed</li><li class="${arr?'d':'n'}">On the way</li><li class="${arr?'n':''}">Sample collection</li><li>Report on WhatsApp</li>`;
+}
+document.addEventListener('change',e=>{if(e.target.id==='tsel'){SIM.pid=+e.target.value;SIM.p=0;drawTrack()}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-resched]'))toast('Opens the WhatsApp reschedule chat in the real app')});
+function myStops(){return S.b.filter(x=>x.col===S.agent).sort((a,b)=>a.slot.localeCompare(b.slot)||a.id-b.id)}
+function bars(code){let x=0,s='';for(const ch of code){const v=ch.charCodeAt(0);for(let k=0;k<3;k++){const w=1+((v>>k)&1)*2;if(k%2===0)s+=`<rect x="${x}" y="0" width="${w}" height="30" fill="#0c2233"/>`;x+=w+1}}return `<svg viewBox="0 0 ${x} 30" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`}
+function drawCol(){
+  $('agsel').innerHTML=AG.map(a=>`<option ${a.n===S.agent?'selected':''}>${a.n}</option>`).join('');
+  const st=myStops(),done=st.filter(x=>x.st>=1).length;
+  $('asub').textContent=`${done} of ${st.length} collected · cold box ${S.tmp??'4'}°C`;
+  const x=st.find(y=>y.id===S.stop);
+  if(!x){
+    $('abody').innerHTML=baseMap(routeSvg(S.agent,1)+marker('mkc',AGC[S.agent],S.agent[0]),"Map of today's route with numbered stops")+`<p id="ceta" style="margin:8px 2px 0;font-size:13px;font-weight:700;color:#0c2233"></p>
+    ${st.map((s,i)=>`<button class="stop${s.st>=1?' done':''}" data-stop="${s.id}"><em>${s.st>=1?'✓':i+1}</em><span><b>${esc(s.name)}</b><small>${s.slot} · ${esc(s.area)} · ${s.tubes.length} tube${s.tubes.length>1?'s':''}</small></span>${s.fast&&s.st<1?'<span class="ft">Fasting</span>':''}</button>`).join('')}`;
+    const ready=st.filter(y=>y.st===1);
+    $('abar').innerHTML=`<button class="btn r" id="handover" ${ready.length?'':'disabled'}>Hand over ${ready.reduce((a,y)=>a+y.tubes.length,0)} tubes to lab</button>`;
+    tick(true);
+    return;
+  }
+  const allScan=x.tubes.every(t=>t.bc);
+  $('abody').innerHTML=`<button class="btn o" data-back="1" style="min-height:38px">← Route</button>
+  <h3 style="margin:10px 0 2px;color:#0c2233">${esc(x.name)}, ${x.age}</h3><small style="color:#4d6577">${esc(x.area)}, ${x.pin} · ${x.slot} · RKT-${x.id}</small>
+  <div style="display:flex;gap:8px;margin:10px 0"><button class="btn o" style="flex:1;min-height:40px" data-nav="1">Navigate</button><button class="btn o" style="flex:1;min-height:40px" data-callp="1">Call (masked)</button></div>
+  <p style="margin:6px 0;font-weight:800">Tests: ${x.tests.map(t=>TEST[t].n).join(', ')}</p>${x.fast?'<p class="ft" style="display:inline-block">Fasting test: confirm patient has not eaten</p>':''}
+  <label class="chk"><input type="checkbox" id="ck1" ${x.st>=1?'checked disabled':''}> Patient name and age checked</label>
+  <label class="chk"><input type="checkbox" id="ck2" ${x.st>=1?'checked disabled':''}> Patient agreed to the collection</label>
+  <p style="margin:8px 0 0;font-weight:800">Tubes</p>
+  ${x.tubes.map((t,i)=>`<div class="bc ${t.bc?'ok':''}"><span style="width:12px;height:28px;border-radius:4px;background:${TUBE[t.t][1]};flex:none"></span><b style="flex:1">${TUBE[t.t][0]}</b>${t.bc?bars(t.bc)+`<small>${t.bc}</small>`:`<button class="btn" style="min-height:36px" data-scan="${i}">Scan</button>`}</div>`).join('')}
+  <p style="margin:10px 0 4px;font-weight:800">Payment ${rs(x.amt)}</p>
+  ${x.pay==='Paid'?'<p class="paid" style="margin:0">Paid</p>':'<div style="display:flex;gap:8px"><button class="btn g" style="flex:1" data-cpay="UPI">UPI QR</button><button class="btn o" style="flex:1" data-cpay="cash">Cash</button></div>'}`;
+  $('abar').innerHTML=x.st>=1?'<p style="margin:0;text-align:center;font-weight:800;color:#0e6b48">Collected and synced</p>':`<button class="btn r" id="collected" ${allScan?'':'disabled'}>Mark collected</button>`;
+}
+function drawTemp(){const t=S.tmp??4;$('temp').innerHTML=`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><b style="font:800 32px Fraunces,Georgia,serif">${t}°C</b><span class="st ${t>=2&&t<=8?'s4':'s1'}">${t>=2&&t<=8?'In range':'Check cold box'}</span><label style="flex:1 1 160px;font-weight:700;font-size:14px">Reading<input type="range" id="tmp" min="0" max="15" value="${t}" style="width:100%;min-height:30px"></label></div><p class="small" style="margin:6px 0 0">Range shown is a demo setting. The lab sets its own limits.</p>`}
+function drawALog(){$('alog').innerHTML=S.alog.length?S.alog.map(l=>`<div><time>${l.t}</time>${esc(l.m)}</div>`).join(''):'<p class="empty" style="margin:0">Collect a sample to see it sync.</p>'}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-stop]');if(s){S.stop=+s.dataset.stop;drawCol();return}
+  if(e.target.closest('[data-back]')){S.stop=null;drawCol();return}
+  if(e.target.closest('[data-nav]')){toast('Opens Google Maps directions in the real app');return}
+  if(e.target.closest('[data-callp]')){toast('Calls through a masked number in the real app');return}
+  const sc=e.target.closest('[data-scan]');if(sc){const x=S.b.find(y=>y.id===S.stop);const i=+sc.dataset.scan;x.tubes[i].bc=bcode(x.id,i);alog(`${S.agent}: scanned ${x.tubes[i].bc} for RKT-${x.id}`);save();drawCol();drawALog();return}
+  const cp=e.target.closest('[data-cpay]');if(cp){const x=S.b.find(y=>y.id===S.stop);x.pay='Paid';alog(`${S.agent}: collected ${rs(x.amt)} by ${cp.dataset.cpay} for RKT-${x.id}`);save();drawCol();drawALog();return}
+  if(e.target.closest('#collected')){if(!$('ck1').checked||!$('ck2').checked){toast('Tick both checks first');return}advance(S.stop,S.agent);S.stop=null;draw();return}
+  if(e.target.closest('#handover')){const r=myStops().filter(y=>y.st===1);r.forEach(y=>{y.st=2;alog(`Lab: received RKT-${y.id}, ${y.tubes.length} tubes match`)});toast(`${r.length} bookings handed over. CRM updated`);save();draw();return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='tmp'){S.tmp=+e.target.value;drawTemp();$('asub').textContent=$('asub').textContent.replace(/cold box \d+°C/,`cold box ${S.tmp}°C`)}});
+
+function draw(){drawSched();drawLive();drawTrack();drawCallLog();drawCRM();drawWA();drawCalls();drawCol();drawTemp();drawALog()}
+function save(){window.claude?.hot?.snapshot?.(()=>({hq:S.hq,agent:S.agent,b:S.b,walog:S.walog,alog:S.alog,chat:S.chat,qr:S.qr,waMe:S.waMe,nextId:S.nextId,tmp:S.tmp}))}
+function start(d){if(d&&d.b){Object.assign(S,d)}else chatStart();route()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<a href="../../" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#0d4f5c;color:#fff;font:700 13px/1 system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← Sivarathri Creative Space</a></body>
+</html>
