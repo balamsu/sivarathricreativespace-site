@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<title>SCS office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--ind:#1E1B4B;--saf:#F59E0B;
+--bg:light-dark(#ffffff,#0e0c24);--ink:light-dark(#1E1B4B,#ecebff);--soft:light-dark(#5b5882,#b3b0d8);
+--card:light-dark(#f4f3fb,#1a1740);--line:light-dark(#dcdaf0,#322e66);
+--floor:#1E1B4B;--room:#2a2665;--room2:#322e78;--ok:light-dark(#0f7a4a,#53d39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,6vw,48px);color:#fff}
+h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:14px}
+h3{font-size:19px}
+p{margin:0 0 10px}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* hero */
+.hero{background:var(--ind);color:#fff;padding:26px 0 30px}
+.hero .lead{color:#cfcdf2;max-width:640px;margin:10px 0 18px;font-size:17px}
+.prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;color:#cfcdf2;font-size:14px}
+.bar{flex:1 1 180px;height:10px;background:#3a357f;border-radius:6px;overflow:hidden;max-width:320px}
+.bar i{display:block;height:100%;background:var(--saf);width:0;transition:width .4s}
+.top{display:grid;gap:18px}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+
+/* floor */
+.floor{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:#15123a;padding:8px;border-radius:14px;border:2px solid #3a357f}
+.room{background:var(--room);border-radius:10px;padding:8px 6px 6px;position:relative}
+.room>b{display:block;font:600 12px/1.2 Inter,sans-serif;color:#b9b6ee;margin:0 4px 6px}
+.room .desks{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(86px,1fr))}
+.r-boss{grid-column:1/-1;background:var(--room2)}
+.r-build{grid-column:1/-1}
+.r-launch{grid-column:span 2}
+.desk{appearance:none;border:2px solid transparent;background:#1c1950;color:#fff;border-radius:10px;padding:6px 4px 8px;min-height:92px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:13px;line-height:1.2;position:relative;transition:border-color .2s,transform .2s}
+.desk:hover{border-color:#6a64c8}
+.desk svg{width:62px;height:46px}
+.desk .st{position:absolute;top:5px;right:5px;width:11px;height:11px;border-radius:50%;background:#7a76b8}
+.desk .st.need{background:var(--saf)}
+.desk .st.done{background:#53d39a}
+.desk.sel{border-color:#fff}
+.desk.here{border-color:var(--saf);transform:translateY(-2px)}
+.r-boss .desk{min-height:100px}
+.token{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--saf);box-shadow:0 0 0 5px rgba(245,158,11,.3);pointer-events:none;transition:transform .7s cubic-bezier(.5,.1,.3,1);display:grid;place-items:center;z-index:3;opacity:0}
+.token.on{opacity:1}
+.token svg{width:18px;height:18px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:#cfcdf2;font-size:13px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+/* walk */
+.walk{background:#fff;color:var(--ind);border-radius:14px;padding:16px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .walk{background:#221e58;color:#fff}}
+:root[data-theme=dark] .walk{background:#221e58;color:#fff}
+.walk .k{font-size:13px;font-weight:600;color:#b26f00}
+:root[data-theme=dark] .walk .k{color:var(--saf)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .walk .k{color:var(--saf)}}
+.walk h3{margin:4px 0 8px;font-size:21px}
+.walk .who{font-size:14px;opacity:.8;margin-bottom:8px}
+.walk .you{border-left:4px solid var(--saf);padding:6px 10px;background:rgba(245,158,11,.12);border-radius:0 8px 8px 0;font-size:15px}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}
+.dots button{width:22px;height:22px;border-radius:50%;border:0;background:rgba(127,122,190,.35);padding:0}
+.dots button.on{background:var(--saf)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:600}
+.btn.p{background:var(--saf);border-color:var(--saf);color:#1E1B4B}
+.sample{font-size:13px;opacity:.75;margin-top:10px}
+
+/* desk view */
+section{padding:34px 0}
+.dv{border-bottom:1px solid var(--line)}
+.dvhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.dvhead svg{width:80px;height:60px;flex:none}
+.dvhead .ch{font-size:14px;color:var(--soft)}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.chip.need{background:rgba(245,158,11,.18);border-color:var(--saf)}
+.chip.done{background:rgba(83,211,154,.18);border-color:var(--ok);color:var(--ok)}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:22px}
+.fact{background:var(--card);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+.fact.you{background:rgba(245,158,11,.14)}
+.cols{display:grid;gap:22px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+form{background:var(--card);border-radius:14px;padding:16px}
+form h3{margin-bottom:4px}
+form .note{font-size:14px;color:var(--soft);margin-bottom:12px}
+.f{margin-bottom:14px}
+.f>label,.f>.lb{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.f small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:44px;padding:9px 11px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);font-size:15px}
+.checks input{width:18px;height:18px;accent-color:#F59E0B}
+.req{color:#b26f00}
+.secret{border:1.5px dashed var(--saf);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.secret b{display:block;margin-bottom:3px}
+.msg{font-size:14px;margin-top:8px;min-height:20px}
+.msg.err{color:#c2410c}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap}
+.form-btn{min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;border:2px solid var(--ind);background:var(--ind);color:#fff}
+:root[data-theme=dark] .form-btn{background:var(--saf);border-color:var(--saf);color:#1E1B4B}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .form-btn{background:var(--saf);border-color:var(--saf);color:#1E1B4B}}
+.form-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--saf);color:#1E1B4B;font:700 16px/34px Sora,sans-serif;text-align:center}
+.steps li b{display:block}
+.steps .wh{font-size:14px;color:var(--soft)}
+.steps .ag{font-size:14px;margin-top:2px}
+.locked{background:var(--card);border-radius:14px;padding:18px;color:var(--soft)}
+.locked b{color:var(--ink);display:block;margin-bottom:4px}
+
+/* procedure */
+.proc{background:var(--ind);color:#fff}
+.proc h2{color:#fff}
+.proc .pl{display:grid;gap:10px;list-style:none;margin:0;padding:0;counter-reset:p}
+@media(min-width:760px){.proc .pl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.proc .pl li{counter-increment:p;background:#2a2665;border-radius:12px;padding:14px 14px 14px 62px;position:relative}
+.proc .pl li::before{content:counter(p);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--saf);color:#1E1B4B;font:800 17px/36px Sora,sans-serif;text-align:center}
+.proc .pl b{display:block;font-family:Sora,sans-serif;font-size:16px;margin-bottom:3px}
+.proc .pl span{color:#d6d4f6;font-size:15px}
+.proc .pl em{display:inline-block;font-style:normal;font-size:12px;font-weight:600;background:#3a357f;padding:2px 8px;border-radius:12px;margin-top:6px;color:#fff}
+.rules{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rule{border:2px solid var(--line);border-radius:12px;padding:14px}
+.rule b{display:block;font-family:Sora,sans-serif;margin-bottom:4px}
+.send{background:var(--card)}
+.send .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;max-height:260px;overflow:auto}
+footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
+/* sign-in and page bar */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--ind)}
+.gate .pan{background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.gate h2{font-size:24px;margin-bottom:10px}
+.gate label{display:block;font-weight:600;font-size:15px;margin:12px 0 0}
+.gate input{width:100%;min-height:44px;padding:9px 11px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:5px}
+.gate .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.gate .note{font-size:14px;color:var(--soft)}
+.gate .err{color:#c2410c;font-size:14px;min-height:20px;margin:8px 0 0}
+.gate a{color:inherit}
+.bar-top{background:#15123a;color:#cfcdf2;font-size:14px}
+.bar-top .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:48px}
+.bar-top b{color:#fff;font-family:Sora,Inter,sans-serif;margin-right:auto}
+.bar-top a,.bar-top button{color:#fff;background:transparent;border:1.5px solid #3a357f;border-radius:9px;min-height:36px;padding:0 12px;font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.ro{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:14px;color:var(--soft)}
+form[data-ro] input,form[data-ro] select,form[data-ro] textarea{opacity:.75}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="/crm/config.js"></script>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="pan" id="g-loading"><h2>Opening the office…</h2><p class="note">Connecting to the CRM database.</p></div>
+  <div class="pan" id="g-login" hidden>
+    <h2>Sign in to the SCS office</h2>
+    <p class="note">Use the same email and password as the CRM.</p>
+    <form id="f-login">
+      <label>Email<input id="gl-email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="gl-pass" type="password" autocomplete="current-password" minlength="8" required></label>
+      <p class="err" id="gl-err" role="alert"></p>
+      <div class="acts"><button class="form-btn" type="submit" id="gl-go">Sign in</button></div>
+    </form>
+    <p class="note" style="margin-top:14px">To make a login or reset your password, use the <a href="/crm/">CRM page</a>. Once you are signed in there, this page opens too.</p>
+  </div>
+  <div class="pan" id="g-key" hidden><h2>This device is not connected yet</h2><p>Open the <a href="/crm/">CRM page</a> on this device and sign in there once. Then come back to this page.</p></div>
+  <div class="pan" id="g-config" hidden><h2>The office is not connected yet</h2><p>The CRM settings file is missing or has no project address. Fix <code>crm/config.js</code> in the website repository first.</p></div>
+  <div class="pan" id="g-nostaff" hidden><h2>Your login is not on the team</h2><p>You are signed in as <b id="gs-email"></b>, but this login has no active staff role, so the office stays closed.</p><p class="note">The owner adds you in the CRM's Team tab.</p><div class="acts"><button class="form-btn" type="button" data-act="retry">Try again</button><button class="form-btn ghost" type="button" data-act="sign-out">Sign out</button></div></div>
+  <div class="pan" id="g-nosql" hidden><h2>The office tables are not set up yet</h2><p>The owner runs the office SQL once in Supabase, in the SQL Editor. Then press Try again.</p><div class="acts"><button class="form-btn" type="button" data-act="retry">Try again</button><button class="form-btn ghost" type="button" data-act="sign-out">Sign out</button></div></div>
+  <div class="pan" id="g-error" hidden><h2>The office could not load</h2><p class="err" id="ge-t"></p><div class="acts"><button class="form-btn" type="button" data-act="retry">Try again</button><button class="form-btn ghost" type="button" data-act="sign-out">Sign out</button></div></div>
+</div>
+
+<div id="app" hidden>
+<div class="bar-top"><div class="wrap"><b>SCS office</b><span id="me-t"></span><a href="/crm/">Open CRM</a><button type="button" data-act="sign-out">Sign out</button></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Sivarathri Creative Space office</h1>
+    <p class="lead">Thirteen agents, one desk each. Tap a desk to see its job, give it the details it asks for, and get your next steps. Press Walk to follow a sample client through the whole office.</p>
+    <div class="prog"><span id="progtxt"></span><div class="bar"><i id="progbar"></i></div><span id="savewhere">Saved in the SCS database</span></div>
+    <div class="top">
+      <div>
+        <div class="floor" id="floor" aria-label="Office floor plan"></div>
+        <div class="legend"><span><i style="background:var(--saf)"></i>Needs details from you</span><span><i style="background:#53d39a"></i>Has what it needs</span><span><i style="background:var(--saf);box-shadow:0 0 0 3px rgba(245,158,11,.35)"></i>Sample client</span></div>
+      </div>
+      <div class="walk" id="walk" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+
+<section class="dv" id="desk">
+  <div class="wrap" id="deskview"></div>
+</section>
+
+<section class="proc" id="procedure">
+  <div class="wrap">
+    <h2>Your procedure, start to finish</h2>
+    <p style="color:#cfcdf2;max-width:680px;margin-bottom:18px">Every client goes through these steps in this order. The tag under each step names the desk that helps you there.</p>
+    <ol class="pl" id="proc"></ol>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2>Ground rules in this office</h2>
+    <div class="rules" id="rulelist"></div>
+  </div>
+</section>
+
+<section class="send" id="send">
+  <div class="wrap">
+    <h2>How your answers reach the agents</h2>
+    <p>Each Save at a desk stores the answers in the SCS database, so they show on every device where you sign in. The agents can't open this page. To hand answers to an agent, press Copy this desk (or Copy all my answers) and paste it into that agent's chat with your message.</p>
+    <div class="row">
+      <button class="form-btn" id="copyall" type="button">Copy all my answers</button>
+      <button class="form-btn ghost" id="showall" type="button">Show them here</button>
+    </div>
+    <div class="msg" id="copymsg"></div>
+    <pre id="allout" hidden></pre>
+  </div>
+</section>
+
+<footer><div class="wrap" id="foot"></div></footer>
+</div>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const CFG=window.SCS_CRM_CONFIG||{};
+const KEYSTORE='scs-crm-anon-key';
+const ROLE_NAME={owner:'Owner',manager:'Manager',sales:'Sales',builder:'Builder',support:'Support'};
+const col=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#6d67d6';
+
+/* icon: a person at a desk with a monitor; g = screen text */
+const icon=(g,c)=>`<svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="32" cy="9" r="6" fill="#F59E0B"/><path d="M21 27c0-7 5-11 11-11s11 4 11 11z" fill="${col(c)}"/><rect x="14" y="17" width="36" height="20" rx="3" fill="#0b0a24" stroke="#8d88e0" stroke-width="1.5"/><text x="32" y="30.5" font-size="8.5" font-family="Inter,sans-serif" font-weight="700" fill="#ffd27a" text-anchor="middle">${esc(g)}</text><rect x="4" y="37" width="56" height="5" rx="2" fill="#8d88e0"/><rect x="9" y="42" width="4" height="6" fill="#5d58aa"/><rect x="51" y="42" width="4" height="6" fill="#5d58aa"/></svg>`;
+
+/* the desks, walk and procedure come from the office_content table, so they are not in this public file */
+let D={},ROOMS=[],WALK=[],PROC=[],RULES=[];
+let S={step:0,desk:'boss',drafts:{}},A={},NAMES={},sb=null,ME=null,playing=null,ro=null,lastUid=null;
+
+const isDone=k=>{const a=A[k];if(!a||!D[k])return false;return D[k].form.every(f=>!f.required||(Array.isArray(a.v[f.id])?a.v[f.id].length:String(a.v[f.id]||'').trim()))};
+const canEdit=()=>ME&&(ME.role==='owner'||ME.role==='manager');
+
+function drawFloor(){
+ $('floor').innerHTML=ROOMS.map(r=>`<div class="room r-${esc(r.id)}"><b>${esc(r.name)}</b><div class="desks">${r.desks.filter(k=>D[k]).map(k=>`<button class="desk" type="button" id="d-${esc(k)}" data-k="${esc(k)}" aria-label="${esc(D[k].short)} desk">${icon(D[k].g,D[k].c)}<span>${esc(D[k].short)}</span><i class="st"></i></button>`).join('')}</div></div>`).join('')+`<div class="token" id="token"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11" r="6.5" fill="#1E1B4B"/><path d="M10 5c0-2 1.5-3 3-3" stroke="#1E1B4B" stroke-width="2" fill="none"/></svg></div>`;
+}
+function marks(){
+ const keys=Object.keys(D);let n=0;for(const k of keys){const el=$('d-'+k);if(!el)continue;const d=isDone(k);if(d)n++;el.querySelector('.st').className='st '+(d?'done':'need');el.classList.toggle('sel',k===S.desk)}
+ $('progtxt').textContent=`${n} of ${keys.length} desks have what they need`;$('progbar').style.width=(keys.length?n/keys.length*100:0)+'%';
+}
+function moveToken(){
+ const w=WALK[S.step];if(!w)return;const el=$('d-'+w.desk),fl=$('floor'),t=$('token');if(!el||!t)return;
+ const a=el.getBoundingClientRect(),b=fl.getBoundingClientRect();
+ t.style.transform=`translate(${a.left-b.left+a.width/2}px,${a.top-b.top+a.height-14}px)`;t.classList.add('on');
+ document.querySelectorAll('.desk.here').forEach(x=>x.classList.remove('here'));el.classList.add('here');
+}
+function drawWalk(){
+ const w=WALK[S.step];if(!w){$('walk').innerHTML='';return}const d=D[w.desk]||{short:w.desk,name:w.desk};
+ $('walk').innerHTML=`<div class="k">Sample client walk · step ${S.step+1} of ${WALK.length}</div><h3>${esc(w.title)}</h3><div class="who">At the ${esc(d.short)} desk (${esc(d.name)})</div><p>${esc(w.text)}</p><div class="you"><b>Your part:</b> ${esc(w.you)}</div><div class="dots">${WALK.map((x,i)=>`<button type="button" data-s="${i}" class="${i===S.step?'on':''}" aria-label="Step ${i+1}"></button>`).join('')}</div><div class="ctl"><button class="btn" type="button" id="prev">Back</button><button class="btn p" type="button" id="play">${playing?'Pause':'Walk'}</button><button class="btn" type="button" id="next">Next</button><button class="btn" type="button" id="open">Open this desk</button></div><div class="sample">Sivarathri Fruits is a sample business; prices are suggestions.</div>`;
+ moveToken();
+}
+function go(i){if(!WALK.length)return;S.step=(i+WALK.length)%WALK.length;drawWalk()}
+function play(){if(playing){clearInterval(playing);playing=null;drawWalk();return}playing=setInterval(()=>{if(S.step===WALK.length-1){clearInterval(playing);playing=null;drawWalk();return}go(S.step+1)},3200);drawWalk()}
+
+function fieldHTML(k,f,vals){
+ const fid=`f-${k}-${f.id}`,v=vals[f.id],rq=f.required?' <span class="req" aria-hidden="true">*</span>':'',dis=canEdit()?'':' disabled';
+ const hint=f.hint?`<small>${esc(f.hint)}</small>`:'';
+ if(f.type==='sel')return `<div class="f"><label for="${fid}">${esc(f.label)}${rq}</label><select id="${fid}" data-f="${esc(f.id)}"${dis}>${(f.options||[]).map(o=>`<option value="${esc(o)}"${o===v?' selected':''}>${o?esc(o):'Choose'}</option>`).join('')}</select></div>`;
+ if(f.type==='chk'){const arr=Array.isArray(v)?v:[];return `<div class="f"><span class="lb">${esc(f.label)}${rq}</span><div class="checks">${(f.options||[]).map((o,i)=>`<label><input type="checkbox" id="${fid}-${i}" data-f="${esc(f.id)}" value="${esc(o)}"${arr.includes(o)?' checked':''}${dis}>${esc(o)}</label>`).join('')}</div></div>`}
+ if(f.type==='area')return `<div class="f"><label for="${fid}">${esc(f.label)}${rq}</label><textarea id="${fid}" data-f="${esc(f.id)}" maxlength="2000"${dis}>${esc(v||'')}</textarea>${hint}</div>`;
+ return `<div class="f"><label for="${fid}">${esc(f.label)}${rq}</label><input type="${f.type==='tel'?'tel':'text'}" id="${fid}" data-f="${esc(f.id)}" value="${esc(v||'')}" maxlength="2000" autocomplete="off"${dis}>${hint}</div>`;
+}
+const when=t=>new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+function drawDesk(){
+ const k=S.desk,d=D[k];if(!d){$('deskview').innerHTML='';return}
+ const done=isDone(k),saved=A[k],edit=canEdit();
+ const vals=Object.assign({},saved?.v||{},S.drafts[k]||{});
+ const last=saved?'Last saved '+esc(when(saved.t))+(NAMES[saved.by]?' by '+esc(NAMES[saved.by]):'')+'.':'Not saved yet.';
+ $('deskview').innerHTML=`<div class="dvhead">${icon(d.g,d.c)}<div><h2 style="margin:0">${esc(d.short)} desk</h2><div class="ch">${esc(d.name)} · <span class="chip ${done?'done':'need'}">${done?'Has what it needs':'Needs details from you'}</span></div></div></div>
+ <div class="facts"><div class="fact"><b>What it does</b>${esc(d.does)}</div><div class="fact"><b>What it receives</b>${esc(d.gets)}</div><div class="fact"><b>What it hands on</b>${esc(d.gives)}</div><div class="fact you"><b>What needs you</b>${esc(d.you)}</div></div>
+ <div class="cols"><form id="dform" novalidate${edit?'':' data-ro'}><h3>What I need from you</h3><p class="note">Fields with * are needed. ${last}</p>${edit?'':'<div class="ro">Only the owner or a manager can change these answers. You can read and copy them.</div>'}${d.secret?`<div class="secret"><b>Add this in the provider's own settings</b>${esc(d.secret)}</div>`:''}${d.form.map(f=>fieldHTML(k,f,vals)).join('')}<div class="fbtns">${edit?'<button class="form-btn" type="submit" id="savebtn">Save</button>':''}<button class="form-btn ghost" type="button" id="copyone">Copy this desk</button></div><div class="msg" id="fmsg" role="status"></div></form>
+ <div>${done?`<h3 style="margin-bottom:12px">Your next steps</h3><ol class="steps">${d.next.map(n=>`<li><b>${esc(n.step)}</b><div class="wh">Where: ${esc(n.where)}</div><div class="ag">${esc(n.then)}</div></li>`).join('')}</ol><p class="note" style="font-size:14px;color:var(--soft)">The agents can't open this page. When a step says "from my office answers", press Copy this desk and paste it with your message.</p>`:`<div class="locked"><b>Your next steps show here</b>Fill the fields marked * and press Save. This desk then lists what you do next, where, and what it does after.</div>`}</div></div>`;
+}
+function readForm(){
+ const v={};for(const f of D[S.desk].form){if(f.type==='chk')v[f.id]=[...document.querySelectorAll('#dform input[type=checkbox]')].filter(x=>x.dataset.f===f.id&&x.checked).map(x=>x.value);else{const el=[...document.querySelectorAll('#dform [data-f]')].find(x=>x.dataset.f===f.id);v[f.id]=el?el.value.trim():''}}return v;
+}
+/* the same checks the database makes (office_secret_reason): no passwords, keys, GST, PAN, card or bank numbers */
+function reason(s,kind,long){
+ if(!s||!s.trim())return '';
+ if(/pass(word|code|wd)?\s*[:=]|\bpin\s*[:=]|api[\s_-]*key|secret\s*[:=]|client[\s_-]*secret|access[\s_-]*token\s*[:=]|\bcvv\b/i.test(s))return 'a password, PIN or key';
+ if(/sk_(live|test)_|rzp_(live|test)_|sb_secret_|service_role|ghp_[a-z0-9]{10}|xox[abp]-|EAA[a-z0-9]{20}|eyJ[a-z0-9_-]{10,}\.[a-z0-9_-]{10,}|-----BEGIN/i.test(s))return 'an API key or token';
+ if(/\b\d{2}[a-z]{5}\d{4}[a-z][0-9a-z]z[0-9a-z]\b/i.test(s))return 'a GST number';
+ if(/\b[a-z]{5}\d{4}[a-z]\b/i.test(s))return 'a PAN number';
+ if(/\b[a-z]{4}0[a-z0-9]{6}\b/i.test(s)&&/\d/.test(s))return 'a bank IFSC code';
+ const d=s.replace(/[\s().+-]/g,'');
+ if(kind==='tel')return /^[0-9\s()+-]+$/.test(s)&&/^((91)?[6-9]\d{9}|0[1-9]\d{8,10})$/.test(d)?'':'needs just a phone number, like +91 98765 43210';
+ if(long)return /^\d{1,20}$/.test(d)?'':'needs just the digits of the ID';
+ if(/\d{11,}/.test(d))return 'a long number, like a card, bank account or ID number';
+ return '';
+}
+const bad=(k,v)=>{for(const f of D[k].form){const x=v[f.id];if(typeof x!=='string'||f.type==='sel')continue;const r=reason(x,f.type,f.allow_long_digits);if(r)return r.startsWith('needs ')?`"${f.label}" ${r}.`:`"${f.label}" looks like it holds ${r}. Leave those for the provider's own settings.`}return ''};
+const dbMsg=e=>{const m=String(e?.message||e||'');const o=/^office: (.*)$/.exec(m);if(o)return o[1];if(/row-level security|permission denied/i.test(m))return 'Only the owner or a manager can save these answers.';if(/fetch|network/i.test(m))return 'No connection. Check the internet and press Save again.';return m||'Something went wrong.'};
+
+async function save(){
+ if(!canEdit())return;
+ const k=S.desk,v=readForm(),b=bad(k,v),m=$('fmsg');
+ if(b){m.className='msg err';m.textContent=b;return}
+ const btn=$('savebtn');if(btn)btn.disabled=true;m.className='msg';m.textContent='Saving…';
+ const rows=D[k].form.map(f=>({desk:k,field:f.id,value:f.type==='chk'?(Array.isArray(v[f.id])?v[f.id]:[]):String(v[f.id]??'')}));
+ const r=await sb.from('office_answers').upsert(rows,{onConflict:'desk,field'}).select('desk,field,value,updated_at,updated_by');
+ if(r.error){if(btn)btn.disabled=false;S.drafts[k]=v;m.className='msg err';m.textContent=dbMsg(r.error);return}
+ put(r.data);delete S.drafts[k];
+ marks();drawDesk();const n=$('fmsg');n.className='msg';n.textContent='Saved.'+(isDone(k)?' Your next steps are ready.':' Some fields marked * are still empty.');
+}
+function put(rows){for(const x of rows||[]){if(!D[x.desk])continue;const a=A[x.desk]||(A[x.desk]={v:{},t:0,by:null});a.v[x.field]=x.value;const t=Date.parse(x.updated_at)||0;if(t>=a.t){a.t=t;a.by=x.updated_by}}}
+function deskText(k){const a=A[k];if(!a)return `${D[k].name}: nothing saved yet`;return `${D[k].name} (${D[k].short} desk), saved ${when(a.t)}:\n`+D[k].form.map(f=>{const x=a.v[f.id];return `- ${f.label}: ${Array.isArray(x)?x.join(', ')||'-':x||'-'}`}).join('\n')}
+const allText=()=>'My SCS office answers\n\n'+Object.keys(D).filter(k=>A[k]).map(deskText).join('\n\n');
+async function copy(txt,msgEl){try{await navigator.clipboard.writeText(txt);msgEl.className='msg';msgEl.textContent='Copied. Paste it into the agent\'s chat.'}catch(e){msgEl.className='msg err';msgEl.textContent='Copy was blocked here. Press Show them here and copy the text by hand.'}}
+
+function drawStatic(){
+ $('proc').innerHTML=PROC.map(p=>`<li><b>${esc(p.step)}</b><span>${esc(p.text)}</span><br><em>${esc((D[p.desk]||{short:p.desk}).short)} desk</em></li>`).join('');
+ $('rulelist').innerHTML=RULES.map(r=>`<div class="rule"><b>${esc(r.title)}</b>${esc(r.text)}</div>`).join('');
+ $('foot').textContent=CONTENT.footer||'';
+}
+let CONTENT={};
+function showOffice(){
+ $('gate').hidden=true;$('app').hidden=false;
+ if(!D[S.desk])S.desk=Object.keys(D)[0];
+ drawFloor();drawStatic();marks();drawWalk();drawDesk();
+ if(!ro&&window.ResizeObserver){ro=new ResizeObserver(moveToken);ro.observe($('floor'))}
+}
+
+/* ---------- sign-in, shared with the CRM page on this site ---------- */
+function gate(id){$('app').hidden=true;$('gate').hidden=false;['g-loading','g-login','g-key','g-config','g-nostaff','g-nosql','g-error'].forEach(g=>$(g).hidden=g!==id);if(playing){clearInterval(playing);playing=null}}
+const missing=e=>e&&(e.code==='42P01'||e.code==='PGRST205'||/office_(content|answers)|schema cache/i.test(e.message||'')&&/not find|does not exist/i.test(e.message||''));
+async function afterAuth(session,force){
+ if(!session){ME=null;lastUid=null;A={};D={};return gate('g-login')}
+ if(!force&&lastUid===session.user.id&&ME)return;
+ lastUid=session.user.id;gate('g-loading');
+ try{
+  const rr=await sb.rpc('current_staff_role');if(rr.error)throw rr.error;const role=rr.data;
+  if(!role){ME=null;$('gs-email').textContent=session.user.email||'';return gate('g-nostaff')}
+  const ri=await sb.rpc('current_staff_id');if(ri.error)throw ri.error;
+  const [c,a,st]=await Promise.all([sb.from('office_content').select('content').eq('id',1).maybeSingle(),sb.from('office_answers').select('desk,field,value,updated_at,updated_by'),sb.from('staff').select('id,name')]);
+  if(c.error){if(missing(c.error))return gate('g-nosql');throw c.error}
+  if(!c.data||!c.data.content||!c.data.content.desks)return gate('g-nosql');
+  if(a.error){if(missing(a.error))return gate('g-nosql');throw a.error}
+  CONTENT=c.data.content;D=CONTENT.desks||{};ROOMS=CONTENT.rooms||[];WALK=CONTENT.walk||[];PROC=CONTENT.procedure||[];RULES=CONTENT.rules||[];
+  for(const k of Object.keys(D)){const d=D[k];d.form=Array.isArray(d.form)?d.form:[];d.next=Array.isArray(d.next)?d.next:[]}
+  NAMES=Object.fromEntries((st.data||[]).map(x=>[x.id,x.name]));
+  A={};put(a.data);S.step=Math.min(S.step,Math.max(WALK.length-1,0));
+  ME={role,staff_id:ri.data,name:NAMES[ri.data]||session.user.email};
+  $('me-t').textContent=ME.name+' · '+(ROLE_NAME[role]||role);
+  showOffice();
+ }catch(e){console.error(e);$('ge-t').textContent=dbMsg(e);gate('g-error')}
+}
+const jwtRole=k=>{try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch(e){return null}};
+const isPublicKey=k=>/^sb_publishable_[A-Za-z0-9_-]+$/.test(k)||jwtRole(k)==='anon';
+function start(){
+ if(!window.supabase?.createClient&&!start.tried){start.tried=true;const sc=document.createElement('script');sc.src='/crm/vendor/supabase-2.121.0.js';sc.onload=sc.onerror=start;document.head.appendChild(sc);return}
+ if(!window.supabase?.createClient){$('ge-t').textContent='The database library did not load. Check the internet connection and reload the page.';return gate('g-error')}
+ const url=String(CFG.url||'');let key=String(CFG.anonKey||'');
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?$/.test(url)&&!CFG.allowCustomUrl||/YOUR-PROJECT/.test(url))return gate('g-config');
+ if(!isPublicKey(key)){let saved='';try{saved=localStorage.getItem(KEYSTORE)||''}catch(e){}if(!isPublicKey(saved))return gate('g-key');key=saved}
+ sb=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'}});
+ sb.auth.onAuthStateChange((ev,session)=>{setTimeout(()=>afterAuth(session),0)});
+}
+
+document.addEventListener('click',async e=>{
+ const act=e.target.closest('[data-act]')?.dataset.act;
+ if(act==='sign-out'){await sb?.auth.signOut();return}
+ if(act==='retry'){if(!sb)return location.reload();const s=(await sb.auth.getSession()).data.session;return afterAuth(s,true)}
+ if($('app').hidden)return;
+ const desk=e.target.closest('.desk');if(desk){if($('dform'))S.drafts[S.desk]=readForm();S.desk=desk.dataset.k;marks();drawDesk();$('desk').scrollIntoView?.();return}
+ const dot=e.target.closest('[data-s]');if(dot){go(+dot.dataset.s);return}
+ const id=e.target.id;
+ if(id==='next')go(S.step+1);else if(id==='prev')go(S.step-1);else if(id==='play')play();
+ else if(id==='open'){S.desk=WALK[S.step].desk;marks();drawDesk();$('desk').scrollIntoView?.()}
+ else if(id==='copyone')copy(deskText(S.desk),$('fmsg'));
+ else if(id==='copyall')copy(allText(),$('copymsg'));
+ else if(id==='showall'){const p=$('allout');p.hidden=!p.hidden;p.textContent=allText()}
+});
+document.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(e.target.id==='dform')return save();
+ if(e.target.id==='f-login'){const err=$('gl-err'),go=$('gl-go');err.textContent='';go.disabled=true;
+  try{const r=await sb.auth.signInWithPassword({email:$('gl-email').value.trim(),password:$('gl-pass').value});if(r.error)throw r.error;$('gl-pass').value=''}
+  catch(x){err.textContent=/Invalid login/i.test(x.message)?'That email and password do not match a login.':/not confirmed/i.test(x.message)?'Confirm your email first: open the link Supabase sent you.':dbMsg(x)}
+  finally{go.disabled=false}}
+});
+document.addEventListener('input',e=>{if(e.target.closest('#dform'))S.drafts[S.desk]=readForm()});
+document.addEventListener('keydown',e=>{if($('app').hidden||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')go(S.step+1);if(e.key==='ArrowLeft')go(S.step-1)});
+start();
+}
+</script>
+</body>
+</html>
