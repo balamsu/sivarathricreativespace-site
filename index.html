@@ -294,6 +294,10 @@ legend{font-size:14px;font-weight:700;margin-bottom:8px}
 .opts input{min-height:0;width:18px;height:18px;accent-color:var(--acc)}
 #ok{grid-column:1/-1;margin:0;font-weight:600}
 #ok a{font-weight:800;color:var(--link)}
+.yes{font-weight:600;display:flex;align-items:flex-start;gap:10px}
+.yes input{min-height:0;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fine{grid-column:1/-1;margin:0;font-size:13px;color:var(--soft)}
 
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:14px;color:var(--soft)}
 footer p{margin:0}
@@ -468,11 +472,15 @@ footer{background:var(--bg);border-top:1px solid var(--line)}
       <label>Business name<input id="f-biz" name="business" required></label>
       <label>Phone or WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
       <label>Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
+      <label>Town or city<input id="f-city" name="city" autocomplete="address-level2" placeholder="For example Vijayawada"></label>
       <label>Type of business<select id="f-type" name="type"><option>Dairy or milk delivery</option><option>Restaurant or cloud kitchen</option><option>Kirana or grocery</option><option>Bakery or sweet shop</option><option>Other retail</option><option>Something else</option></select></label>
       <label>Package<select id="f-pack" name="package"><option>Not sure yet</option><option>Starter</option><option>Growth</option><option>Full suite</option></select></label>
       <fieldset><legend>What do you need?</legend><div class="opts" id="need"><label><input type="checkbox" id="n-0" value="Website">Website</label><label><input type="checkbox" id="n-1" value="CRM">CRM</label><label><input type="checkbox" id="n-2" value="WhatsApp automation">WhatsApp automation</label><label><input type="checkbox" id="n-3" value="Order collection">Order collection</label><label><input type="checkbox" id="n-4" value="AI call answering">AI call answering</label><label><input type="checkbox" id="n-5" value="Delivery app">Delivery app</label></div></fieldset>
       <label class="full">Anything else we should know?<textarea id="f-msg" name="message" placeholder="How you take orders today, how many customers, when you want to launch"></textarea></label>
-      <div class="full"><button class="btn p" type="submit">Send request</button></div>
+      <label class="full yes"><input type="checkbox" id="f-wa">Yes, you can message me on WhatsApp about my request</label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input id="f-site" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="full"><button class="btn p" type="submit" id="f-send">Send request</button></div>
+      <p class="fine">We keep your details in our customer list so we can reply to you. We never share them.</p>
       <p id="ok" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -490,17 +498,49 @@ footer{background:var(--bg);border-top:1px solid var(--line)}
 {
 document.querySelectorAll('[data-pack]').forEach(a => a.addEventListener('click', () => { document.getElementById('f-pack').value = a.dataset.pack; }));
 const form = document.getElementById('req'), ok = document.getElementById('ok');
-form.addEventListener('submit', e => {
+// Each enquiry is saved as a lead in our CRM. If saving fails, the visitor can still send it on WhatsApp or by email.
+// The Supabase function was deployed under the name smooth-action.
+const LEAD_URL = 'https://yildgxcxmebvrclfkzlr.supabase.co/functions/v1/smooth-action';
+const opened = Date.now();
+let sending = false;
+const v = id => document.getElementById(id).value.trim();
+function links(msg) {
+  return [Object.assign(document.createElement('a'), {href:'https://wa.me/919494891430?text=' + encodeURIComponent(msg), target:'_blank', rel:'noopener', textContent:'Send on WhatsApp'}), ' or ', Object.assign(document.createElement('a'), {href:'mailto:balasubramanyamsivarathri@gmail.com?subject=' + encodeURIComponent('Quote request: ' + v('f-biz')) + '&body=' + encodeURIComponent(msg), textContent:'send by email'}), '.'];
+}
+async function saveLead(data) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const r = await fetch(LEAD_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data), signal:ctl.signal});
+    const j = await r.json().catch(() => ({}));
+    return r.ok && j.ok ? {ok:true} : {ok:false, error: r.status === 400 && j.error ? j.error : ''};
+  } catch (e) { return {ok:false, error:''}; } finally { clearTimeout(timer); }
+}
+form.addEventListener('submit', async e => {
   e.preventDefault();
+  if (sending) return;
   const n = document.getElementById('f-name'), b = document.getElementById('f-biz'), p = document.getElementById('f-phone');
   const miss = [n,b,p].filter(x => !x.value.trim());
   if (miss.length) { ok.textContent = 'Please add your name, business name and phone.'; miss[0].focus(); return; }
-  const v = id => document.getElementById(id).value.trim();
   const sel = [...document.querySelectorAll('#need input:checked')].map(x => x.value);
-  const msg = `Hi Sivarathri Creative Space, I'd like a quote.\nName: ${v('f-name')}\nBusiness: ${v('f-biz')}\nPhone: ${v('f-phone')}${v('f-email')?'\nEmail: '+v('f-email'):''}\nType: ${v('f-type')}\nPackage: ${v('f-pack')}${sel.length?'\nNeeds: '+sel.join(', '):''}${v('f-msg')?'\nNotes: '+v('f-msg'):''}`;
+  const wa = document.getElementById('f-wa').checked;
+  const msg = `Hi Sivarathri Creative Space, I'd like a quote.\nName: ${v('f-name')}\nBusiness: ${v('f-biz')}\nPhone: ${v('f-phone')}${v('f-email')?'\nEmail: '+v('f-email'):''}${v('f-city')?'\nTown: '+v('f-city'):''}\nType: ${v('f-type')}\nPackage: ${v('f-pack')}${sel.length?'\nNeeds: '+sel.join(', '):''}${v('f-msg')?'\nNotes: '+v('f-msg'):''}`;
+  const btn = document.getElementById('f-send');
+  sending = true; btn.disabled = true; ok.textContent = 'Sending your request…';
+  const res = await saveLead({name:v('f-name'), business:v('f-biz'), phone:v('f-phone'), email:v('f-email'), city:v('f-city'), type:v('f-type'), package:v('f-pack'), needs:sel, message:v('f-msg'), whatsapp_ok:wa, website:v('f-site'), t:Date.now() - opened});
+  sending = false; btn.disabled = false;
   ok.innerHTML = '';
-  const t = document.createElement('span'); t.textContent = `Thanks, ${v('f-name')}. Nothing has been sent yet. Choose how to send your request: `; ok.append(t);
-  ok.append(Object.assign(document.createElement('a'), {href:'https://wa.me/919494891430?text=' + encodeURIComponent(msg), target:'_blank', rel:'noopener', textContent:'Send on WhatsApp'}), ' or ', Object.assign(document.createElement('a'), {href:'mailto:balasubramanyamsivarathri@gmail.com?subject=' + encodeURIComponent('Quote request: ' + v('f-biz')) + '&body=' + encodeURIComponent(msg), textContent:'send by email'}), '.');
+  const t = document.createElement('span');
+  if (res.ok) {
+    t.textContent = `Thanks, ${v('f-name')}. We have your request and will reply within two working days. For a faster reply: `;
+    ok.append(t, ...links(msg));
+    form.querySelectorAll('input:not([type=checkbox]),textarea').forEach(x => { if (x.id !== 'f-site') x.value = ''; });
+    form.querySelectorAll('input[type=checkbox]').forEach(x => { x.checked = false; });
+  } else if (res.error) {
+    ok.textContent = res.error;
+  } else {
+    t.textContent = `Thanks, ${v('f-name')}. We couldn't save your request just now, so nothing has been sent yet. Choose how to send it: `;
+    ok.append(t, ...links(msg));
+  }
 });
 }
 </script>
