@@ -499,7 +499,8 @@ footer{background:var(--bg);border-top:1px solid var(--line)}
 document.querySelectorAll('[data-pack]').forEach(a => a.addEventListener('click', () => { document.getElementById('f-pack').value = a.dataset.pack; }));
 const form = document.getElementById('req'), ok = document.getElementById('ok');
 // Each enquiry is saved as a lead in our CRM. If saving fails, the visitor can still send it on WhatsApp or by email.
-const LEAD_URL = 'https://yildgxcxmebvrclfkzlr.supabase.co/functions/v1/website-lead';
+// The Supabase function was deployed under the name smooth-action.
+const LEAD_URL = 'https://yildgxcxmebvrclfkzlr.supabase.co/functions/v1/smooth-action';
 const opened = Date.now();
 let sending = false;
 const v = id => document.getElementById(id).value.trim();
