@@ -75,6 +75,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .card .r1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .card .r1 b{font-size:15px}
 .card .it{color:var(--soft)}
+#v-team .it{color:var(--soft)}#v-team ol{margin:8px 0;padding-inline-start:22px;display:grid;gap:4px}#v-team .pan{margin-bottom:16px}#v-team td input,#v-team td select{width:100%;min-width:9em}
 .card .r3{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .card select{min-height:36px;border-radius:8px;padding:0 8px;font-size:14px}
 .card.late{border-left:4px solid var(--acc)}
@@ -143,7 +144,7 @@ body.busy{cursor:progress}
   <span class="saved" id="saved" role="status"></span>
   <span class="who-me" id="me" hidden><span id="me-t"></span><button class="btn o sm" data-act="refresh">Refresh</button><button class="btn o sm" data-act="sign-out">Sign out</button></span>
   <nav class="tabs" aria-label="Sections" id="tabs" hidden>
-    <a href="#dashboard">Dashboard</a><a href="#pipeline">Pipeline</a><a href="#leads">Leads</a><a href="#clients">Clients</a><a href="#quotes">Quotes</a><a href="#projects">Projects</a><a href="#invoices">Invoices and dues</a><a href="#support">Support</a>
+    <a href="#dashboard">Dashboard</a><a href="#pipeline">Pipeline</a><a href="#leads">Leads</a><a href="#clients">Clients</a><a href="#quotes">Quotes</a><a href="#projects">Projects</a><a href="#invoices">Invoices and dues</a><a href="#support">Support</a><a href="#team">Team</a>
   </nav>
 </div></header>
 
@@ -170,7 +171,7 @@ body.busy{cursor:progress}
     </div>
     <div class="pan" id="g-check" hidden><h2>Check your email</h2><p id="gc-t"></p><div class="acts"><button class="btn o" data-act="to-login">Back to sign in</button></div></div>
     <div class="pan" id="g-newpass" hidden><h2>Choose a new password</h2><form id="f-newpass"><label>New password (8 or more characters)<input id="gn-pass" type="password" autocomplete="new-password" minlength="8" required></label><p class="note" id="gn-err" role="alert" style="margin:0"></p><button class="btn" type="submit">Save password</button></form></div>
-    <div class="pan" id="g-nostaff" hidden><h2>Your login works, but it is not on the team yet</h2><p>You are signed in as <b id="gs-email"></b>, but there is no staff row for this login, so the CRM shows nothing.</p><p>The owner adds you once in Supabase (SQL Editor), with the first-login SQL that came with the CRM. Then press Try again.</p><div class="acts"><button class="btn" data-act="retry">Try again</button><button class="btn o" data-act="sign-out">Sign out</button></div></div>
+    <div class="pan" id="g-nostaff" hidden><h2>Your login works, but it is not on the team yet</h2><p>You are signed in as <b id="gs-email"></b>, but there is no staff row for this login, so the CRM shows nothing.</p><p>Tell the owner you have made your login. They add you in the CRM's Team tab, or switch your access back on there. Then press Try again.</p><div class="acts"><button class="btn" data-act="retry">Try again</button><button class="btn o" data-act="sign-out">Sign out</button></div></div>
     <div class="pan" id="g-error" hidden><h2>The CRM could not load</h2><p class="warn" id="ge-t"></p><div class="acts"><button class="btn" data-act="retry">Try again</button><button class="btn o" data-act="sign-out">Sign out</button></div></div>
   </div>
   <section id="v-dashboard" hidden>
@@ -247,6 +248,27 @@ body.busy{cursor:progress}
     <details><summary>Where this data comes from</summary>
       <p>Everything on this page is read from and saved to the agency's Supabase database. Support requests also come in from the support agent, leads from the client finder, and quotes and invoices from the proposal-billing agent. Those agents mark the rows they make.</p>
       <p>What each person can see and change depends on their role in the staff table: owner and manager see everything, sales works leads, quotes and clients, builders move projects and work support requests, and support opens and works requests.</p>
+    </details>
+  </section>
+
+  <section id="v-team" hidden>
+    <div class="head"><div><h1>Team</h1><p id="tm-sub"></p></div><div class="acts"><button class="btn o" data-act="refresh">Check for new logins</button></div></div>
+    <p class="warn" id="tm-err" hidden></p>
+    <div class="pan"><h2>New logins waiting</h2><p class="note" style="margin-top:0">People who made a CRM login but are not on the team yet. Type their name, pick a role, then press Add.</p>
+      <div class="tw"><table class="stack"><thead><tr><th>Email</th><th>Signed up</th><th>Email confirmed</th><th>Name</th><th>Role</th><th></th></tr></thead><tbody id="tm-pend"></tbody></table></div></div>
+    <div class="pan"><h2>The team</h2>
+      <div class="tw"><table class="stack"><thead><tr><th>Name</th><th>Login</th><th>Role</th><th>Access</th><th></th></tr></thead><tbody id="tm-rows"></tbody></table></div>
+      <p class="note">Only an owner can make someone an owner, or change or switch off an owner. Nobody can change their own role here. The CRM always keeps at least one owner.</p></div>
+    <details open><summary>How to add someone</summary>
+      <ol>
+        <li>Send them the CRM address: <b>sivarathricreativespace.in/crm/</b></li>
+        <li>They open it, tap <b>Create a login</b>, and use their own email and a password of 8 or more characters.</li>
+        <li>They open the confirmation link that Supabase emails them, then tell you they are done.</li>
+        <li>Here, press <b>Check for new logins</b>. Their email shows under New logins waiting.</li>
+        <li>Type their name, pick their role and press <b>Add</b>. They press <b>Try again</b> on their screen, or sign in, and they are in.</li>
+      </ol>
+      <p><b>Roles:</b> Manager sees and changes everything, and can add people. Sales works leads, quotes and clients and sees dues. Builder moves projects and works support requests. Support opens and works support requests. Owner is the same as manager, and can also manage owners.</p>
+      <p>To stop someone using the CRM, press <b>Switch off</b> on their row. Their login stays, and <b>Switch back on</b> gives them access again.</p>
     </details>
   </section>
 </main>
@@ -384,12 +406,12 @@ const QSN={draft:['Draft','b'],sent:['Sent','b blue'],accepted:['Accepted','b ok
 const TYPES=['dairy','bakery','restaurant','clinic','pharmacy','school','coaching','salon','grocery','sweet shop','fruit shop','laundry','water supply','textiles','retail','travel','events','food maker'];
 const AREAS=['Benz Circle','Patamata','Governorpet','Labbipet','Moghalrajpuram','Gunadala','Auto Nagar','Bhavanipuram','Gollapudi','Kanuru','Poranki','Satyanarayanapuram','Ajit Singh Nagar','One Town'];
 const CHN={call:'Call',whatsapp:'WhatsApp',email:'Email',visit:'Visit',sms:'SMS',staff:'Staff'};
-let STAFF=[],SN={};
+let STAFF=[],SN={},TEAM={pending:[],emails:{},err:''};
 // what each staff role may do; the database enforces the same rules with row level security
 const ROLE_NAME={owner:'Owner',manager:'Manager',sales:'Sales',builder:'Builder',support:'Support'};
 let ME=null,CAN={};
 function setCan(role){const m=role==='owner'||role==='manager',sell=m||role==='sales';CAN={manager:m,sell,money:m,seeMoney:sell,openTicket:m||role==='support'||role==='sales',workTicket:m||role==='support'||role==='builder',editProject:m||role==='builder'||role==='sales'}}
-const VIEWS_FOR=()=>CAN.sell?['dashboard','pipeline','leads','clients','quotes','projects','invoices','support']:['dashboard','clients','projects','support'];
+const VIEWS_FOR=()=>(CAN.sell?['dashboard','pipeline','leads','clients','quotes','projects','invoices','support']:['dashboard','clients','projects','support']).concat(CAN.manager?['team']:[]);
 
 let S=null,view='dashboard',openLead=null,openCli=null,pSrc='',prSvc='',sPri='',qF='',iF='';
 
@@ -437,13 +459,16 @@ async function reload(){
   const qi=by(qitems,'quote_id'),ii=by(iitems,'invoice_id');
   quotes.forEach(q=>q.items=qi[q.id]||[]);invoices.forEach(i=>i.items=ii[i.id]||[]);
   leads.forEach(l=>l.interested_services=l.interested_services||[]);
-  S={leads,clients,quotes,projects,invoices,payments,tickets,acts:ac};
+  S={leads,clients,quotes,projects,invoices,payments,tickets,acts:ac,staff};
+  TEAM={pending:[],emails:{},err:''};
+  if(CAN.manager){try{const [p,t]=await Promise.all([sb.rpc('list_pending_logins').then(ck),sb.rpc('team_logins').then(ck)]);TEAM.pending=p||[];TEAM.emails=Object.fromEntries((t||[]).map(x=>[x.staff_id,x.email]))}
+    catch(e){TEAM.err=/PGRST202|Could not find the function|does not exist/i.test((e?.code||'')+' '+(e?.message||''))?'missing':errText(e)}}
   const nm=a=>(a.client_id&&clients.find(c=>c.id===a.client_id)?.business_name)||(a.lead_id&&leads.find(l=>l.id===a.lead_id)?.business_name)||'';
   S.events=ac.slice(0,80).map(a=>({at:a.happened_at,text:(nm(a)?nm(a)+': ':'')+a.body,src:a.agent||'staff'}));
   $('#saved').textContent='Up to date · '+ft(new Date().toISOString());
 }
 const errText=e=>{const m=String(e?.message||e||'');
-  if(e?.code==='42501'||/row-level security|permission denied|not allowed/i.test(m))return 'Your role is not allowed to do that.';
+  if(e?.code==='42501'||/row-level security|permission denied|not allowed/i.test(m))return /^(Only an owner|You cannot change your own)/.test(m)?m:'Your role is not allowed to do that.';
   if(e?.code==='23505'){if(/phone/.test(m))return 'That phone number is already a lead or a client.';if(/projects_one_per_service/.test(m))return 'That client already has a project for this service.';return 'That already exists.'}
   if(e?.code==='23514')return 'The database refused a value: '+m;
   if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'No connection to the database. Check the internet and try again.';
@@ -460,10 +485,10 @@ async function run(fn,done){
 
 
 // ---------- views ----------
-const VIEWS=['dashboard','pipeline','leads','clients','quotes','projects','invoices','support'];
+const VIEWS=['dashboard','pipeline','leads','clients','quotes','projects','invoices','support','team'];
 function route(){if(!S||!ME)return;const ok=VIEWS_FOR(),h=location.hash.slice(1);view=ok.includes(h)?h:'dashboard';VIEWS.forEach(v=>{$('#v-'+v).hidden=v!==view});document.querySelectorAll('.tabs a').forEach(a=>{const v=a.getAttribute('href').slice(1);a.hidden=!ok.includes(v);v===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});render()}
 function gateUI(){document.querySelectorAll('[data-need]').forEach(el=>el.hidden=!CAN[el.dataset.need])}
-function render(){if(!S||!ME)return;gateUI();({dashboard:rDash,pipeline:rPipe,leads:rLeads,clients:rClients,quotes:rQuotes,projects:rProjects,invoices:rInv,support:rSupport})[view]();if(openLead&&$('#dlg-lead').open)rLead(openLead);if(openCli&&$('#dlg-client').open)rClient(openCli)}
+function render(){if(!S||!ME)return;gateUI();({dashboard:rDash,pipeline:rPipe,leads:rLeads,clients:rClients,quotes:rQuotes,projects:rProjects,invoices:rInv,support:rSupport,team:rTeam})[view]();if(openLead&&$('#dlg-lead').open)rLead(openLead);if(openCli&&$('#dlg-client').open)rClient(openCli)}
 const kpi=(v,l,c='')=>'<div class="kpi '+c+'"><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>';
 const badge=(cls,t)=>'<span class="'+esc(cls)+'">'+esc(t)+'</span>';
 const svcB=(code,cls='b')=>badge(cls,SV[code]?.short||code);
@@ -550,6 +575,24 @@ function rSupport(){
 }
 
 // ---------- profiles ----------
+function rTeam(){
+  const keep={};document.querySelectorAll('#tm-pend [data-tname],#tm-pend [data-trole]').forEach(el=>keep[(el.dataset.tname?'n':'r')+(el.dataset.tname||el.dataset.trole)]=el.value);
+  const roleOpts=(cur,withBlank)=>(withBlank?'<option value="">Pick a role</option>':'')+Object.keys(ROLE_NAME).filter(k=>k!=='owner'||ME.role==='owner'||k===cur).map(k=>'<option value="'+k+'"'+(k===cur?' selected':'')+'>'+esc(ROLE_NAME[k])+'</option>').join('');
+  const team=S.staff.slice().sort((a,b)=>(b.active-a.active)||(a.role==='owner'?-1:0)-(b.role==='owner'?-1:0)||a.name.localeCompare(b.name));
+  const on=team.filter(s=>s.active).length,wait=TEAM.pending.filter(p=>p.email_confirmed).length;
+  $('#tm-sub').textContent=on+(on===1?' person':' people')+' on the team'+(wait?' · '+wait+' new login'+(wait===1?'':'s')+' waiting':'');
+  const err=TEAM.err==='missing'?'The Team tab needs its database part first. Run the Team SQL (scs-crm-team.sql) once in the Supabase SQL Editor, then press Check for new logins.':TEAM.err;
+  $('#tm-err').hidden=!err;$('#tm-err').textContent=err||'';
+  $('#tm-pend').innerHTML=TEAM.pending.length?TEAM.pending.map(p=>{const id=esc(p.user_id),at=esc(p.email||'');
+    return '<tr><td>'+at+'</td><td>'+esc(fdt(p.signed_up_at))+'</td><td>'+(p.email_confirmed?badge('b ok','Yes'):badge('b wait','Not yet'))+'</td>'+
+      (p.email_confirmed?'<td><input data-tname="'+id+'" placeholder="Their name" aria-label="Name for '+at+'" value="'+esc(keep['n'+p.user_id]||'')+'"></td><td><select data-trole="'+id+'" aria-label="Role for '+at+'">'+roleOpts(keep['r'+p.user_id]||'',true)+'</select></td><td><button class="btn sm" data-act="team-add" data-id="'+id+'">Add</button></td>'
+      :'<td colspan="3" class="it">They need to open the confirmation link that Supabase emailed them before you can add them.</td>')+'</tr>'}).join('')
+    :'<tr><td colspan="6" class="empty">'+(err?'Nothing to show.':'Nobody is waiting. When someone makes a CRM login, it shows here.')+'</td></tr>';
+  $('#tm-rows').innerHTML=team.map(s=>{const me=s.id===ME.staff_id,lockOwner=s.role==='owner'&&ME.role!=='owner',can=!me&&!lockOwner&&s.auth_user_id;
+    const why=me?'That is you':lockOwner?'Only an owner can change this':'';
+    return '<tr><td><b>'+esc(s.name)+'</b></td><td>'+(s.auth_user_id?esc(TEAM.emails[s.id]||''):'<span class="it">No login yet</span>')+'</td><td>'+(can?'<select data-srole="'+esc(s.id)+'" aria-label="Role of '+esc(s.name)+'">'+roleOpts(s.role)+'</select>':esc(ROLE_NAME[s.role]))+'</td><td>'+(s.active?badge('b ok','Active'):badge('b hot','Switched off'))+'</td><td>'+
+      (can?'<button class="btn o sm" data-act="team-active" data-id="'+esc(s.id)+':'+(s.active?'off':'on')+'">'+(s.active?'Switch off':'Switch back on')+'</button>':why?'<small class="it">'+why+'</small>':'')+'</td></tr>'}).join('');
+}
 function timeline(f){const a=S.acts.filter(f).sort((x,y)=>y.happened_at.localeCompare(x.happened_at));return '<ul class="mini">'+(a.slice(0,15).map(x=>'<li><span>'+esc(x.body)+'<br><small>'+esc(fdt(x.happened_at))+(x.channel?' · '+esc(CHN[x.channel]):'')+(x.agent?' · '+esc(x.agent):x.staff_id?' · '+esc(SN[x.staff_id]):'')+'</small></span></li>').join('')||'<li class="empty">Nothing logged yet.</li>')+'</ul>'}
 function rLead(id){
   const l=lead(id);if(!l)return;const qs=S.quotes.filter(q=>q.lead_id===id),closed=l.stage==='won'||l.stage==='lost',ok=canContact(l);
@@ -625,6 +668,12 @@ async function act(a,id){
       try{if(lines.length)ck(await sb.from('invoice_items').insert(lines));await upd('invoices',{status:'issued'},inv.id)}
       catch(e){await sb.from('invoices').delete().eq('id',inv.id);throw e}
       return inv},inv=>'Invoice '+inv.invoice_no+' raised, due '+fdl(addDays(TODAY,10))+'. It is on Invoices and dues.')}
+  if(a==='team-add'){const nm=(document.querySelector('[data-tname="'+id+'"]')?.value||'').trim(),rl=document.querySelector('[data-trole="'+id+'"]')?.value||'',p=TEAM.pending.find(x=>x.user_id===id);
+    if(!nm||!rl){toast(!nm?'Type their name first.':'Pick a role for '+(nm||'them')+' first.',true);return}
+    return run(async()=>ck(await sb.rpc('add_staff',{p_user:id,p_name:nm,p_role:rl})),nm+' added as '+ROLE_NAME[rl]+'. They can press Try again or sign in now.')}
+  if(a==='team-active'){const [sid,to]=id.split(':'),s=S.staff.find(x=>x.id===sid);if(!s)return;
+    if(to==='off'&&!confirm('Switch off '+s.name+'? They can no longer open the CRM until you switch them back on.'))return;
+    return run(async()=>ck(await sb.rpc('set_staff_active',{p_staff:sid,p_active:to==='on'})),s.name+(to==='on'?' can use the CRM again.':' is switched off.'))}
   if(a==='gen-monthly')return run(async()=>ck(await sb.rpc('create_monthly_invoices',{p_month:TODAY})),n=>{const t=n?plural(n,'care invoice')+' made for this month.':'This month\'s care invoices already exist for every client with a live service. Running it again changes nothing.';$('#i-note').textContent=t;return t});
 }
 let lostId=null,loginMode='in';
@@ -684,6 +733,7 @@ document.addEventListener('change',e=>{
       await addAct({client_id:p.client_id,kind:'stage_change',body:SV[p.service].name+': '+PSN[v]})},cname(p.client_id)+': '+SV[p.service].name.toLowerCase()+' moved to '+PSN[v]+'.');return}
   if(t.dataset.tstatus){const k=S.tickets.find(k=>k.id===t.dataset.tstatus);if(k)run(()=>upd('support_requests',{status:t.value},k.id),'#'+k.ticket_no+' '+TSN[t.value].toLowerCase()+'.');return}
   if(t.dataset.tassign!==undefined){const k=S.tickets.find(k=>k.id===t.dataset.tassign);if(k)run(()=>upd('support_requests',t.value&&k.status==='open'?{assigned_to:t.value,status:'in_progress'}:{assigned_to:t.value||null},k.id),'#'+k.ticket_no+(t.value?' given to '+SN[t.value]:' unassigned')+'.');return}
+  if(t.dataset.srole){const s=S.staff.find(x=>x.id===t.dataset.srole),r=t.value;if(s&&s.role!==r)run(async()=>ck(await sb.rpc('set_staff_role',{p_staff:s.id,p_role:r})),s.name+' is now '+ROLE_NAME[r]+'.');return}
   if(t.dataset.cstatus){const c=cli(t.dataset.cstatus);run(()=>upd('clients',{status:t.value},c.id),c.business_name+' marked '+t.value+'.');return}
   if(t.id==='fq-for')return fillQuoteRows();
   if(t.closest('#f-quote'))return syncQuote();
