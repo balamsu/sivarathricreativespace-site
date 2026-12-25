@@ -7,5 +7,5 @@
 // NEVER put the service_role key or a secret key (sb_secret_...) here. The page refuses to use one.
 window.SCS_CRM_CONFIG = {
   url: 'https://yildgxcxmebvrclfkzlr.supabase.co',
-  anonKey: 'PASTE-YOUR-ANON-OR-PUBLISHABLE-KEY-HERE'
+  anonKey: 'sb_publishable_39B7u2-ifUxtIHyVr3PDDQ_qSj8NrxN'
 };
