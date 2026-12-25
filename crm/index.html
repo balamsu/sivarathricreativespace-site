@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sivarathri Creative Space CRM</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--pan:light-dark(#ffffff,#111628);--ink:light-dark(#0b0d14,#eef1fb);--soft:light-dark(#4c5468,#a3abc2);--line:light-dark(#d9def0,#252c45);--zone:light-dark(#eef2ff,#141b33);--co:#1240e0;--coink:light-dark(#1240e0,#8aa6ff);--acc:#ff5a1f;--accink:light-dark(#b8380a,#ffa27e);--accbg:light-dark(#ffe9df,#3a1a0e);--ok:light-dark(#0d6b3c,#7fdcaa);--okbg:light-dark(#dcf5e7,#0f2a1c);--wait:light-dark(#7a5600,#ffd479);--waitbg:light-dark(#fff2cc,#33280b);--vio:light-dark(#4a2a9a,#c3b0ff);--viobg:light-dark(#ece6ff,#221a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.01em}h2{font-size:clamp(20px,2.4vw,26px)}h3{font-size:18px}
+p{margin:0 0 .8em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:var(--co);color:#fff}
+.top .in{max-width:1320px;margin:0 auto;padding:12px max(3vw,16px) 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.logo{font:700 21px "Space Grotesk",sans-serif;display:flex;gap:10px;align-items:center}
+.logo svg{width:36px;height:36px}
+.demo{background:#fff;color:var(--co);font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
+.saved{margin-left:auto;font-size:14px;font-weight:600;color:#dbe3ff}
+.tabs{display:flex;gap:2px;width:100%;margin-top:6px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:12px 15px;border-radius:12px 12px 0 0;font-weight:600;min-height:46px}
+.tabs a:hover{background:rgba(255,255,255,.12)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{max-width:1320px;margin:0 auto;padding:22px max(3vw,16px) 40px}
+section[hidden]{display:none}
+.head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.head p{color:var(--soft);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:0 0 18px}
+.kpi{background:var(--zone);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:600 32px/1.1 "Space Grotesk",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi span{color:var(--soft);font-size:14px;font-weight:600}
+.kpi.hero{background:var(--co)}.kpi.hero b{color:#fff;font-size:42px}.kpi.hero span{color:#dbe3ff}
+.kpi.r b{color:var(--accink)}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;align-items:start}
+.cols+.cols{margin-top:16px}
+@media(max-width:960px){.cols{grid-template-columns:1fr}}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--co);color:#fff;font-weight:600}
+.btn.k{background:var(--ink);color:var(--bg)}
+.btn.o{background:var(--pan);border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:8px}
+.btn.x{background:none;border:1.5px solid var(--line);color:var(--accink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input,select,textarea{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--pan);padding:0 12px;font-size:16px}
+.tools input[type=search]{flex:1 1 220px}
+textarea{padding:10px 12px;width:100%;min-height:70px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--pan)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:var(--soft);font-weight:700;background:var(--zone)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.who b{display:block}.who small{color:var(--soft)}
+.lnk{background:none;border:0;padding:0;font-weight:700;color:var(--coink);text-align:left;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.b{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--zone);color:var(--soft);white-space:nowrap}
+.b.blue{background:light-dark(#dfe6ff,#1a2550);color:var(--coink)}.b.ok{background:var(--okbg);color:var(--ok)}.b.wait{background:var(--waitbg);color:var(--wait)}.b.hot{background:var(--accbg);color:var(--accink)}.b.vio{background:var(--viobg);color:var(--vio)}.b.solid{background:var(--co);color:#fff}
+.due{font-weight:700;color:var(--accink)}.due.z{color:var(--soft);font-weight:500}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--zone);border-radius:14px;padding:10px;display:grid;gap:8px;align-content:start;min-height:220px}
+.col h3{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:4px 4px 0;margin:0;font-size:17px}
+.col h3 small{font:600 13px Inter,sans-serif;color:var(--soft)}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px;font-size:14px}
+.card .r1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card .r1 b{font-size:15px}
+.card .it{color:var(--soft)}
+.card .r3{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.card select{min-height:36px;border-radius:8px;padding:0 8px;font-size:14px}
+.card.late{border-left:4px solid var(--acc)}
+.log{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-height:440px;overflow:auto}
+.log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px}
+.log time{color:var(--soft);font-size:13px;white-space:nowrap;padding-top:2px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar div{height:14px;border-radius:7px;background:var(--zone);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;background:var(--co)}
+.bar i.a{background:var(--acc)}.bar i.g{background:light-dark(#8fa6f5,#3f5bc9)}
+.bar em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.empty{color:var(--soft);padding:10px 0}
+.mini{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.mini li{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:6px;align-items:center}
+.mini li:last-child{border:0}
+.mini small{color:var(--soft)}
+.svc{display:flex;flex-wrap:wrap;gap:4px}
+.mx td{text-align:center}.mx td.name,.mx th.name{text-align:left}
+dialog{border:0;border-radius:18px;padding:0;background:var(--bg);color:var(--ink);width:min(720px,calc(100vw - 20px));max-height:calc(100dvh - 30px)}
+dialog.wide{width:min(1080px,calc(100vw - 20px))}
+dialog::backdrop{background:rgba(6,10,30,.6)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px;background:var(--co);color:#fff;position:sticky;top:0;z-index:2}
+.dh h2{margin:0;color:#fff}.dh p{margin:4px 0 0;font-size:14px;color:#dbe3ff}
+.dh .close{min-height:44px;min-width:44px;border-radius:10px;border:0;background:#fff;color:var(--co);font-weight:700}
+.db{padding:16px 18px;display:grid;gap:14px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--soft)}
+label input,label select{width:100%}
+.ck{display:flex;flex-wrap:wrap;gap:6px}
+.ck label{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font-weight:600;font-size:14px}
+.ck input{min-height:0;width:18px;height:18px}
+.qrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.qrow label.on{color:var(--ink)}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--zone);border-radius:12px;padding:12px 14px}
+.tot b{font:600 28px/1 "Space Grotesk",sans-serif}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.pgrid .pan h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.warn{background:var(--accbg);color:var(--accink);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.foot{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px) 40px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--soft);font-size:14px}
+details{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
+summary{font-weight:700;cursor:pointer}
+code{overflow-wrap:anywhere;font-size:14px}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;color:var(--soft);font-size:13px;font-weight:700}.stack td:empty{display:none}.qrow{grid-template-columns:1fr 1fr}.qrow>label:first-child{grid-column:1/-1}.mx .name{position:sticky;inset-inline-start:0;background:var(--pan)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.gate{max-width:520px;margin:6vh auto;display:grid;gap:14px}
+.gate .pan{display:grid;gap:12px}
+.gate form{display:grid;gap:10px}
+.gate[hidden],.gate .pan[hidden],[data-need][hidden]{display:none}
+.who-me{font-size:14px;font-weight:600;color:#dbe3ff;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who-me .btn{min-height:34px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;max-width:min(560px,calc(100vw - 24px));background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-weight:600;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.toast.bad{background:var(--accbg);color:var(--accink);border:1.5px solid var(--acc)}
+.toast[hidden]{display:none}
+body.busy{cursor:progress}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#fff"/><rect x="9" y="9" width="10" height="10" rx="2" fill="#1240e0"/><rect x="21" y="9" width="10" height="10" rx="5" fill="#ff5a1f"/><rect x="9" y="21" width="22" height="10" rx="2" fill="#0b0d14"/></svg>Sivarathri Creative Space CRM</div>
+  <span class="saved" id="saved" role="status"></span>
+  <span class="who-me" id="me" hidden><span id="me-t"></span><button class="btn o sm" data-act="refresh">Refresh</button><button class="btn o sm" data-act="sign-out">Sign out</button></span>
+  <nav class="tabs" aria-label="Sections" id="tabs" hidden>
+    <a href="#dashboard">Dashboard</a><a href="#pipeline">Pipeline</a><a href="#leads">Leads</a><a href="#clients">Clients</a><a href="#quotes">Quotes</a><a href="#projects">Projects</a><a href="#invoices">Invoices and dues</a><a href="#support">Support</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="gate" id="gate">
+    <div class="pan" id="g-loading"><h2>Opening the CRM…</h2><p class="note" style="margin:0">Connecting to the database.</p></div>
+    <div class="pan" id="g-config" hidden><h2>The CRM is not connected yet</h2><p>Open <code>crm/config.js</code> in the website repository and fill in the Project URL and the anon (or publishable) key from Supabase, under Project Settings, then API Keys. Both are safe to put on a public page.</p><p class="warn">Never put the service_role or secret key in this file. It would give anyone full access to the database.</p></div>
+    <div class="pan" id="g-key" hidden><h2>Connect this device to the CRM</h2>
+      <p>Paste the CRM's public key once. In Supabase, open Project Settings, then API Keys, and copy the <b>publishable</b> key (starts with <code>sb_publishable_</code>) or the legacy <b>anon public</b> key.</p>
+      <form id="f-key"><label>Publishable or anon key<input id="gk-key" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><p class="note" id="gk-err" role="alert" style="margin:0"></p><button class="btn" type="submit">Save on this device</button></form>
+      <p class="warn">Never paste the secret or service_role key here. The page refuses it.</p>
+      <p class="note" style="margin:0">The key is saved only in this browser. Every other phone, tablet or computer that opens the CRM asks for it once too, until the key is put in <code>crm/config.js</code> in the website repository.</p></div>
+    <div class="pan" id="g-secret" hidden><h2>Wrong key in config.js</h2><p class="warn">The key in <code>crm/config.js</code> is a secret (service_role) key. The CRM refuses to use it. Replace it with the anon or publishable key, and rotate the secret key in Supabase, since it has been on a public page.</p></div>
+    <div class="pan" id="g-login" hidden>
+      <h2 id="gl-h">Sign in</h2>
+      <p class="note" id="gl-note" style="margin:0">Use the email and password of your CRM login.</p>
+      <form id="f-login">
+        <label>Email<input id="gl-email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="gl-pass" type="password" autocomplete="current-password" minlength="8" required></label>
+        <p class="note" id="gl-err" role="alert" style="margin:0"></p>
+        <div class="acts"><button class="btn" type="submit" id="gl-go">Sign in</button><button class="btn o" type="button" data-act="login-mode">Create a login</button><button class="lnk" type="button" data-act="forgot">Forgot password</button></div>
+      </form>
+      <p class="note" id="gl-key" hidden style="margin:0">This device uses a key pasted into the page. <button class="lnk" type="button" data-act="forget-key">Use a different key</button></p>
+    </div>
+    <div class="pan" id="g-check" hidden><h2>Check your email</h2><p id="gc-t"></p><div class="acts"><button class="btn o" data-act="to-login">Back to sign in</button></div></div>
+    <div class="pan" id="g-newpass" hidden><h2>Choose a new password</h2><form id="f-newpass"><label>New password (8 or more characters)<input id="gn-pass" type="password" autocomplete="new-password" minlength="8" required></label><p class="note" id="gn-err" role="alert" style="margin:0"></p><button class="btn" type="submit">Save password</button></form></div>
+    <div class="pan" id="g-nostaff" hidden><h2>Your login works, but it is not on the team yet</h2><p>You are signed in as <b id="gs-email"></b>, but there is no staff row for this login, so the CRM shows nothing.</p><p>The owner adds you once in Supabase (SQL Editor), with the first-login SQL that came with the CRM. Then press Try again.</p><div class="acts"><button class="btn" data-act="retry">Try again</button><button class="btn o" data-act="sign-out">Sign out</button></div></div>
+    <div class="pan" id="g-error" hidden><h2>The CRM could not load</h2><p class="warn" id="ge-t"></p><div class="acts"><button class="btn" data-act="retry">Try again</button><button class="btn o" data-act="sign-out">Sign out</button></div></div>
+  </div>
+  <section id="v-dashboard" hidden>
+    <div class="head"><div><h1 id="t-title">Today at the agency</h1><p id="t-sub"></p></div>
+      <div class="acts"><button class="btn" data-act="add-lead" data-need="sell">Add lead</button><button class="btn o" data-act="new-ticket" data-need="openTicket">New support request</button></div></div>
+    <div class="kpis" id="t-kpis"></div>
+    <div class="cols">
+      <div class="pan" data-need="sell"><h2>Follow-ups due</h2><p class="note" style="margin-top:0">Leads who said no or asked not to be contacted never show here.</p><div id="t-fu"></div></div>
+      <div class="pan"><h2>Activity</h2><ul class="log" id="t-log"></ul></div>
+    </div>
+    <div class="cols">
+      <div class="pan"><h2>Projects by service</h2><div class="bars" id="t-svc"></div><p class="note">Dark: live or in care. Light: being built. Count of clients.</p></div>
+      <div class="pan"><h2>Needs attention</h2><ul class="mini" id="t-att"></ul></div>
+    </div>
+  </section>
+
+  <section id="v-pipeline" hidden>
+    <div class="head"><div><h1>Pipeline</h1><p id="p-sub"></p></div><div class="acts"><button class="btn" data-act="add-lead">Add lead</button></div></div>
+    <div class="tools"><input id="p-q" type="search" placeholder="Search business, owner or area" aria-label="Search pipeline"><span class="acts" id="p-src"></span></div>
+    <div class="board" id="p-board"></div>
+  </section>
+
+  <section id="v-leads" hidden>
+    <div class="head"><div><h1>Leads</h1><p id="l-sub"></p></div><div class="acts"><button class="btn" data-act="add-lead">Add lead</button></div></div>
+    <div class="tools">
+      <input id="l-q" type="search" placeholder="Search business, owner, phone or area" aria-label="Search leads">
+      <select id="l-stage" aria-label="Filter by stage"></select>
+      <select id="l-src" aria-label="Filter by source"></select>
+      <select id="l-con" aria-label="Filter by consent"></select>
+      <select id="l-fu" aria-label="Filter by follow-up"><option value="">Any follow-up</option><option value="due">Due today or late</option><option value="week">Next 7 days</option><option value="none">No follow-up set</option></select>
+    </div>
+    <div class="tw"><table class="stack"><thead><tr><th>Business</th><th>Type and area</th><th>Source</th><th>Stage</th><th>Consent</th><th>Next follow-up</th><th class="n">Value</th><th></th></tr></thead><tbody id="l-rows"></tbody></table></div>
+  </section>
+
+  <section id="v-clients" hidden>
+    <div class="head"><div><h1>Clients</h1><p id="c-sub"></p></div></div>
+    <div class="tools"><input id="c-q" type="search" placeholder="Search client, contact or area" aria-label="Search clients"><select id="c-st" aria-label="Filter by status"><option value="">Any status</option><option value="onboarding">Onboarding</option><option value="active">Active</option><option value="paused">Paused</option><option value="churned">Churned</option></select></div>
+    <div class="tw"><table class="stack"><thead><tr><th>Client</th><th>Type and area</th><th>Status</th><th>Services</th><th class="n">Monthly</th><th class="n">Dues</th><th>Requests</th><th></th></tr></thead><tbody id="c-rows"></tbody></table></div>
+  </section>
+
+  <section id="v-quotes" hidden>
+    <div class="head"><div><h1>Quotes and proposals</h1><p>Setup is billed once, care is billed monthly. Accepting a quote turns the lead into a client and opens one project per service.</p></div><div class="acts"><button class="btn" data-act="new-quote">New quote</button></div></div>
+    <div class="kpis" id="q-kpis"></div>
+    <div class="tools" id="q-f"></div>
+    <div class="tw"><table class="stack"><thead><tr><th>Quote</th><th>For</th><th>Services</th><th class="n">Setup total</th><th class="n">Monthly</th><th>Status</th><th>Valid until</th><th></th></tr></thead><tbody id="q-rows"></tbody></table></div>
+    <p class="note" id="q-note" role="status"></p>
+  </section>
+
+  <section id="v-projects" hidden>
+    <div class="head"><div><h1>Projects</h1><p>One project per client per service, moved from planned to live.</p></div></div>
+    <div class="tools" id="pr-svc"></div>
+    <div class="board" id="pr-board"></div>
+    <h2 style="margin-top:22px">Services by client</h2>
+    <div class="tw"><table class="mx"><thead id="mx-h"></thead><tbody id="mx-rows"></tbody></table></div>
+  </section>
+
+  <section id="v-invoices" hidden>
+    <div class="head"><div><h1>Invoices and dues</h1><p>Dues are issued invoices minus payments received. Payments default to cash.</p></div><div class="acts" data-need="money"><button class="btn" data-act="pay">Record a payment</button><button class="btn o" data-act="gen-monthly">Make this month's care invoices</button></div></div>
+    <div class="kpis" id="i-kpis"></div>
+    <p class="note" id="i-note" role="status" style="margin-top:-6px"></p>
+    <div class="cols">
+      <div><h2>Who owes</h2><div class="tw"><table class="stack"><thead><tr><th>Client</th><th class="n">Billed</th><th class="n">Paid</th><th class="n">Due</th><th class="n">Overdue</th><th>Last paid</th><th></th></tr></thead><tbody id="i-who"></tbody></table></div></div>
+      <div class="pan"><h2>Recent payments</h2><ul class="mini" id="i-pays"></ul></div>
+    </div>
+    <h2 style="margin-top:22px">Invoices</h2>
+    <div class="tools" id="i-f"></div>
+    <div class="tw"><table class="stack"><thead><tr><th>Invoice</th><th>Client</th><th>For</th><th>Due date</th><th class="n">Total</th><th class="n">Left to pay</th><th>State</th><th></th></tr></thead><tbody id="i-rows"></tbody></table></div>
+  </section>
+
+  <section id="v-support" hidden>
+    <div class="head"><div><h1>Support requests</h1><p id="s-sub"></p></div><div class="acts"><button class="btn" data-act="new-ticket" data-need="openTicket">New request</button></div></div>
+    <div class="tools" id="s-pri"></div>
+    <div class="board" id="s-board"></div>
+    <details><summary>Where this data comes from</summary>
+      <p>Everything on this page is read from and saved to the agency's Supabase database. Support requests also come in from the support agent, leads from the client finder, and quotes and invoices from the proposal-billing agent. Those agents mark the rows they make.</p>
+      <p>What each person can see and change depends on their role in the staff table: owner and manager see everything, sales works leads, quotes and clients, builders move projects and work support requests, and support opens and works requests.</p>
+    </details>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="foot" id="foot" hidden><span>Sivarathri Creative Space CRM. Dates and times are India time. Nothing here sends messages or takes payments: payments recorded here are ones already received.</span></div>
+
+<dialog id="dlg-lead" class="wide" aria-labelledby="dl-h"><div class="dh"><div><h2 id="dl-h">Lead</h2><p id="dl-sub"></p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div><div class="db" id="dl-body"></div></dialog>
+<dialog id="dlg-client" class="wide" aria-labelledby="dc-h"><div class="dh"><div><h2 id="dc-h">Client</h2><p id="dc-sub"></p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div><div class="db" id="dc-body"></div></dialog>
+
+<dialog id="dlg-addl" aria-labelledby="da-h"><form id="f-addl">
+  <div class="dh"><div><h2 id="da-h">Add lead</h2><p>Goes onto the pipeline as New.</p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div>
+  <div class="db">
+    <div class="fg">
+      <label>Business name<input id="fa-name" autocomplete="off" required></label>
+      <label>Owner or contact<input id="fa-owner" autocomplete="off"></label>
+      <label>Phone (10 digits)<input id="fa-phone" inputmode="numeric" autocomplete="off" placeholder="90000 12345" required></label>
+      <label>Business type<input id="fa-type" list="dl-type" autocomplete="off" placeholder="dairy, clinic, bakery…" required><datalist id="dl-type"></datalist></label>
+      <label>Area<input id="fa-area" list="dl-area" autocomplete="off" required><datalist id="dl-area"></datalist></label>
+      <label>City<input id="fa-city" autocomplete="off"></label>
+      <label>Came from<select id="fa-src"></select></label>
+      <label>Consent to contact<select id="fa-con"><option value="unknown">Not asked yet</option><option value="asked">Asked, waiting</option><option value="granted">Said yes</option></select></label>
+      <label>Next follow-up<input id="fa-fu" type="date"></label>
+      <label>Expected setup value, ₹<input id="fa-val" type="number" min="0" step="500" value="0"></label>
+    </div>
+    <div><b style="font-size:13px;color:var(--soft)">Interested in</b><div class="ck" id="fa-svc"></div></div>
+    <p class="note" id="fa-err" role="alert"></p>
+    <div class="acts"><button class="btn" type="submit">Save lead</button><button class="btn o" type="button" data-close>Cancel</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="dlg-quote" aria-labelledby="dq-h"><form id="f-quote">
+  <div class="dh"><div><h2 id="dq-h">New quote</h2><p>Saved as a draft. Prices start from the list price and can be changed.</p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div>
+  <div class="db">
+    <div class="fg">
+      <label>For<select id="fq-for"></select></label>
+      <label>Title<input id="fq-title" autocomplete="off" required></label>
+      <label>Valid until<input id="fq-valid" type="date"></label>
+    </div>
+    <div class="qrow"><b style="font-size:13px;color:var(--soft)">Service</b><b style="font-size:13px;color:var(--soft)">Setup, ₹</b><b style="font-size:13px;color:var(--soft)">Monthly care, ₹</b></div>
+    <div id="fq-rows" style="display:grid;gap:8px"></div>
+    <div class="fg">
+      <label>Discount on setup, ₹<input id="fq-disc" type="number" min="0" step="500" value="0"></label>
+      <label>GST<select id="fq-tax"><option value="0">No GST</option><option value="1800">18% GST</option></select></label>
+    </div>
+    <div class="tot"><span id="fq-break">Setup ₹0 · Monthly ₹0</span><b id="fq-total">₹0</b></div>
+    <p class="note" id="fq-err" role="alert"></p>
+    <div class="acts"><button class="btn" type="submit">Save draft quote</button><button class="btn o" type="button" data-close>Cancel</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="dlg-pay" aria-labelledby="dp-h"><form id="f-pay">
+  <div class="dh"><div><h2 id="dp-h">Record a payment</h2><p>Takes it off the client's dues.</p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div>
+  <div class="db">
+    <div class="fg">
+      <label>Client<select id="fp-cli"></select></label>
+      <label>Against<select id="fp-inv"></select></label>
+      <label>Amount, ₹<input id="fp-amt" type="number" min="1" step="1" required></label>
+      <label>Method<select id="fp-meth"><option value="cash">Cash</option><option value="upi">UPI</option><option value="bank">Bank transfer</option><option value="cheque">Cheque</option></select></label>
+      <label>Receipt number (optional)<input id="fp-ref" autocomplete="off"></label>
+    </div>
+    <p class="note" id="fp-due"></p>
+    <div class="acts"><button class="btn" type="submit">Save payment</button><button class="btn o" type="button" data-close>Cancel</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="dlg-ticket" aria-labelledby="dt-h"><form id="f-ticket">
+  <div class="dh"><div><h2 id="dt-h">New support request</h2><p>Goes onto the support board as Open.</p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div>
+  <div class="db">
+    <div class="fg">
+      <label>Client<select id="ft-cli"></select></label>
+      <label>Service<select id="ft-svc"></select></label>
+      <label>Came in by<select id="ft-ch"><option value="call">Phone call</option><option value="whatsapp">WhatsApp</option><option value="email">Email</option><option value="visit">Visit</option><option value="staff">Staff noticed</option></select></label>
+      <label>Priority<select id="ft-pri"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></label>
+    </div>
+    <label>Subject<input id="ft-sub" autocomplete="off" required></label>
+    <label>Details<textarea id="ft-body"></textarea></label>
+    <div class="acts"><button class="btn" type="submit">Save request</button><button class="btn o" type="button" data-close>Cancel</button></div>
+  </div>
+</form></dialog>
+
+<dialog id="dlg-lost" aria-labelledby="dx-h"><form id="f-lost">
+  <div class="dh"><div><h2 id="dx-h">Mark lead as lost</h2><p id="dx-sub"></p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div>
+  <div class="db">
+    <label>Why was it lost?<select id="fx-why"><option>Not interested for now</option><option>Price too high</option><option>Went with someone else</option><option>Could not reach them</option><option>Business closed</option></select></label>
+    <div class="acts"><button class="btn" type="submit">Mark lost</button><button class="btn o" type="button" data-close>Cancel</button></div>
+  </div>
+</form></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const CFG=window.SCS_CRM_CONFIG||{};
+const H0=location.hash;
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>{d=new Date(d);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+// Business days are India days (Asia/Kolkata), the same as the database views.
+const KFMT=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'});
+const kd=iso=>KFMT.format(new Date(iso));
+let TODAY=kd(Date.now()),MONTH0=TODAY.slice(0,8)+'01';
+const prevMonth=m=>{const d=parse(m);d.setMonth(d.getMonth()-1);return ymd(d)};
+const monthEnd=m=>{const d=parse(m);d.setMonth(d.getMonth()+1);d.setDate(0);return ymd(d)};
+const diff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+const rs=p=>'₹'+(Math.round(p)/100).toLocaleString('en-IN',{maximumFractionDigits:2});
+const rsk=p=>p>=10000000?'₹'+(p/10000000).toLocaleString('en-IN',{maximumFractionDigits:1})+' L':rs(p);
+const fd=s=>{if(!s)return '';const n=diff(s,TODAY);if(n===0)return 'Today';if(n===1)return 'Tomorrow';if(n===-1)return 'Yesterday';return parse(s).toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+const fdl=s=>{const t=fd(s);return /^(Today|Tomorrow|Yesterday)$/.test(t)?t.toLowerCase():t};
+const ft=iso=>new Date(iso).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
+const fdt=iso=>{const d=kd(iso);return (d===TODAY?'Today':fd(d))+', '+ft(iso)};
+const fph=p=>String(p||'').replace(/^\+91(\d{5})(\d{5})$/,'+91 $1 $2');
+
+const SVC=[
+ {code:'website',name:'Website',short:'Web',setup:1500000,monthly:50000},
+ {code:'crm',name:'CRM',short:'CRM',setup:2000000,monthly:150000},
+ {code:'whatsapp',name:'WhatsApp automation',short:'WhatsApp',setup:1200000,monthly:200000},
+ {code:'orders',name:'Order collection',short:'Orders',setup:1000000,monthly:100000},
+ {code:'call_agent',name:'AI call answering',short:'Calls',setup:1800000,monthly:300000},
+ {code:'delivery_app',name:'Delivery and staff app',short:'Delivery',setup:2500000,monthly:200000}];
+const SV=Object.fromEntries(SVC.map(s=>[s.code,s]));
+let PRICES_FROM_DB=false;
+const STAGES=['new','contacted','interested','demo_booked','proposal_sent','won','lost'];
+const STN={new:'New',contacted:'Contacted',interested:'Interested',demo_booked:'Demo booked',proposal_sent:'Proposal sent',won:'Won',lost:'Lost'};
+const SRC={client_finder:'Client finder',referral:'Referral',website:'Website',whatsapp:'WhatsApp',call:'Phone call',walk_in:'Walk-in',social:'Social media',event:'Event'};
+const CON={unknown:['Not asked','b'],asked:['Asked','b wait'],granted:['Said yes','b ok'],declined:['Said no','b hot'],opted_out:['Do not contact','b hot']};
+const PST=['planned','design','build','testing','live','maintenance'];
+const PSN={planned:'Planned',design:'Design',build:'Build',testing:'Testing',live:'Live',maintenance:'Care',paused:'Paused',cancelled:'Cancelled'};
+const PSC={planned:'b',design:'b vio',build:'b wait',testing:'b blue',live:'b ok',maintenance:'b ok',paused:'b hot',cancelled:'b hot'};
+const TST=['open','in_progress','waiting_client','resolved'];
+const TSN={open:'Open',in_progress:'Working on it',waiting_client:'Waiting on client',resolved:'Resolved',closed:'Closed'};
+const PRI={low:['Low','b'],normal:['Normal','b blue'],high:['High','b wait'],urgent:['Urgent','b hot']};
+const QSN={draft:['Draft','b'],sent:['Sent','b blue'],accepted:['Accepted','b ok'],rejected:['Rejected','b hot'],expired:['Expired','b hot']};
+const TYPES=['dairy','bakery','restaurant','clinic','pharmacy','school','coaching','salon','grocery','sweet shop','fruit shop','laundry','water supply','textiles','retail','travel','events','food maker'];
+const AREAS=['Benz Circle','Patamata','Governorpet','Labbipet','Moghalrajpuram','Gunadala','Auto Nagar','Bhavanipuram','Gollapudi','Kanuru','Poranki','Satyanarayanapuram','Ajit Singh Nagar','One Town'];
+const CHN={call:'Call',whatsapp:'WhatsApp',email:'Email',visit:'Visit',sms:'SMS',staff:'Staff'};
+let STAFF=[],SN={};
+// what each staff role may do; the database enforces the same rules with row level security
+const ROLE_NAME={owner:'Owner',manager:'Manager',sales:'Sales',builder:'Builder',support:'Support'};
+let ME=null,CAN={};
+function setCan(role){const m=role==='owner'||role==='manager',sell=m||role==='sales';CAN={manager:m,sell,money:m,seeMoney:sell,openTicket:m||role==='support'||role==='sales',workTicket:m||role==='support'||role==='builder',editProject:m||role==='builder'||role==='sales'}}
+const VIEWS_FOR=()=>CAN.sell?['dashboard','pipeline','leads','clients','quotes','projects','invoices','support']:['dashboard','clients','projects','support'];
+
+let S=null,view='dashboard',openLead=null,openCli=null,pSrc='',prSvc='',sPri='',qF='',iF='';
+
+// ---------- derived ----------
+const lead=id=>S.leads.find(l=>l.id===id);
+const cli=id=>S.clients.find(c=>c.id===id);
+const qById=id=>S.quotes.find(q=>q.id===id);
+const invById=id=>S.invoices.find(i=>i.id===id);
+const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+const line=i=>i.line_total_paise??Math.round((i.qty??1)*i.unit_price_paise);
+const qSetup=q=>sum(q.items.filter(i=>i.kind!=='monthly'),line);
+const qMonthly=q=>q.monthly_paise??sum(q.items.filter(i=>i.kind==='monthly'),line);
+const qTotal=q=>{if(q.total_paise!=null)return q.total_paise;const b=qSetup(q)-q.discount_paise;return b+Math.round(b*q.tax_rate_bp/10000)};
+const iTotal=i=>{if(i.total_paise!=null)return i.total_paise;const b=sum(i.items,line)-i.discount_paise;return b+Math.round(b*i.tax_rate_bp/10000)};
+const iPaid=i=>sum(S.payments.filter(p=>p.invoice_id===i.id&&p.status==='received'),p=>p.amount_paise);
+const iState=i=>{const left=iTotal(i)-iPaid(i);if(left<=0)return 'paid';if(TODAY>i.due_date)return 'overdue';return iPaid(i)>0?'part_paid':'unpaid'};
+const IST={paid:['Paid','b ok'],part_paid:['Part paid','b wait'],unpaid:['Not paid yet','b blue'],overdue:['Overdue','b hot']};
+const issued=()=>S.invoices.filter(i=>i.status==='issued');
+function bal(cid){const inv=issued().filter(i=>i.client_id===cid);const billed=sum(inv,iTotal),ps=S.payments.filter(p=>p.client_id===cid&&p.status==='received'),paid=sum(ps,p=>p.amount_paise),due=billed-paid;const late=sum(inv.filter(i=>iState(i)==='overdue'),i=>iTotal(i)-iPaid(i));const last=ps.map(p=>p.received_at).sort().pop()||null;return {billed,paid,due,overdue:Math.min(late,Math.max(due,0)),last}}
+const mrrOf=cid=>sum(S.projects.filter(p=>p.client_id===cid&&(p.stage==='live'||p.stage==='maintenance')),p=>p.monthly_fee_paise);
+const openLeads=()=>S.leads.filter(l=>l.stage!=='won'&&l.stage!=='lost');
+const canContact=l=>l.consent_status!=='declined'&&l.consent_status!=='opted_out';
+const fuDue=()=>openLeads().filter(l=>canContact(l)&&l.next_follow_up_on&&l.next_follow_up_on<=TODAY).sort((a,b)=>a.next_follow_up_on.localeCompare(b.next_follow_up_on));
+const openTickets=()=>S.tickets.filter(t=>t.status!=='resolved'&&t.status!=='closed');
+const nameFor=q=>(q.client_id?cli(q.client_id)?.business_name:lead(q.lead_id)?.business_name)||'';
+const cname=id=>cli(id)?.business_name||'Client';
+// ---------- database ----------
+let sb=null,busy=false,lastUid=null;
+const ck=r=>{if(r.error)throw r.error;return r.data};
+async function all(table,order='id'){let out=[];for(let from=0;;from+=1000){const d=ck(await sb.from(table).select('*').order(order).range(from,from+999));out=out.concat(d);if(d.length<1000)return out}}
+// update one row; RLS can hide a row silently, so a zero-row update counts as refused
+async function upd(table,patch,id){const d=ck(await sb.from(table).update(patch).eq('id',id).select('id'));if(!d.length)throw {code:'42501',message:'not allowed'};return d[0]}
+async function ins(table,row){return ck(await sb.from(table).insert(row).select().single())}
+const addAct=o=>ins('activities',{staff_id:ME.staff_id,channel:null,...o});
+async function reload(){
+  TODAY=kd(Date.now());MONTH0=TODAY.slice(0,8)+'01';
+  const acts=sb.from('activities').select('*').order('happened_at',{ascending:false}).limit(1000);
+  const [staff,services,leads,clients,quotes,qitems,projects,invoices,iitems,payments,tickets,ac]=await Promise.all([
+    all('staff'),all('services','code'),all('leads'),all('clients'),all('quotes'),all('quote_items'),all('projects'),
+    all('invoices'),all('invoice_items'),all('payments'),all('support_requests'),acts.then(ck)]);
+  STAFF=staff.filter(x=>x.active).map(x=>({id:x.id,name:x.name,role:x.role}));SN=Object.fromEntries(staff.map(x=>[x.id,x.name]));
+  PRICES_FROM_DB=services.length>0;
+  services.forEach(r=>{const s=SV[r.code];if(s){s.name=r.name;s.setup=r.setup_price_paise;s.monthly=r.monthly_price_paise}});
+  const by=(rows,k)=>{const m={};rows.forEach(r=>(m[r[k]]||(m[r[k]]=[])).push(r));return m};
+  const qi=by(qitems,'quote_id'),ii=by(iitems,'invoice_id');
+  quotes.forEach(q=>q.items=qi[q.id]||[]);invoices.forEach(i=>i.items=ii[i.id]||[]);
+  leads.forEach(l=>l.interested_services=l.interested_services||[]);
+  S={leads,clients,quotes,projects,invoices,payments,tickets,acts:ac};
+  const nm=a=>(a.client_id&&clients.find(c=>c.id===a.client_id)?.business_name)||(a.lead_id&&leads.find(l=>l.id===a.lead_id)?.business_name)||'';
+  S.events=ac.slice(0,80).map(a=>({at:a.happened_at,text:(nm(a)?nm(a)+': ':'')+a.body,src:a.agent||'staff'}));
+  $('#saved').textContent='Up to date · '+ft(new Date().toISOString());
+}
+const errText=e=>{const m=String(e?.message||e||'');
+  if(e?.code==='42501'||/row-level security|permission denied|not allowed/i.test(m))return 'Your role is not allowed to do that.';
+  if(e?.code==='23505'){if(/phone/.test(m))return 'That phone number is already a lead or a client.';if(/projects_one_per_service/.test(m))return 'That client already has a project for this service.';return 'That already exists.'}
+  if(e?.code==='23514')return 'The database refused a value: '+m;
+  if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'No connection to the database. Check the internet and try again.';
+  if(/JWT|session/i.test(m))return 'Your sign-in has expired. Sign in again.';
+  return m||'Something went wrong.'};
+let toastT=0;
+function toast(t,bad){const el=$('#toast');el.textContent=t;el.className='toast'+(bad?' bad':'');el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,bad?9000:4000)}
+// run a write, then read everything again so the page shows what the database now holds
+async function run(fn,done){
+  if(busy)return;busy=true;document.body.classList.add('busy');
+  let out;try{out=await fn();if(done)toast(typeof done==='function'?done(out):done)}catch(e){console.warn(e);toast(errText(e),true)}
+  try{await reload()}catch(e){toast(errText(e),true)}
+  busy=false;document.body.classList.remove('busy');render();return out}
+
+
+// ---------- views ----------
+const VIEWS=['dashboard','pipeline','leads','clients','quotes','projects','invoices','support'];
+function route(){if(!S||!ME)return;const ok=VIEWS_FOR(),h=location.hash.slice(1);view=ok.includes(h)?h:'dashboard';VIEWS.forEach(v=>{$('#v-'+v).hidden=v!==view});document.querySelectorAll('.tabs a').forEach(a=>{const v=a.getAttribute('href').slice(1);a.hidden=!ok.includes(v);v===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});render()}
+function gateUI(){document.querySelectorAll('[data-need]').forEach(el=>el.hidden=!CAN[el.dataset.need])}
+function render(){if(!S||!ME)return;gateUI();({dashboard:rDash,pipeline:rPipe,leads:rLeads,clients:rClients,quotes:rQuotes,projects:rProjects,invoices:rInv,support:rSupport})[view]();if(openLead&&$('#dlg-lead').open)rLead(openLead);if(openCli&&$('#dlg-client').open)rClient(openCli)}
+const kpi=(v,l,c='')=>'<div class="kpi '+c+'"><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>';
+const badge=(cls,t)=>'<span class="'+esc(cls)+'">'+esc(t)+'</span>';
+const svcB=(code,cls='b')=>badge(cls,SV[code]?.short||code);
+const conB=l=>badge(CON[l.consent_status][1],CON[l.consent_status][0]);
+const fuTxt=l=>!l.next_follow_up_on?'<span class="due z">'+(canContact(l)?'Not set':'Stopped')+'</span>':'<span class="due'+(l.next_follow_up_on<=TODAY?'':' z')+'">'+esc(fd(l.next_follow_up_on))+(l.next_follow_up_on<TODAY?', '+diff(TODAY,l.next_follow_up_on)+' days late':'')+'</span>';
+const chips=(list,cur,act)=>list.map(([v,t])=>'<button class="chip" aria-pressed="'+(cur===v)+'" data-act="'+act+'" data-id="'+esc(v)+'">'+esc(t)+'</button>').join('');
+
+function rDash(){
+  const fu=fuDue(),ot=openTickets(),urg=ot.filter(t=>t.priority==='urgent'),dues=sum(S.clients,c=>Math.max(bal(c.id).due,0)),over=sum(S.clients,c=>bal(c.id).overdue),mrr=sum(S.clients,c=>mrrOf(c.id));
+  const inProg=S.projects.filter(p=>['planned','design','build','testing'].includes(p.stage)).length;
+  $('#t-sub').textContent=parse(TODAY).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+' · '+S.clients.filter(c=>c.status==='active'||c.status==='onboarding').length+' clients'+(CAN.sell?' · '+openLeads().length+' open leads':'');
+  $('#t-kpis').innerHTML=!CAN.sell?kpi(ot.length+(urg.length?' · '+urg.length+' urgent':''),'Open support requests','hero')+kpi(inProg,'Projects being built')+kpi(rs(mrr),'Monthly care income'):kpi(fu.length,'Follow-ups due','hero')+kpi(rsk(sum(openLeads(),l=>l.est_value_paise)),'Open pipeline')+kpi(rs(mrr),'Monthly care income')+kpi(rs(over),'Overdue dues',over?'r':'')+kpi(ot.length+(urg.length?' · '+urg.length+' urgent':''),'Open support requests',urg.length?'r':'')+kpi(inProg,'Projects being built');
+  $('#t-fu').innerHTML=fu.length?'<ul class="mini">'+fu.map(l=>'<li><span><button class="lnk" data-act="open-lead" data-id="'+l.id+'">'+esc(l.business_name)+'</button><br><small>'+esc(STN[l.stage])+' · '+esc(l.area)+' · '+(l.owner_name?esc(l.owner_name)+' · ':'')+esc(fph(l.phone))+'</small></span><span class="acts">'+conB(l)+' '+fuTxt(l)+'</span></li>').join('')+'</ul>':'<p class="empty">No follow-ups due. Nice.</p>';
+  $('#t-log').innerHTML=S.events.slice(0,30).map(e=>'<li><time>'+esc(fdt(e.at))+'</time><span>'+esc(e.text)+(e.src&&e.src!=='staff'?' '+badge('b vio',e.src):'')+'</span></li>').join('')||'<li class="empty">Nothing yet today.</li>';
+  const mx=S.clients.length||1;
+  $('#t-svc').innerHTML=SVC.map(s=>{const ps=S.projects.filter(p=>p.service===s.code&&p.stage!=='cancelled'),live=ps.filter(p=>p.stage==='live'||p.stage==='maintenance').length,b=ps.length-live;return '<div class="bar"><span>'+esc(s.name)+'</span><div><i style="width:'+(live/mx*100)+'%"></i><i class="g" style="width:'+(b/mx*100)+'%"></i></div><em>'+live+' live · '+b+' building</em></div>'}).join('');
+  const att=[];
+  if(CAN.manager&&!PRICES_FROM_DB)att.push([0,'The services price list is empty. Run the first-login SQL to add it.','','','']);
+  urg.forEach(t=>att.push([0,'Urgent: #'+t.ticket_no+' '+t.subject,cname(t.client_id),'open-cli',t.client_id]));
+  issued().filter(i=>iState(i)==='overdue').sort((a,b)=>a.due_date.localeCompare(b.due_date)).forEach(i=>att.push([1,'Invoice '+i.invoice_no+' overdue by '+diff(TODAY,i.due_date)+' days, '+rs(iTotal(i)-iPaid(i))+' left',cname(i.client_id),'open-cli',i.client_id]));
+  S.projects.filter(p=>p.due_on&&p.due_on<TODAY&&!['live','maintenance','cancelled'].includes(p.stage)).forEach(p=>att.push([2,SV[p.service].name+' past its due date ('+fd(p.due_on)+')',cname(p.client_id),'open-cli',p.client_id]));
+  S.quotes.filter(q=>q.status==='sent'&&q.valid_until&&diff(q.valid_until,TODAY)<=3).forEach(q=>att.push([3,'Q-'+q.quote_no+' expires '+fdl(q.valid_until),nameFor(q),q.client_id?'open-cli':'open-lead',q.client_id||q.lead_id]));
+  $('#t-att').innerHTML=att.sort((a,b)=>a[0]-b[0]).map(([,t,n,a,id])=>'<li><span>'+esc(t)+(a?'<br><button class="lnk" data-act="'+a+'" data-id="'+esc(id)+'">'+esc(n)+'</button>':'')+'</span></li>').join('')||'<li class="empty">Nothing needs attention.</li>';
+}
+
+function rPipe(){
+  const q=($('#p-q').value||'').toLowerCase().trim();
+  const ls=S.leads.filter(l=>(!pSrc||l.source===pSrc)&&(!q||[l.business_name,l.owner_name,l.area,l.business_type].join(' ').toLowerCase().includes(q)));
+  $('#p-sub').textContent=openLeads().length+' open leads worth '+rs(sum(openLeads(),l=>l.est_value_paise))+' in setup fees. Move a card with its stage menu.';
+  $('#p-src').innerHTML=chips([['','All sources'],...Object.entries(SRC)],pSrc,'psrc');
+  $('#p-board').innerHTML=STAGES.map(st=>{const c=ls.filter(l=>l.stage===st).sort((a,b)=>(a.next_follow_up_on||'9').localeCompare(b.next_follow_up_on||'9'));return '<div class="col"><h3>'+esc(STN[st])+' <small>'+c.length+' · '+rsk(sum(c,l=>l.est_value_paise))+'</small></h3>'+c.map(l=>{const late=canContact(l)&&l.next_follow_up_on&&l.next_follow_up_on<=TODAY&&st!=='won'&&st!=='lost';return '<div class="card'+(late?' late':'')+'"><div class="r1"><b>'+esc(l.business_name)+'</b>'+(l.est_value_paise?'<span>'+rsk(l.est_value_paise)+'</span>':'')+'</div><div class="it">'+esc(l.business_type)+' · '+esc(l.area)+' · '+esc(SRC[l.source])+'</div><div class="svc">'+l.interested_services.map(c=>svcB(c)).join('')+'</div><div class="r3">'+conB(l)+(st==='lost'?'<small class="it">'+esc(l.lost_reason||'')+'</small>':st==='won'?'':'<small>Follow up: '+fuTxt(l)+'</small>')+'</div><div class="r3"><button class="btn o sm" data-act="open-lead" data-id="'+l.id+'">Open</button>'+(st==='won'||st==='lost'?'':'<select data-stage="'+l.id+'" aria-label="Move '+esc(l.business_name)+' to stage">'+STAGES.filter(x=>x!=='won').map(x=>'<option value="'+x+'"'+(x===st?' selected':'')+'>'+esc(STN[x])+'</option>').join('')+'</select>')+'</div></div>'}).join('')+'</div>'}).join('');
+}
+
+function rLeads(){
+  const fill=(id,first,entries)=>{const el=$(id),v=el.value;el.innerHTML='<option value="">'+first+'</option>'+entries.map(([k,t])=>'<option value="'+k+'">'+esc(t)+'</option>').join('');el.value=v};
+  if(!$('#l-stage').options.length){fill('#l-stage','Any stage',Object.entries(STN));fill('#l-src','Any source',Object.entries(SRC));fill('#l-con','Any consent',Object.entries(CON).map(([k,v])=>[k,v[0]]))}
+  const q=($('#l-q').value||'').toLowerCase().trim(),st=$('#l-stage').value,src=$('#l-src').value,con=$('#l-con').value,fu=$('#l-fu').value,wk=addDays(TODAY,7);
+  const ls=S.leads.filter(l=>(!q||[l.business_name,l.owner_name,l.phone,l.area,l.business_type].join(' ').toLowerCase().includes(q))&&(!st||l.stage===st)&&(!src||l.source===src)&&(!con||l.consent_status===con)&&(!fu||(fu==='due'?canContact(l)&&l.next_follow_up_on&&l.next_follow_up_on<=TODAY:fu==='week'?l.next_follow_up_on&&l.next_follow_up_on>TODAY&&l.next_follow_up_on<=wk:!l.next_follow_up_on))).sort((a,b)=>STAGES.indexOf(a.stage)-STAGES.indexOf(b.stage)||(a.next_follow_up_on||'9').localeCompare(b.next_follow_up_on||'9'));
+  $('#l-sub').textContent=ls.length+' of '+S.leads.length+' leads. '+S.leads.filter(l=>l.source==='client_finder').length+' came from the client finder.';
+  $('#l-rows').innerHTML=ls.map(l=>'<tr><td class="who"><b>'+esc(l.business_name)+'</b><small>'+(l.owner_name?esc(l.owner_name)+' · ':'')+esc(fph(l.phone))+'</small></td><td>'+esc(l.business_type)+'<br><small class="it">'+esc(l.area)+'</small></td><td>'+esc(SRC[l.source])+'</td><td>'+badge(l.stage==='won'?'b ok':l.stage==='lost'?'b hot':'b blue',STN[l.stage])+'</td><td>'+conB(l)+'</td><td>'+(l.stage==='won'||l.stage==='lost'?'':fuTxt(l))+'</td><td class="n">'+(l.est_value_paise?rs(l.est_value_paise):'')+'</td><td><button class="btn o sm" data-act="open-lead" data-id="'+l.id+'">Open</button></td></tr>').join('')||'<tr><td colspan="8" class="empty">No leads match.</td></tr>';
+}
+
+function rClients(){
+  const q=($('#c-q').value||'').toLowerCase().trim(),st=$('#c-st').value;
+  const cs=S.clients.filter(c=>(!q||[c.business_name,c.contact_name,c.area,c.business_type].join(' ').toLowerCase().includes(q))&&(!st||c.status===st));
+  $('#c-sub').textContent=S.clients.length+' clients, '+rs(sum(S.clients,c=>mrrOf(c.id)))+' a month in care fees.';
+  $('#c-rows').innerHTML=cs.map(c=>{const b=bal(c.id),ps=S.projects.filter(p=>p.client_id===c.id&&p.stage!=='cancelled'),ot=openTickets().filter(t=>t.client_id===c.id);return '<tr><td class="who"><b>'+esc(c.business_name)+'</b><small>'+esc(c.contact_name||'')+' · '+esc(fph(c.phone))+'</small></td><td>'+esc(c.business_type)+'<br><small class="it">'+esc(c.area)+'</small></td><td>'+badge(c.status==='active'?'b ok':c.status==='onboarding'?'b wait':'b hot',c.status[0].toUpperCase()+c.status.slice(1))+'</td><td><div class="svc">'+ps.map(p=>svcB(p.service,PSC[p.stage])).join('')+'</div></td><td class="n">'+rs(mrrOf(c.id))+'</td><td class="n">'+(!CAN.seeMoney?'<span class="due z">–</span>':'<span class="due'+(b.due>0?'':' z')+'">'+(b.due>0?rs(b.due):'Clear')+'</span>'+(b.overdue?'<br><small class="due">'+rs(b.overdue)+' overdue</small>':''))+'</td><td>'+(ot.length?badge(ot.some(t=>t.priority==='urgent')?'b hot':'b blue',ot.length+' open'):'<span class="due z">None</span>')+'</td><td><button class="btn o sm" data-act="open-cli" data-id="'+c.id+'">Open</button></td></tr>'}).join('')||'<tr><td colspan="8" class="empty">No clients match.</td></tr>';
+}
+
+function rQuotes(){
+  const sent=S.quotes.filter(q=>q.status==='sent'),acc=S.quotes.filter(q=>q.status==='accepted'),dec=S.quotes.filter(q=>q.status==='accepted'||q.status==='rejected');
+  $('#q-kpis').innerHTML=kpi(sent.length,'Waiting on the client','hero')+kpi(rs(sum(sent,qTotal)),'Setup value waiting')+kpi(rs(sum(sent,qMonthly)),'Monthly value waiting')+kpi(dec.length?Math.round(acc.length/dec.length*100)+'%':'–','Accepted of decided');
+  $('#q-f').innerHTML=chips([['','All'],...Object.entries(QSN).map(([k,v])=>[k,v[0]])],qF,'qf');
+  const qs=S.quotes.filter(q=>!qF||q.status===qF).sort((a,b)=>b.quote_no-a.quote_no);
+  $('#q-rows').innerHTML=qs.map(q=>{const billed=S.invoices.some(i=>i.quote_id===q.id&&i.kind==='setup'&&i.status!=='void');const svcs=[...new Set(q.items.map(i=>i.service))];return '<tr><td class="who"><b>Q-'+q.quote_no+'</b><small>'+esc(q.title)+'</small></td><td><button class="lnk" data-act="'+(q.client_id?'open-cli':'open-lead')+'" data-id="'+esc(q.client_id||q.lead_id)+'">'+esc(nameFor(q))+'</button>'+(q.created_by_agent?'<br>'+badge('b vio',q.created_by_agent):'')+'</td><td><div class="svc">'+svcs.map(c=>svcB(c)).join('')+'</div></td><td class="n">'+rs(qTotal(q))+(q.discount_paise?'<br><small class="it">'+rs(q.discount_paise)+' off</small>':'')+'</td><td class="n">'+rs(qMonthly(q))+'</td><td>'+badge(QSN[q.status][1],QSN[q.status][0])+'</td><td>'+(q.status==='sent'||q.status==='draft'?esc(fd(q.valid_until)||'Not set'):'')+'</td><td><div class="acts">'+(q.status==='draft'?'<button class="btn sm" data-act="q-sent" data-id="'+q.id+'">Mark sent</button>':'')+(q.status==='sent'?'<button class="btn sm" data-act="q-accept" data-id="'+q.id+'">Accept</button><button class="btn x sm" data-act="q-reject" data-id="'+q.id+'">Reject</button>':'')+(q.status==='accepted'&&!billed&&CAN.money?'<button class="btn o sm" data-act="q-bill" data-id="'+q.id+'">Bill setup</button>':'')+'</div></td></tr>'}).join('')||'<tr><td colspan="8" class="empty">No quotes here.</td></tr>';
+}
+
+function rProjects(){
+  $('#pr-svc').innerHTML=chips([['','All services'],...SVC.map(s=>[s.code,s.name])],prSvc,'prsvc');
+  const ps=S.projects.filter(p=>p.stage!=='cancelled'&&(!prSvc||p.service===prSvc));
+  $('#pr-board').innerHTML=PST.map(st=>{const c=ps.filter(p=>p.stage===st).sort((a,b)=>(a.due_on||'9').localeCompare(b.due_on||'9'));return '<div class="col"><h3>'+esc(PSN[st])+' <small>'+c.length+'</small></h3>'+c.map(p=>{const cl=cli(p.client_id)||{business_name:'Client'},late=p.due_on&&p.due_on<TODAY&&!['live','maintenance'].includes(p.stage);return '<div class="card'+(late?' late':'')+'"><div class="r1"><b>'+esc(cl.business_name)+'</b>'+svcB(p.service,'b solid')+'</div><div class="it">'+(p.went_live_on?'Live since '+esc(fd(p.went_live_on)):p.due_on?'Due '+esc(fd(p.due_on))+(late?', late':''):'No due date')+' · '+esc(SN[p.owner_id]||'')+'</div><div class="it">Setup '+rs(p.setup_fee_paise)+' · Care '+rs(p.monthly_fee_paise)+'/month</div><div class="r3">'+(CAN.editProject?'<select data-pstage="'+p.id+'" aria-label="Stage for '+esc(cl.business_name)+' '+esc(SV[p.service].name)+'">'+PST.concat(['paused']).map(x=>'<option value="'+x+'"'+(x===p.stage?' selected':'')+'>'+esc(PSN[x])+'</option>').join('')+'</select>':badge(PSC[p.stage],PSN[p.stage]))+'<button class="btn o sm" data-act="open-cli" data-id="'+p.client_id+'">Client</button></div></div>'}).join('')+'</div>'}).join('');
+  $('#mx-h').innerHTML='<tr><th class="name">Client</th>'+SVC.map(s=>'<th>'+esc(s.name)+'</th>').join('')+'</tr>';
+  $('#mx-rows').innerHTML=S.clients.map(c=>'<tr><td class="name"><button class="lnk" data-act="open-cli" data-id="'+c.id+'">'+esc(c.business_name)+'</button></td>'+SVC.map(s=>{const p=S.projects.find(p=>p.client_id===c.id&&p.service===s.code&&p.stage!=='cancelled');return '<td>'+(p?badge(PSC[p.stage],PSN[p.stage]):'<span class="due z">–</span>')+'</td>'}).join('')+'</tr>').join('');
+}
+
+function rInv(){
+  const cs=S.clients.map(c=>({c,b:bal(c.id)})),dues=sum(cs,x=>Math.max(x.b.due,0)),over=sum(cs,x=>x.b.overdue);
+  const month=sum(S.payments.filter(p=>p.status==='received'&&kd(p.received_at)>=MONTH0),p=>p.amount_paise);
+  $('#i-kpis').innerHTML=kpi(rs(dues),'Total dues','hero')+kpi(rs(over),'Overdue',over?'r':'')+kpi(rs(month),'Collected this month')+kpi(rs(sum(S.clients,c=>mrrOf(c.id))),'Monthly care income');
+  $('#i-who').innerHTML=cs.filter(x=>x.b.billed).sort((a,b)=>b.b.due-a.b.due).map(({c,b})=>'<tr><td><button class="lnk" data-act="open-cli" data-id="'+c.id+'">'+esc(c.business_name)+'</button></td><td class="n">'+rs(b.billed)+'</td><td class="n">'+rs(b.paid)+'</td><td class="n"><span class="due'+(b.due>0?'':' z')+'">'+(b.due>0?rs(b.due):'Clear')+'</span></td><td class="n">'+(b.overdue?'<span class="due">'+rs(b.overdue)+'</span>':'')+'</td><td>'+(b.last?esc(fd(kd(b.last))):'Never')+'</td><td>'+(b.due>0&&CAN.money?'<button class="btn o sm" data-act="pay" data-id="'+c.id+'">Record payment</button>':'')+'</td></tr>').join('');
+  $('#i-pays').innerHTML=[...S.payments].sort((a,b)=>b.received_at.localeCompare(a.received_at)).slice(0,12).map(p=>'<li><span>'+esc(cname(p.client_id))+'<br><small>'+esc(fd(kd(p.received_at)))+' · '+esc(p.method[0].toUpperCase()+p.method.slice(1))+(p.invoice_id?' · invoice '+(invById(p.invoice_id)?.invoice_no||''):' · against dues')+'</small></span><b>'+rs(p.amount_paise)+'</b></li>').join('')||'<li class="empty">No payments yet.</li>';
+  $('#i-f').innerHTML=chips([['','All'],['open','Not fully paid'],['overdue','Overdue'],['paid','Paid']],iF,'if');
+  const is=issued().filter(i=>{const s=iState(i);return !iF||(iF==='open'?s!=='paid':s===iF)}).sort((a,b)=>b.invoice_no-a.invoice_no);
+  $('#i-rows').innerHTML=is.map(i=>{const s=iState(i),left=Math.max(iTotal(i)-iPaid(i),0);return '<tr><td class="who"><b>'+i.invoice_no+'</b><small>'+esc(fd(i.issue_date))+'</small></td><td><button class="lnk" data-act="open-cli" data-id="'+i.client_id+'">'+esc(cname(i.client_id))+'</button></td><td>'+(i.kind==='monthly'?'Care, '+esc(parse(i.period_start).toLocaleDateString('en-IN',{month:'short',year:'numeric'})):i.kind==='setup'?'Setup':'Other')+'<br><small class="it">'+esc([...new Set(i.items.filter(l=>l.service).map(l=>SV[l.service]?.short||l.service))].join(', '))+'</small></td><td>'+esc(fd(i.due_date))+'</td><td class="n">'+rs(iTotal(i))+'</td><td class="n">'+(left?rs(left):'')+'</td><td>'+badge(IST[s][1],IST[s][0]+(s==='overdue'?', '+diff(TODAY,i.due_date)+' days':''))+'</td><td>'+(left&&CAN.money?'<button class="btn o sm" data-act="pay-inv" data-id="'+i.id+'">Record payment</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="8" class="empty">No invoices here.</td></tr>';
+}
+
+function rSupport(){
+  const ot=openTickets();
+  $('#s-sub').textContent=ot.length+' open, '+ot.filter(t=>t.priority==='urgent').length+' urgent. Requests from the support agent are marked.';
+  $('#s-pri').innerHTML=chips([['','All priorities'],...Object.entries(PRI).map(([k,v])=>[k,v[0]])],sPri,'spri');
+  const ts=S.tickets.filter(t=>!sPri||t.priority===sPri);
+  const rank={urgent:0,high:1,normal:2,low:3};
+  $('#s-board').innerHTML=TST.map(st=>{const c=ts.filter(t=>t.status===st||(st==='resolved'&&t.status==='closed')).sort((a,b)=>rank[a.priority]-rank[b.priority]||a.opened_at.localeCompare(b.opened_at));return '<div class="col"><h3>'+esc(TSN[st])+' <small>'+c.length+'</small></h3>'+c.map(t=>{const late=st!=='resolved'&&t.due_by&&new Date(t.due_by)<new Date()&&!t.first_reply_at;return '<div class="card'+(late?' late':'')+'"><div class="r1"><b>#'+t.ticket_no+' '+esc(t.subject)+'</b></div><div class="it">'+esc(cname(t.client_id))+' · '+esc(fdt(t.opened_at))+' · by '+esc(CHN[t.channel])+'</div>'+(t.body?'<div>'+esc(t.body)+'</div>':'')+'<div class="r3">'+badge(PRI[t.priority][1],PRI[t.priority][0])+(t.service?svcB(t.service):'')+(t.created_by_agent?badge('b vio',t.created_by_agent):'')+(late?badge('b hot','Reply was due '+ft(t.due_by)):'')+'</div><div class="r3">'+(!CAN.workTicket?badge('b',TSN[t.status])+(t.assigned_to?' <small class="it">'+esc(SN[t.assigned_to]||'')+'</small>':''):'<select data-tstatus="'+t.id+'" aria-label="Status of request '+t.ticket_no+'">'+TST.map(x=>'<option value="'+x+'"'+(x===t.status?' selected':'')+'>'+esc(TSN[x])+'</option>').join('')+'</select><select data-tassign="'+t.id+'" aria-label="Who handles request '+t.ticket_no+'"><option value="">Nobody yet</option>'+STAFF.filter(s=>s.role!=='sales'||s.id===t.assigned_to).map(s=>'<option value="'+s.id+'"'+(s.id===t.assigned_to?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select>')+'</div></div>'}).join('')+'</div>'}).join('');
+}
+
+// ---------- profiles ----------
+function timeline(f){const a=S.acts.filter(f).sort((x,y)=>y.happened_at.localeCompare(x.happened_at));return '<ul class="mini">'+(a.slice(0,15).map(x=>'<li><span>'+esc(x.body)+'<br><small>'+esc(fdt(x.happened_at))+(x.channel?' · '+esc(CHN[x.channel]):'')+(x.agent?' · '+esc(x.agent):x.staff_id?' · '+esc(SN[x.staff_id]):'')+'</small></span></li>').join('')||'<li class="empty">Nothing logged yet.</li>')+'</ul>'}
+function rLead(id){
+  const l=lead(id);if(!l)return;const qs=S.quotes.filter(q=>q.lead_id===id),closed=l.stage==='won'||l.stage==='lost',ok=canContact(l);
+  $('#dl-h').textContent=l.business_name;
+  $('#dl-sub').textContent=[l.owner_name,fph(l.phone),l.business_type,l.area,({te:'Telugu',en:'English',hi:'Hindi'})[l.language]].filter(Boolean).join(' · ');
+  $('#dl-body').innerHTML='<div class="kpis" style="margin:0">'+kpi(STN[l.stage],'Stage')+kpi(l.est_value_paise?rs(l.est_value_paise):'–','Expected setup value')+kpi(CON[l.consent_status][0],'Consent to contact',ok?'':'r')+kpi(l.next_follow_up_on?fd(l.next_follow_up_on):(ok?'Not set':'Stopped'),'Next follow-up')+'</div>'
+   +(!ok?'<p class="warn">'+(l.consent_status==='opted_out'?'Asked not to be contacted.':'Said no.')+' Follow-ups are stopped and the client finder must not message them again.</p>':'')
+   +'<div class="acts">'+(closed?'':'<button class="btn" data-act="new-quote" data-id="L:'+l.id+'">Make a quote</button><button class="btn k" data-act="convert" data-id="'+l.id+'">Turn into client</button><button class="btn x" data-act="lost" data-id="'+l.id+'">Mark lost</button>')+(l.client_id?'<button class="btn o" data-act="open-cli" data-id="'+l.client_id+'">Open client</button>':'')+(l.stage==='lost'?'<button class="btn o" data-act="reopen" data-id="'+l.id+'">Reopen</button>':'')+'</div>'
+   +'<div class="pgrid">'
+   +'<div class="pan"><h3>Details</h3><ul class="mini"><li><span>Came from</span><b>'+esc(SRC[l.source])+'</b></li><li><span>How</span><span>'+esc(l.source_detail||'')+'</span></li><li><span>Interested in</span><span class="svc">'+(l.interested_services.map(c=>svcB(c)).join('')||'–')+'</span></li><li><span>Added</span><span>'+esc(fd(kd(l.created_at)))+(l.created_by_agent?' by '+esc(l.created_by_agent):'')+'</span></li><li><span>Last contact</span><span>'+(l.last_contacted_at?esc(fdt(l.last_contacted_at)):'Never')+'</span></li>'+(l.lost_reason?'<li><span>Lost because</span><span>'+esc(l.lost_reason)+'</span></li>':'')+'</ul></div>'
+   +'<div class="pan"><h3>Consent to contact</h3><p>'+conB(l)+(l.consent_channel?' by '+esc(CHN[l.consent_channel]):'')+'</p><p class="note" style="margin-top:0">Record what the owner said. WhatsApp and offers go only to leads who said yes.</p><div class="acts"><button class="btn o sm" data-act="con" data-id="'+l.id+':asked">Asked, waiting</button><button class="btn sm" data-act="con" data-id="'+l.id+':granted">Said yes</button><button class="btn x sm" data-act="con" data-id="'+l.id+':declined">Said no</button><button class="btn x sm" data-act="con" data-id="'+l.id+':opted_out">Do not contact</button></div></div>'
+   +'<div class="pan"><h3>Log a contact</h3>'+(closed||!ok?'<p class="empty">'+(closed?'This lead is closed.':'No contact allowed.')+'</p>':'<form id="f-contact" style="display:grid;gap:8px"><div class="fg"><label>How<select id="fc-ch"><option value="call">Call</option><option value="visit">Visit</option><option value="whatsapp"'+(l.consent_status==='granted'?'':' disabled')+'>WhatsApp'+(l.consent_status==='granted'?'':' (needs a yes)')+'</option><option value="email">Email</option></select></label><label>Move to<select id="fc-st"><option value="">Keep stage</option>'+STAGES.filter(x=>x!=='won'&&x!=='lost').map(x=>'<option value="'+x+'">'+esc(STN[x])+'</option>').join('')+'</select></label><label>Next follow-up<input id="fc-fu" type="date" value="'+addDays(TODAY,3)+'"></label></div><textarea id="fc-body" aria-label="What happened" placeholder="What happened" required></textarea><button class="btn sm" type="submit">Save contact</button></form>')+'</div>'
+   +'<div class="pan"><h3>Quotes</h3><ul class="mini">'+(qs.map(q=>'<li><span>Q-'+q.quote_no+' · '+esc(q.title)+'<br><small>Setup '+rs(qTotal(q))+' · '+rs(qMonthly(q))+'/month</small></span>'+badge(QSN[q.status][1],QSN[q.status][0])+'</li>').join('')||'<li class="empty">No quotes yet.</li>')+'</ul></div>'
+   +'<div class="pan"><h3>Timeline</h3>'+timeline(a=>a.lead_id===id)+'</div>'
+   +'</div>';
+}
+function rClient(id){
+  const c=cli(id);if(!c)return;const b=bal(id),ps=S.projects.filter(p=>p.client_id===id&&p.stage!=='cancelled'),qs=S.quotes.filter(q=>q.client_id===id).sort((a,b)=>b.quote_no-a.quote_no),is=issued().filter(i=>i.client_id===id).sort((a,b)=>b.invoice_no-a.invoice_no),pays=S.payments.filter(p=>p.client_id===id).sort((a,b)=>b.received_at.localeCompare(a.received_at)),ts=S.tickets.filter(t=>t.client_id===id).sort((a,b)=>b.opened_at.localeCompare(a.opened_at));
+  $('#dc-h').textContent=c.business_name;
+  $('#dc-sub').textContent=[c.contact_name,fph(c.phone),c.business_type,c.area,'client since '+fd(c.started_on)].filter(Boolean).join(' · ');
+  $('#dc-body').innerHTML='<div class="kpis" style="margin:0">'+(CAN.seeMoney?kpi(b.due>0?rs(b.due):'Clear','Balance due',b.overdue?'r':''):'')+kpi(rs(mrrOf(id)),'Monthly care')+kpi(ps.filter(p=>p.stage==='live'||p.stage==='maintenance').length+' of '+ps.length,'Services live')+kpi(openTickets().filter(t=>t.client_id===id).length,'Open requests')+'</div>'
+   +'<div class="acts">'+(CAN.sell?'<button class="btn" data-act="new-quote" data-id="C:'+id+'">New quote</button>':'')+(CAN.money?'<button class="btn k" data-act="pay" data-id="'+id+'">Record payment</button>':'')+(CAN.openTicket?'<button class="btn o" data-act="new-ticket" data-id="'+id+'">New support request</button>':'')+(CAN.sell?'<label style="display:flex;align-items:center;gap:8px">Status<select data-cstatus="'+id+'">'+['onboarding','active','paused','churned'].map(s=>'<option value="'+s+'"'+(s===c.status?' selected':'')+'>'+s[0].toUpperCase()+s.slice(1)+'</option>').join('')+'</select></label>':'')+'</div>'
+   +'<div class="pgrid">'
+   +'<div class="pan"><h3>Projects</h3><ul class="mini">'+(ps.map(p=>'<li><span><b>'+esc(SV[p.service].name)+'</b><br><small>'+(p.went_live_on?'Live since '+esc(fd(p.went_live_on)):p.due_on?'Due '+esc(fd(p.due_on)):'')+' · '+rs(p.monthly_fee_paise)+'/month</small></span>'+(CAN.editProject?'<select data-pstage="'+p.id+'" aria-label="Stage for '+esc(SV[p.service].name)+'">'+PST.concat(['paused']).map(x=>'<option value="'+x+'"'+(x===p.stage?' selected':'')+'>'+esc(PSN[x])+'</option>').join('')+'</select>':badge(PSC[p.stage],PSN[p.stage]))+'</li>').join('')||'<li class="empty">No projects yet.</li>')+'</ul></div>'
+   +(!CAN.seeMoney?'':'<div class="pan"><h3>Invoices</h3><ul class="mini">'+(is.map(i=>{const s=iState(i);return '<li><span>'+i.invoice_no+' · '+(i.kind==='monthly'?'Care '+esc(parse(i.period_start).toLocaleDateString('en-IN',{month:'short'})):'Setup')+'<br><small>Due '+esc(fd(i.due_date))+' · '+rs(iTotal(i))+'</small></span>'+badge(IST[s][1],IST[s][0])+'</li>'}).join('')||'<li class="empty">No invoices yet.</li>')+'</ul></div>'
+   +'<div class="pan"><h3>Payments</h3><ul class="mini">'+(pays.slice(0,10).map(p=>'<li><span>'+esc(fd(kd(p.received_at)))+' · '+esc(p.method)+(p.reference?' · '+esc(p.reference):'')+'</span><b>'+rs(p.amount_paise)+'</b></li>').join('')||'<li class="empty">No payments yet.</li>')+'</ul></div>')
+   +'<div class="pan"><h3>Support requests</h3><ul class="mini">'+(ts.slice(0,8).map(t=>'<li><span>#'+t.ticket_no+' '+esc(t.subject)+'<br><small>'+esc(fd(kd(t.opened_at)))+' · '+esc(TSN[t.status])+'</small></span>'+badge(PRI[t.priority][1],PRI[t.priority][0])+'</li>').join('')||'<li class="empty">No requests.</li>')+'</ul></div>'
+   +(!CAN.sell?'':'<div class="pan"><h3>Quotes</h3><ul class="mini">'+(qs.map(q=>'<li><span>Q-'+q.quote_no+' · '+esc(q.title)+'</span>'+badge(QSN[q.status][1],QSN[q.status][0])+'</li>').join('')||'<li class="empty">No quotes.</li>')+'</ul></div>')
+   +'<div class="pan"><h3>Notes and timeline</h3>'+timeline(a=>a.client_id===id)+'<form id="f-cnote" style="margin-top:10px;display:grid;gap:8px"><textarea id="fn-body" aria-label="New note" placeholder="Add a note for the team" required></textarea><button class="btn sm" type="submit">Add note</button></form></div>'
+   +'</div>';
+}
+
+// ---------- actions ----------
+function openDlg(id){const d=$(id);if(!d.open)d.showModal()}
+const now=()=>new Date().toISOString();
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+async function act(a,id){
+  if(a==='open-lead'){openLead=id;rLead(id);openDlg('#dlg-lead');return}
+  if(a==='open-cli'){openCli=id;if($('#dlg-lead').open)$('#dlg-lead').close();rClient(id);openDlg('#dlg-client');return}
+  if(a==='psrc'){pSrc=id;return render()}
+  if(a==='prsvc'){prSvc=id;return render()}
+  if(a==='spri'){sPri=id;return render()}
+  if(a==='qf'){qF=id;return render()}
+  if(a==='if'){iF=id;return render()}
+  if(a==='refresh')return run(()=>{},'Up to date.');
+  if(a==='sign-out'){await sb.auth.signOut();return}
+  if(a==='retry')return afterAuth((await sb.auth.getSession()).data.session,true);
+  if(a==='login-mode'){loginMode=loginMode==='in'?'up':'in';return showLogin()}
+  if(a==='to-login'){loginMode='in';return showLogin()}
+  if(a==='forgot'){const em=$('#gl-email').value.trim();if(!em){$('#gl-err').textContent='Type your email first, then press Forgot password.';return}
+    const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:HOME});if(r.error){$('#gl-err').textContent=errText(r.error);return}
+    $('#gc-t').textContent='If '+em+' has a CRM login, an email with a link to choose a new password is on its way.';return gate('g-check')}
+  if(a==='forget-key'){try{localStorage.removeItem(KEYSTORE)}catch(e){}location.reload();return}
+  if(a==='add-lead')return openAddLead();
+  if(a==='new-quote')return openQuote(id);
+  if(a==='pay')return openPay(id);
+  if(a==='pay-inv'){const i=invById(id);return openPay(i.client_id,i.id)}
+  if(a==='new-ticket')return openTicket(id);
+  if(a==='con'){const [lid,st]=id.split(':');const l=lead(lid);if(!l||l.consent_status===st)return;
+    return run(async()=>{await upd('leads',{consent_status:st,consent_channel:l.consent_channel||'call',consent_at:now()},lid);await addAct({lead_id:lid,kind:'note',body:'Consent: '+CON[st][0]})},l.business_name+': consent set to '+CON[st][0].toLowerCase()+'.')}
+  if(a==='convert'){const cid=await run(async()=>ck(await sb.rpc('convert_lead_to_client',{p_lead:id})),'Now a client.');if(cid&&cli(cid))act('open-cli',cid);return}
+  if(a==='lost'){lostId=id;$('#dx-sub').textContent=lead(id).business_name;return openDlg('#dlg-lost')}
+  if(a==='reopen'){const l=lead(id);return run(()=>upd('leads',{stage:'contacted',lost_reason:null,next_follow_up_on:canContact(l)?addDays(TODAY,1):null},id),l.business_name+' reopened.')}
+  if(a==='q-sent'){const q=qById(id);return run(async()=>{await upd('quotes',{status:'sent',valid_until:q.valid_until||addDays(TODAY,14)},id);
+    const l=q.lead_id&&lead(q.lead_id);if(l&&STAGES.indexOf(l.stage)<STAGES.indexOf('proposal_sent'))await upd('leads',{stage:'proposal_sent'},l.id)},'Q-'+q.quote_no+' marked sent.')}
+  if(a==='q-accept'){const q=qById(id);return run(async()=>ck(await sb.rpc('accept_quote',{p_quote:id})),n=>'Q-'+q.quote_no+' accepted. '+(n?plural(n,'new project')+' on the Projects board as Planned.':'Its services already had projects.')+(CAN.money?' Use Bill setup to raise the setup invoice.':''))}
+  if(a==='q-reject'){const q=qById(id);return run(()=>upd('quotes',{status:'rejected'},id),'Q-'+q.quote_no+' marked rejected.')}
+  if(a==='q-bill'){const q=qById(id);if(!q.client_id||S.invoices.some(i=>i.quote_id===q.id&&i.kind==='setup'&&i.status!=='void'))return;
+    return run(async()=>{
+      // made as a draft, items added, then issued, so a half-made invoice never counts as dues
+      const inv=await ins('invoices',{client_id:q.client_id,quote_id:q.id,kind:'setup',status:'draft',issue_date:TODAY,due_date:addDays(TODAY,10),discount_paise:q.discount_paise,tax_rate_bp:q.tax_rate_bp});
+      const lines=q.items.filter(i=>i.kind!=='monthly').map(i=>({invoice_id:inv.id,project_id:(S.projects.find(p=>p.client_id===q.client_id&&p.service===i.service&&p.stage!=='cancelled')||{}).id||null,service:i.service,description:(i.kind==='setup'?'Setup: ':'')+(i.description||SV[i.service].name),qty:i.qty||1,unit_price_paise:i.unit_price_paise}));
+      try{if(lines.length)ck(await sb.from('invoice_items').insert(lines));await upd('invoices',{status:'issued'},inv.id)}
+      catch(e){await sb.from('invoices').delete().eq('id',inv.id);throw e}
+      return inv},inv=>'Invoice '+inv.invoice_no+' raised, due '+fdl(addDays(TODAY,10))+'. It is on Invoices and dues.')}
+  if(a==='gen-monthly')return run(async()=>ck(await sb.rpc('create_monthly_invoices',{p_month:TODAY})),n=>{const t=n?plural(n,'care invoice')+' made for this month.':'This month\'s care invoices already exist for every client with a live service. Running it again changes nothing.';$('#i-note').textContent=t;return t});
+}
+let lostId=null,loginMode='in';
+function openAddLead(){
+  $('#f-addl').reset();$('#fa-err').textContent='';
+  const seen=(k,base)=>[...new Set([...base,...S.leads.map(l=>l[k]),...S.clients.map(c=>c[k])].filter(Boolean))];
+  $('#dl-type').innerHTML=seen('business_type',TYPES).map(x=>'<option value="'+esc(x)+'">').join('');
+  $('#dl-area').innerHTML=seen('area',AREAS).map(x=>'<option value="'+esc(x)+'">').join('');
+  $('#fa-city').value='Vijayawada';
+  $('#fa-src').innerHTML=Object.entries(SRC).filter(([k])=>k!=='client_finder').map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('');
+  $('#fa-svc').innerHTML=SVC.map(s=>'<label><input type="checkbox" value="'+s.code+'">'+esc(s.name)+'</label>').join('');
+  $('#fa-fu').value=addDays(TODAY,1);openDlg('#dlg-addl');
+}
+function openQuote(forId){
+  if(!openLeads().length&&!S.clients.length)return toast('Add a lead first, then make a quote for it.',true);
+  const fs=$('#fq-for');
+  fs.innerHTML='<optgroup label="Leads">'+openLeads().map(l=>'<option value="L:'+l.id+'">'+esc(l.business_name)+'</option>').join('')+'</optgroup><optgroup label="Clients">'+S.clients.map(c=>'<option value="C:'+c.id+'">'+esc(c.business_name)+'</option>').join('')+'</optgroup>';
+  $('#f-quote').reset();$('#fq-err').textContent='';
+  if(forId&&[...fs.options].some(o=>o.value===forId))fs.value=forId;
+  $('#fq-valid').value=addDays(TODAY,14);
+  fillQuoteRows();openDlg('#dlg-quote');
+}
+function fillQuoteRows(){
+  const [k,id]=$('#fq-for').value.split(':'),pre=k==='L'?(lead(id)?.interested_services||[]):[],has=k==='C'?S.projects.filter(p=>p.client_id===id&&p.stage!=='cancelled').map(p=>p.service):[];
+  const who=k==='L'?lead(id)?.business_name:cli(id)?.business_name;
+  $('#fq-title').value=(pre.length?pre.map(c=>SV[c].name).join(', '):'Package')+' for '+(who||'');
+  $('#fq-rows').innerHTML=SVC.map(s=>'<div class="qrow" data-svc="'+s.code+'"><div class="ck"><label><input type="checkbox"'+(pre.includes(s.code)?' checked':'')+(has.includes(s.code)?' disabled':'')+'>'+esc(s.name)+(has.includes(s.code)?' (has it)':'')+'</label></div><input type="number" min="0" step="500" value="'+s.setup/100+'" aria-label="'+esc(s.name)+' setup price"><input type="number" min="0" step="100" value="'+s.monthly/100+'" aria-label="'+esc(s.name)+' monthly price"></div>').join('');
+  syncQuote();
+}
+function readQuote(){return [...document.querySelectorAll('#fq-rows .qrow')].filter(r=>r.querySelector('input[type=checkbox]').checked).flatMap(r=>{const [a,b]=r.querySelectorAll('input[type=number]');const code=r.dataset.svc,su=Math.round((+a.value||0)*100),mo=Math.round((+b.value||0)*100);return [{service:code,kind:'setup',unit_price_paise:su},...(mo?[{service:code,kind:'monthly',unit_price_paise:mo}]:[])]})}
+function syncQuote(){const items=readQuote(),q={items,discount_paise:Math.round((+$('#fq-disc').value||0)*100),tax_rate_bp:+$('#fq-tax').value};$('#fq-break').textContent='Setup '+rs(qSetup(q))+(q.discount_paise?' less '+rs(q.discount_paise):'')+(q.tax_rate_bp?' plus GST':'')+' · Monthly '+rs(qMonthly(q));$('#fq-total').textContent=rs(Math.max(qTotal(q),0))}
+function invOpts(cid,sel){const is=issued().filter(i=>i.client_id===cid&&iTotal(i)-iPaid(i)>0).sort((a,b)=>a.due_date.localeCompare(b.due_date));$('#fp-inv').innerHTML='<option value="">Against dues (oldest first)</option>'+is.map(i=>'<option value="'+i.id+'">Invoice '+i.invoice_no+' · '+rs(iTotal(i)-iPaid(i))+' left</option>').join('');if(sel)$('#fp-inv').value=sel}
+function openPay(cid,invId){
+  if(!S.clients.length)return toast('There are no clients yet.',true);
+  const sel=$('#fp-cli');sel.innerHTML=[...S.clients].sort((a,b)=>bal(b.id).due-bal(a.id).due).map(c=>'<option value="'+c.id+'">'+esc(c.business_name)+'</option>').join('');
+  $('#f-pay').reset();sel.value=cid||sel.options[0].value;invOpts(sel.value,invId);syncPay();openDlg('#dlg-pay');
+}
+function syncPay(){const cid=$('#fp-cli').value,b=bal(cid),inv=invById($('#fp-inv').value);$('#fp-due').textContent=b.due>0?'Owes '+rs(b.due)+' now'+(b.overdue?', '+rs(b.overdue)+' of it overdue.':'.'):'Nothing owed now. A payment here is kept as an advance.';const amt=inv?iTotal(inv)-iPaid(inv):Math.max(b.due,0);$('#fp-amt').value=amt?Math.round(amt/100):''}
+function openTicket(cid){
+  if(!S.clients.length)return toast('There are no clients yet. A support request needs a client.',true);
+  const sel=$('#ft-cli');sel.innerHTML=S.clients.map(c=>'<option value="'+c.id+'">'+esc(c.business_name)+'</option>').join('');
+  $('#f-ticket').reset();if(cid&&cli(cid))sel.value=cid;syncTicket();openDlg('#dlg-ticket');
+}
+function syncTicket(){const cid=$('#ft-cli').value;$('#ft-svc').innerHTML=S.projects.filter(p=>p.client_id===cid&&p.stage!=='cancelled').map(p=>'<option value="'+p.service+'">'+esc(SV[p.service].name)+'</option>').join('')+'<option value="">Something else</option>'}
+
+// ---------- events ----------
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
+  const b=e.target.closest('[data-act]');if(b){e.preventDefault();act(b.dataset.act,b.dataset.id||'')}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.stage){const l=lead(t.dataset.stage);if(l&&t.value==='lost'){t.value=l.stage;return act('lost',l.id)}if(l&&l.stage!==t.value)run(()=>upd('leads',{stage:t.value},l.id),l.business_name+' moved to '+STN[t.value]+'.');return}
+  if(t.dataset.pstage){const p=S.projects.find(p=>p.id===t.dataset.pstage),v=t.value;if(p&&p.stage!==v)run(async()=>{
+      await upd('projects',v==='live'?{stage:v,due_on:null}:{stage:v},p.id);
+      const c=cli(p.client_id);if(v==='live'&&c&&c.status==='onboarding'&&CAN.sell)await upd('clients',{status:'active'},c.id);
+      await addAct({client_id:p.client_id,kind:'stage_change',body:SV[p.service].name+': '+PSN[v]})},cname(p.client_id)+': '+SV[p.service].name.toLowerCase()+' moved to '+PSN[v]+'.');return}
+  if(t.dataset.tstatus){const k=S.tickets.find(k=>k.id===t.dataset.tstatus);if(k)run(()=>upd('support_requests',{status:t.value},k.id),'#'+k.ticket_no+' '+TSN[t.value].toLowerCase()+'.');return}
+  if(t.dataset.tassign!==undefined){const k=S.tickets.find(k=>k.id===t.dataset.tassign);if(k)run(()=>upd('support_requests',t.value&&k.status==='open'?{assigned_to:t.value,status:'in_progress'}:{assigned_to:t.value||null},k.id),'#'+k.ticket_no+(t.value?' given to '+SN[t.value]:' unassigned')+'.');return}
+  if(t.dataset.cstatus){const c=cli(t.dataset.cstatus);run(()=>upd('clients',{status:t.value},c.id),c.business_name+' marked '+t.value+'.');return}
+  if(t.id==='fq-for')return fillQuoteRows();
+  if(t.closest('#f-quote'))return syncQuote();
+  if(t.id==='fp-cli'){invOpts(t.value);return syncPay()}
+  if(t.id==='fp-inv')return syncPay();
+  if(t.id==='ft-cli')return syncTicket();
+  if(['l-stage','l-src','l-con','l-fu','c-st'].includes(t.id))return render();
+});
+document.addEventListener('input',e=>{const t=e.target;if(['p-q','l-q','c-q'].includes(t.id))render();else if(t.closest('#f-quote'))syncQuote()});
+const closeF=f=>f.closest('dialog')?.close();
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==='f-login')return doLogin();
+  if(f.id==='f-key'){const k=$('#gk-key').value.replace(/\s+/g,'');
+    if(isSecretKey(k)){$('#gk-err').textContent='That is a secret key. Use the publishable or anon key instead, and keep the secret key private.';return}
+    if(!isPublicKey(k)){$('#gk-err').textContent='That does not look like a publishable or anon key. It starts with sb_publishable_ or with eyJ.';return}
+    try{localStorage.setItem(KEYSTORE,k)}catch(e2){$('#gk-err').textContent='This browser does not allow saving. Put the key in crm/config.js instead.';return}
+    location.reload();return}
+  if(f.id==='f-newpass'){const r=await sb.auth.updateUser({password:$('#gn-pass').value});if(r.error){$('#gn-err').textContent=errText(r.error);return}toast('New password saved.');history.replaceState(null,'',HOME);return afterAuth((await sb.auth.getSession()).data.session,true)}
+  if(busy)return;
+  if(f.id==='f-addl'){
+    const ph=$('#fa-phone').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
+    if(!/^[6-9]\d{9}$/.test(ph)){$('#fa-err').textContent='Enter a 10 digit mobile number.';return}
+    const phone='+91'+ph;
+    if(S.leads.some(l=>l.phone===phone)||S.clients.some(c=>c.phone===phone)){$('#fa-err').textContent='That number is already a lead or client.';return}
+    const type=$('#fa-type').value.trim(),area=$('#fa-area').value.trim();if(!type||!area){$('#fa-err').textContent='Fill in the business type and the area.';return}
+    const sv=[...document.querySelectorAll('#fa-svc input:checked')].map(i=>i.value),val=Math.round((+$('#fa-val').value||0)*100);
+    const row={phone,business_name:$('#fa-name').value.trim(),owner_name:$('#fa-owner').value.trim()||null,business_type:type,area,city:$('#fa-city').value.trim()||'Vijayawada',source:$('#fa-src').value,source_detail:'Added by '+ME.name,stage:'new',consent_status:$('#fa-con').value,consent_channel:$('#fa-con').value==='unknown'?null:'call',interested_services:sv,est_value_paise:val||sum(sv,c=>SV[c].setup),assigned_to:ME.staff_id,next_follow_up_on:$('#fa-fu').value||null};
+    closeF(f);return run(()=>ins('leads',row),'Lead added: '+row.business_name+'.');
+  }
+  if(f.id==='f-quote'){
+    const items=readQuote();if(!items.length){$('#fq-err').textContent='Tick at least one service.';return}
+    const [k,id]=$('#fq-for').value.split(':');
+    const row={lead_id:k==='L'?id:(cli(id).lead_id||null),client_id:k==='C'?id:null,title:$('#fq-title').value.trim(),status:'draft',valid_until:$('#fq-valid').value||null,discount_paise:Math.round((+$('#fq-disc').value||0)*100),tax_rate_bp:+$('#fq-tax').value,created_by:ME.staff_id};
+    closeF(f);if(location.hash!=='#quotes')location.hash='quotes';
+    return run(async()=>{const q=await ins('quotes',row);
+      try{ck(await sb.from('quote_items').insert(items.map(i=>({quote_id:q.id,service:i.service,kind:i.kind,description:SV[i.service].name+(i.kind==='monthly'?' monthly care':' setup'),qty:1,unit_price_paise:i.unit_price_paise}))))}
+      catch(e2){await sb.from('quotes').delete().eq('id',q.id);throw e2}
+      return q},q=>'Draft quote Q-'+q.quote_no+' saved.');
+  }
+  if(f.id==='f-pay'){
+    const amt=Math.round((+$('#fp-amt').value||0)*100);if(amt<=0)return;const cid=$('#fp-cli').value,meth=$('#fp-meth').value;
+    const row={client_id:cid,invoice_id:$('#fp-inv').value||null,amount_paise:amt,method:meth,status:'received',reference:$('#fp-ref').value.trim()||null,recorded_by:ME.staff_id};
+    closeF(f);return run(async()=>{await ins('payments',row);await addAct({client_id:cid,kind:'note',body:'Payment of '+rs(amt)+' received in '+meth})},rs(amt)+' '+meth+' payment recorded for '+cname(cid)+'.');
+  }
+  if(f.id==='f-ticket'){
+    const cid=$('#ft-cli').value,sv=$('#ft-svc').value||null,pri=$('#ft-pri').value;
+    const row={client_id:cid,project_id:sv?(S.projects.find(p=>p.client_id===cid&&p.service===sv&&p.stage!=='cancelled')||{}).id||null:null,service:sv,channel:$('#ft-ch').value,subject:$('#ft-sub').value.trim(),body:$('#ft-body').value.trim()||null,priority:pri,status:'open',due_by:new Date(Date.now()+({urgent:4,high:8,normal:24,low:72})[pri]*36e5).toISOString()};
+    closeF(f);return run(()=>ins('support_requests',row),t=>'Support request #'+t.ticket_no+' opened for '+cname(cid)+'.');
+  }
+  if(f.id==='f-lost'){const l=lead(lostId),why=$('#fx-why').value;closeF(f);return run(()=>upd('leads',{stage:'lost',lost_reason:why,next_follow_up_on:null},l.id),l.business_name+' marked lost.')}
+  if(f.id==='f-contact'){const l=lead(openLead),st=$('#fc-st').value,ch=$('#fc-ch').value,body=$('#fc-body').value.trim();
+    const patch={last_contacted_at:now(),next_follow_up_on:$('#fc-fu').value||null};if(st&&st!==l.stage)patch.stage=st;else if(l.stage==='new')patch.stage='contacted';
+    return run(async()=>{await addAct({lead_id:l.id,kind:ch,channel:ch,body});await upd('leads',patch,l.id)},CHN[ch]+' logged with '+l.business_name+'.')}
+  if(f.id==='f-cnote'){const body=$('#fn-body').value.trim();return run(()=>addAct({client_id:openCli,kind:'note',body}),'Note added.')}
+});
+addEventListener('hashchange',()=>{if(/access_token|error_description|type=recovery/.test(location.hash))return;route()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ME&&!busy&&!document.querySelector('dialog[open]'))run(()=>{})});
+
+// ---------- sign-in ----------
+const HOME=location.origin+location.pathname;
+function gate(id){['g-loading','g-config','g-key','g-secret','g-login','g-check','g-newpass','g-nostaff','g-error'].forEach(g=>$('#'+g).hidden=g!==id);
+  const app=!id;$('#gate').hidden=app;$('#tabs').hidden=!app;$('#me').hidden=!app;$('#foot').hidden=!app;
+  if(!app){VIEWS.forEach(v=>$('#v-'+v).hidden=true);document.querySelectorAll('dialog[open]').forEach(d=>d.close())}}
+function showLogin(msg){const up=loginMode==='up';$('#gl-h').textContent=up?'Create your CRM login':'Sign in';
+  $('#gl-note').textContent=msg||(up?'Use your own email and a password of 8 or more characters. Supabase emails you a link to confirm it.':'Use the email and password of your CRM login.');
+  $('#gl-go').textContent=up?'Create login':'Sign in';document.querySelector('[data-act=login-mode]').textContent=up?'I already have a login':'Create a login';
+  $('#gl-pass').autocomplete=up?'new-password':'current-password';$('#gl-err').textContent='';gate('g-login')}
+async function doLogin(){const email=$('#gl-email').value.trim(),password=$('#gl-pass').value;$('#gl-err').textContent='';$('#gl-go').disabled=true;
+  try{if(loginMode==='up'){const r=await sb.auth.signUp({email,password,options:{emailRedirectTo:HOME}});if(r.error)throw r.error;
+      if(!r.data.session){$('#gc-t').textContent='Supabase sent a confirmation link to '+email+'. Open it on this device, then sign in here with your password.';gate('g-check')}}
+    else{const r=await sb.auth.signInWithPassword({email,password});if(r.error)throw r.error}}
+  catch(e){$('#gl-err').textContent=/Invalid login/i.test(e.message)?'That email and password do not match a login.':/not confirmed/i.test(e.message)?'Confirm your email first: open the link Supabase sent you.':errText(e)}
+  finally{$('#gl-go').disabled=false}}
+const KEYSTORE='scs-crm-anon-key';
+const jwtRole=k=>{try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch(e){return null}};
+const isPublicKey=k=>/^sb_publishable_[A-Za-z0-9_-]+$/.test(k)||jwtRole(k)==='anon';
+function isSecretKey(k){if(/^sb_secret_/.test(k))return true;try{const p=JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));return p.role==='service_role'}catch(e){return false}}
+async function afterAuth(session,force){
+  if(!session){ME=null;S=null;lastUid=null;return showLogin()}
+  if(!force&&lastUid===session.user.id&&ME)return;
+  lastUid=session.user.id;gate('g-loading');
+  try{
+    const role=ck(await sb.rpc('current_staff_role')),sid=ck(await sb.rpc('current_staff_id'));
+    if(!role||!sid){ME=null;$('#gs-email').textContent=session.user.email;$('#me-t').textContent=session.user.email;return gate('g-nostaff')}
+    setCan(role);await reload();
+    const me=STAFF.find(x=>x.id===sid);ME={staff_id:sid,role,name:me?.name||session.user.email,email:session.user.email};
+    if(!$('#g-newpass').hidden)return;
+    $('#me-t').textContent=ME.name+' · '+ROLE_NAME[role];gate(null);route();
+  }catch(e){console.error(e);$('#ge-t').textContent=errText(e);gate('g-error')}
+}
+function start(){
+  // if the CDN copy of supabase-js did not load, use the copy kept next to this page
+  if(!window.supabase?.createClient&&!start.tried){start.tried=true;const sc=document.createElement('script');sc.src='vendor/supabase-2.121.0.js';sc.onload=sc.onerror=start;document.head.appendChild(sc);return}
+  if(!window.supabase?.createClient){$('#ge-t').textContent='The database library did not load. Check the internet connection and reload the page.';$('#me').hidden=true;return gate('g-error')}
+  const url=String(CFG.url||'');let key=String(CFG.anonKey||'');
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?$/.test(url)&&!CFG.allowCustomUrl||/YOUR-PROJECT/.test(url))return gate('g-config');
+  if(isSecretKey(key))return gate('g-secret');
+  // no key in config.js yet: use one pasted on this device, or ask for it
+  if(!key||/PASTE|YOUR/.test(key)){let saved='';try{saved=localStorage.getItem(KEYSTORE)||''}catch(e){}
+    if(!saved||isSecretKey(saved)||!isPublicKey(saved)){try{localStorage.removeItem(KEYSTORE)}catch(e){}return gate('g-key')}
+    key=saved;$('#gl-key').hidden=false}
+  sb=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+  const err=/error_description=([^&]+)/.exec(H0);
+  sb.auth.onAuthStateChange((ev,session)=>{
+    if(ev==='PASSWORD_RECOVERY'){lastUid=null;return gate('g-newpass')}
+    // read the database outside this callback, as Supabase advises
+    setTimeout(()=>{if(!$('#g-newpass').hidden)return;afterAuth(session);if(err&&!session)showLogin('That link did not work: '+decodeURIComponent(err[1].replace(/\+/g,' '))+'. Sign in, or ask for a new link.')},0)});
+}
+start();
+}
+</script>
+</body>
+</html>
