@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 sample website designs · Sivarathri Creative Space</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link id="fl" rel="stylesheet" href="">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#1b1b1f;color:#f4f4f5;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.pv{position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;padding:8px max(10px,env(safe-area-inset-left,0px));background:#111114;color:#fff;border-bottom:1px solid #ffffff22}
+.pv button,.pv select,.pvf button{height:44px;border-radius:12px;border:1px solid #ffffff33;background:#26262c;color:#fff;font:600 15px/1 system-ui,sans-serif;padding:0 14px;cursor:pointer}
+.pv select{flex:1;font-size:16px;padding:0 10px}
+.pv button:focus-visible,.pv select:focus-visible,.pvf button:focus-visible,.site :focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.pv .home{height:44px;display:inline-flex;align-items:center;border-radius:12px;border:1px solid #ffffff33;background:#26262c;color:#FDE68A;font:700 15px/1 system-ui,sans-serif;padding:0 12px;text-decoration:none;white-space:nowrap}
+.pv .c{font:600 13px system-ui;color:#c9c9d1;white-space:nowrap;display:none}
+@media(min-width:720px){.pv .c{display:block}.pv select{flex:0 1 380px}.pv{justify-content:center}}
+.pvf{display:flex;justify-content:space-between;gap:10px;padding:18px max(16px,4vw);background:#111114;color:#c9c9d1;font-size:14px;align-items:center;flex-wrap:wrap}
+.pvf p{margin:0;flex:1 1 220px}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:#111114;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:12px 16px;font:15px/1.4 system-ui,sans-serif;max-width:min(92vw,520px);box-shadow:0 10px 30px #0006;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.site{display:block;font-size:16px;line-height:1.55;overflow:hidden;position:relative}
+.site h1,.site h2,.site h3,.site p{margin:0}
+.site h1{line-height:1.05}
+.site button,.site input,.site select,.site textarea{font:inherit;color:inherit}
+.site input,.site select,.site textarea{font-size:16px}
+.site button{cursor:pointer}
+.site img,.site svg{max-width:100%}
+.site a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding-inline:max(18px,4vw)}
+.band{padding-block:clamp(36px,6vw,80px)}
+.gl{position:relative}
+.gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.gl.on>.fb{display:none}
+.tl{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
+.p3{transform-style:preserve-3d}
+.p3 i,.p3 b,.p3 u{position:absolute;display:block;backface-visibility:visible}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.note{font-size:13px;opacity:.8}
+@media(prefers-reduced-motion:reduce){.site *,.site *::before,.site *::after{animation:none!important;transition:none!important}}
+</style>
+<style id="dcss"></style>
+</head>
+<body>
+<nav class="pv" aria-label="Design preview">
+  <a class="home" href="/#work">‹ Back</a>
+  <button id="prev" type="button" aria-label="Previous design">‹ Prev</button>
+  <span class="c" id="cnt">1 of 20</span>
+  <select id="jump" aria-label="Jump to design"></select>
+  <button id="next" type="button" aria-label="Next design">Next ›</button>
+</nav>
+<main id="stage" class="site"><p style="padding:40px 20px">Loading design…</p></main>
+<div class="pvf">
+  <p>Sample designs by Sivarathri Creative Space. Every business name, price and phone number here is made up for the preview. Drag or tap the 3D objects.</p>
+  <button id="prev2" type="button">‹ Previous design</button>
+  <button id="next2" type="button">Next design ›</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let token = 0;
+const cleanups = [];
+const onClean = f => cleanups.push(f);
+const D = [];
+const rs = n => '₹' + Number(n).toLocaleString('en-IN');
+
+let tt;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove('on'), 2600);
+}
+
+/* cursor or touch glow: sets --gx/--gy on an element */
+function glow(el) {
+  const f = e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--gx', (e.clientX - r.left).toFixed(0) + 'px');
+    el.style.setProperty('--gy', (e.clientY - r.top).toFixed(0) + 'px');
+  };
+  el.addEventListener('pointermove', f, { passive: true });
+  el.addEventListener('pointerdown', f, { passive: true });
+}
+
+/* tilt cards: mouse follows, touch tilts toward the tap then settles */
+function tilt(els, max = 12) {
+  if (RM) return;
+  els.forEach(el => {
+    let t;
+    const set = e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.setProperty('--rx', (-y * max).toFixed(2) + 'deg');
+      el.style.setProperty('--ry', (x * max).toFixed(2) + 'deg');
+      el.style.setProperty('--mx', ((x + .5) * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', ((y + .5) * 100).toFixed(1) + '%');
+    };
+    const reset = () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
+    el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') set(e); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') reset(); });
+    el.addEventListener('pointerdown', e => { set(e); clearTimeout(t); t = setTimeout(reset, 800); });
+  });
+}
+
+/* pointer drag: calls cb(dx, dy) as the pointer moves */
+function drag(el, cb, end) {
+  let p = null;
+  el.addEventListener('pointerdown', e => {
+    p = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    try { el.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  el.addEventListener('pointermove', e => {
+    if (!p || e.pointerId !== p.id) return;
+    cb(e.clientX - p.x, e.clientY - p.y);
+    p.x = e.clientX; p.y = e.clientY;
+  });
+  const stop = () => { if (p) { p = null; end && end(); } };
+  el.addEventListener('pointerup', stop);
+  el.addEventListener('pointercancel', stop);
+}
+
+/* drag to turn a CSS 3D object: sets --dy / --dx on el */
+function spinDrag(el) {
+  let y = 0, x = 0;
+  drag(el, (dx, dy) => {
+    y += dx * .6; x = Math.max(-30, Math.min(30, x - dy * .3));
+    el.style.setProperty('--dy', y.toFixed(1) + 'deg');
+    el.style.setProperty('--dx', x.toFixed(1) + 'deg');
+  });
+}
+
+/* n faces of a prism (cylinder sides) as HTML */
+function prism(n, r, h, cls = '', st = () => '') {
+  const w = (2 * Math.PI * r / n) * 1.02;
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const a = i * 360 / n;
+    s += `<i class="${cls}" style="width:${w.toFixed(1)}px;height:${h}px;left:calc(50% - ${(w / 2).toFixed(1)}px);transform:rotateY(${a}deg) translateZ(${r}px);${st(i, a)}"></i>`;
+  }
+  return s;
+}
+
+/* three.js from the CDN, loaded only when a design needs it */
+let threeP = null;
+function loadThree() {
+  if (window.THREE) return Promise.resolve(window.THREE);
+  if (!threeP) threeP = new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.onload = () => ok(window.THREE);
+    s.onerror = () => { threeP = null; no(new Error('three.js did not load')); };
+    document.head.appendChild(s);
+  });
+  return threeP;
+}
+
+/* a small WebGL scene inside box; the box's .fb child is the fallback */
+function gl(box, build, opt = {}) {
+  const my = token;
+  loadThree().then(T => {
+    if (my !== token || !box.isConnected) return;
+    let R;
+    try { R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); }
+    catch (e) { return; }
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    if ('outputEncoding' in R) R.outputEncoding = T.sRGBEncoding;
+    const S = new T.Scene();
+    const C = new T.PerspectiveCamera(opt.fov || 35, 1, .1, 100);
+    C.position.set(0, opt.cy || 0, opt.cz || 8);
+    C.lookAt(0, opt.ly || 0, 0);
+    S.add(new T.HemisphereLight(0xffffff, opt.ground || 0x445566, opt.hemi || .85));
+    const L = new T.DirectionalLight(0xffffff, opt.sun || 1.1);
+    L.position.set(3, 5, 4); S.add(L);
+    const G = new T.Group(); S.add(G);
+    const tick = build(T, S, G, C) || (() => {});
+    box.appendChild(R.domElement);
+    box.classList.add('on');
+    let ry = opt.ry || 0, rx = opt.rx || 0, seen = true, raf = 0, busy = false;
+    const t0 = performance.now();
+    const draw = t => { G.rotation.y = ry; G.rotation.x = rx; tick(t); R.render(S, C); };
+    const loop = now => {
+      raf = 0;
+      if (my !== token) return;
+      if (!RM && !busy) ry += opt.speed ?? .004;
+      draw(RM ? 0 : (now - t0) / 1000);
+      if (!RM && seen) raf = requestAnimationFrame(loop);
+    };
+    const kick = () => { if (!raf && seen) raf = requestAnimationFrame(loop); };
+    const size = () => {
+      const w = box.clientWidth, h = box.clientHeight;
+      if (!w || !h) return;
+      R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); kick();
+    };
+    drag(R.domElement, (dx, dy) => {
+      busy = true; ry += dx * .01;
+      rx = Math.max(-.6, Math.min(.6, rx + dy * .006)); kick();
+    }, () => { busy = false; });
+    const ro = new ResizeObserver(size); ro.observe(box);
+    const io = new IntersectionObserver(es => { seen = es[0].isIntersecting; kick(); });
+    io.observe(box);
+    size();
+    onClean(() => {
+      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
+      S.traverse(o => { o.geometry && o.geometry.dispose(); o.material && [].concat(o.material).forEach(m => { m.map && m.map.dispose(); m.dispose(); }); });
+      R.dispose(); R.forceContextLoss && R.forceContextLoss();
+    });
+  }).catch(() => {});
+}
+
+/* a canvas texture for three.js scenes */
+function ctex(T, w, h, paint) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  paint(c.getContext('2d'), w, h);
+  const t = new T.CanvasTexture(c);
+  if ('encoding' in t) t.encoding = T.sRGBEncoding;
+  return t;
+}
+
+/* 1. Fruit shop */
+{
+const fruits = [
+  ['Banganapalli mango', 180, 'kg', '#ffb703', '#e85d04'],
+  ['Kashmir apple', 220, 'kg', '#e63946', '#9d0208'],
+  ['Nagpur orange', 120, 'kg', '#fb8500', '#e85d04'],
+  ['Robusta banana', 60, 'dozen', '#ffd60a', '#d4a017'],
+  ['Pomegranate', 240, 'kg', '#c1121f', '#780000'],
+  ['Guava', 90, 'kg', '#a7c957', '#6a994e'],
+];
+const fruitSvg = (a, b) => `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="90" rx="30" ry="6" fill="#0002"/><circle cx="50" cy="54" r="32" fill="${b}"/><circle cx="46" cy="50" r="30" fill="${a}"/><ellipse cx="36" cy="38" rx="9" ry="6" fill="#fff8"/><path d="M50 24c2-8 6-12 12-14-2 7-6 11-12 14z" fill="#2d6a4f"/></svg>`;
+D.push({
+  name: 'Orbiting fruit basket', biz: 'Fruit shop',
+  font: 'family=Baloo+2:wght@500;700;800',
+  css: `
+.site{background:#ffc93c;color:#17351f;font-family:"Baloo 2",system-ui,sans-serif}
+.f1n{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.f1n b{font-size:22px;font-weight:800}
+.f1n span{background:#17351f;color:#ffc93c;border-radius:99px;padding:6px 14px;font-weight:700}
+.f1h{display:grid;gap:10px;align-items:center;padding-bottom:30px}
+.f1h h1{font-size:clamp(36px,8vw,58px);font-weight:800}
+.f1h p{font-size:18px;max-width:30em;margin-top:10px}
+.f1g{height:clamp(280px,70vw,440px);border-radius:32px;background:radial-gradient(circle at 50% 45%,#fff3 0,#fff0 60%)}
+.f1g .fb{position:absolute;inset:0;display:grid;place-items:center}
+.f1g .fb svg{width:60%;animation:f1b 4s ease-in-out infinite}
+@keyframes f1b{50%{transform:translateY(-12px)}}
+.f1p{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.f1p input{flex:1 1 150px;height:48px;border-radius:14px;border:2px solid #17351f;padding:0 14px;background:#fff8e1;color:#17351f}
+.f1p button,.f1c button,.f1w button{height:48px;border:0;border-radius:14px;background:#e8452c;color:#fff;font-weight:700;padding:0 20px}
+.f1p output{flex-basis:100%;font-weight:700;min-height:1.5em}
+.f1s{background:#fff8e1;border-radius:36px 36px 0 0}
+.f1s h2,.f1w h2{font-size:clamp(28px,5vw,40px);font-weight:800}
+.f1c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.f1c article{background:#fff;border-radius:24px;padding:14px;box-shadow:0 8px 0 #17351f14;--mx:50%;--my:30%;background-image:radial-gradient(circle at var(--mx) var(--my),#ffc93c55,#fff0 60%)}
+.f1c svg{width:70%;display:block;margin:0 auto;transform:translateZ(30px)}
+.f1c h3{font-size:18px;line-height:1.2}
+.f1c p{font-weight:700;color:#e8452c}
+.f1c button{width:100%;margin-top:8px;height:44px}
+.f1w{background:#17351f;color:#fff8e1}
+.f1w .w{display:grid;gap:16px}
+.f1w button{background:#ffc93c;color:#17351f;font-size:18px;height:54px}
+@media(min-width:760px){.f1h{grid-template-columns:1.05fr 1fr}.f1c{grid-template-columns:repeat(3,minmax(0,1fr))}.f1w .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="w f1n"><b>Sample Rasa Fruits</b><span><span class="cnt">0</span> in basket</span></div>
+<section class="w f1h">
+  <div>
+    <h1>Fresh fruit at your door by evening</h1>
+    <p>Pick by the kilo, check your PIN code and order before 2 PM for same-day delivery.</p>
+    <form class="f1p" id="d1f"><label class="sr" for="d1pin">PIN code</label><input id="d1pin" inputmode="numeric" maxlength="6" placeholder="Your PIN code, e.g. 520010"><button>Check</button><output id="d1o"></output></form>
+  </div>
+  <div class="gl f1g" id="d1g"><div class="fb">${fruitSvg('#ffb703', '#e85d04')}</div></div>
+</section>
+<section class="f1s band"><div class="w">
+  <h2>Today's picks</h2>
+  <div class="f1c">${fruits.map(f => `<article class="tl"><div class="p3">${fruitSvg(f[3], f[4])}</div><h3>${f[0]}</h3><p>${rs(f[1])} / ${f[2]}</p><button data-add="${f[0]}">Add</button></article>`).join('')}</div>
+</div></section>
+<section class="f1w band"><div class="w">
+  <div><h2>Order on WhatsApp</h2><p>Send your list, we confirm price and slot in minutes. Delivery ₹30, free above ₹499.</p></div>
+  <button data-wa="Hi Rasa Fruits, I'd like to order today's fruit basket">Chat on WhatsApp</button>
+  <p class="note">Sample shop, prices and PIN codes for preview only.</p>
+</div></section>`,
+  init(root) {
+    tilt($$('.f1c article', root), 14);
+    $('#d1f', root).addEventListener('submit', e => {
+      e.preventDefault();
+      const v = $('#d1pin', root).value.trim(), n = +v;
+      $('#d1o', root).textContent = /^\d{6}$/.test(v) ? (n >= 520001 && n <= 520015 ? 'Yes, we deliver to ' + v + ' today.' : 'Sorry, ' + v + ' is outside our area for now.') : 'Please type a 6-digit PIN code.';
+    });
+    gl($('#d1g', root), (T, S, G) => {
+      const cols = [0xffb703, 0xe63946, 0xfb8500, 0xa7c957, 0xffd60a, 0xc1121f, 0xf77f00];
+      const leafM = new T.MeshStandardMaterial({ color: 0x2d6a4f, flatShading: true });
+      const items = cols.map((c, i) => {
+        const g = new T.Group();
+        const r = .55 + (i % 3) * .12;
+        const m = new T.Mesh(new T.IcosahedronGeometry(r, 2), new T.MeshStandardMaterial({ color: c, roughness: .55, flatShading: true }));
+        const leaf = new T.Mesh(new T.ConeGeometry(.12, .4, 5), leafM);
+        leaf.position.y = r + .12; leaf.rotation.z = .6;
+        g.add(m, leaf);
+        const a = i / cols.length * Math.PI * 2;
+        g.position.set(Math.cos(a) * 2.1, 0, Math.sin(a) * 2.1);
+        G.add(g); return g;
+      });
+      const bowl = new T.Mesh(new T.CylinderGeometry(1.2, .8, .7, 24), new T.MeshStandardMaterial({ color: 0x8d5524, roughness: .9 }));
+      bowl.position.y = -.9; G.add(bowl);
+      const top = new T.Mesh(new T.IcosahedronGeometry(.7, 2), new T.MeshStandardMaterial({ color: 0xffb703, flatShading: true }));
+      top.position.y = -.2; G.add(top);
+      return t => items.forEach((g, i) => { g.position.y = Math.sin(t * 1.6 + i) * .25 + .2; g.rotation.y = t * .8 + i; });
+    }, { cy: 1.6, cz: 8.5 });
+  }
+});
+}
+
+/* 2. Restaurant */
+{
+const menu = {
+  Starters: [['Paneer tikka', 260], ['Hara bhara kebab', 220], ['Chilli baby corn', 210], ['Masala papad', 70]],
+  Mains: [['Dal makhani', 240], ['Kadai paneer', 290], ['Veg dum biryani', 280], ['Mutton rogan josh', 420]],
+  Breads: [['Butter naan', 55], ['Laccha paratha', 65], ['Tandoori roti', 30], ['Garlic naan', 70]],
+};
+const bowls = [['#f2b705', 0], ['#2d6a4f', 60], ['#fdf6e3', 120], ['#c1440e', 180], ['#7f4f24', 240], ['#e9c46a', 300]];
+D.push({
+  name: 'Spinning thali', biz: 'Restaurant',
+  font: 'family=Rozha+One&family=Karla:wght@400;700',
+  css: `
+.site{background:#7a1610;color:#fff4e6;font-family:Karla,system-ui,sans-serif}
+.r2n{display:flex;justify-content:space-between;align-items:center;padding-block:16px;font-weight:700}
+.r2n b{font:28px/1 "Rozha One",Georgia,serif;color:#ffb000}
+.r2n a{border:2px solid #ffb000;border-radius:99px;padding:8px 14px;text-decoration:none}
+.r2h{text-align:center;padding-block:20px 10px}
+.r2h h1{font:clamp(38px,9vw,64px)/1.02 "Rozha One",Georgia,serif}
+.r2h p{max-width:32em;margin:12px auto 0;font-size:18px}
+.r2s{height:clamp(260px,70vw,420px);display:grid;place-items:center;perspective:900px;touch-action:pan-y}
+.r2t{width:min(78vw,340px);aspect-ratio:1;transform:rotateX(calc(58deg + var(--dx,0deg))) rotateZ(var(--dy,0deg));transform-style:preserve-3d;position:relative}
+.r2p{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0,#d9d9d9 30%,#8d8d8d 70%,#5c5c5c);box-shadow:0 0 0 10px #bdbdbd,0 30px 40px #0008;transform-style:preserve-3d;animation:r2s 18s linear infinite}
+@keyframes r2s{to{transform:rotateZ(360deg)}}
+.r2p i{width:26%;aspect-ratio:1;border-radius:50%;left:37%;top:37%;background:radial-gradient(circle at 45% 40%,var(--c) 0 55%,#0003 56% 60%,#aaa 61%);box-shadow:0 0 0 4px #e0e0e0,0 10px 0 #9e9e9e;transform:rotate(var(--a)) translateY(-118%) translateZ(16px)}
+.r2p u{width:30%;aspect-ratio:1;left:35%;top:35%;border-radius:50%;background:radial-gradient(circle,#fffdf5 0 50%,#f1e6c8);transform:translateZ(8px);box-shadow:0 6px 0 #d8c99c}
+.r2m{background:#fff4e6;color:#3b0905;border-radius:40px 40px 0 0}
+.r2m h2{font:clamp(30px,6vw,44px)/1.05 "Rozha One",Georgia,serif}
+.r2tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.r2tabs button{height:44px;border-radius:99px;border:2px solid #7a1610;background:none;padding:0 18px;font-weight:700}
+.r2tabs button[aria-pressed=true]{background:#7a1610;color:#fff4e6}
+.r2l{list-style:none;padding:0;margin:0;display:grid;gap:4px;max-width:640px}
+.r2l li{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dashed #7a161055;font-size:18px}
+.r2l li span{flex:1}
+.r2l button{height:44px;border:0;border-radius:12px;background:#ffb000;color:#3b0905;font-weight:700;padding:0 14px}
+.r2c{background:#ffb000;color:#3b0905}
+.r2c .w{display:grid;gap:14px}
+.r2c h2{font:clamp(30px,6vw,44px)/1.05 "Rozha One",Georgia,serif}
+.r2c button{height:54px;border-radius:16px;border:0;background:#7a1610;color:#fff4e6;font-weight:700;font-size:18px;padding:0 22px}
+@media(min-width:760px){.r2c .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="w r2n"><b>Sample Tadka House</b><a href="#menu2" data-wa="Hi Tadka House, I'd like to book a table">Book a table</a></div>
+<section class="w r2h">
+  <h1>North Indian thalis, slow-cooked every day</h1>
+  <p>Lunch thali ${rs(249)} from 12 to 3:30 PM. Dinner from 7 PM. Drag the plate to turn it.</p>
+</section>
+<div class="r2s" id="d2s"><div class="r2t"><div class="r2p p3"><u></u>${bowls.map(b => `<i style="--c:${b[0]};--a:${b[1]}deg"></i>`).join('')}</div></div></div>
+<section class="r2m band" id="menu2"><div class="w">
+  <h2>Menu</h2>
+  <div class="r2tabs" role="group" aria-label="Menu section">${Object.keys(menu).map((k, i) => `<button type="button" aria-pressed="${!i}" data-k="${k}">${k}</button>`).join('')}</div>
+  <ul class="r2l" id="d2l"></ul>
+</div></section>
+<section class="r2c band"><div class="w">
+  <div><h2>Order home or book a table</h2><p>Open daily 12 to 11 PM. Home delivery within 5 km.</p></div>
+  <button data-wa="Hi Tadka House, I'd like to order for home delivery">Order on WhatsApp</button>
+  <p class="note">Sample restaurant, menu and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    spinDrag($('#d2s', root));
+    const list = $('#d2l', root);
+    const fill = k => { list.innerHTML = menu[k].map(m => `<li><span>${m[0]}</span><b>${rs(m[1])}</b><button data-add="${m[0]}">Add</button></li>`).join(''); };
+    fill('Starters');
+    $$('.r2tabs button', root).forEach(b => b.addEventListener('click', () => {
+      $$('.r2tabs button', root).forEach(x => x.setAttribute('aria-pressed', x === b));
+      fill(b.dataset.k);
+    }));
+  }
+});
+}
+
+/* 3. Clinic */
+{
+const svc = [['General consultation', 400, 'Fever, cough, BP and sugar checks'], ['Child care', 500, 'Growth checks and vaccination schedule'], ['Diabetes follow-up', 450, 'Review of reports and diet plan'], ['Home visit', 900, 'Within 4 km, by appointment']];
+const slots = ['10:00', '10:30', '11:30', '12:00', '5:30 PM', '6:00 PM', '7:30 PM'];
+D.push({
+  name: 'Floating care cross', biz: 'Family clinic',
+  font: 'family=Plus+Jakarta+Sans:wght@400;600;800',
+  css: `
+.site{background:#fff;color:#0d1b2a;font-family:"Plus Jakarta Sans",system-ui,sans-serif;--gx:70%;--gy:30%}
+.c3n{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.c3n b{font-weight:800;font-size:20px;color:#0b5bd3}
+.c3n a{background:#0b5bd3;color:#fff;border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:600}
+.c3h{position:relative;display:grid;gap:10px;align-items:center;padding-bottom:40px}
+.c3h::before{content:"";position:absolute;inset:-40px -100vw 0;background:radial-gradient(420px circle at var(--gx) var(--gy),#0b5bd31f,#0b5bd300 70%);pointer-events:none}
+.c3h h1{font-size:clamp(36px,8vw,56px);font-weight:800;letter-spacing:-.02em}
+.c3h p{font-size:18px;color:#3a4a5c;margin-top:12px;max-width:30em}
+.c3x{height:clamp(240px,62vw,400px);display:grid;place-items:center;perspective:800px;touch-action:pan-y}
+.c3c{width:min(56vw,230px);aspect-ratio:1;position:relative;transform:rotateX(var(--dx,-12deg)) rotateY(var(--dy,0deg))}
+.c3s{position:absolute;inset:0;animation:c3r 10s linear infinite}
+@keyframes c3r{to{transform:rotateY(360deg)}}
+.c3s i{inset:0;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%);border-radius:20px}
+.c3d{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;margin-top:18px;scroll-snap-type:x mandatory}
+.c3d button{flex:none;height:44px;border-radius:12px;border:1.5px solid #0b5bd3;background:#fff;color:#0b5bd3;padding:0 14px;font-weight:600;scroll-snap-align:start}
+.c3d button[aria-pressed=true]{background:#0b5bd3;color:#fff}
+.c3v{background:#eaf2ff}
+.c3v h2,.c3w h2{font-size:clamp(28px,5vw,40px);font-weight:800}
+.c3g{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.c3g article{background:#fff;border-radius:22px;padding:20px;box-shadow:0 14px 30px #0b5bd31a}
+.c3g h3{font-size:19px}
+.c3g p{color:#3a4a5c;margin:6px 0 12px}
+.c3g b{color:#ff6f59;font-size:20px}
+.c3w .w{display:grid;gap:14px}
+.c3w button{height:54px;border:0;border-radius:16px;background:#ff6f59;color:#fff;font-weight:800;font-size:18px;padding:0 22px}
+@media(min-width:760px){.c3h{grid-template-columns:1.1fr 1fr}.c3w .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="w c3n"><b>Sample Arogya Clinic</b><a href="#d3w">Book visit</a></div>
+<section class="w c3h">
+  <div>
+    <h1>Your family doctor, five minutes from home</h1>
+    <p>Walk in or book a slot. Morning 10 to 1, evening 5:30 to 9, Sunday closed.</p>
+    <div class="c3d" role="group" aria-label="Today's free slots">${slots.map((s, i) => `<button type="button" aria-pressed="${i === 2}">${s}</button>`).join('')}</div>
+  </div>
+  <div class="c3x" id="d3x"><div class="c3c p3"><div class="c3s p3">${Array.from({ length: 10 }, (_, i) => `<i style="transform:translateZ(${(i - 5) * 3}px);background:${i === 9 ? 'linear-gradient(135deg,#5aa2ff,#0b5bd3)' : i === 0 ? '#ff6f59' : '#0a47a8'}"></i>`).join('')}</div></div></div>
+</section>
+<section class="c3v band"><div class="w">
+  <h2>Services and fees</h2>
+  <div class="c3g">${svc.map(s => `<article class="tl"><h3>${s[0]}</h3><p>${s[2]}</p><b>${rs(s[1])}</b></article>`).join('')}</div>
+</div></section>
+<section class="c3w band" id="d3w"><div class="w">
+  <div><h2>Book on WhatsApp</h2><p>Pick a time above, then send us your name. We confirm in a few minutes.</p></div>
+  <button id="d3b" data-wa="Hi Arogya Clinic, I'd like the 11:30 slot today">Book 11:30 today</button>
+  <p class="note">Sample clinic, fees and timings for preview only. Not medical advice.</p>
+</div></section>`,
+  init(root) {
+    glow(root); tilt($$('.c3g article', root), 10); spinDrag($('#d3x', root));
+    $$('.c3d button', root).forEach(b => b.addEventListener('click', () => {
+      $$('.c3d button', root).forEach(x => x.setAttribute('aria-pressed', x === b));
+      const t = $('#d3b', root); t.textContent = 'Book ' + b.textContent + ' today';
+      t.dataset.wa = "Hi Arogya Clinic, I'd like the " + b.textContent + ' slot today';
+    }));
+  }
+});
+}
+
+/* 4. Diagnostic lab */
+{
+const tests = [['Complete blood count', 300], ['Thyroid profile (T3, T4, TSH)', 550], ['HbA1c', 450], ['Lipid profile', 600], ['Vitamin D', 1200], ['Vitamin B12', 900], ['Liver function test', 650], ['Kidney function test', 700], ['Urine routine', 150]];
+const packs = [['Basic health check', 32, 999], ['Full body check', 68, 1899], ['Senior citizen check', 74, 2499]];
+D.push({
+  name: 'DNA helix lab', biz: 'Diagnostic lab',
+  font: 'family=Sora:wght@400;600;800',
+  css: `
+.site{background:#fff;color:#16133a;font-family:Sora,system-ui,sans-serif}
+.l4t{background:#3b2fc9;color:#fff}
+.l4n{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.l4n b{font-weight:800;font-size:19px}
+.l4n span{font-size:14px;opacity:.9}
+.l4h{display:grid;gap:10px;align-items:center;padding-bottom:34px}
+.l4h h1{font-size:clamp(34px,8vw,54px);font-weight:800;letter-spacing:-.02em}
+.l4h p{font-size:17px;margin-top:12px;max-width:30em;opacity:.95}
+.l4h a{display:inline-flex;align-items:center;height:50px;margin-top:18px;border-radius:14px;background:#ff3d7f;color:#fff;text-decoration:none;font-weight:600;padding:0 20px}
+.l4g{height:clamp(260px,70vw,420px)}
+.l4g .fb{position:absolute;inset:0;display:grid;place-items:center}
+.l4g .fb svg{height:90%}
+.l4p{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:20px}
+.l4p article{border:2px solid #3b2fc9;border-radius:20px;padding:20px;background:linear-gradient(160deg,#fff 60%,#ffe3ee)}
+.l4p h3{font-size:19px}
+.l4p p{margin:4px 0 12px;color:#4b4774}
+.l4p b{font-size:26px;color:#3b2fc9}
+.l4p button,.l4s button{display:block;margin-top:12px;height:44px;border-radius:12px;border:0;background:#3b2fc9;color:#fff;font-weight:600;padding:0 16px}
+.site h2{font-size:clamp(28px,5vw,40px);font-weight:800}
+.l4s{background:#f3f1ff}
+.l4s input{width:100%;height:50px;border-radius:14px;border:2px solid #3b2fc9;padding:0 14px;margin-top:16px;background:#fff;color:#16133a}
+.l4s ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.l4s li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:6px 6px 6px 14px}
+.l4s li button{margin:0;background:#ff3d7f}
+.l4w{background:#ff3d7f;color:#fff}
+.l4w .w{display:grid;gap:14px}
+.l4w button{height:54px;border-radius:16px;border:0;background:#16133a;color:#fff;font-weight:600;font-size:18px;padding:0 22px}
+@media(min-width:760px){.l4h{grid-template-columns:1fr 1fr}.l4w .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="l4t"><div class="w l4n"><b>Sample Nidaan Labs</b><span>Open 7 AM to 9 PM</span></div>
+<section class="w l4h">
+  <div>
+    <h1>Blood tests from home, reports on your phone</h1>
+    <p>A trained collector visits from 7 AM. Most reports reach WhatsApp the same evening.</p>
+    <a href="#d4s">Find a test</a>
+  </div>
+  <div class="gl l4g" id="d4g"><div class="fb"><svg viewBox="0 0 120 300" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => { const y = 15 + i * 24, x = 60 + Math.sin(i * .7) * 40; return `<line x1="${x}" y1="${y}" x2="${120 - x}" y2="${y}" stroke="#fff6" stroke-width="4"/><circle cx="${x}" cy="${y}" r="9" fill="#ff3d7f"/><circle cx="${120 - x}" cy="${y}" r="9" fill="#fff"/>`; }).join('')}</svg></div></div>
+</section></div>
+<section class="band"><div class="w">
+  <h2>Health check packages</h2>
+  <div class="l4p">${packs.map(p => `<article class="tl"><h3>${p[0]}</h3><p>${p[1]} tests, home collection included</p><b>${rs(p[2])}</b><button data-add="${p[0]}">Add to booking</button></article>`).join('')}</div>
+</div></section>
+<section class="l4s band" id="d4s"><div class="w">
+  <h2>Search single tests</h2>
+  <label class="sr" for="d4q">Search tests</label><input id="d4q" type="search" placeholder="Try thyroid, sugar, vitamin">
+  <ul id="d4l"></ul>
+</div></section>
+<section class="l4w band"><div class="w">
+  <div><h2>Book a home collection</h2><p>Home collection free on orders above ${rs(999)}, otherwise ${rs(100)}.</p></div>
+  <button data-wa="Hi Nidaan Labs, please book a home collection for tomorrow morning">Book on WhatsApp</button>
+  <p class="note">Sample lab, tests and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    tilt($$('.l4p article', root), 10);
+    const q = $('#d4q', root), l = $('#d4l', root);
+    const draw = () => {
+      const s = q.value.toLowerCase();
+      const hit = tests.filter(t => t[0].toLowerCase().includes(s) || (s.includes('sugar') && t[0] === 'HbA1c'));
+      l.innerHTML = hit.length ? hit.map(t => `<li><span>${t[0]} · <b>${rs(t[1])}</b></span><button data-add="${t[0]}">Add</button></li>`).join('') : '<li>No match. Send us your doctor\'s slip on WhatsApp.</li>';
+    };
+    q.addEventListener('input', draw); draw();
+    gl($('#d4g', root), (T, S, G) => {
+      const pink = new T.MeshStandardMaterial({ color: 0xff3d7f, roughness: .35 });
+      const white = new T.MeshStandardMaterial({ color: 0xffffff, roughness: .35 });
+      const rung = new T.MeshStandardMaterial({ color: 0xb9b3ff, roughness: .6 });
+      const sg = new T.SphereGeometry(.22, 16, 12), cg = new T.CylinderGeometry(.05, .05, 1, 8);
+      for (let i = 0; i < 18; i++) {
+        const a = i * .55, y = (i - 8.5) * .32;
+        const p1 = new T.Vector3(Math.cos(a) * 1.1, y, Math.sin(a) * 1.1), p2 = p1.clone().multiply(new T.Vector3(-1, 1, -1));
+        const s1 = new T.Mesh(sg, pink); s1.position.copy(p1);
+        const s2 = new T.Mesh(sg, white); s2.position.copy(p2);
+        const c = new T.Mesh(cg, rung); c.scale.y = 2.2; c.position.set(0, y, 0); c.rotation.z = Math.PI / 2; c.rotation.y = -a;
+        G.add(s1, s2, c);
+      }
+      G.rotation.z = .35;
+    }, { cz: 9, speed: .01, ground: 0x3b2fc9 });
+  }
+});
+}
+
+/* 5. School */
+{
+const faces = ['A', 'अ', '1', 'అ', 'B', '★'];
+const cube = (s, col, k) => `<div class="s5k" style="--s:${s}px;--k:${k}"><div class="s5r p3">${faces.map((f, i) => `<i style="background:${col[i % 3]};transform:${['rotateY(0)', 'rotateY(90deg)', 'rotateY(180deg)', 'rotateY(-90deg)', 'rotateX(90deg)', 'rotateX(-90deg)'][i]} translateZ(calc(var(--s) / 2))">${f}</i>`).join('')}</div></div>`;
+const classes = ['Nursery', 'LKG', 'UKG', 'Class 1 to 5', 'Class 6 to 8', 'Class 9 and 10'];
+const facts = [['Bus routes', '6 routes across the city'], ['Science and computer labs', 'Hands-on periods every week'], ['Sports ground', 'Cricket, kabaddi and athletics'], ['Languages', 'English, Hindi and Telugu']];
+D.push({
+  name: 'Alphabet block tower', biz: 'School',
+  font: 'family=Fredoka:wght@400;600;700',
+  css: `
+.site{background:#ffd23f;color:#1d3557;font-family:Fredoka,system-ui,sans-serif}
+.s5n{display:flex;justify-content:space-between;align-items:center;padding-block:14px;font-weight:700}
+.s5n b{font-size:21px}
+.s5n span{background:#e63946;color:#fff;border-radius:10px;padding:6px 12px;font-size:15px}
+.s5h{display:grid;gap:16px;align-items:center;padding-bottom:40px}
+.s5h h1{font-size:clamp(38px,9vw,62px);font-weight:700}
+.s5h p{font-size:19px;margin-top:10px;max-width:28em}
+.s5t{height:clamp(300px,78vw,440px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;perspective:700px;padding-bottom:10px;touch-action:pan-y}
+.s5k{width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transform:rotateX(-20deg)}
+.s5r{position:absolute;inset:0;animation:s5s calc(9s + var(--k) * 3s) linear infinite;animation-direction:var(--d,normal)}
+.s5k:nth-child(2) .s5r{--d:reverse}
+@keyframes s5s{to{transform:rotateY(360deg)}}
+.s5r i{inset:0;display:grid;place-items:center;color:#fff;font:700 calc(var(--s) * .5)/1 Fredoka,sans-serif;border-radius:10px;box-shadow:inset 0 0 0 5px #0002}
+.s5k.pop .s5r{animation-duration:.8s}
+.s5c{background:#fff;border-radius:40px 40px 0 0}
+.site h2{font-size:clamp(28px,6vw,42px);font-weight:700}
+.s5l{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.s5l span{border-radius:14px;padding:10px 16px;font-weight:600;background:#a8dadc}
+.s5l span:nth-child(3n+2){background:#ffd23f}
+.s5l span:nth-child(3n){background:#f9c0c5}
+.s5g{display:grid;gap:14px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.s5g article{border:3px solid #1d3557;border-radius:20px;padding:18px;box-shadow:6px 6px 0 #1d3557}
+.s5g h3{font-size:20px}
+.s5e{background:#1d3557;color:#fff}
+.s5e form{display:grid;gap:12px;margin-top:18px;max-width:560px}
+.s5e input,.s5e select{height:50px;border-radius:14px;border:0;padding:0 14px;background:#fff;color:#1d3557}
+.s5e button{height:54px;border-radius:14px;border:0;background:#e63946;color:#fff;font-weight:700;font-size:18px}
+@media(min-width:760px){.s5h{grid-template-columns:1.1fr 1fr}}
+`,
+  html: `
+<div class="w s5n"><b>Sample Vidya Niketan School</b><span>Admissions open</span></div>
+<section class="w s5h">
+  <div>
+    <h1>Admissions open for Nursery to Class 10</h1>
+    <p>CBSE curriculum, small classes and a bus at your street corner. Tap the blocks.</p>
+  </div>
+  <div class="s5t" id="d5t">${cube(86, ['#e63946', '#457b9d', '#2a9d8f'], 0)}${cube(110, ['#457b9d', '#f4a261', '#e63946'], 1)}${cube(136, ['#2a9d8f', '#e63946', '#457b9d'], 2)}</div>
+</section>
+<section class="s5c band"><div class="w">
+  <h2>Classes we run</h2>
+  <div class="s5l">${classes.map(c => `<span>${c}</span>`).join('')}</div>
+  <div class="s5g">${facts.map(f => `<article class="tl"><h3>${f[0]}</h3><p>${f[1]}</p></article>`).join('')}</div>
+</div></section>
+<section class="s5e band"><div class="w">
+  <h2>Ask about admission</h2>
+  <form id="d5f">
+    <label class="sr" for="d5n">Parent name</label><input id="d5n" placeholder="Parent name" required>
+    <label class="sr" for="d5c">Class</label><select id="d5c">${classes.map(c => `<option>${c}</option>`).join('')}</select>
+    <button>Send on WhatsApp</button>
+  </form>
+  <p class="note" style="margin-top:14px">Sample school and details for preview only.</p>
+</div></section>`,
+  init(root) {
+    tilt($$('.s5g article', root), 10);
+    $$('.s5k', root).forEach(k => k.addEventListener('pointerdown', () => { k.classList.add('pop'); setTimeout(() => k.classList.remove('pop'), 900); }));
+    $('#d5f', root).addEventListener('submit', e => { e.preventDefault(); toast('On the live site this opens WhatsApp with: admission enquiry for ' + $('#d5c', root).value + ' from ' + ($('#d5n', root).value || 'parent') + '.'); });
+  }
+});
+}
+
+/* 6. Salon */
+{
+const svc = {
+  Hair: [['Haircut and style', 450], ['Hair spa', 900], ['Global colour', 2800], ['Keratin smoothening', 4500]],
+  Skin: [['Clean-up', 600], ['Fruit facial', 1200], ['De-tan pack', 700], ['Threading, brows', 60]],
+  Bridal: [['Engagement look', 6500], ['Bridal make-up', 15000], ['Mehendi, both hands', 2500], ['Saree draping', 800]],
+};
+D.push({
+  name: 'Glowing arch mirror', biz: 'Beauty salon',
+  font: 'family=Marcellus&family=Jost:wght@400;500',
+  css: `
+.site{background:#f6c9cc;color:#3a0f2e;font-family:Jost,system-ui,sans-serif}
+.m6n{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.m6n b{font:26px/1 Marcellus,Georgia,serif}
+.m6n button{height:44px;border-radius:99px;border:1.5px solid #3a0f2e;background:none;padding:0 16px}
+.m6h{display:grid;gap:20px;align-items:center;padding-bottom:44px}
+.m6h h1{font:clamp(38px,9vw,60px)/1.05 Marcellus,Georgia,serif}
+.m6h p{font-size:18px;margin-top:14px;max-width:28em}
+.m6m{height:clamp(320px,90vw,480px);display:grid;place-items:center;perspective:900px}
+.m6a{width:min(62vw,250px);aspect-ratio:.66;position:relative;--mx:40%;--my:30%}
+.m6a i{inset:0;border-radius:999px 999px 26px 26px}
+.m6a .f{background:linear-gradient(135deg,#f5d58a,#c99a3b 45%,#8a6420);transform:translateZ(-14px);box-shadow:0 30px 50px #3a0f2e55}
+.m6a .f2{inset:12px;background:linear-gradient(135deg,#c99a3b,#f5d58a);transform:translateZ(-4px)}
+.m6a .g{inset:22px;background:radial-gradient(circle at var(--mx) var(--my),#fff 0,#ffe7ef 14%,#e6b8c8 40%,#a76d8a 100%);transform:translateZ(6px)}
+.m6a .s{inset:22px;background:linear-gradient(115deg,#fff0 30%,#fff9 38%,#fff0 46%);transform:translateZ(8px);mix-blend-mode:normal}
+.m6a b{width:16px;height:16px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:m6t 3s ease-in-out infinite}
+@keyframes m6t{50%{opacity:.3;scale:.6}}
+.m6v{background:#3a0f2e;color:#fbe3e6}
+.m6v h2,.m6c h2{font:clamp(30px,6vw,44px)/1.05 Marcellus,Georgia,serif}
+.m6g{display:grid;gap:24px;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.m6g h3{font:22px Marcellus,Georgia,serif;color:#c99a3b;border-bottom:1px solid #c99a3b66;padding-bottom:8px}
+.m6g ul{list-style:none;padding:0;margin:10px 0 0}
+.m6g li{display:flex;justify-content:space-between;gap:10px;padding:9px 0}
+.m6c .w{display:grid;gap:16px}
+.m6c .t{display:flex;gap:8px;flex-wrap:wrap}
+.m6c .t button{height:44px;border-radius:99px;border:1.5px solid #3a0f2e;background:#fff6;padding:0 16px}
+.m6c .t button[aria-pressed=true]{background:#3a0f2e;color:#fbe3e6}
+.m6c .go{height:54px;border-radius:99px;border:0;background:#3a0f2e;color:#fbe3e6;font-size:18px;padding:0 26px;justify-self:start}
+@media(min-width:760px){.m6h{grid-template-columns:1fr 1fr}.m6h>div:first-child{order:2}}
+`,
+  html: `
+<div class="w m6n"><b>Sample Roop Salon</b><button data-wa="Hi Roop Salon, I'd like to book an appointment">Book</button></div>
+<section class="w m6h">
+  <div>
+    <h1>Hair, skin and bridal looks, by appointment</h1>
+    <p>Women's salon with private rooms. Move your finger over the mirror.</p>
+  </div>
+  <div class="m6m"><div class="m6a tl p3" id="d6a"><i class="f"></i><i class="f2"></i><i class="g"></i><i class="s"></i>${[[8, 12, 40], [84, 22, 60], [18, 70, 30], [90, 80, 50], [50, -4, 70]].map((p, k) => `<b style="left:${p[0]}%;top:${p[1]}%;transform:translateZ(${p[2]}px);animation-delay:${k * .5}s"></b>`).join('')}</div></div>
+</section>
+<section class="m6v band"><div class="w">
+  <h2>Services</h2>
+  <div class="m6g">${Object.entries(svc).map(([k, v]) => `<div><h3>${k}</h3><ul>${v.map(s => `<li><span>${s[0]}</span><span>${rs(s[1])}</span></li>`).join('')}</ul></div>`).join('')}</div>
+</div></section>
+<section class="m6c band"><div class="w">
+  <h2>Pick a time for Saturday</h2>
+  <div class="t" role="group" aria-label="Time">${['11 AM', '12:30 PM', '3 PM', '4:30 PM', '6 PM'].map((t, i) => `<button type="button" aria-pressed="${i === 2}">${t}</button>`).join('')}</div>
+  <button class="go" id="d6b" data-wa="Hi Roop Salon, I'd like Saturday 3 PM">Book Saturday 3 PM on WhatsApp</button>
+  <p class="note">Sample salon, services and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    tilt([$('#d6a', root)], 22);
+    $$('.m6c .t button', root).forEach(b => b.addEventListener('click', () => {
+      $$('.m6c .t button', root).forEach(x => x.setAttribute('aria-pressed', x === b));
+      const g = $('#d6b', root); g.textContent = 'Book Saturday ' + b.textContent + ' on WhatsApp'; g.dataset.wa = "Hi Roop Salon, I'd like Saturday " + b.textContent;
+    }));
+  }
+});
+}
+
+/* 7. Gym */
+{
+const plans = [['Monthly', 1200, 'Full gym access, 5 AM to 10 PM'], ['Quarterly', 3300, 'Plus diet chart and body measurement'], ['Yearly', 11000, 'Plus 4 personal training sessions']];
+const batch = [['Morning', '5 to 9 AM', 'Strength and cardio'], ['Ladies', '10 AM to 12 PM', 'Women-only floor'], ['Evening', '5 to 10 PM', 'Strength, CrossFit corner']];
+const discs = s => [0, 8, 16, 24, 32].map(o => `<b class="pl" style="transform:translateY(${s * (112 + o)}px) rotateX(90deg)"></b>`).join('') + [0, 6].map(o => `<b class="cl" style="transform:translateY(${s * (100 - o)}px) rotateX(90deg)"></b>`).join('');
+D.push({
+  name: 'Spinning dumbbell', biz: 'Gym',
+  font: 'family=Anton&family=Barlow:wght@400;600',
+  css: `
+.site{background:#141417;color:#f2f2f2;font-family:Barlow,system-ui,sans-serif}
+.g7n{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.g7n b{font:26px/1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.g7n span{color:#ff3131;font-weight:600}
+.g7h{position:relative;display:grid;gap:10px;align-items:center;padding-bottom:40px}
+.g7h::after{content:"";position:absolute;left:-50vw;right:-50vw;bottom:0;height:46%;background:#ff3131;transform:skewY(-6deg);z-index:0}
+.g7h>*{position:relative;z-index:1}
+.g7h h1{font:clamp(46px,12vw,86px)/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.g7h p{font-size:18px;margin-top:14px;max-width:26em;color:#cfcfd4}
+.g7d{height:clamp(260px,72vw,420px);display:grid;place-items:center;perspective:900px;touch-action:pan-y}
+.g7o{width:10px;height:10px;position:relative;transform:rotateX(var(--dx,-14deg)) rotateY(var(--dy,0deg))}
+.g7s{position:absolute;inset:0;animation:g7r 7s linear infinite}
+@keyframes g7r{to{transform:rotateY(360deg)}}
+.g7a{position:absolute;inset:0;transform:rotateZ(90deg)}
+.g7a i{top:-150px;background:linear-gradient(90deg,#666,#ddd 40%,#888);}
+.g7a .pl{width:150px;height:150px;left:-70px;top:-70px;border-radius:50%;background:radial-gradient(circle,#ccc 0 10%,#1b1b1f 11% 60%,#ff3131 61% 64%,#2a2a30 65%);box-shadow:inset 0 0 0 3px #000}
+.g7a .cl{width:46px;height:46px;left:-18px;top:-18px;border-radius:50%;background:radial-gradient(circle,#999 0 30%,#e5e5e5 31%)}
+.g7p{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g7p article{background:#1f1f24;border:1px solid #ffffff1f;border-radius:18px;padding:22px}
+.g7p article:nth-child(2){background:#ff3131;border-color:#ff3131}
+.g7p h3{font:28px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.g7p b{display:block;font:44px/1.1 Anton,Impact,sans-serif;margin:10px 0}
+.g7p button{height:46px;border-radius:12px;border:0;background:#f2f2f2;color:#141417;font-weight:600;padding:0 18px;margin-top:14px}
+.site h2{font:clamp(34px,8vw,56px)/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.g7t{display:grid;gap:10px;margin-top:20px}
+.g7t div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;border-left:4px solid #ff3131;padding:6px 14px}
+.g7t div span:last-child{grid-column:1/-1;color:#b9b9c0}
+.g7c{background:#f2f2f2;color:#141417}
+.g7c .w{display:grid;gap:14px}
+.g7c button{height:56px;border-radius:14px;border:0;background:#ff3131;color:#fff;font:22px Anton,Impact,sans-serif;text-transform:uppercase;padding:0 26px;letter-spacing:.03em}
+@media(min-width:760px){.g7h{grid-template-columns:1fr 1fr}.g7c .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="w g7n"><b>SAMPLE IRON AKHADA</b><span>Open 5 AM to 10 PM</span></div>
+<section class="w g7h">
+  <div><h1>Strength gym in your colony</h1><p>Free weights, cardio floor and a women-only morning batch. Drag the dumbbell.</p></div>
+  <div class="g7d" id="d7d"><div class="g7o p3"><div class="g7s p3"><div class="g7a p3">${prism(10, 11, 300)}${discs(1)}${discs(-1)}</div></div></div></div>
+</section>
+<section class="band"><div class="w">
+  <h2>Plans</h2>
+  <div class="g7p">${plans.map(p => `<article class="tl"><h3>${p[0]}</h3><b>${rs(p[1])}</b><p>${p[2]}</p><button data-add="${p[0]} plan">Choose</button></article>`).join('')}</div>
+  <div class="g7t">${batch.map(b => `<div><b>${b[0]}</b><span>${b[1]}</span><span>${b[2]}</span></div>`).join('')}</div>
+</div></section>
+<section class="g7c band"><div class="w">
+  <div><h2>Try one session</h2><p>Come for a trial workout before you join. Bring a towel and water.</p></div>
+  <button data-wa="Hi Iron Akhada, I'd like to book a trial session">Book trial on WhatsApp</button>
+  <p class="note">Sample gym, plans and prices for preview only.</p>
+</div></section>`,
+  init(root) { tilt($$('.g7p article', root), 12); spinDrag($('#d7d', root)); }
+});
+}
+
+/* 8. Real estate */
+{
+const homes = [['2 BHK', 'Benz Circle', 1120, 62, 'Ready to move'], ['3 BHK', 'Gollapudi', 1540, 88, 'Possession Mar 2027'], ['Plot', 'Kankipadu', 2400, 36, 'Approved layout'], ['2 BHK', 'Patamata', 1050, 58, 'Ready to move'], ['3 BHK', 'Poranki', 1680, 95, 'Under construction'], ['Plot', 'Nunna', 1800, 29, 'Approved layout']];
+D.push({
+  name: 'Build-your-block towers', biz: 'Real estate',
+  font: 'family=Manrope:wght@400;600;800',
+  css: `
+.site{background:#fff;color:#023047;font-family:Manrope,system-ui,sans-serif}
+.e8t{background:linear-gradient(180deg,#ffd6a5,#8ecae6)}
+.e8n{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.e8n b{font-weight:800;font-size:20px}
+.e8n button{height:44px;border-radius:12px;border:0;background:#023047;color:#fff;padding:0 16px;font-weight:600}
+.e8h{display:grid;gap:6px;align-items:center}
+.e8h h1{font-size:clamp(36px,8vw,58px);font-weight:800;letter-spacing:-.03em}
+.e8h p{font-size:18px;margin-top:12px;max-width:28em}
+.e8g{height:clamp(300px,82vw,460px)}
+.e8g .fb{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:8px;padding-bottom:30px}
+.e8g .fb i{width:16%;background:repeating-linear-gradient(0deg,#023047 0 14px,#ffb703 14px 20px);border-radius:6px 6px 0 0}
+.e8f{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.e8f button{height:44px;border-radius:99px;border:1.5px solid #023047;background:#fff;padding:0 18px;font-weight:600}
+.e8f button[aria-pressed=true]{background:#fb8500;border-color:#fb8500;color:#fff}
+.site h2{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.02em}
+.e8l{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.e8l article{border-radius:20px;overflow:hidden;background:#f1f7fb;box-shadow:0 10px 24px #02304714}
+.e8l .pic{height:110px;background:linear-gradient(160deg,#8ecae6,#219ebc);position:relative}
+.e8l .pic::after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:70%;background:linear-gradient(90deg,#023047 0 30%,#0a4a6b 30% 62%,#023047 62%);clip-path:polygon(0 30%,30% 30%,30% 0,62% 0,62% 45%,100% 45%,100% 100%,0 100%)}
+.e8l .in{padding:16px}
+.e8l h3{font-size:19px}
+.e8l b{color:#fb8500;font-size:22px}
+.e8l button{height:44px;border-radius:12px;border:0;background:#023047;color:#fff;padding:0 16px;margin-top:10px;font-weight:600}
+.e8e{background:#023047;color:#fff}
+.e8e .w{display:grid;gap:18px}
+.e8e input{width:100%;accent-color:#fb8500;height:44px}
+.e8e .big{font-size:clamp(34px,8vw,52px);font-weight:800;color:#ffb703}
+.e8e button{height:54px;border-radius:14px;border:0;background:#fb8500;color:#fff;font-weight:800;font-size:18px;padding:0 24px;justify-self:start}
+@media(min-width:760px){.e8h{grid-template-columns:1fr 1.1fr}.e8e .w{grid-template-columns:1fr 1fr;align-items:center}}
+`,
+  html: `
+<div class="e8t"><div class="w e8n"><b>Sample Griha Homes</b><button data-wa="Hi Griha Homes, I'd like a site visit this weekend">Site visit</button></div>
+<section class="w e8h">
+  <div><h1>Flats and plots with clear titles</h1><p>RERA-registered projects in and around the city. Drag the blocks to look around.</p></div>
+  <div class="gl e8g" id="d8g"><div class="fb"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:85%"></i></div></div>
+</section></div>
+<section class="band"><div class="w">
+  <h2>Available now</h2>
+  <div class="e8f" role="group" aria-label="Filter">${['All', '2 BHK', '3 BHK', 'Plot'].map((k, i) => `<button type="button" aria-pressed="${!i}" data-k="${k}">${k}</button>`).join('')}</div>
+  <div class="e8l" id="d8l"></div>
+</div></section>
+<section class="e8e band"><div class="w">
+  <div><h2>Monthly EMI</h2><p>Loan of <b id="d8v">₹50 lakh</b> for 20 years at 8.5%, sample rate.</p><label class="sr" for="d8r">Loan amount in lakh</label><input id="d8r" type="range" min="10" max="100" step="1" value="50"></div>
+  <div><p>About</p><p class="big" id="d8e"></p><button data-wa="Hi Griha Homes, please share loan and site visit details">Talk to us on WhatsApp</button></div>
+  <p class="note">Sample builder, listings and rates for preview only.</p>
+</div></section>`,
+  init(root) {
+    const l = $('#d8l', root);
+    const fill = k => { l.innerHTML = homes.filter(h => k === 'All' || h[0] === k).map(h => `<article class="tl"><div class="pic"></div><div class="in"><h3>${h[0]} in ${h[1]}</h3><p>${h[2].toLocaleString('en-IN')} sq ft · ${h[4]}</p><b>₹${h[3]} lakh</b><br><button data-add="${h[0]} in ${h[1]}">Shortlist</button></div></article>`).join(''); tilt($$('article', l), 8); };
+    fill('All');
+    $$('.e8f button', root).forEach(b => b.addEventListener('click', () => { $$('.e8f button', root).forEach(x => x.setAttribute('aria-pressed', x === b)); fill(b.dataset.k); }));
+    const r = $('#d8r', root);
+    const emi = () => { const P = r.value * 1e5, m = .085 / 12, n = 240, e = P * m * (1 + m) ** n / ((1 + m) ** n - 1); $('#d8v', root).textContent = '₹' + r.value + ' lakh'; $('#d8e', root).textContent = rs(Math.round(e / 10) * 10) + ' a month'; };
+    r.addEventListener('input', emi); emi();
+    gl($('#d8g', root), (T, S, G) => {
+      const win = ctex(T, 64, 128, (c, w, h) => { c.fillStyle = '#f1f7fb'; c.fillRect(0, 0, w, h); for (let y = 6; y < h; y += 16) for (let x = 6; x < w; x += 16) { c.fillStyle = Math.random() < .3 ? '#ffb703' : '#219ebc'; c.fillRect(x, y, 9, 10); } });
+      win.wrapS = win.wrapT = T.RepeatWrapping;
+      const ground = new T.Mesh(new T.CylinderGeometry(3.2, 3.2, .2, 40), new T.MeshStandardMaterial({ color: 0x95d5b2 }));
+      ground.position.y = -1.6; G.add(ground);
+      const road = new T.Mesh(new T.BoxGeometry(6.2, .22, .7), new T.MeshStandardMaterial({ color: 0x555b6e }));
+      road.position.y = -1.59; G.add(road);
+      const tw = [[-1.6, -1.2, 1.6], [-.3, -1.4, 2.6], [1.2, -1, 2], [.6, 1.3, 3.2], [-1.4, 1.2, 1.2]];
+      const bars = tw.map(([x, z, h], i) => {
+        const t = win.clone(); t.needsUpdate = true; t.repeat.set(1, h / 1.2);
+        const m = new T.Mesh(new T.BoxGeometry(1, 1, 1), [0, 1, 2, 3, 4, 5].map(f => f === 2 || f === 3 ? new T.MeshStandardMaterial({ color: 0xfb8500 }) : new T.MeshStandardMaterial({ map: t, color: 0xffffff })));
+        m.scale.set(1, h, 1); m.position.set(x, -1.5 + h / 2, z); G.add(m); return m;
+      });
+      const leaf = new T.MeshStandardMaterial({ color: 0x2d6a4f, flatShading: true });
+      [[2.4, .4], [-2.4, .2], [0, 2.4], [2, -2], [-2.3, -1.8]].forEach(([x, z]) => { const c = new T.Mesh(new T.ConeGeometry(.3, .9, 6), leaf); c.position.set(x, -1.05, z); G.add(c); });
+      return t => bars.forEach((m, i) => { const s = Math.min(1, t / 1.2 + 0) || 1; m.scale.y = tw[i][2] * s; m.position.y = -1.5 + m.scale.y / 2; });
+    }, { cy: 3.2, cz: 9, ly: -.3, rx: 0, speed: .003, ground: 0x95d5b2 });
+  }
+});
+}
+
+/* 9. Jewellery */
+{
+const col = [['Bridal necklace set', 'ring'], ['Jhumka earrings', 'drop'], ['Gold bangles', 'bangle'], ['Solitaire rings', 'gem'], ['Temple jewellery', 'neck'], ['Daily-wear chains', 'chain']];
+const art = k => {
+  const g = '#e8b84a', r = '#b3001b';
+  const s = {
+    ring: `<path d="M20 30q30 40 60 0" fill="none" stroke="${g}" stroke-width="5"/>${[0, 1, 2, 3, 4, 5, 6].map(i => `<circle cx="${22 + i * 9.4}" cy="${30 + Math.sin(i / 6 * Math.PI) * 20}" r="4" fill="${i % 2 ? r : g}"/>`).join('')}<path d="M50 52l-7 12h14z" fill="${r}"/>`,
+    drop: `<circle cx="35" cy="22" r="5" fill="${g}"/><path d="M22 60q13-34 26 0z" fill="${g}"/><circle cx="35" cy="66" r="4" fill="${r}"/><circle cx="68" cy="22" r="5" fill="${g}"/><path d="M55 60q13-34 26 0z" fill="${g}"/><circle cx="68" cy="66" r="4" fill="${r}"/>`,
+    bangle: `<ellipse cx="50" cy="42" rx="32" ry="14" fill="none" stroke="${g}" stroke-width="7"/><ellipse cx="50" cy="52" rx="32" ry="14" fill="none" stroke="#c9952e" stroke-width="7"/>`,
+    gem: `<circle cx="50" cy="56" r="18" fill="none" stroke="${g}" stroke-width="5"/><path d="M38 34h24l6 8-18 14-18-14z" fill="#e0f4ff" stroke="#9cc" stroke-width="1"/>`,
+    neck: `<path d="M18 18q32 60 64 0" fill="none" stroke="${g}" stroke-width="4"/>${[0, 1, 2, 3, 4].map(i => `<path d="M${28 + i * 11} ${32 + Math.sin(i / 4 * Math.PI) * 18}l-4 10h8z" fill="${g}"/>`).join('')}<circle cx="50" cy="58" r="7" fill="${r}"/>`,
+    chain: `<path d="M15 25q35 55 70 0" fill="none" stroke="${g}" stroke-width="3" stroke-dasharray="5 3"/><circle cx="50" cy="52" r="5" fill="${g}"/>`,
+  };
+  return `<svg viewBox="0 0 100 80" aria-hidden="true">${s[k]}</svg>`;
+};
+D.push({
+  name: 'Floating jewel box', biz: 'Jewellery shop',
+  font: 'family=Cinzel:wght@500;700&family=Lato:wght@400;700',
+  css: `
+.site{background:#3d0a14;color:#fbefdc;font-family:Lato,system-ui,sans-serif;--gx:50%;--gy:30%}
+.j9n{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-bottom:1px solid #e8b84a44}
+.j9n b{font:700 21px/1.1 Cinzel,Georgia,serif;color:#e8b84a}
+.j9n span{font-size:14px}
+.j9h{position:relative;display:grid;gap:10px;align-items:center;padding-block:26px 40px}
+.j9h::before{content:"";position:absolute;inset:0 -50vw;background:radial-gradient(380px circle at var(--gx) var(--gy),#e8b84a26,#e8b84a00 70%);pointer-events:none}
+.j9h h1{font:500 clamp(34px,8vw,56px)/1.08 Cinzel,Georgia,serif}
+.j9h p{font-size:18px;margin-top:14px;max-width:28em;color:#f0d9c2}
+.j9r{display:inline-flex;gap:14px;flex-wrap:wrap;margin-top:18px;border:1px solid #e8b84a77;border-radius:14px;padding:10px 16px}
+.j9r b{color:#e8b84a}
+.j9g{height:clamp(280px,76vw,440px)}
+.j9g .fb{position:absolute;inset:0;display:grid;place-items:center}
+.j9g .fb svg{width:55%}
+.site h2{font:500 clamp(28px,6vw,42px)/1.1 Cinzel,Georgia,serif;color:#e8b84a}
+.j9c{background:#fbefdc;color:#3d0a14}
+.j9c h2{color:#3d0a14}
+.j9top{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.j9top button{width:44px;height:44px;border-radius:50%;border:1.5px solid #3d0a14;background:none;font-size:20px}
+.j9s{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 2px 10px;scrollbar-width:none}
+.j9s article{flex:0 0 min(72vw,260px);scroll-snap-align:start;background:#3d0a14;color:#fbefdc;border-radius:20px;padding:18px;--mx:50%;--my:30%;background-image:radial-gradient(circle at var(--mx) var(--my),#e8b84a33,#0000 60%)}
+.j9s svg{display:block;width:100%;height:120px}
+.j9s h3{font:500 18px Cinzel,Georgia,serif;margin-top:6px}
+.j9s button{height:44px;border-radius:12px;border:1px solid #e8b84a;background:none;color:#e8b84a;padding:0 16px;margin-top:12px}
+.j9w .w{display:grid;gap:14px}
+.j9w button{height:54px;border-radius:14px;border:0;background:#e8b84a;color:#3d0a14;font-weight:700;font-size:18px;padding:0 24px}
+@media(min-width:760px){.j9h{grid-template-columns:1fr 1fr}.j9w .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="w j9n"><b>Sample Swarna Kosh</b><span>BIS hallmarked gold</span></div>
+<section class="w j9h">
+  <div>
+    <h1>Gold and diamond jewellery for every occasion</h1>
+    <p>See any piece on a video call before you visit. Drag the jewel to turn it.</p>
+    <div class="j9r"><span>Today's rate, sample</span><span>22K <b>${rs(7250)}/g</b></span><span>24K <b>${rs(7910)}/g</b></span></div>
+  </div>
+  <div class="gl j9g" id="d9g"><div class="fb"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 30h40l14 16-34 38-34-38z" fill="#b3001b"/><path d="M30 30h40l14 16H16z" fill="#e0334e"/><path d="M50 30l-10 16 10 38 10-38z" fill="#ff6b81" opacity=".6"/></svg></div></div>
+</section>
+<section class="j9c band"><div class="w">
+  <div class="j9top"><h2>Collections</h2><div><button type="button" id="d9p" aria-label="Previous">‹</button> <button type="button" id="d9n" aria-label="Next">›</button></div></div>
+  <div class="j9s" id="d9s">${col.map(c => `<article class="tl">${art(c[1])}<h3>${c[0]}</h3><button data-add="${c[0]}">Ask for designs</button></article>`).join('')}</div>
+</div></section>
+<section class="j9w band"><div class="w">
+  <div><h2>Book a video call</h2><p>We show you pieces live and share weight and making charges.</p></div>
+  <button data-wa="Hi Swarna Kosh, I'd like a video call to see bridal sets">Video call on WhatsApp</button>
+  <p class="note">Sample jeweller, rates and designs for preview only.</p>
+</div></section>`,
+  init(root) {
+    glow(root); tilt($$('.j9s article', root), 12);
+    const s = $('#d9s', root), step = d => s.scrollBy({ left: d * (s.firstElementChild.offsetWidth + 14), behavior: RM ? 'auto' : 'smooth' });
+    $('#d9p', root).addEventListener('click', () => step(-1)); $('#d9n', root).addEventListener('click', () => step(1));
+    gl($('#d9g', root), (T, S, G) => {
+      const gem = new T.Mesh(new T.OctahedronGeometry(1.1, 0), new T.MeshStandardMaterial({ color: 0xc1002a, metalness: .3, roughness: .12, flatShading: true }));
+      gem.scale.y = 1.35; G.add(gem);
+      const gold = new T.MeshStandardMaterial({ color: 0xe8b84a, metalness: .85, roughness: .28 });
+      const ring = new T.Mesh(new T.TorusGeometry(1.9, .07, 12, 80), gold); ring.rotation.x = 1.25; G.add(ring);
+      const beads = Array.from({ length: 8 }, (_, i) => { const b = new T.Mesh(new T.SphereGeometry(.13, 14, 10), gold); G.add(b); return b; });
+      const box = new T.Mesh(new T.CylinderGeometry(1.3, 1.5, .5, 6), new T.MeshStandardMaterial({ color: 0x6d1422, roughness: .7 }));
+      box.position.y = -2; G.add(box);
+      S.add(new T.PointLight(0xffd9a0, .9, 20).translateX(-3).translateY(2).translateZ(3));
+      return t => { gem.position.y = Math.sin(t * 1.3) * .15; gem.rotation.y = t * .7; beads.forEach((b, i) => { const a = t * .6 + i / 8 * Math.PI * 2; b.position.set(Math.cos(a) * 1.9, Math.sin(a) * .6, Math.sin(a) * 1.9 * .32); }); };
+    }, { cz: 8, cy: .3, speed: .003, ground: 0x3d0a14 });
+  }
+});
+}
+
+/* 10. Sarees */
+{
+const sarees = [['Kanchipuram silk', 'Pure silk, zari border', 14500, '#b5135f', '#f2c14e'], ['Banarasi', 'Katan silk, butta work', 11200, '#0b6e7f', '#f2c14e'], ['Pochampally ikat', 'Handloom cotton silk', 6800, '#e85d04', '#1d3557'], ['Chanderi', 'Light cotton silk', 3900, '#f4a3b5', '#c9a227'], ['Mangalagiri cotton', 'Daily wear, nizam border', 1850, '#2a9d8f', '#e9c46a'], ['Gadwal', 'Cotton body, silk pallu', 7400, '#6a040f', '#ffba08']];
+const strips = 16;
+D.push({
+  name: 'Rippling saree drape', biz: 'Saree and textile shop',
+  font: 'family=Yatra+One&family=Mukta:wght@400;600',
+  css: `
+.site{background:#b5135f;color:#fff4f8;font-family:Mukta,system-ui,sans-serif}
+.t10n{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.t10n b{font:24px/1.1 "Yatra One",Georgia,serif;color:#f2c14e}
+.t10n span{font-size:15px}
+.t10h{display:grid;gap:16px;align-items:center;padding-bottom:44px}
+.t10h h1{font:clamp(36px,8.6vw,60px)/1.08 "Yatra One",Georgia,serif}
+.t10h p{font-size:18px;margin-top:12px;max-width:28em}
+.t10d{height:clamp(280px,74vw,420px);display:flex;justify-content:center;align-items:center;perspective:700px}
+.t10r{display:flex;transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-18deg)}
+.t10r i{position:relative;width:clamp(14px,4.2vw,24px);height:clamp(220px,62vw,340px);background:linear-gradient(180deg,#0b6e7f 0 8%,#f2c14e 8% 12%,#e2457f 12% 74%,#f2c14e 74% 80%,#0b6e7f 80%);transform:rotateY(var(--r)) translateZ(0);transform-origin:left;animation:t10w 3.4s ease-in-out infinite;animation-delay:calc(var(--k) * -.22s);box-shadow:inset 0 0 0 999px var(--sh)}
+.t10r i::after{content:"";position:absolute;inset:14% 0 28%;background:radial-gradient(circle,#f2c14e 0 2px,#0000 3px) 0 0/12px 16px}
+@keyframes t10w{50%{transform:rotateY(calc(var(--r) * -1)) translateZ(10px)}}
+.t10c{background:#fff4f8;color:#4a0626}
+.site h2{font:clamp(28px,6vw,42px)/1.1 "Yatra One",Georgia,serif}
+.t10g{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.t10f{perspective:800px;height:230px}
+.t10f>div{position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.t10f.on>div{transform:rotateY(180deg)}
+.t10f section{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.t10f .a{background:linear-gradient(180deg,var(--c) 0 72%,var(--z) 72% 78%,var(--c) 78%);color:#fff}
+.t10f .a h3{font-size:17px;line-height:1.15;background:#0006;border-radius:10px;padding:6px 8px}
+.t10f .b{background:#4a0626;color:#fff4f8;transform:rotateY(180deg);justify-content:space-between}
+.t10f .b b{font-size:22px;color:#f2c14e}
+.t10f button{height:44px;border-radius:12px;border:0;background:#f2c14e;color:#4a0626;font-weight:600}
+.t10f>div>button.flip{position:absolute;inset:0;opacity:0;width:100%;z-index:1}
+.t10f.on>div>button.flip{display:none}
+.t10w{background:#0b6e7f}
+.t10w .w{display:grid;gap:14px}
+.t10w button{height:54px;border-radius:14px;border:0;background:#f2c14e;color:#4a0626;font-weight:600;font-size:18px;padding:0 24px}
+@media(min-width:760px){.t10h{grid-template-columns:1fr 1fr}.t10g{grid-template-columns:repeat(3,minmax(0,1fr))}.t10w .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="w t10n"><b>Sample Kanchi Weaves</b><span>Handloom since 1988, sample</span></div>
+<section class="w t10h">
+  <div><h1>Silk and handloom sarees, straight from weavers</h1><p>Ask for live video of any saree. We ship across India in 3 to 5 days.</p></div>
+  <div class="t10d" aria-hidden="true"><div class="t10r">${Array.from({ length: strips }, (_, k) => `<i style="--k:${k};--r:${k % 2 ? -28 : 28}deg;--sh:${k % 2 ? '#0003' : '#fff1'}"></i>`).join('')}</div></div>
+</section>
+<section class="t10c band"><div class="w">
+  <h2>Shop by weave</h2><p>Tap a saree to see fabric and price.</p>
+  <div class="t10g">${sarees.map(s => `<div class="t10f"><div><button class="flip" type="button" aria-label="Show details for ${s[0]}"></button><section class="a" style="--c:${s[3]};--z:${s[4]}"><h3>${s[0]}</h3></section><section class="b"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><b>${rs(s[2])}</b><button data-add="${s[0]} saree">Ask on WhatsApp</button></section></div></div>`).join('')}</div>
+</div></section>
+<section class="t10w band"><div class="w">
+  <div><h2>Get the new arrivals catalogue</h2><p>We send photos and prices every Friday.</p></div>
+  <button data-wa="Hi Kanchi Weaves, please send me the new arrivals catalogue">Send me the catalogue</button>
+  <p class="note">Sample shop, sarees and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    $$('.t10f', root).forEach(f => {
+      $('.flip', f).addEventListener('click', () => { f.classList.add('on'); });
+      $('.b', f).addEventListener('click', e => { if (e.target.tagName !== 'BUTTON') f.classList.remove('on'); });
+    });
+  }
+});
+}
+
+/* 11. Bakery */
+{
+const items = [['Black forest cake, 1 kg', 850, '#4a2c2a', '#fff'], ['Pineapple pastry', 70, '#ffd166', '#fff'], ['Fresh fruit tart', 120, '#ff8fab', '#ffd166'], ['Dilkhush bun', 45, '#e9a25b', '#c1121f'], ['Eggless chocolate truffle', 950, '#3b1f1d', '#ff8fab'], ['Osmania biscuits, 250 g', 120, '#f2cc8f', '#fff']];
+const tier = (R, H, Y, side, top) => `<div class="k11t p3" style="transform:translateY(${Y}px)">${prism(16, R, H, '', () => `top:${-H / 2}px;background:linear-gradient(180deg,${top} 0 22%,${side} 22% 88%,${top} 88%)`)}<b style="width:${2 * R}px;height:${2 * R}px;left:${-R}px;top:${-R}px;border-radius:50%;background:radial-gradient(circle,${top} 0 70%,#f3d9e0);transform:translateY(${-H / 2}px) rotateX(90deg)"></b></div>`;
+D.push({
+  name: 'Turning layer cake', biz: 'Bakery',
+  font: 'family=Pacifico&family=Nunito:wght@400;700;800',
+  css: `
+.site{background:#ff8fab;color:#3b1f1d;font-family:Nunito,system-ui,sans-serif}
+.k11n{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
+.k11n b{font:26px/1.3 Pacifico,cursive;color:#fff}
+.k11n span{background:#fff;border-radius:99px;padding:6px 14px;font-weight:800}
+.k11h{display:grid;gap:10px;align-items:center;padding-bottom:30px}
+.k11h h1{font-size:clamp(36px,8.5vw,60px);font-weight:800;letter-spacing:-.02em}
+.k11h p{font-size:18px;margin-top:10px;max-width:28em}
+.k11c{height:clamp(300px,82vw,440px);display:grid;place-items:center;perspective:900px;touch-action:pan-y}
+.k11o{width:0;height:0;position:relative;transform:translateY(30px) rotateX(calc(-18deg + var(--dx,0deg))) rotateY(var(--dy,0deg))}
+.k11s{position:absolute;animation:k11r 14s linear infinite}
+@keyframes k11r{to{transform:rotateY(360deg)}}
+.k11c u{width:24px;height:24px;left:-12px;top:-12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6b6b,#a4161a)}
+.k11p{width:280px;height:280px;left:-140px;top:-140px;border-radius:50%;background:radial-gradient(circle,#fff 0 60%,#ddd);transform:translateY(98px) rotateX(90deg)}
+.k11g{background:#fff7f0}
+.site h2{font-size:clamp(28px,6vw,42px);font-weight:800}
+.k11l{display:grid;gap:14px;margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.k11l article{background:#fff;border-radius:22px;padding:12px;box-shadow:0 6px 0 #ff8fab55}
+.k11l .pic{height:96px;border-radius:16px;background:radial-gradient(circle at 50% 120%,var(--a) 0 55%,#0000 56%),linear-gradient(var(--b),var(--b)) 50% 30%/60% 16% no-repeat,#ffe5ec}
+.k11l h3{font-size:16px;line-height:1.25;margin-top:8px}
+.k11l b{color:#c9184a}
+.k11l button{width:100%;height:44px;border-radius:12px;border:0;background:#3b1f1d;color:#fff;font-weight:800;margin-top:8px}
+.k11f{background:#3b1f1d;color:#fff7f0}
+.k11f form{display:grid;gap:12px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.k11f label{display:grid;gap:4px;font-weight:700}
+.k11f select,.k11f input{height:50px;border-radius:14px;border:0;padding:0 12px;background:#fff7f0;color:#3b1f1d}
+.k11f output{font-size:30px;font-weight:800;color:#ff8fab}
+.k11f button{height:54px;border-radius:14px;border:0;background:#ff8fab;color:#3b1f1d;font-weight:800;font-size:18px}
+@media(min-width:760px){.k11h{grid-template-columns:1fr 1fr}.k11l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+`,
+  html: `
+<div class="w k11n"><b>Sample Mithas Bakery</b><span><span class="cnt">0</span> in bag</span></div>
+<section class="w k11h">
+  <div><h1>Cakes baked to order, eggless on request</h1><p>Order a day ahead for custom cakes. Pastries and buns fresh every morning. Drag the cake.</p></div>
+  <div class="k11c" id="d11c"><div class="k11o p3"><div class="k11s p3"><b class="k11p"></b>${tier(110, 70, 60, '#7b3f2a', '#fff')}${tier(78, 58, -4, '#ff8fab', '#fff')}${tier(50, 46, -56, '#7b3f2a', '#ffe5ec')}<u style="transform:translateY(-92px)"></u><u style="transform:translateY(-92px) rotateY(90deg)"></u></div></div></div>
+</section>
+<section class="k11g band"><div class="w">
+  <h2>Fresh today</h2>
+  <div class="k11l">${items.map(i => `<article class="tl"><div class="pic" style="--a:${i[2]};--b:${i[3]}"></div><h3>${i[0]}</h3><b>${rs(i[1])}</b><button data-add="${i[0]}">Add</button></article>`).join('')}</div>
+</div></section>
+<section class="k11f band"><div class="w">
+  <h2>Custom cake</h2>
+  <form id="d11f">
+    <label for="d11w">Weight<select id="d11w"><option value="550">Half kg</option><option value="950" selected>1 kg</option><option value="1800">2 kg</option></select></label>
+    <label for="d11v">Flavour<select id="d11v"><option>Chocolate truffle</option><option>Butterscotch</option><option>Rasmalai</option><option>Red velvet</option></select></label>
+    <label for="d11m">Message on cake<input id="d11m" maxlength="30" placeholder="Happy birthday Anu"></label>
+    <div><p>Price</p><output id="d11o"></output></div>
+    <button>Order on WhatsApp</button>
+  </form>
+  <p class="note" style="margin-top:14px">Sample bakery, items and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    tilt($$('.k11l article', root), 12); spinDrag($('#d11c', root));
+    const w = $('#d11w', root), o = $('#d11o', root), upd = () => { o.textContent = rs(w.value); };
+    w.addEventListener('change', upd); upd();
+    $('#d11f', root).addEventListener('submit', e => { e.preventDefault(); toast('On the live site this opens WhatsApp with: ' + w.selectedOptions[0].text + ' ' + $('#d11v', root).value + ' cake, ' + o.textContent + '.'); });
+  }
+});
+}
+
+/* 12. Pharmacy */
+{
+const cats = ['Prescription medicines', 'Diabetes care', 'Baby care', 'First aid', 'Devices', 'Ayurveda'];
+const prods = [['Digital thermometer', 249], ['Crepe bandage, 10 cm', 120], ['Hand sanitiser, 500 ml', 185], ['BP monitor', 1650], ['Glucometer strips, 50', 899], ['ORS sachets, pack of 10', 210]];
+const r = 36, H = 120;
+const cap = s => `<b style="width:${2 * r}px;height:${r}px;left:${-r}px;top:${s < 0 ? -H / 2 - r : H / 2}px;border-radius:${s < 0 ? `${r}px ${r}px 0 0` : `0 0 ${r}px ${r}px`};background:${s < 0 ? 'linear-gradient(90deg,#c7361d,#ff6a4d 45%,#c7361d)' : 'linear-gradient(90deg,#cfd3d8,#fff 45%,#cfd3d8)'}"></b><b style="width:${2 * r}px;height:${2 * r}px;left:${-r}px;top:${-r}px;border-radius:50%;background:${s < 0 ? '#e4462a' : '#f1f2f4'};transform:translateY(${s * (H / 2 + r * .55)}px) rotateX(90deg) scale(.8)"></b>`;
+D.push({
+  name: 'Split capsule', biz: 'Pharmacy',
+  font: 'family=DM+Sans:wght@400;500;700',
+  css: `
+.site{background:#fff;color:#1b1b1f;font-family:"DM Sans",system-ui,sans-serif}
+.p12n{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.p12n b{font-size:21px;font-weight:700}
+.p12n b::before{content:"";display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-2px;background:#ff5436;clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.p12n span{font-size:14px;color:#55565c}
+.p12h{display:grid;gap:10px;align-items:center;padding-bottom:36px}
+.p12h h1{font-size:clamp(36px,8vw,58px);font-weight:700;letter-spacing:-.03em}
+.p12h p{font-size:18px;color:#45464c;margin-top:12px;max-width:28em}
+.p12u{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.p12u label{display:inline-flex;align-items:center;height:52px;border-radius:14px;background:#ff5436;color:#fff;font-weight:700;padding:0 20px;cursor:pointer}
+.p12u input{position:absolute;opacity:0;width:1px}
+.p12u input:focus-visible+label{outline:3px solid #7cc4ff;outline-offset:2px}
+.p12u output{font-weight:500}
+.p12k{height:clamp(260px,72vw,420px);display:grid;place-items:center;perspective:800px;touch-action:pan-y;position:relative;background:radial-gradient(circle at 50% 50%,#ffe4dd 0 38%,#fff 39%)}
+.p12o{width:0;height:0;position:relative;transform:rotateX(var(--dx,-10deg)) rotateY(var(--dy,0deg)) rotateZ(-35deg)}
+.p12s{position:absolute;animation:p12r 8s linear infinite}
+.p12k.fast .p12s{animation-duration:1s}
+@keyframes p12r{to{transform:rotateX(360deg)}}
+.p12s i{background:linear-gradient(180deg,#ff5436 0 50%,#f4f5f7 50%)}
+.p12k em{position:absolute;width:10px;height:10px;border-radius:50%;background:#ff5436;opacity:.5;animation:p12f 5s ease-in-out infinite}
+@keyframes p12f{50%{transform:translateY(-18px)}}
+.p12c{background:#fff1ed}
+.site h2{font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-.02em}
+.p12t{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.p12t span{border:1.5px solid #1b1b1f;border-radius:99px;padding:8px 14px;font-weight:500;background:#fff}
+.p12l{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.p12l article{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:14px 14px 14px 18px}
+.p12l b{display:block;color:#ff5436}
+.p12l button{height:44px;border-radius:12px;border:0;background:#1b1b1f;color:#fff;padding:0 16px;font-weight:700;flex:none}
+.p12w{background:#1b1b1f;color:#fff}
+.p12w .w{display:grid;gap:14px}
+.p12w button{height:54px;border-radius:14px;border:0;background:#ff5436;color:#fff;font-weight:700;font-size:18px;padding:0 24px}
+@media(min-width:760px){.p12h{grid-template-columns:1.1fr 1fr}.p12w .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="w p12n"><b>Sample Sehat Medicals</b><span>Open 8 AM to 11 PM</span></div>
+<section class="w p12h">
+  <div>
+    <h1>Send your prescription, get medicines home</h1>
+    <p>Upload a photo of the doctor's slip. Our pharmacist confirms stock and price before delivery.</p>
+    <div class="p12u"><input id="d12u" type="file" accept="image/*,.pdf"><label for="d12u">Upload prescription</label><output id="d12o"></output></div>
+  </div>
+  <div class="p12k" id="d12k">${[[12, 20], [80, 15], [20, 78], [86, 70], [50, 8]].map((p, k) => `<em style="left:${p[0]}%;top:${p[1]}%;animation-delay:${k * -.9}s"></em>`).join('')}<div class="p12o p3"><div class="p12s p3">${prism(14, r, H, '', () => `top:${-H / 2}px`)}${cap(-1)}${cap(1)}</div></div></div>
+</section>
+<section class="p12c band"><div class="w">
+  <h2>Shop by category</h2>
+  <div class="p12t">${cats.map(c => `<span>${c}</span>`).join('')}</div>
+  <div class="p12l">${prods.map(p => `<article class="tl"><div>${p[0]}<b>${rs(p[1])}</b></div><button data-add="${p[0]}">Add</button></article>`).join('')}</div>
+</div></section>
+<section class="p12w band"><div class="w">
+  <div><h2>Order on WhatsApp</h2><p>Free delivery above ${rs(300)} within 3 km. Prescription medicines only against a valid prescription.</p></div>
+  <button data-wa="Hi Sehat Medicals, I'd like to order medicines, sending my prescription">Chat with the pharmacist</button>
+  <p class="note">Sample pharmacy, products and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    tilt($$('.p12l article', root), 8);
+    const k = $('#d12k', root); spinDrag(k);
+    k.addEventListener('pointerdown', () => { k.classList.add('fast'); setTimeout(() => k.classList.remove('fast'), 1000); });
+    $('#d12u', root).addEventListener('change', e => { const f = e.target.files[0]; $('#d12o', root).textContent = f ? 'Ready to send: ' + f.name : ''; });
+  }
+});
+}
+
+/* 13. Coaching centre */
+{
+const courses = [['IIT-JEE foundation', 'Class 8 to 10', 'Mon, Wed, Fri 5 to 7 PM', 2500], ['JEE Main', 'Class 11 and 12', 'Daily 6 to 8 AM', 4200], ['NEET', 'Class 11 and 12', 'Daily 4 to 7 PM', 4500], ['Spoken English', 'Any age', 'Sat and Sun 10 AM', 1500], ['Maths tuition', 'Class 6 to 10', 'Tue, Thu 5 PM', 1800]];
+const hts = [40, 66, 94, 124, 160];
+const cub = (h, k) => { const w = 46; const f = (st, c) => `<i style="${st};background:${c}"></i>`; return `<div class="b13b p3" style="left:${k * 62}px;top:${k * 6}px;animation-delay:${k * .12}s">${f(`width:${w}px;height:${w}px;transform:translateZ(${h}px)`, '#ffffff')}${f(`width:${w}px;height:${h}px;top:${w}px;transform-origin:top;transform:rotateX(90deg)`, '#1240e0')}${f(`width:${w}px;height:${h}px;top:0;transform-origin:top;transform:rotateX(90deg)`, '#0a2a9e')}${f(`width:${h}px;height:${w}px;left:${w}px;transform-origin:left;transform:rotateY(-90deg)`, k === 4 ? '#ff4f3a' : '#3d63ff')}${f(`width:${h}px;height:${w}px;left:0;transform-origin:left;transform:rotateY(-90deg)`, '#0a2a9e')}</div>`; };
+D.push({
+  name: 'Rising step bars', biz: 'Coaching centre',
+  font: 'family=Space+Grotesk:wght@400;500;700',
+  css: `
+.site{background:#fff;color:#0c1230;font-family:"Space Grotesk",system-ui,sans-serif;background-image:linear-gradient(#1240e012 1px,#0000 1px),linear-gradient(90deg,#1240e012 1px,#0000 1px);background-size:24px 24px}
+.a13n{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.a13n b{font-size:21px;font-weight:700}
+.a13n button{height:44px;border-radius:10px;border:2px solid #0c1230;background:#fff;font-weight:700;padding:0 14px}
+.a13h{display:grid;gap:10px;align-items:center;padding-bottom:30px}
+.a13h h1{font-size:clamp(36px,8vw,58px);font-weight:700;letter-spacing:-.03em}
+.a13h p{font-size:18px;margin-top:12px;max-width:28em}
+.a13h mark{background:#ffd8d3;color:inherit;padding:0 4px}
+.a13s{height:clamp(260px,70vw,400px);display:grid;place-items:center;perspective:1000px;touch-action:pan-y}
+.a13f{width:300px;height:80px;position:relative;transform:translateY(40px) rotateX(calc(56deg + var(--dx,0deg))) rotateZ(calc(-38deg + var(--dy,0deg)))}
+.b13b{position:absolute;width:46px;height:46px;transform-style:preserve-3d;animation:b13g 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes b13g{from{transform:scale3d(1,1,.04)}}
+.b13b i{left:0;top:0;box-shadow:inset 0 0 0 1px #0c123022}
+.a13c{background:#0c1230;color:#fff}
+.site h2{font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:-.02em}
+.a13c table{width:100%;border-collapse:collapse;margin-top:20px}
+.a13c th{text-align:start;color:#9fb0ff;font-weight:500;padding:8px}
+.a13c td{padding:12px 8px;border-top:1px solid #ffffff22}
+.a13c td b{color:#ff8a7a}
+.a13c button{height:44px;border-radius:10px;border:0;background:#ff4f3a;color:#fff;font-weight:700;padding:0 14px}
+@media(max-width:700px){.a13c thead{display:none}.a13c tr{display:grid;padding-block:10px;border-top:1px solid #ffffff22}.a13c td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.a13c td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:#9fb0ff}}
+.a13d .w{display:grid;gap:16px}
+.a13d form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.a13d input,.a13d select{height:50px;border-radius:10px;border:2px solid #0c1230;padding:0 12px;background:#fff;color:#0c1230}
+.a13d form button{height:50px;border-radius:10px;border:0;background:#1240e0;color:#fff;font-weight:700;font-size:17px}
+@media(min-width:760px){.a13h{grid-template-columns:1fr 1fr}}
+`,
+  html: `
+<div class="w a13n"><b>Sample Lakshya Academy</b><button data-wa="Hi Lakshya Academy, I'd like to book a free demo class">Free demo</button></div>
+<section class="w a13h">
+  <div><h1>Small batches, weekly tests, doubt hours every day</h1><p>Coaching for school, JEE and NEET. <mark>Batch size 25 at most.</mark> Drag the steps to turn them.</p></div>
+  <div class="a13s" id="d13s"><div class="a13f p3">${hts.map(cub).join('')}</div></div>
+</section>
+<section class="a13c band"><div class="w">
+  <h2>Courses and batches</h2>
+  <table><thead><tr><th>Course</th><th>For</th><th>Timing</th><th>Fee a month</th><th></th></tr></thead>
+  <tbody>${courses.map(c => `<tr><td data-l="Course"><b>${c[0]}</b></td><td data-l="For">${c[1]}</td><td data-l="Timing">${c[2]}</td><td data-l="Fee">${rs(c[3])}</td><td data-l=""><button data-add="${c[0]}">Enquire</button></td></tr>`).join('')}</tbody></table>
+</div></section>
+<section class="a13d band"><div class="w">
+  <h2>Book a free demo class</h2>
+  <form id="d13f"><label class="sr" for="d13n">Student name</label><input id="d13n" placeholder="Student name"><label class="sr" for="d13c">Course</label><select id="d13c">${courses.map(c => `<option>${c[0]}</option>`).join('')}</select><button>Send on WhatsApp</button></form>
+  <p class="note">Sample academy, courses and fees for preview only.</p>
+</div></section>`,
+  init(root) {
+    spinDrag($('#d13s', root));
+    $('#d13f', root).addEventListener('submit', e => { e.preventDefault(); toast('On the live site this opens WhatsApp with: demo class for ' + $('#d13c', root).value + '.'); });
+  }
+});
+}
+
+/* 14. Travel agency */
+{
+const scenes = [
+  ['Kerala backwaters', '#00a6a6', `<rect width="200" height="140" fill="#7fd1c7"/><circle cx="150" cy="40" r="18" fill="#ffd166"/><rect y="86" width="200" height="54" fill="#0a7f8c"/><path d="M30 86q4-40 0-60M30 26q-20 4-26 14M30 26q20 2 26 14M30 26q-6-14-20-16M30 26q8-12 22-12" stroke="#1b4332" stroke-width="5" fill="none"/><path d="M80 98h80l-12 12h-56z" fill="#6d4c41"/><path d="M92 98q28-22 56 0" fill="#d4a373"/>`],
+  ['Himachal hills', '#3a86ff', `<rect width="200" height="140" fill="#bde0fe"/><path d="M0 120L60 40l40 50 30-30 70 60v20H0z" fill="#3a5a40"/><path d="M60 40l14 18-14-4-12 8zM130 60l10 10-10-2-8 6z" fill="#fff"/><path d="M0 140V110l40-20 60 30 100-10v30z" fill="#588157"/>`],
+  ['Rajasthan dunes', '#ff6b35', `<rect width="200" height="140" fill="#ffd6a5"/><circle cx="50" cy="44" r="22" fill="#ff9f1c"/><path d="M120 76h50v-14l-6-6v-10h-8v10l-6 6v-6h-8v6l-6-6v-10h-8v10l-8 6z" fill="#9c6644"/><path d="M0 110q50-30 100 0t100-6v36H0z" fill="#e9a03b"/><path d="M0 128q60-20 120 0t80 0v12H0z" fill="#cc7a28"/>`],
+];
+const packs = [['Kerala backwaters', '4 nights', 18500, 'Houseboat night, Munnar'], ['Goa beaches', '3 nights', 12900, 'North and South Goa tour'], ['Himachal hills', '5 nights', 21500, 'Shimla, Manali, Volvo bus'], ['Rajasthan forts', '6 nights', 24900, 'Jaipur, Jodhpur, Jaisalmer']];
+D.push({
+  name: 'Fanning postcards', biz: 'Travel agency',
+  font: 'family=Josefin+Sans:wght@400;600;700&family=Caveat:wght@600',
+  css: `
+.site{background:#00a6a6;color:#073b3a;font-family:"Josefin Sans",system-ui,sans-serif}
+.y14n{display:flex;justify-content:space-between;align-items:center;padding-block:16px;color:#fff}
+.y14n b{font-size:22px;font-weight:700}
+.y14n span{font:24px Caveat,cursive;color:#ffe8c2}
+.y14h{display:grid;gap:10px;align-items:center;padding-bottom:40px;color:#fff}
+.y14h h1{font-size:clamp(36px,8.5vw,60px);font-weight:700}
+.y14h p{font-size:18px;margin-top:12px;max-width:28em}
+.y14d{height:clamp(280px,76vw,420px);display:grid;place-items:center;perspective:1000px;cursor:pointer}
+.y14k{position:relative;width:min(64vw,280px);aspect-ratio:1.42}
+.y14k figure{position:absolute;inset:0;margin:0;background:#fff;border-radius:10px;padding:8px 8px 30px;box-shadow:0 18px 30px #0004;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform:translateX(calc(var(--k) * 10px)) translateZ(calc(var(--k) * -40px)) rotateZ(calc(var(--k) * -5deg))}
+.y14k.fan figure{transform:translateX(calc((var(--k) - 1) * 46%)) translateY(calc(var(--j) * 10px)) translateZ(calc(var(--k) * -10px)) rotateZ(calc((var(--k) - 1) * 9deg))}
+.y14k svg{display:block;width:100%;height:100%;border-radius:4px}
+.y14k figcaption{position:absolute;left:12px;bottom:2px;font:22px Caveat,cursive;color:#073b3a}
+.y14p{background:#ffe8c2}
+.site h2{font-size:clamp(28px,6vw,42px);font-weight:700}
+.y14g{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.y14g article{background:#fff;border-radius:6px;padding:18px;border:2px dashed #00a6a6}
+.y14g h3{font-size:20px}
+.y14g b{display:block;font-size:26px;color:#ff6b35;margin-top:8px}
+.y14g small{font-size:14px}
+.y14g button{height:44px;border-radius:99px;border:0;background:#073b3a;color:#fff;padding:0 18px;margin-top:10px;font-weight:600}
+.y14f{background:#ff6b35;color:#fff}
+.y14f form{display:grid;gap:12px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.y14f label{display:grid;gap:4px;font-weight:600}
+.y14f select,.y14f input{height:50px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:#073b3a}
+.y14f button{height:54px;border-radius:12px;border:0;background:#073b3a;color:#fff;font-weight:700;font-size:18px;align-self:end}
+@media(min-width:760px){.y14h{grid-template-columns:1fr 1.1fr}}
+`,
+  html: `
+<div class="w y14n"><b>Sample Yatra Trails</b><span>Plan, book, go</span></div>
+<section class="w y14h">
+  <div><h1>Family holidays across India, planned for you</h1><p>Trains, hotels, cabs and sightseeing in one booking. Tap the postcards.</p></div>
+  <div class="y14d" id="d14d"><div class="y14k tl p3" id="d14k">${scenes.map((s, k) => `<figure style="--k:${2 - k};--j:${k === 1 ? 0 : 1}"><svg viewBox="0 0 200 140" aria-hidden="true">${s[2]}</svg><figcaption>${s[0]}</figcaption></figure>`).join('')}</div></div>
+</section>
+<section class="y14p band"><div class="w">
+  <h2>Popular packages</h2>
+  <div class="y14g">${packs.map(p => `<article class="tl"><h3>${p[0]}</h3><p>${p[1]} · ${p[3]}</p><b>${rs(p[2])} <small>per person</small></b><button data-add="${p[0]} package">Enquire</button></article>`).join('')}</div>
+</div></section>
+<section class="y14f band"><div class="w">
+  <h2>Plan my trip</h2>
+  <form id="d14f">
+    <label for="d14w">Where<select id="d14w">${packs.map(p => `<option>${p[0]}</option>`).join('')}</select></label>
+    <label for="d14p">People<input id="d14p" type="number" min="1" max="20" value="4"></label>
+    <label for="d14m">Month<select id="d14m"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option></select></label>
+    <button>Get a quote on WhatsApp</button>
+  </form>
+  <p class="note" style="margin-top:14px">Sample agency, packages and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    const k = $('#d14k', root);
+    tilt([k], 14);
+    $('#d14d', root).addEventListener('click', () => k.classList.toggle('fan'));
+    $('#d14f', root).addEventListener('submit', e => { e.preventDefault(); toast('On the live site this opens WhatsApp with: ' + $('#d14w', root).value + ' for ' + $('#d14p', root).value + ' people in ' + $('#d14m', root).value + '.'); });
+  }
+});
+}
+
+/* 15. Auto service */
+{
+const svc = { Car: [['General service', 3499, 'Oil, filters, 40-point check'], ['Brake pads', 2200, 'Front pair, fitted'], ['AC gas refill', 1800, 'Leak test included'], ['Wheel alignment', 600, 'With balancing']], Bike: [['General service', 799, 'Oil change, chain clean'], ['Brake shoes', 450, 'Front or rear'], ['Battery check', 0, 'Free with any service'], ['Puncture repair', 120, 'Tubeless or tube']] };
+const R = 92, Tk = 46, N = 24;
+const tread = Array.from({ length: N }, (_, i) => { const w = 2 * Math.PI * R / N * 1.04; return `<i style="width:${w.toFixed(1)}px;height:${Tk}px;left:${(-w / 2).toFixed(1)}px;top:${-Tk / 2}px;transform:rotateZ(${i * 360 / N}deg) translateY(${-R}px) rotateX(90deg)"></i>`; }).join('');
+const side = z => `<b style="width:${2 * R}px;height:${2 * R}px;left:${-R}px;top:${-R}px;transform:translateZ(${z}px)"></b>`;
+D.push({
+  name: 'Rolling tyre', biz: 'Car and bike service',
+  font: 'family=Chakra+Petch:wght@500;700',
+  css: `
+.site{background:#fff;color:#22262c;font-family:"Chakra Petch",system-ui,sans-serif}
+.v15n{display:flex;justify-content:space-between;align-items:center;padding-block:16px;border-bottom:4px solid #ff6a00}
+.v15n b{font-size:22px;font-weight:700}
+.v15n span{font-weight:500}
+.v15h{display:grid;gap:10px;align-items:center;padding-block:24px 40px}
+.v15h h1{font-size:clamp(36px,8.5vw,60px);font-weight:700;text-transform:uppercase}
+.v15h p{font-size:18px;margin-top:12px;max-width:28em;color:#4a5059}
+.v15w{height:clamp(280px,76vw,420px);display:grid;place-items:center;perspective:900px;position:relative;touch-action:pan-y;background:linear-gradient(#0000 78%,#eceef1 78%)}
+.v15w svg{position:absolute;width:46%;right:2%;top:4%;animation:v15g 12s linear infinite}
+@keyframes v15g{to{transform:rotate(360deg)}}
+.v15o{width:0;height:0;position:relative;transform:rotateX(var(--dx,8deg)) rotateY(calc(-34deg + var(--dy,0deg)))}
+.v15r{position:absolute;animation:v15s 3s linear infinite}
+@keyframes v15s{to{transform:rotateZ(360deg)}}
+.v15r i{background:repeating-linear-gradient(90deg,#1c1c1e 0 6px,#3a3a3e 6px 9px)}
+.v15r b{border-radius:50%;background:radial-gradient(circle,#d9dde2 0 12%,#8d949e 13% 15%,#0000 16%),conic-gradient(from 0deg,#b9c0c9 0 10deg,#0000 10deg 72deg,#b9c0c9 72deg 82deg,#0000 82deg 144deg,#b9c0c9 144deg 154deg,#0000 154deg 216deg,#b9c0c9 216deg 226deg,#0000 226deg 288deg,#b9c0c9 288deg 298deg,#0000 298deg),radial-gradient(circle,#5b626c 0 52%,#c4cad2 53% 56%,#2a2a2e 57% 92%,#1c1c1e 93%)}
+.v15s{background:#eceef1}
+.site h2{font-size:clamp(28px,6vw,42px);font-weight:700;text-transform:uppercase}
+.v15t{display:inline-flex;margin-top:16px;border:2px solid #22262c;border-radius:12px;overflow:hidden}
+.v15t button{height:44px;border:0;background:#fff;padding:0 22px;font-weight:700}
+.v15t button[aria-pressed=true]{background:#22262c;color:#fff}
+.v15g{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.v15g article{background:#fff;border-radius:8px;padding:18px;border-top:6px solid #ff6a00}
+.v15g b{display:block;font-size:26px;color:#ff6a00;margin-top:6px}
+.v15b{background:#22262c;color:#fff}
+.v15b .w{display:grid;gap:14px}
+.v15b label{display:flex;gap:10px;align-items:center;min-height:44px}
+.v15b input[type=checkbox]{width:24px;height:24px;accent-color:#ff6a00}
+.v15b button{height:56px;border-radius:8px;border:0;background:#ff6a00;color:#fff;font-weight:700;font-size:18px;padding:0 24px;justify-self:start;text-transform:uppercase}
+@media(min-width:760px){.v15h{grid-template-columns:1fr 1fr}}
+`,
+  html: `
+<div class="w v15n"><b>Sample Speedfix Garage</b><span>Mon to Sat, 9 to 7</span></div>
+<section class="w v15h">
+  <div><h1>Car and bike service with pick-up from home</h1><p>Fixed prices shown before we start. Photos of old parts sent on WhatsApp. Drag the wheel.</p></div>
+  <div class="v15w" id="d15w"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#ff6a0033" d="${Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2, b = a + Math.PI / 12; const p = (r, t) => (50 + r * Math.cos(t)).toFixed(1) + ' ' + (50 + r * Math.sin(t)).toFixed(1); return (i ? 'L' : 'M') + p(46, a) + 'L' + p(46, b) + 'L' + p(36, b + .1) + 'L' + p(36, a + Math.PI / 6 - .1); }).join('') + 'Z'}"/><circle cx="50" cy="50" r="14" fill="#fff"/></svg><div class="v15o p3"><div class="v15r p3">${tread}${side(Tk / 2)}${side(-Tk / 2)}</div></div></div>
+</section>
+<section class="v15s band"><div class="w">
+  <h2>Services and prices</h2>
+  <div class="v15t" role="group" aria-label="Vehicle"><button type="button" aria-pressed="true" data-k="Car">Car</button><button type="button" aria-pressed="false" data-k="Bike">Bike</button></div>
+  <div class="v15g" id="d15g"></div>
+</div></section>
+<section class="v15b band"><div class="w">
+  <h2>Book a slot</h2>
+  <label for="d15p"><input id="d15p" type="checkbox" checked> Pick up and drop my vehicle, ${rs(199)}</label>
+  <button data-wa="Hi Speedfix, I'd like to book a service with pick-up">Book on WhatsApp</button>
+  <p class="note">Sample garage, services and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    spinDrag($('#d15w', root));
+    const g = $('#d15g', root);
+    const fill = k => { g.innerHTML = svc[k].map(s => `<article class="tl"><h3>${s[0]}</h3><p>${s[2]}</p><b>${s[1] ? rs(s[1]) : 'Free'}</b></article>`).join(''); tilt($$('article', g), 10); };
+    fill('Car');
+    $$('.v15t button', root).forEach(b => b.addEventListener('click', () => { $$('.v15t button', root).forEach(x => x.setAttribute('aria-pressed', x === b)); fill(b.dataset.k); }));
+  }
+});
+}
+
+/* 16. Electronics */
+{
+const stock = {
+  Phones: [['Sample Nova 5G, 8/128 GB', 17999, ['6.7 inch', '5000 mAh', '50 MP']], ['Sample Pixelon A3, 6/128 GB', 12499, ['6.5 inch', '5000 mAh', '48 MP']], ['Sample Volt Pro, 12/256 GB', 29999, ['6.8 inch AMOLED', '120 Hz', '64 MP']]],
+  TVs: [['43 inch 4K smart TV', 26990, ['4K', 'Wi-Fi', '3 HDMI']], ['32 inch HD smart TV', 13490, ['HD ready', 'Wi-Fi', '2 HDMI']], ['55 inch 4K QLED TV', 44990, ['QLED', 'Dolby audio', 'Voice remote']]],
+  Kitchen: [['Mixer grinder, 750 W', 3299, ['3 jars', '2-year warranty']], ['Induction cooktop', 2199, ['2000 W', '8 presets']], ['Air fryer, 4 L', 4999, ['1400 W', 'Timer']]],
+};
+D.push({
+  name: 'Floating phone showcase', biz: 'Electronics store',
+  font: 'family=Rubik:wght@400;500;700;800',
+  css: `
+.site{background:#0047ff;color:#fff;font-family:Rubik,system-ui,sans-serif;--gx:60%;--gy:30%}
+.e16n{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.e16n b{font-size:22px;font-weight:800}
+.e16n span{background:#ffd400;color:#001a66;border-radius:10px;padding:6px 12px;font-weight:700}
+.e16h{position:relative;display:grid;gap:10px;align-items:center;padding-bottom:40px}
+.e16h::before{content:"";position:absolute;inset:-60px -50vw 0;background:radial-gradient(360px circle at var(--gx) var(--gy),#ffffff30,#fff0 70%);pointer-events:none}
+.e16h h1{font-size:clamp(36px,8.5vw,60px);font-weight:800;letter-spacing:-.02em}
+.e16h p{font-size:18px;margin-top:12px;max-width:28em;color:#dfe7ff}
+.e16g{height:clamp(300px,82vw,460px)}
+.e16g .fb{position:absolute;inset:0;display:grid;place-items:center}
+.e16g .fb i{display:block;width:34%;aspect-ratio:.5;border-radius:24px;background:linear-gradient(160deg,#5b8cff,#001a66);box-shadow:0 0 0 6px #111,0 30px 40px #0006}
+.e16s{background:#f2f5ff;color:#001a66}
+.site h2{font-size:clamp(28px,6vw,42px);font-weight:800}
+.e16t{display:flex;gap:6px;margin-top:16px;background:#dfe7ff;border-radius:14px;padding:4px;width:max-content;max-width:100%}
+.e16t button{height:44px;border:0;border-radius:10px;background:none;padding:0 18px;font-weight:700;color:#001a66}
+.e16t button[aria-pressed=true]{background:#0047ff;color:#fff}
+.e16l{display:grid;gap:16px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.e16l article{background:#fff;border-radius:20px;padding:18px;box-shadow:0 12px 26px #0047ff1a;--mx:50%;--my:0%;background-image:radial-gradient(circle at var(--mx) var(--my),#ffd40033,#fff0 55%)}
+.e16l h3{font-size:18px}
+.e16l ul{list-style:none;padding:0;margin:10px 0;display:flex;gap:6px;flex-wrap:wrap}
+.e16l li{background:#eef2ff;border-radius:8px;padding:4px 8px;font-size:14px}
+.e16l b{font-size:26px}
+.e16l small{display:block;color:#4a5a99;font-size:14px}
+.e16l button{height:44px;border-radius:12px;border:0;background:#001a66;color:#fff;padding:0 16px;margin-top:10px;font-weight:700}
+.e16w{background:#ffd400;color:#001a66}
+.e16w .w{display:grid;gap:14px}
+.e16w button{height:54px;border-radius:14px;border:0;background:#0047ff;color:#fff;font-weight:700;font-size:18px;padding:0 24px}
+@media(min-width:760px){.e16h{grid-template-columns:1fr 1fr}.e16w .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="w e16n"><b>Sample Bijli Electronics</b><span>EMI available</span></div>
+<section class="w e16h">
+  <div><h1>Phones, TVs and kitchen appliances at shop prices</h1><p>Check stock on WhatsApp, pick up the same day or get it delivered. Drag the phone.</p></div>
+  <div class="gl e16g" id="d16g"><div class="fb"><i></i></div></div>
+</section>
+<section class="e16s band"><div class="w">
+  <h2>In stock</h2>
+  <div class="e16t" role="group" aria-label="Category">${Object.keys(stock).map((k, i) => `<button type="button" aria-pressed="${!i}" data-k="${k}">${k}</button>`).join('')}</div>
+  <div class="e16l" id="d16l"></div>
+</div></section>
+<section class="e16w band"><div class="w">
+  <div><h2>Ask for the best price</h2><p>Tell us the model, we reply with price, colours and EMI options.</p></div>
+  <button data-wa="Hi Bijli Electronics, what is your best price for this model?">Ask on WhatsApp</button>
+  <p class="note">Sample store, models and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    glow(root);
+    const l = $('#d16l', root);
+    const fill = k => { l.innerHTML = stock[k].map(p => `<article class="tl"><h3>${p[0]}</h3><ul>${p[2].map(s => `<li>${s}</li>`).join('')}</ul><b>${rs(p[1])}</b><small>EMI from ${rs(Math.ceil(p[1] / 12 / 10) * 10)} a month for 12 months, sample</small><button data-add="${p[0]}">Reserve</button></article>`).join(''); tilt($$('article', l), 10); };
+    fill('Phones');
+    $$('.e16t button', root).forEach(b => b.addEventListener('click', () => { $$('.e16t button', root).forEach(x => x.setAttribute('aria-pressed', x === b)); fill(b.dataset.k); }));
+    gl($('#d16g', root), (T, S, G) => {
+      const scr = ctex(T, 256, 512, (c, w, h) => {
+        const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#5b8cff'); g.addColorStop(1, '#ff7ab6'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+        c.fillStyle = '#ffffffcc'; c.font = '700 54px sans-serif'; c.fillText('10:24', 40, 110);
+        const cols = ['#ffd400', '#00c2a8', '#ff5d5d', '#ffffff'];
+        for (let i = 0; i < 12; i++) { c.fillStyle = cols[i % 4]; const x = 30 + (i % 4) * 52, y = 220 + Math.floor(i / 4) * 64; c.beginPath(); c.roundRect ? c.roundRect(x, y, 40, 40, 10) : c.rect(x, y, 40, 40); c.fill(); }
+      });
+      const body = new T.MeshStandardMaterial({ color: 0x15171c, metalness: .6, roughness: .3 });
+      const ph = new T.Group();
+      ph.add(new T.Mesh(new T.BoxGeometry(1.5, 3.05, .16), body));
+      const s = new T.Mesh(new T.PlaneGeometry(1.38, 2.9), new T.MeshBasicMaterial({ map: scr })); s.position.z = .085; ph.add(s);
+      const cam = new T.Mesh(new T.BoxGeometry(.5, .5, .06), body); cam.position.set(-.38, 1.1, -.1); ph.add(cam);
+      [[-.5, 1.22], [-.26, 1.22], [-.5, .98]].forEach(([x, y]) => { const l = new T.Mesh(new T.CylinderGeometry(.08, .08, .04, 20), new T.MeshStandardMaterial({ color: 0x223355, metalness: .9, roughness: .15 })); l.rotation.x = Math.PI / 2; l.position.set(x, y, -.14); ph.add(l); });
+      G.add(ph);
+      const tab = new T.Mesh(new T.BoxGeometry(3, 2.1, .12), new T.MeshStandardMaterial({ color: 0xc9d4ff, metalness: .4, roughness: .4 }));
+      tab.position.set(1.1, -.3, -1.4); tab.rotation.y = -.3; G.add(tab);
+      const bud = new T.Mesh(new T.CylinderGeometry(.42, .42, .5, 24), new T.MeshStandardMaterial({ color: 0xffffff, roughness: .3 }));
+      bud.rotation.z = Math.PI / 2; bud.position.set(-1.5, -1.3, .6); G.add(bud);
+      return t => { ph.position.y = Math.sin(t * 1.2) * .12; ph.rotation.z = Math.sin(t * .8) * .06; };
+    }, { cz: 8, speed: .006, ground: 0x0047ff });
+  }
+});
+}
+
+/* 17. Photo studio */
+{
+const pf = [['Wedding', 'linear-gradient(160deg,#e10600,#2b0000)', 2], ['Pre-wedding', 'linear-gradient(200deg,#ffb38a,#5a2a27)', 1], ['Baby shoot', 'linear-gradient(160deg,#f4f4f4,#9a9a9a)', 1], ['Product shoot', 'linear-gradient(140deg,#333,#000)', 1], ['Birthday', 'linear-gradient(180deg,#ffcf5a,#c0392b)', 2], ['Portrait', 'linear-gradient(140deg,#777,#111)', 1]];
+const packs = [['Passport photos, 8 copies', 150], ['Baby shoot, 1 hour', 4500], ['Pre-wedding, half day', 18000], ['Wedding, 2 days with album', 85000]];
+D.push({
+  name: 'Depth lens aperture', biz: 'Photo studio',
+  font: 'family=Syne:wght@500;700;800',
+  css: `
+.site{background:#111;color:#f5f5f5;font-family:Syne,system-ui,sans-serif;--gx:50%;--gy:40%}
+.s17n{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.s17n b{font-size:22px;font-weight:800}
+.s17n span{color:#e10600;font-weight:700}
+.s17h{position:relative;display:grid;gap:10px;align-items:center;padding-bottom:40px}
+.s17h::before{content:"";position:absolute;inset:-60px -50vw 0;background:radial-gradient(300px circle at var(--gx) var(--gy),#ffffff1c,#fff0 70%);pointer-events:none}
+.s17h h1{font-size:clamp(38px,9vw,66px);font-weight:800;letter-spacing:-.03em}
+.s17h p{font-size:18px;margin-top:12px;max-width:28em;color:#bdbdbd}
+.s17l{height:clamp(280px,78vw,440px);display:grid;place-items:center;perspective:700px}
+.s17k{width:min(64vw,270px);aspect-ratio:1;position:relative;--mx:40%;--my:35%}
+.s17k .rg{inset:0;border-radius:50%}
+.s17k .ap{inset:24%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at var(--mx) var(--my),#6f8cff 0,#1d2a6b 35%,#05060f 70%);transform:translateZ(6px)}
+.s17k .ap em{position:absolute;left:50%;top:50%;width:120%;height:120%;background:#1a1a1a;border:1px solid #333;transform-origin:0 0;transform:rotate(calc(var(--k) * 60deg)) translate(var(--o,26%),-6%) skewX(-20deg);transition:transform .6s}
+.s17k.shut .ap em{--o:-2%}
+.s17k .gl2{inset:24%;border-radius:50%;background:radial-gradient(circle at var(--mx) var(--my),#fffc 0 4%,#fff0 18%),linear-gradient(130deg,#fff0 40%,#ffffff26 50%,#fff0 60%);transform:translateZ(10px);pointer-events:none}
+.s17k b{inset:-18px auto auto -18px;width:16px;height:16px;border-radius:50%;background:#e10600;transform:translateZ(40px)}
+.s17p{background:#f5f5f5;color:#111}
+.site h2{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.02em}
+.s17g{display:grid;gap:10px;margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:120px}
+.s17g figure{margin:0;border-radius:6px;position:relative;overflow:hidden}
+.s17g figure::before{content:"";position:absolute;inset:auto 0 0;height:55%;background:radial-gradient(ellipse at 50% 100%,#0008 0 40%,#0000 70%)}
+.s17g figure::after{content:"";position:absolute;width:28%;aspect-ratio:1;border-radius:50%;right:12%;top:14%;background:#fff3}
+.s17g figcaption{position:absolute;left:10px;bottom:8px;font-weight:700;color:#fff}
+.s17t{margin-top:30px;display:grid;gap:2px}
+.s17t div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:2px solid #111;font-size:18px}
+.s17t b{color:#e10600}
+.s17w .w{display:grid;gap:14px}
+.s17w button{height:56px;border-radius:99px;border:0;background:#e10600;color:#fff;font-weight:700;font-size:18px;padding:0 26px}
+@media(min-width:760px){.s17h{grid-template-columns:1.1fr 1fr}.s17g{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px}.s17w .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="w s17n"><b>SAMPLE CHITRA STUDIO</b><span>Studio and outdoor</span></div>
+<section class="w s17h">
+  <div><h1>Photos you will frame, albums you will keep</h1><p>Weddings, babies, products and passport photos. Tap the lens to close the aperture.</p></div>
+  <div class="s17l"><div class="s17k tl p3" id="d17k">${['#2a2a2a', '#3d3d3d', '#1c1c1c', '#555', '#222', '#0d0d0d'].map((c, i) => `<i class="rg" style="inset:${i * 4}%;background:radial-gradient(circle,#0000 0 ${62 - i * 2}%,${c} ${63 - i * 2}%);box-shadow:inset 0 0 0 2px #ffffff14;transform:translateZ(${(5 - i) * -12}px)"></i>`).join('')}<i class="ap">${[0, 1, 2, 3, 4, 5].map(k => `<em style="--k:${k}"></em>`).join('')}</i><i class="gl2"></i><b></b></div></div>
+</section>
+<section class="s17p band"><div class="w">
+  <h2>Work</h2>
+  <div class="s17g">${pf.map(p => `<figure style="background:${p[1]};grid-row:span ${p[2]}"><figcaption>${p[0]}</figcaption></figure>`).join('')}</div>
+  <div class="s17t">${packs.map(p => `<div><span>${p[0]}</span><b>${rs(p[1])}</b></div>`).join('')}</div>
+</div></section>
+<section class="s17w band"><div class="w">
+  <div><h2>Check your date</h2><p>Wedding dates book fast. Send the date and venue, we reply with availability.</p></div>
+  <button data-wa="Hi Chitra Studio, is this wedding date available?">Ask on WhatsApp</button>
+  <p class="note">Sample studio, work tiles and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    glow(root);
+    const k = $('#d17k', root); tilt([k], 26);
+    k.addEventListener('click', () => k.classList.toggle('shut'));
+  }
+});
+}
+
+/* 18. Event planner */
+{
+const types = [['Weddings', 'Mandap, flowers, lights and catering'], ['Birthdays', 'Theme décor, cake table, games host'], ['Housewarming', 'Pooja setup, toran and lunch'], ['Office events', 'Stage, sound and branding']];
+const steps = [['Tell us the date', 'Guests, venue and budget'], ['See the plan', 'Décor sketch and quote in 2 days'], ['Enjoy the day', 'Our team runs everything']];
+const strand = (x, z, n, k) => `<span class="u18s" style="left:${x}%;transform:translateZ(${z}px);animation-delay:${k * -.4}s">${Array.from({ length: n }, (_, i) => `<i style="--c:${(i + k) % 3 === 0 ? '#ffd23f' : '#ff9f1c'}"></i>`).join('')}</span>`;
+D.push({
+  name: 'Swaying marigold toran', biz: 'Event planner',
+  font: 'family=Kaushan+Script&family=Poppins:wght@400;600;700',
+  css: `
+.site{background:#e0115f;color:#fff;font-family:Poppins,system-ui,sans-serif}
+.u18t{position:relative;height:clamp(220px,52vw,300px);perspective:600px;overflow:hidden}
+.u18t::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,#2d6a4f 0 18px,#40916c 18px 30px)}
+.u18in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .4s}
+.u18s{position:absolute;top:10px;display:flex;flex-direction:column;align-items:center;transform-origin:top;animation:u18w 3.2s ease-in-out infinite}
+@keyframes u18w{50%{rotate:x 14deg}}
+.u18s i{width:clamp(18px,4.6vw,26px);aspect-ratio:1;border-radius:50%;margin-top:-4px;background:radial-gradient(circle,#c1440e 0 14%,var(--c) 16% 60%,#e85d04 62%)}
+.u18n{display:flex;justify-content:space-between;align-items:center;padding-block:10px}
+.u18n b{font:30px/1.2 "Kaushan Script",cursive;color:#ffd23f}
+.u18h{padding-bottom:40px;text-align:center}
+.u18h h1{font-size:clamp(36px,8.5vw,62px);font-weight:700}
+.u18h p{font-size:18px;margin:12px auto 0;max-width:30em}
+.u18d{display:flex;justify-content:center;gap:clamp(18px,6vw,60px);margin-top:28px}
+.u18d svg{width:clamp(54px,14vw,80px)}
+.u18d .fl{transform-origin:50% 100%;animation:u18f 1.4s ease-in-out infinite alternate}
+@keyframes u18f{to{transform:scale(.88,1.1)}}
+.u18c{background:#ff9f1c;color:#3a0820}
+.site h2{font-size:clamp(28px,6vw,42px);font-weight:700}
+.u18g{display:grid;gap:14px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.u18g article{background:#fff;border-radius:22px;padding:20px}
+.u18g h3{font:26px/1.2 "Kaushan Script",cursive;color:#e0115f}
+.u18b{display:grid;gap:12px;margin-top:30px;background:#3a0820;color:#fff;border-radius:22px;padding:22px}
+.u18b input{width:100%;accent-color:#ff9f1c;height:44px}
+.u18b .big{font-size:clamp(30px,7vw,44px);font-weight:700;color:#ffd23f}
+.u18p{display:grid;gap:14px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.u18p div{border-top:4px solid #3a0820;padding-top:10px}
+.u18w .w{display:grid;gap:14px}
+.u18w button{height:56px;border-radius:99px;border:0;background:#ffd23f;color:#3a0820;font-weight:700;font-size:18px;padding:0 26px}
+@media(min-width:760px){.u18w .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="u18t" id="d18t" aria-hidden="true"><div class="u18in">${Array.from({ length: 13 }, (_, k) => strand(2 + k * 7.8, (k % 3) * 40 - 40, 5 + (k % 2) * 3 + (k === 6 ? 2 : 0), k)).join('')}</div></div>
+<div class="w u18n"><b>Sample Utsav Events</b><span>Weddings and parties</span></div>
+<section class="w u18h">
+  <h1>Décor, catering and music for your function</h1>
+  <p>From a 50-guest naming ceremony to a 1,000-guest wedding. Move your finger over the flowers.</p>
+  <div class="u18d" aria-hidden="true">${[0, 1, 2].map(i => `<svg viewBox="0 0 60 70"><path class="fl" style="animation-delay:${i * .3}s" d="M30 8q10 16 0 26q-10-10 0-26z" fill="#ffd23f"/><path d="M4 40h52q-4 22-26 22T4 40z" fill="#c1440e"/><path d="M4 40h52q0 6-26 6T4 40z" fill="#e85d04"/></svg>`).join('')}</div>
+</section>
+<section class="u18c band"><div class="w">
+  <h2>What we plan</h2>
+  <div class="u18g">${types.map(t => `<article class="tl"><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('')}</div>
+  <div class="u18b"><label for="d18r">Guests: <b id="d18v">300</b></label><input id="d18r" type="range" min="50" max="1000" step="50" value="300"><p>Packages start from</p><p class="big" id="d18e"></p></div>
+  <div class="u18p">${steps.map((s, i) => `<div><b>Step ${i + 1}. ${s[0]}</b><p>${s[1]}</p></div>`).join('')}</div>
+</div></section>
+<section class="u18w band"><div class="w">
+  <div><h2>Tell us your date</h2><p>We reply with a plan and a quote.</p></div>
+  <button data-wa="Hi Utsav Events, I'd like a quote for my function">Get a quote on WhatsApp</button>
+  <p class="note">Sample planner, packages and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    tilt($$('.u18g article', root), 10);
+    const t = $('#d18t', root), inn = $('.u18in', t);
+    if (!RM) t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); inn.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 24).toFixed(1) + 'deg'); inn.style.setProperty('--rx', (((e.clientY - r.top) / r.height - .5) * -12).toFixed(1) + 'deg'); }, { passive: true });
+    const r = $('#d18r', root), upd = () => { $('#d18v', root).textContent = r.value; $('#d18e', root).textContent = rs(40000 + r.value * 650); };
+    r.addEventListener('input', upd); upd();
+  }
+});
+}
+
+/* 19. Tiffin service */
+{
+const week = { Mon: ['Rice, sambar, beans poriyal, curd', 'Chapati, dal tadka, aloo gobi'], Tue: ['Rice, rasam, cabbage fry, buttermilk', 'Chapati, rajma, jeera rice'], Wed: ['Lemon rice, potato fry, curd', 'Chapati, mixed veg, dal'], Thu: ['Rice, dal, bhindi fry, pickle', 'Pulka, chana masala'], Fri: ['Veg biryani, raita, salan', 'Chapati, paneer butter masala'], Sat: ['Rice, pulusu, egg curry or paneer', 'Dosa with chutney and sambar'] };
+const plans = [['Lunch only', 2400, '26 meals a month'], ['Lunch and dinner', 4500, '52 meals a month'], ['Try one week', 650, '6 lunches']];
+const R = 64, food = ['#f2b705', '#fdf6e3', '#6a994e'];
+const box = (y, k) => `<div class="b19b p3" style="--y:${y}px;--k:${k}">${prism(14, R, 48, '', () => 'top:-24px')}<b style="width:${2 * R}px;height:${2 * R}px;left:${-R}px;top:${-R}px;border-radius:50%;background:radial-gradient(circle,${food[k]} 0 78%,#9aa3ad 80%);transform:translateY(-24px) rotateX(90deg)"></b></div>`;
+D.push({
+  name: 'Stacking steel dabba', biz: 'Tiffin service',
+  font: 'family=Kurale&family=Hind:wght@400;600',
+  css: `
+.site{background:#2f7d32;color:#fff;font-family:Hind,system-ui,sans-serif}
+.a19n{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+.a19n b{font:24px/1.1 Kurale,Georgia,serif;color:#ffb627}
+.a19h{display:grid;gap:10px;align-items:center;padding-bottom:40px}
+.a19h h1{font:clamp(36px,8.5vw,60px)/1.06 Kurale,Georgia,serif}
+.a19h p{font-size:18px;margin-top:12px;max-width:28em}
+.a19d{height:clamp(320px,86vw,460px);display:grid;place-items:center;perspective:900px;touch-action:pan-y;cursor:pointer}
+.a19o{width:0;height:0;position:relative;transform:translateY(20px) rotateX(calc(-16deg + var(--dx,0deg))) rotateY(var(--dy,0deg))}
+.a19s{position:absolute;animation:a19r 16s linear infinite}
+@keyframes a19r{to{transform:rotateY(360deg)}}
+.b19b{position:absolute;transform:translateY(var(--y));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.a19d.open .b19b{transform:translateY(calc(var(--y) + (var(--k) - 1) * 44px))}
+.b19b i{background:linear-gradient(90deg,#7d8590,#e9edf1 40%,#aab2bb 70%,#6f7782);box-shadow:inset 0 3px 0 #fff8,inset 0 -3px 0 #0003}
+.a19l{position:absolute;transform:translateY(-104px);transition:transform .6s}
+.a19d.open .a19l{transform:translateY(-190px)}
+.a19l b{border-radius:50%}
+.a19m{background:#fffaf0;color:#1f3d1f}
+.site h2{font:clamp(28px,6vw,42px)/1.1 Kurale,Georgia,serif}
+.a19t{display:flex;gap:6px;overflow-x:auto;margin-top:16px;padding-bottom:4px}
+.a19t button{flex:none;width:56px;height:48px;border-radius:12px;border:2px solid #2f7d32;background:#fff;font-weight:600;color:#1f3d1f}
+.a19t button[aria-pressed=true]{background:#2f7d32;color:#fff}
+.a19x{display:grid;gap:12px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.a19x div{background:#fff;border-radius:16px;padding:16px;border-left:6px solid #ffb627}
+.a19p{display:grid;gap:14px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.a19p article{background:#2f7d32;color:#fff;border-radius:20px;padding:20px}
+.a19p b{display:block;font-size:30px;color:#ffb627}
+.a19p button{height:44px;border-radius:12px;border:0;background:#ffb627;color:#1f3d1f;font-weight:600;padding:0 16px;margin-top:10px}
+.a19w{background:#ffb627;color:#1f3d1f}
+.a19w .w{display:grid;gap:14px}
+.a19w button{height:56px;border-radius:14px;border:0;background:#1f3d1f;color:#fff;font-weight:600;font-size:18px;padding:0 24px}
+@media(min-width:760px){.a19h{grid-template-columns:1fr 1fr}.a19w .w{grid-template-columns:1fr auto;align-items:center}}
+`,
+  html: `
+<div class="w a19n"><b>Sample Annapurna Tiffins</b><span>Home-style veg meals</span></div>
+<section class="w a19h">
+  <div><h1>Home-cooked lunch, delivered hot at 1 PM</h1><p>Steel dabbas, no plastic. Pause any day by WhatsApp before 9 AM. Tap the dabba to open it.</p></div>
+  <div class="a19d" id="d19d"><div class="a19o p3"><div class="a19s p3">${box(60, 0)}${box(10, 1)}${box(-40, 2)}<div class="a19l p3"><b style="width:${2 * R}px;height:${2 * R}px;left:${-R}px;top:${-R}px;background:radial-gradient(circle,#f4f6f8,#9aa3ad);transform:rotateX(90deg)"></b><b style="width:70px;height:40px;left:-35px;top:-40px;border:8px solid #aab2bb;border-bottom:0;border-radius:40px 40px 0 0"></b></div></div></div></div>
+</section>
+<section class="a19m band"><div class="w">
+  <h2>This week's menu</h2>
+  <div class="a19t" role="group" aria-label="Day">${Object.keys(week).map((d, i) => `<button type="button" aria-pressed="${!i}" data-k="${d}">${d}</button>`).join('')}</div>
+  <div class="a19x" id="d19x"></div>
+  <div class="a19p">${plans.map(p => `<article class="tl"><h3>${p[0]}</h3><b>${rs(p[1])}</b><p>${p[2]}</p><button data-add="${p[0]} plan">Choose</button></article>`).join('')}</div>
+</div></section>
+<section class="a19w band"><div class="w">
+  <div><h2>Start from tomorrow</h2><p>Send your address and plan. Delivery within 6 km.</p></div>
+  <button data-wa="Hi Annapurna Tiffins, I'd like to start the lunch plan from tomorrow">Start on WhatsApp</button>
+  <p class="note">Sample tiffin service, menu and prices for preview only.</p>
+</div></section>`,
+  init(root) {
+    tilt($$('.a19p article', root), 10);
+    const d = $('#d19d', root); spinDrag(d);
+    let moved = 0;
+    d.addEventListener('pointerdown', e => { moved = e.clientX; });
+    d.addEventListener('click', e => { if (Math.abs(e.clientX - moved) < 8) d.classList.toggle('open'); });
+    const x = $('#d19x', root), fill = k => { x.innerHTML = `<div><b>Lunch</b><p>${week[k][0]}</p></div><div><b>Dinner</b><p>${week[k][1]}</p></div>`; };
+    fill('Mon');
+    $$('.a19t button', root).forEach(b => b.addEventListener('click', () => { $$('.a19t button', root).forEach(y => y.setAttribute('aria-pressed', y === b)); fill(b.dataset.k); }));
+  }
+});
+}
+
+/* 20. Hardware store */
+{
+const cats = [['Plumbing', 'M8 24h20v8h8v-6h12M20 24v-8h8'], ['Electrical', 'M24 8a12 12 0 0 1 8 21v5h-8v-5a12 12 0 0 1 0-21z'], ['Paints', 'M12 14h24v22H12zM12 14q12-8 24 0'], ['Tools', 'M10 38l18-18M24 10l14 14-6 6-14-14z'], ['Fasteners', 'M18 8h12l4 6-4 6H18l-4-6zM21 20h6v20h-6z'], ['Sanitary', 'M10 22h28q0 14-14 14T10 22zM18 22V12h12v10']];
+const a = 40, hH = 34, n6 = 1.155 * a;
+const hex = Array.from({ length: 6 }, (_, i) => `<i style="width:${n6.toFixed(1)}px;height:${hH}px;left:${(-n6 / 2).toFixed(1)}px;top:${-hH / 2}px;background:linear-gradient(90deg,#9aa8bf,#eef2f8 45%,#7d8aa3);transform:rotateY(${i * 60}deg) translateZ(${a}px)"></i>`).join('');
+const top = `<b style="width:${2 * n6}px;height:${2 * a}px;left:${-n6}px;top:${-a}px;background:linear-gradient(135deg,#f4f7fb,#a6b2c6);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);transform:translateY(${-hH / 2}px) rotateX(90deg)"></b>`;
+D.push({
+  name: 'Blueprint hex bolt', biz: 'Hardware store',
+  font: 'family=IBM+Plex+Sans+Condensed:wght@400;600;700',
+  css: `
+.site{background:#1c3f94;color:#fff;font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;background-image:linear-gradient(#ffffff14 1px,#0000 1px),linear-gradient(90deg,#ffffff14 1px,#0000 1px);background-size:20px 20px}
+.h20n{display:flex;justify-content:space-between;align-items:center;padding-block:16px;border-bottom:1px solid #ffffff44}
+.h20n b{font-size:22px;font-weight:700}
+.h20n span{color:#ffb070}
+.h20h{display:grid;gap:10px;align-items:center;padding-block:24px 40px}
+.h20h h1{font-size:clamp(36px,8.5vw,60px);font-weight:700}
+.h20h p{font-size:18px;margin-top:12px;max-width:28em;color:#d6e0ff}
+.h20d{height:clamp(320px,86vw,460px);display:grid;place-items:center;perspective:900px;position:relative;touch-action:pan-y}
+.h20d>svg{position:absolute;inset:0;width:100%;height:100%}
+.h20o{width:0;height:0;position:relative;transform:translateY(-40px) rotateX(calc(-18deg + var(--dx,0deg))) rotateY(var(--dy,0deg)) rotateZ(-14deg)}
+.h20s{position:absolute;animation:h20r 9s linear infinite}
+@keyframes h20r{to{transform:rotateY(360deg)}}
+.h20s i{backface-visibility:visible}
+.h20sh i{background:repeating-linear-gradient(172deg,#7d8aa3 0 4px,#e3e9f3 4px 7px,#9aa8bf 7px 10px)}
+.h20c{background:#fff;color:#0f2560}
+.site h2{font-size:clamp(28px,6vw,42px);font-weight:700}
+.h20g{display:grid;gap:12px;margin-top:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.h20g article{border:2px solid #0f2560;border-radius:6px;padding:16px;display:flex;gap:12px;align-items:center;background:#fff}
+.h20g svg{width:44px;flex:none}
+.h20g h3{font-size:18px}
+.h20q{background:#ff7b00;color:#2a1200}
+.h20q form{display:grid;gap:12px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.h20q input{height:50px;border-radius:6px;border:2px solid #2a1200;padding:0 12px;background:#fff;color:#2a1200}
+.h20q button{height:50px;border-radius:6px;border:0;background:#0f2560;color:#fff;font-weight:700;font-size:17px}
+@media(min-width:760px){.h20h{grid-template-columns:1fr 1fr}.h20g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+`,
+  html: `
+<div class="w h20n"><b>Sample Majboot Hardware</b><span>Retail and bulk</span></div>
+<section class="w h20h">
+  <div><h1>Pipes, wires, paints and tools under one roof</h1><p>Contractors get bulk rates. Send your list, we deliver to site. Drag the bolt.</p></div>
+  <div class="h20d" id="d20d"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" fill="none" stroke="#ffffff66" stroke-width="1.2"><circle cx="150" cy="150" r="120" stroke-dasharray="4 6"/><path d="M40 60h60M40 56v8M100 56v8M240 90v140M236 90h8M236 230h8"/><text x="52" y="52" fill="#ffffffaa" stroke="none" font-size="12">M16 head</text><text x="248" y="165" fill="#ffffffaa" stroke="none" font-size="12">90</text></svg><div class="h20o p3"><div class="h20s p3"><div class="p3" style="position:absolute;transform:translateY(-60px)">${hex}${top}</div><div class="p3 h20sh" style="position:absolute;transform:translateY(42px)">${prism(12, 20, 170, '', () => 'top:-85px')}</div><div class="p3" style="position:absolute;transform:translateY(-38px)"><b style="width:120px;height:120px;left:-60px;top:-60px;border-radius:50%;background:radial-gradient(circle,#0000 0 32%,#c9d2e2 33% 100%);transform:rotateX(90deg)"></b></div></div></div></div>
+</section>
+<section class="h20c band"><div class="w">
+  <h2>Departments</h2>
+  <div class="h20g">${cats.map(c => `<article class="tl"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#ff7b00" stroke-width="3" stroke-linejoin="round"><path d="${c[1]}"/></svg><h3>${c[0]}</h3></article>`).join('')}</div>
+</div></section>
+<section class="h20q band"><div class="w">
+  <h2>Get a bulk quote</h2>
+  <form id="d20f"><label class="sr" for="d20i">Item</label><input id="d20i" placeholder="Item, e.g. 1 inch PVC pipe"><label class="sr" for="d20n">Quantity</label><input id="d20n" inputmode="numeric" placeholder="Quantity"><button>Send on WhatsApp</button></form>
+  <p class="note" style="margin-top:14px">Sample store and departments for preview only.</p>
+</div></section>`,
+  init(root) {
+    tilt($$('.h20g article', root), 10); spinDrag($('#d20d', root));
+    $('#d20f', root).addEventListener('submit', e => { e.preventDefault(); toast('On the live site this opens WhatsApp with: quote for ' + ($('#d20n', root).value || 'some') + ' x ' + ($('#d20i', root).value || 'items') + '.'); });
+  }
+});
+}
+
+/* router and shared clicks */
+const stage = $('#stage'), css = $('#dcss'), fl = $('#fl'), sel = $('#jump');
+sel.innerHTML = D.map((d, i) => `<option value="${i}">${i + 1}. ${d.name} · ${d.biz}</option>`).join('');
+let cur = -1, basket = 0;
+function show(i) {
+  i = ((i % D.length) + D.length) % D.length;
+  if (i === cur) return;
+  cur = i; token++; basket = 0;
+  cleanups.splice(0).forEach(f => { try { f(); } catch (_) {} });
+  const d = D[i];
+  if (d.font) fl.href = 'https://fonts.googleapis.com/css2?' + d.font + '&display=swap';
+  css.textContent = d.css;
+  stage.className = 'site d' + (i + 1);
+  stage.innerHTML = d.html;
+  sel.value = String(i);
+  $('#cnt').textContent = (i + 1) + ' of ' + D.length;
+  try { d.init && d.init(stage); } catch (e) { console.error('design ' + (i + 1), e); }
+  if (location.hash !== '#d' + (i + 1)) history.replaceState(null, '', '#d' + (i + 1));
+  window.scrollTo(0, 0);
+}
+const fromHash = () => { const m = /^#d(\d+)$/.exec(location.hash); return m ? Math.min(D.length, Math.max(1, +m[1])) - 1 : null; };
+$('#prev').addEventListener('click', () => show(cur - 1));
+$('#next').addEventListener('click', () => show(cur + 1));
+$('#prev2').addEventListener('click', () => show(cur - 1));
+$('#next2').addEventListener('click', () => show(cur + 1));
+sel.addEventListener('change', () => show(+sel.value));
+addEventListener('hashchange', () => { const h = fromHash(); if (h !== null) show(h); });
+addEventListener('keydown', e => {
+  if (e.target.closest('input,select,textarea')) return;
+  if (e.key === 'ArrowRight') show(cur + 1);
+  if (e.key === 'ArrowLeft') show(cur - 1);
+});
+stage.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a) { e.preventDefault(); const t = stage.querySelector(a.getAttribute('href')); if (t) t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); }
+  const add = e.target.closest('[data-add]');
+  if (add) { basket++; $$('.cnt', stage).forEach(c => { c.textContent = basket; }); toast('Added ' + add.dataset.add + '. On the live site this goes to the cart or WhatsApp order.'); }
+  const wa = e.target.closest('[data-wa]');
+  if (wa) { e.preventDefault(); toast('On the live site this opens WhatsApp with: "' + wa.dataset.wa + '"'); }
+});
+const start = data => { const h = fromHash(); show(h !== null ? h : (data && Number.isInteger(data.cur) ? data.cur : 0)); };
+const hot = window.claude && window.claude.hot;
+if (hot) { hot.snapshot && hot.snapshot(() => ({ cur })); hot.ready ? hot.ready(start) : start(hot.data || {}); } else start({});
+}
+</script>
+</body>
+</html>
