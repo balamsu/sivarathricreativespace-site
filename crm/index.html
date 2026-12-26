@@ -166,12 +166,16 @@ dialog::backdrop{background:rgba(10,8,30,.7)}
 @media(max-width:700px){.mx .name{background:#1c1a44}}
 body{min-height:100vh}
 .tabs[hidden],.who-me[hidden]{display:none}
+.cglow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(253,230,138,.18),rgba(251,191,36,.08) 35%,transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+.cglow.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.cglow{display:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="config.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="cglow" id="cglow" aria-hidden="true"></div>
 <header class="top"><div class="in">
   <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#fff"/><rect x="9" y="9" width="10" height="10" rx="2" fill="#1E1B4B"/><rect x="21" y="9" width="10" height="10" rx="5" fill="#F59E0B"/><rect x="9" y="21" width="22" height="10" rx="2" fill="#14B8A6"/></svg>Sivarathri Creative Space CRM</div>
   <span class="saved" id="saved" role="status"></span>
@@ -878,6 +882,12 @@ function start(){
 }
 start();
 }
+</script>
+<script>
+/* cursor glow, the same as the main site: mouse only, behind the page, takes no clicks */
+(()=>{const g=document.getElementById('cglow');if(!g||!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let x=0,y=0,raf=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;g.classList.add('on');if(!raf)raf=requestAnimationFrame(()=>{g.style.transform='translate('+x+'px,'+y+'px)';raf=0})},{passive:true});
+document.addEventListener('pointerleave',()=>g.classList.remove('on'))})();
 </script>
 </body>
 </html>

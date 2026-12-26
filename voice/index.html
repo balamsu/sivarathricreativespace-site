@@ -148,12 +148,16 @@ option,optgroup{background:#1E1B4B;color:#fff}
 .ag a{color:#FDE68A}
 .ask{background:rgba(10,8,30,.7)}.ask form{background:linear-gradient(#1E1B4B,#141235)}
 .samplebar{background:#FBBF24;color:#1E1B4B}
+.cglow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(253,230,138,.18),rgba(251,191,36,.08) 35%,transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+.cglow.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.cglow{display:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="/crm/config.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="cglow" id="cglow" aria-hidden="true"></div>
 <div class="ag" id="ag">
   <div class="pan" id="g-loading"><h2>Opening Sivarathri Voice…</h2><p class="note">Connecting to the CRM database.</p></div>
   <div class="pan" id="g-login" hidden>
@@ -623,6 +627,12 @@ document.addEventListener('submit',async e=>{
 start();
 
 }
+</script>
+<script>
+/* cursor glow, the same as the main site: mouse only, behind the page, takes no clicks */
+(()=>{const g=document.getElementById('cglow');if(!g||!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let x=0,y=0,raf=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;g.classList.add('on');if(!raf)raf=requestAnimationFrame(()=>{g.style.transform='translate('+x+'px,'+y+'px)';raf=0})},{passive:true});
+document.addEventListener('pointerleave',()=>g.classList.remove('on'))})();
 </script>
 </body>
 </html>
