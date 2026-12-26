@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#141235">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sivarathri Creative Space CRM</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--pan:light-dark(#ffffff,#111628);--ink:light-dark(#0b0d14,#eef1fb);--soft:light-dark(#4c5468,#a3abc2);--line:light-dark(#d9def0,#252c45);--zone:light-dark(#eef2ff,#141b33);--co:#1240e0;--coink:light-dark(#1240e0,#8aa6ff);--acc:#ff5a1f;--accink:light-dark(#b8380a,#ffa27e);--accbg:light-dark(#ffe9df,#3a1a0e);--ok:light-dark(#0d6b3c,#7fdcaa);--okbg:light-dark(#dcf5e7,#0f2a1c);--wait:light-dark(#7a5600,#ffd479);--waitbg:light-dark(#fff2cc,#33280b);--vio:light-dark(#4a2a9a,#c3b0ff);--viobg:light-dark(#ece6ff,#221a3d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -133,6 +134,36 @@ code{overflow-wrap:anywhere;font-size:14px}
 .toast.bad{background:var(--accbg);color:var(--accink);border:1.5px solid var(--acc)}
 .toast[hidden]{display:none}
 body.busy{cursor:progress}
+/* Glass aurora look, the same as the main site. Colours and fonts only. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#141235;--pan:rgba(255,255,255,.07);--ink:#fff;--soft:#d9d6f7;--line:rgba(255,255,255,.18);--zone:rgba(255,255,255,.06);--co:#4338CA;--coink:#FDE68A;--acc:#FBBF24;--accink:#FDBA74;--accbg:rgba(251,146,60,.16);--fx:"Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif}
+body{font-family:var(--fx);background:radial-gradient(42% 34% at 88% 6%,rgba(245,158,11,.42),transparent 70%),radial-gradient(46% 40% at 4% 26%,rgba(236,72,153,.24),transparent 70%),radial-gradient(52% 44% at 74% 62%,rgba(20,184,166,.2),transparent 70%),radial-gradient(40% 30% at 10% 92%,rgba(245,158,11,.18),transparent 70%),#141235;background-attachment:fixed}
+@media(max-width:860px){body{background-attachment:scroll}}
+h1,h2,h3,.logo,.kpi b,.tot b,.col h3 small{font-family:var(--fx)}
+h1,h2,h3,.logo{font-weight:800;letter-spacing:-.02em}
+.top{background:rgba(20,18,53,.6);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.demo{background:#FBBF24;color:#1E1B4B}
+.saved,.who-me{color:var(--soft)}
+.tabs a:hover{background:rgba(255,255,255,.08)}
+.tabs a[aria-current=page]{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 -3px 0 #FBBF24}
+.kpi{border:1px solid var(--line)}
+.kpi.hero{background:linear-gradient(135deg,#FBBF24,#F59E0B);border-color:transparent}.kpi.hero b{color:#1E1B4B}.kpi.hero span{color:#3d2a00}
+.pan,.tw{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn{background:#FBBF24;color:#1E1B4B;font-weight:700}
+.btn.k{background:#fff;color:#141235}
+.btn.o{background:rgba(255,255,255,.08);color:#fff}
+.btn.x{background:none;color:#FDBA74}
+input,select,textarea{background:rgba(255,255,255,.08);color:#fff}
+input::placeholder,textarea::placeholder{color:#b7b3dd}
+option,optgroup{background:#1E1B4B;color:#fff}
+.b.blue{background:rgba(129,140,248,.2);color:#C7D2FE}.b.solid{background:#FBBF24;color:#1E1B4B}
+.card{background:rgba(255,255,255,.08)}
+.bar i{background:#FBBF24}.bar i.a{background:#F472B6}.bar i.g{background:#818CF8}
+dialog{background:linear-gradient(#1E1B4B,#141235);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(10,8,30,.7)}
+.dh{background:#1E1B4B;border-bottom:1px solid var(--line)}.dh p{color:var(--soft)}
+.dh .close{background:#FBBF24;color:#1E1B4B}
+.toast{background:#fff;color:#141235}.toast.bad{background:#3a1f0b;color:#FDBA74}
+@media(max-width:700px){.mx .name{background:#1c1a44}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="config.js"></script>
@@ -140,7 +171,7 @@ body.busy{cursor:progress}
 </head>
 <body>
 <header class="top"><div class="in">
-  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#fff"/><rect x="9" y="9" width="10" height="10" rx="2" fill="#1240e0"/><rect x="21" y="9" width="10" height="10" rx="5" fill="#ff5a1f"/><rect x="9" y="21" width="22" height="10" rx="2" fill="#0b0d14"/></svg>Sivarathri Creative Space CRM</div>
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#fff"/><rect x="9" y="9" width="10" height="10" rx="2" fill="#1E1B4B"/><rect x="21" y="9" width="10" height="10" rx="5" fill="#F59E0B"/><rect x="9" y="21" width="22" height="10" rx="2" fill="#14B8A6"/></svg>Sivarathri Creative Space CRM</div>
   <span class="saved" id="saved" role="status"></span>
   <span class="who-me" id="me" hidden><span id="me-t"></span><a class="btn o sm" href="/voice/" style="display:inline-flex;align-items:center;text-decoration:none">Voice</a><button class="btn o sm" data-act="refresh">Refresh</button><button class="btn o sm" data-act="sign-out">Sign out</button></span>
   <nav class="tabs" aria-label="Sections" id="tabs" hidden>
