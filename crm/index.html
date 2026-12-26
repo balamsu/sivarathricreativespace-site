@@ -169,6 +169,9 @@ body{min-height:100vh}
 .cglow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(253,230,138,.18),rgba(251,191,36,.08) 35%,transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
 .cglow.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.cglow{display:none}}
+.bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 "Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;color:rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.2) 10%,rgba(255,255,255,0) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bigname span{background:linear-gradient(180deg,rgba(251,191,36,.5) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
+@media(max-width:700px){.bigname{font-size:15vw;line-height:.95}.bigname b{display:block;font-weight:inherit}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="config.js"></script>
@@ -889,5 +892,6 @@ start();
 let x=0,y=0,raf=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;g.classList.add('on');if(!raf)raf=requestAnimationFrame(()=>{g.style.transform='translate('+x+'px,'+y+'px)';raf=0})},{passive:true});
 document.addEventListener('pointerleave',()=>g.classList.remove('on'))})();
 </script>
+<div class="bigname" aria-hidden="true"><b>Sivarathri</b> <b>Creative</b> <b><span>Space</span></b></div>
 </body>
 </html>

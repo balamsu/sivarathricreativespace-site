@@ -53,6 +53,9 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:14px;color:var(--soft)}
 footer p{margin:0}
 footer a{color:inherit}
+.bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 "Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;color:rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.2) 10%,rgba(255,255,255,0) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bigname span{background:linear-gradient(180deg,rgba(251,191,36,.5) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
+@media(max-width:700px){.bigname{font-size:15vw;line-height:.95}.bigname b{display:block;font-weight:inherit}}
 </style>
 </head>
 <body>
@@ -108,5 +111,6 @@ footer a{color:inherit}
     <p><a href="../terms/">Terms of service</a> · <a href="../privacy/">Privacy policy</a> · <a href="../refund/">Refund and cancellation</a></p>
   </div>
 </footer>
+<div class="bigname" aria-hidden="true"><b>Sivarathri</b> <b>Creative</b> <b><span>Space</span></b></div>
 </body>
 </html>
