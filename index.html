@@ -258,8 +258,8 @@ header .btn{min-height:44px;padding:0 18px}
 .demo{overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
 .demo:hover{transform:translateY(-4px)}
 .demo img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.demo div{padding:18px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
-.demo p{color:var(--soft);font-size:15px;margin:0;flex:1}
+.demo>div:not(.mock){padding:18px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.demo>div:not(.mock) p{color:var(--soft);font-size:15px;margin:0;flex:1}
 .demo h3{margin:2px 0 0}
 .tag{align-self:start;font-size:13px;font-weight:700;padding:4px 11px;border-radius:999px}
 .view{margin-top:10px;font-weight:800;text-decoration:none;color:var(--link)}
