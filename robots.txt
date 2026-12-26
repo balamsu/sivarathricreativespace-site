@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /crm/
 Disallow: /office/
+Disallow: /voice/
 
 Sitemap: https://sivarathricreativespace.in/sitemap.xml
