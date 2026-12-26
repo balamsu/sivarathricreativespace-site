@@ -140,7 +140,7 @@ textarea{resize:vertical;min-height:120px}
   <div class="pan" id="g-error" hidden><h2>Sivarathri Voice could not load</h2><p class="err" id="ge-t"></p><div class="acts"><button class="btn p" type="button" data-act="retry">Try again</button><button class="btn" type="button" data-act="sign-out">Sign out</button></div></div>
 </div>
 <div id="app" hidden>
-<div class="samplebar">Sample data only. Sarvam is not connected yet, so no real calls, numbers or payments are shown here.</div>
+<div class="samplebar" id="modebar">Sample data only. Sarvam is not connected yet, so no real calls, numbers or payments are shown here.</div>
 <div class="app">
 <aside>
   <div class="brand">
@@ -157,7 +157,7 @@ textarea{resize:vertical;min-height:120px}
     <a href="#billing" data-v="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Usage and credits</a>
   </nav>
   <div class="me"><span>Signed in as</span><b id="me-t"></b><div class="links"><a href="/crm/">CRM</a><a href="/office/">Office</a><button type="button" data-act="sign-out">Sign out</button></div></div>
-  <div class="credit"><span>Agency wallet (Sarvam)</span><b id="wallet"></b><span>Sample figure. Prices to check.</span></div>
+  <div class="credit"><span>Agency wallet (Sarvam)</span><b id="wallet"></b><span id="walletnote">Sample figure. Prices to check.</span></div>
 </aside>
 <main id="main" aria-live="polite"></main>
 </div>
@@ -264,11 +264,95 @@ const usage={fruits:{min:1284,in:802,out:482,cost:449400,bill:770400},auto:{min:
 
 let cur='fruits',selCall=null,authed=false;
 const ws=$('#ws');
-ws.innerHTML=Object.entries(clients).map(([k,c])=>`<option value="${k}">${esc(c.name)}</option>`).join('')+'<option value="new">+ Add client</option>';
+const fillWs=()=>{ws.innerHTML=Object.entries(clients).map(([k,c])=>`<option value="${k}">${esc(c.name)}</option>`).join('')+'<option value="new">+ Add client</option>';ws.value=cur};
+fillWs();
 $('#wallet').textContent=rs(236800);
 
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
-const sampleLine='<p class="sample">Sample data for a demo. No real calls, numbers or payments. Prices to check with Sarvam and the telecom provider.</p>';
+let sampleLine='<p class="sample">Sample data for a demo. No real calls, numbers or payments. Prices to check with Sarvam and the telecom provider.</p>';
+
+/* ---------- live data from the CRM's Supabase project (schema voice), sample data until it is set up ---------- */
+let LIVE=false;const dncs={};
+const LN={te:'Telugu',en:'English',hi:'Hindi',ta:'Tamil',kn:'Kannada',mr:'Marathi',bn:'Bengali'};
+const TD={create_order:'Saves an order to the client\'s CRM',check_pincode:'Checks the delivery area',check_stock:'Looks up items and prices',log_callback:'Books a call back time',transfer_to_staff:'Hands the call to staff',mark_opt_out:'Stops all future calls to this number',capture_lead:'Saves the caller as a lead for a staff call back',switch_voice:'Passes the caller to the other voice'};
+const V=()=>sb.schema('voice');
+const ist=d=>d?new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const hm=t=>String(t||'').slice(0,5);
+const plus91=v=>{const d=String(v||'').replace(/\D/g,'');return d.length===10?'+91'+d:d.length===12&&d.startsWith('91')?'+'+d:null};
+function whyNot(e){const m=typeof e==='string'?e:String(e?.message||''),c=e?.code||'';
+ if(c==='PGRST106'||/schema must be one of|Invalid schema/i.test(m))return 'The voice tables are not shared with the website yet (Supabase: Data API, Exposed schemas).';
+ if(c==='42P01'||c==='PGRST205'||/does not exist|schema cache/i.test(m))return 'The voice tables are not set up yet.';
+ if(c==='42501'||/permission denied/i.test(m))return 'This login cannot read the voice tables. Owners and managers can.';
+ return m||'The live data could not load.'}
+function txOf(t){const out=[];for(const line of String(t||'').split('\n')){const m=/^(Agent|Caller):\s?(.*)$/.exec(line);if(m)out.push([m[1]==='Agent'?'a':'c',m[2]]);else if(out.length&&line.trim())out[out.length-1][1]+=' '+line.trim()}return out}
+const tagOf=o=>/^(Order placed|Lead captured)/.test(o)?'ok':/^Opted out/.test(o)?'bad':/^(Call back|Missed transfer|Staff call back)/.test(o)?'w':'n';
+const STATE={new:'New',queued:'Ready',calling:'Calling',waiting:'Waiting',done:'Done',blocked:'Blocked',opted_out:'Opted out'};
+function setMode(live,why){LIVE=live;
+ $('#modebar').textContent=live?'Live data from the CRM database. Lead calling is off until a 140-series number is set up.':'Sample data only. '+(why||'Sarvam is not connected yet')+(why&&!/\.$/.test(why)?'.':'')+' No real calls, numbers or payments are shown here.';
+ sampleLine=live?'<p class="sample">Live data. Only CRM owners and managers can see this page\'s records.</p>':'<p class="sample">Sample data for a demo. No real calls, numbers or payments. Prices to check with Sarvam and the telecom provider.</p>';
+ if(live){$('#wallet').textContent='In Sarvam';$('#walletnote').textContent='Check the balance in Sarvam\'s billing page.'}}
+async function loadLive(){
+ if(!sb||!sb.schema)return setMode(false,'');
+ try{
+ const c=await V().from('clients').select('id,slug,name,business_type,staff_phone,staff_start,staff_end,staff_days,rate_paise_per_min,status').order('name');
+ if(c.error)return setMode(false,whyNot(c.error));
+ if(!c.data.length)return setMode(false,'The voice tables have no clients yet');
+ const since=new Date();since.setDate(1);since.setHours(0,0,0,0);
+ const rs_=await Promise.all([
+  V().from('phone_lines').select('client_id,number,direction,series,active'),
+  V().from('agents').select('client_id,version,prompt,greeting,languages,voice,tools,knowledge_files,status,persona_name,persona_gender,tone,lead_fields').order('version',{ascending:false}),
+  V().from('calls').select('id,client_id,direction,caller_phone,started_at,duration_sec,language,outcome,summary,transcript').order('started_at',{ascending:false}).limit(300),
+  V().from('leads').select('id,client_id,phone,name,source,status,tries,caller_type,details,callback_at,created_at').order('created_at',{ascending:false}).limit(500),
+  V().from('consents').select('client_id,phone,kind,withdrawn_at,expires_at'),
+  V().from('do_not_call').select('client_id,phone,reason,added_at').order('added_at',{ascending:false}),
+  V().from('campaigns').select('client_id,name,kind,status'),
+  V().from('usage').select('client_id,agent_minutes,cost_paise,billed_paise,created_at,calls(direction)').gte('created_at',since.toISOString()),
+  V().from('client_credit_balance').select('client_id,balance_paise')]);
+ const bad=rs_.find(r=>r.error);if(bad)return setMode(false,whyNot(bad.error));
+ const [pl,ag,ca,le,co,dn,cp,us,bal]=rs_.map(r=>r.data||[]);
+ for(const o of [clients,calls,leads,campaigns,usage,dncs])for(const k of Object.keys(o))delete o[k];
+ const now=Date.now();
+ for(const r of c.data){const k=r.slug,a=ag.find(x=>x.client_id===r.id)||{},lines=pl.filter(x=>x.client_id===r.id&&x.active!==false);
+  const tools=(a.tools||['mark_opt_out']);if(!tools.includes('mark_opt_out'))tools.push('mark_opt_out');
+  clients[k]={id:r.id,live:true,version:a.version||0,greeting:a.greeting||'How can I help you today?',name:r.name,kind:/college|school/i.test(r.business_type||'')?'college':'',type:r.business_type||'',
+   line:lines.filter(x=>x.direction==='in').map(x=>x.number+' (inbound)').join(', ')||'No incoming number yet',
+   out:lines.filter(x=>x.direction==='out').map(x=>x.number+' (outbound)').join(', ')||'Not set up',
+   langs:(a.languages||[]).map(x=>LN[x]||x),persona:{name:a.persona_name||'',gender:a.persona_gender||'female',voice:a.voice||''},tone:a.tone||'friendly',
+   staff:{phone:r.staff_phone||'',start:hm(r.staff_start)||'09:00',end:hm(r.staff_end)||'19:00',days:(r.staff_days||[1,2,3,4,5,6]).map(Number)},
+   leadFields:(a.lead_fields||[]).join(', '),credits:Number((bal.find(x=>x.client_id===r.id)||{}).balance_paise||0),rate:r.rate_paise_per_min,
+   prompt:a.prompt||'',kb:a.knowledge_files||[],tools:tools.map(t=>[t,TD[t]||'',1])};
+  calls[k]=ca.filter(x=>x.client_id===r.id).map(x=>({id:x.id,t:ist(x.started_at),dir:x.direction==='in'?'In':'Out',who:x.direction==='in'?'Caller':'Lead call',ph:x.caller_phone||'',lang:LN[x.language]||x.language||'',dur:x.duration_sec||0,out:x.outcome||'',tag:tagOf(x.outcome||''),sum:x.summary||'No summary from Sarvam yet.',tx:txOf(x.transcript)}));
+  leads[k]=le.filter(x=>x.client_id===r.id).map(x=>{const cs=co.filter(y=>y.client_id===r.id&&y.phone===x.phone&&!y.withdrawn_at&&(!y.expires_at||new Date(y.expires_at).getTime()>now));
+   const consent=cs.some(y=>y.kind==='explicit')?'explicit':cs.length?'inquiry':'none';
+   const state=x.status==='callback'?'Call back '+ist(x.callback_at):x.status==='staff_callback'?'Staff call back '+ist(x.callback_at):STATE[x.status]||x.status;
+   return {name:x.name||'Lead',ph:x.phone,src:x.source,when:ist(x.created_at),consent,scrub:'not run',opt:x.status==='opted_out',tries:x.tries||0,state,details:[x.caller_type,...Object.values(x.details||{}).filter(v=>typeof v==='string')].filter(Boolean).join(' · ')}});
+  dncs[k]=dn.filter(x=>x.client_id===r.id).map(x=>({ph:x.phone,when:ist(x.added_at),why:x.reason}));
+  campaigns[k]=cp.filter(x=>x.client_id===r.id).map(x=>({n:x.name,state:x.status[0].toUpperCase()+x.status.slice(1),list:'',ok:'',called:'',conn:'',orders:'',win:'10:00-19:00'}));
+  const u=us.filter(x=>x.client_id===r.id),sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0);
+  usage[k]={min:sum(u,x=>x.agent_minutes),in:sum(u.filter(x=>x.calls?.direction==='in'),x=>x.agent_minutes),out:sum(u.filter(x=>x.calls?.direction==='out'),x=>x.agent_minutes),cost:sum(u,x=>x.cost_paise),bill:sum(u,x=>x.billed_paise)};
+ }
+ if(!clients[cur])cur=Object.keys(clients)[0];
+ try{const s=localStorage.getItem('scsv-ws-live');if(s&&clients[s])cur=s}catch(e){}
+ selCall=null;setMode(true);fillWs();
+ }catch(e){console.error(e);setMode(false,whyNot(e))}
+}
+const LIVEH={
+ '#save':async()=>{const c=clients[cur],ALL=['Telugu','English','Hindi','Tamil','Kannada','Marathi','Bengali'],codes=Object.fromEntries(Object.entries(LN).map(([k,v])=>[v,k]));
+  const tools=c.tools.map((t,i)=>$('#tl'+i)?.checked||t[0]==='mark_opt_out'?t[0]:null).filter(Boolean);
+  const row={client_id:c.id,version:c.version+1,prompt:$('#pr').value.trim(),greeting:c.greeting,languages:ALL.filter((l,i)=>$('#lg'+i)?.checked).map(l=>codes[l]),
+   voice:$('#vid').value.trim()||null,tools,knowledge_files:c.kb,persona_name:$('#pn').value.trim()||null,persona_gender:$('#pg').value,tone:$('#tn').value,
+   lead_fields:$('#lf').value.split(',').map(s=>s.trim()).filter(Boolean),status:'draft'};
+  if(!row.prompt)return toast('Instructions cannot be empty.');if(!row.languages.length)return toast('Pick at least one language.');if(!row.lead_fields.length)row.lead_fields=['name'];
+  const r=await V().from('agents').insert(row);if(r.error)return toast('Not saved: '+whyNot(r.error));
+  await loadLive();render();toast('Saved as version '+row.version+'. Copy the changes into Sarvam\'s agent builder too.')},
+ '#saveStaff':async()=>{const c=clients[cur],s=$('#ss').value,e=$('#se').value,d=DAYS.map((_,i)=>i+1).filter(i=>$('#sd'+i).checked),raw=$('#sp').value.trim(),ph=raw?plus91(raw):null;
+  if(raw&&!ph)return toast('Use a 10-digit Indian mobile number.');if(!s||!e||e<=s)return toast('Staff hours must end after they start.');if(!d.length)return toast('Pick at least one day.');
+  const r=await V().rpc('set_staff_settings',{c:c.id,phone:ph,starts:s,ends:e,days:d});if(r.error)return toast('Not saved: '+(/bad phone/.test(r.error.message)?'use a mobile number starting 6 to 9.':whyNot(r.error)));
+  await loadLive();render();toast('Hand-off settings saved.')},
+ '#dncBtn':async()=>{const c=clients[cur],ph=plus91($('#dncAdd').value);if(!ph)return toast('Use a 10-digit Indian number.');
+  const r=await V().from('do_not_call').insert({client_id:c.id,phone:ph,reason:'Added by hand on the voice page'});if(r.error)return toast('Not added: '+whyNot(r.error));
+  await loadLive();render();toast('Added to do-not-call')}
+};
 
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const daysText=d=>d.length===7?'every day':d.length===6&&!d.includes(7)?'Mon to Sat':d.map(i=>DAYS[i-1]).join(', ');
@@ -284,9 +368,9 @@ overview(){const c=clients[cur],u=usage[cur],cl=calls[cur];
  return `<div class="top"><h1>${esc(c.name)} calls today</h1><button class="btn p" id="simIn">Simulate an incoming call</button></div>${sampleLine}
  <div class="kpis"><div class="kpi hi"><b>${cl.length}</b><span>Calls handled by AI</span></div><div class="kpi"><b>${c.kind==='college'?cl.filter(x=>x.lead).length:cl.filter(x=>x.order).length}</b><span>${c.kind==='college'?'Leads into CRM':'Orders into CRM'}</span></div><div class="kpi"><b>${u.min.toLocaleString('en-IN')}</b><span>Minutes this month</span></div><div class="kpi"><b>${rs(c.credits)}</b><span>Client credits left</span></div></div>
  <div class="grid"><div class="card"><h2>What happened on each call</h2><div class="bars">${Object.entries(counts).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/max*100}%" class="${k==='Order placed'?'s':''}"></i><em>${v}</em></div>`).join('')}</div></div>
- <div class="card"><h2>Lines</h2><dl class="kv"><dt>Incoming</dt><dd>${esc(c.line)}</dd><dt>Lead calling</dt><dd>${esc(c.out)}</dd><dt>Languages</dt><dd>${c.langs.map(esc).join(', ')}</dd><dt>Answer hours</dt><dd>Every day, 8:00 to 21:00 IST</dd><dt>Lead calls</dt><dd>10:00 to 19:00 IST only</dd><dt>Staff hand-off</dt><dd>${esc(staffText(c))}, then a staff call back</dd><dt>Assistant</dt><dd>${esc(c.persona.name)}, ${c.persona.gender} voice, ${c.tone==='professional'?'professional':'friendly'} tone</dd></dl></div></div>
+ <div class="card"><h2>Lines</h2><dl class="kv"><dt>Incoming</dt><dd>${esc(c.line)}</dd><dt>Lead calling</dt><dd>${esc(c.out)}</dd><dt>Languages</dt><dd>${c.langs.map(esc).join(', ')}</dd><dt>Answer hours</dt><dd>${c.live?'As set on the inbound in Sarvam':'Every day, 8:00 to 21:00 IST'}</dd><dt>Lead calls</dt><dd>10:00 to 19:00 IST only</dd><dt>Staff hand-off</dt><dd>${esc(staffText(c))}, then a staff call back</dd><dt>Assistant</dt><dd>${esc(c.persona.name)}, ${c.persona.gender} voice, ${c.tone==='professional'?'professional':'friendly'} tone</dd></dl></div></div>
  <div class="card"><h2>How a call reaches the CRM</h2><div class="flow"><span>Caller or lead</span><i>→</i><span>Sarvam number</span><i>→</i><span>Client's AI agent</span><i>→</i><span>Tools: order or lead, call back, staff</span><i>→</i><span>Call webhook</span><i>→</i><span>Shared CRM: calls, orders, customers</span><i>→</i><span>Usage and credits</span></div></div>`},
-calls(){const cl=calls[cur];if(!selCall||!cl.find(x=>x.id===selCall))selCall=cl[0].id;const x=cl.find(y=>y.id===selCall);
+calls(){const cl=calls[cur];if(!cl.length)return `<div class="top"><h1>Call records</h1></div>${sampleLine}<div class="card"><p class="note" style="margin:0">No calls yet. Each call to this client's number shows here once Sarvam sends its record.</p></div>`;if(!selCall||!cl.find(x=>x.id===selCall))selCall=cl[0].id;const x=cl.find(y=>y.id===selCall);
  return `<div class="top"><h1>Call records</h1><input id="q" class="btn" placeholder="Search name, number or summary" aria-label="Search calls" style="min-width:240px"></div>${sampleLine}
  <div class="split"><div class="card scroll"><table class="stack"><thead><tr><th>When</th><th>Caller</th><th>Way</th><th>Length</th><th>Result</th></tr></thead><tbody id="ctb">${rowsCalls(cl)}</tbody></table></div>
  <div class="card">${callDetail(x)}</div></div>`},
@@ -313,12 +397,12 @@ leads(){const l=leads[cur],cp=campaigns[cur];
  <div class="card"><h2>Calling rules for this client</h2><dl class="kv"><dt>Hours</dt><dd>10:00 to 19:00 IST</dd><dt>Days</dt><dd>Mon to Sat, no public holidays</dd><dt>Tries</dt><dd>Up to 3, at least 4 hours apart</dd><dt>Call backs</dt><dd>At the time the person asks for</dd><dt>Caller ID</dt><dd>${esc(clients[cur].out)}</dd></dl></div></div>
  <div class="card scroll"><h2>Leads</h2><table class="stack"><thead><tr><th>Lead</th><th>Number</th><th>Source</th><th>Details</th><th>Consent</th><th>DND check</th><th>Status</th></tr></thead><tbody id="ltb">${rowsLeads(l)}</tbody></table></div>
  <div class="card scroll"><h2>Campaigns</h2>${cp.length?`<table class="stack"><thead><tr><th>Campaign</th><th>State</th><th>Callable</th><th>Called</th><th>Answered</th><th>Orders</th><th>Window</th></tr></thead><tbody>${cp.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td><span class="tag ${x.state==='Active'?'ok':'n'}">${x.state}</span></td><td>${x.ok}${typeof x.list==='number'?' of '+x.list:''}</td><td>${x.called}</td><td>${x.conn}</td><td>${x.orders}</td><td>${x.win}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No campaigns yet. Lead calling needs a 140-series number for this client first.</p>'}</div>`},
-compliance(){const l=leads[cur];
+compliance(){const l=leads[cur],dl=dncs[cur]??l.filter(x=>x.opt).map(x=>({ph:x.ph,when:x.when,why:'Said "don\'t call again" on a call'}));
  return `<div class="top"><h1>Consent and do-not-call</h1></div>${sampleLine}
  <div class="kpis"><div class="kpi hi"><b>${l.filter(x=>x.consent!=='none').length}</b><span>Leads with consent on file</span></div><div class="kpi"><b>${l.filter(x=>x.opt).length}</b><span>Opted out</span></div><div class="kpi"><b>${l.filter(x=>x.scrub==='blocked').length}</b><span>Blocked by DND check</span></div><div class="kpi"><b>0</b><span>Calls outside hours</span></div></div>
  <div class="grid"><div class="card"><h2>Every lead call checks</h2><ol style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px"><li>Consent on file, with source, time and the words the person agreed to, or their own enquiry in the last 7 days</li><li>Not opted out, and not on this client's do-not-call list</li><li>DND preference check for the business's sector</li><li>Inside 10:00 to 19:00 IST, on an allowed day</li><li>Under the try limit</li><li>Called from the client's registered 140-series number</li></ol></div>
  <div class="card"><h2>On every call</h2><ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px"><li>The first line says it's an AI assistant and that the call is recorded</li><li>"Stop", "don't call" or "not interested" ends the call and adds the number to do-not-call, in any language</li><li>No new consent request to an opted-out number for 90 days</li><li>Recordings and transcripts kept for a set time, then deleted</li></ul></div></div>
- <div class="card scroll"><h2>Do-not-call list</h2><table class="stack"><thead><tr><th>Number</th><th>Added</th><th>Why</th></tr></thead><tbody>${l.filter(x=>x.opt).map(x=>`<tr><td>${esc(x.ph)}</td><td>${esc(x.when)}</td><td>Said "don't call again" on a call</td></tr>`).join('')||'<tr><td colspan="3" class="note">No numbers yet.</td></tr>'}<tr><td><input id="dncAdd" class="btn" placeholder="Add a number" aria-label="Add a number to do-not-call"></td><td colspan="2"><button class="btn" id="dncBtn">Add</button></td></tr></tbody></table></div>`},
+ <div class="card scroll"><h2>Do-not-call list</h2><table class="stack"><thead><tr><th>Number</th><th>Added</th><th>Why</th></tr></thead><tbody>${dl.map(x=>`<tr><td>${esc(x.ph)}</td><td>${esc(x.when)}</td><td>${esc(x.why)}</td></tr>`).join('')||'<tr><td colspan="3" class="note">No numbers yet.</td></tr>'}<tr><td><input id="dncAdd" class="btn" placeholder="Add a number" aria-label="Add a number to do-not-call"></td><td colspan="2"><button class="btn" id="dncBtn">Add</button></td></tr></tbody></table></div>`},
 billing(){const rows=Object.entries(clients).map(([k,c])=>({k,c,u:usage[k]}));const max=Math.max(...rows.map(r=>r.u.min));
  const tc=rows.reduce((a,r)=>a+r.u.cost,0),tb=rows.reduce((a,r)=>a+r.u.bill,0);
  return `<div class="top"><h1>Usage and credits</h1><button class="btn p" id="topup">Add credits for ${esc(clients[cur].name)}</button></div>${sampleLine}
@@ -336,7 +420,7 @@ function callDetail(x){return `<h2>${esc(x.who)}</h2><p class="note" style="marg
  ${x.lead?`<h3>Lead saved to CRM</h3><dl class="kv" style="margin-bottom:12px"><dt>Name</dt><dd>${esc(x.lead.name)}</dd><dt>Caller</dt><dd>${esc(x.lead.caller_type)}</dd><dt>Interest</dt><dd>${esc(x.lead.interest)}</dd>${x.lead.score?`<dt>Rank or marks</dt><dd>${esc(x.lead.score)}</dd>`:''}<dt>Call back</dt><dd>${esc(x.lead.consent)}</dd><dt>Number</dt><dd>Confirmed on the call</dd><dt>When</dt><dd>${esc(x.lead.window)}</dd></dl>`:''}
  <h3>Transcript</h3><div class="tx">${x.tx.map(([w,s])=>`<p class="${w}">${esc(s)}</p>`).join('')}</div>`}
 function rowsLeads(l){const ct={explicit:['ok','Explicit'],inquiry:['ok','Own enquiry'],none:['bad','None']},sc={clear:['ok','Clear'],blocked:['bad','Blocked'],'not run':['n','Not run']};
- return l.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="note">${esc(x.when)}</span></td><td>${esc(x.ph)}</td><td>${esc(x.src)}</td><td>${esc(x.details||'')}</td><td><span class="tag ${ct[x.consent][0]}">${ct[x.consent][1]}</span></td><td><span class="tag ${sc[x.scrub][0]}">${sc[x.scrub][1]}</span></td><td><span class="tag ${x.state==='Ready'||x.state.startsWith('Call')||x.state.startsWith('Staff')?'w':x.state==='Calling'?'ok':'bad'}">${esc(x.state)}</span></td></tr>`).join('')}
+ return l.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="note">${esc(x.when)}</span></td><td>${esc(x.ph)}</td><td>${esc(x.src)}</td><td>${esc(x.details||'')}</td><td><span class="tag ${ct[x.consent][0]}">${ct[x.consent][1]}</span></td><td><span class="tag ${sc[x.scrub][0]}">${sc[x.scrub][1]}</span></td><td><span class="tag ${x.state==='Ready'||x.state.startsWith('Call ')||x.state.startsWith('Staff')?'w':x.state==='Calling'?'ok':/^(New|Done|Waiting)/.test(x.state)?'n':'bad'}">${esc(x.state)}</span></td></tr>`).join('')}
 
 function runGate(lead,el){
  const now=new Date(),h=now.getHours()+now.getMinutes()/60;
@@ -362,12 +446,12 @@ function render(){
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
  $('#main').innerHTML=views[view]();
  bind(view);
- try{localStorage.setItem('scsv-ws',cur)}catch(e){}
+ try{localStorage.setItem(LIVE?'scsv-ws-live':'scsv-ws',cur)}catch(e){}
 }
 function bind(view){
- const on=(s,f)=>{const e=$(s);if(e)e.addEventListener('click',f)};
+ const on=(s,f)=>{const e=$(s);if(e)e.addEventListener('click',LIVE?(LIVEH[s]||(()=>toast('That button works with sample data only.'))):f)};
  on('#simIn',()=>{const c=clients[cur],g=greetings(c,c.persona.name,c.tone)[1],col=c.kind==='college';const n={id:'s'+Date.now(),t:'Just now',dir:'In',who:'Demo caller',ph:'+91 90000 0xxxx',lang:'Telugu',dur:88,out:'Answered question',tag:'n',sum:col?'Demo call: caller asked for the last date to apply. Agent gave the date from the college\'s knowledge base.':'Demo call: caller asked about today\'s delivery cut-off. Agent said 2 PM.',tx:col?[['a',g],['c','Application ki last date eppudu?'],['a','College ichina vivaralalo last date undi. Admissions office nunchi confirm cheyinchamantara?']]:[['a',g],['c','Ee roju delivery ki last time enti?'],['a','Madhyahnam 2 gantala lopu order cheste same day delivery.']]};calls[cur].unshift(n);selCall=n.id;location.hash='#calls';toast('Demo call added to the records')});
- if(view==='calls'){
+ if(view==='calls'&&$('#ctb')){
   const tb=$('#ctb');
   const pick=e=>{const r=e.target.closest('tr.row');if(!r)return;selCall=r.dataset.id;render()};
   tb.addEventListener('click',pick);tb.addEventListener('keydown',e=>{if(e.key==='Enter')pick(e)});
@@ -378,7 +462,7 @@ function bind(view){
  on('#save',()=>{const c=clients[cur];c.prompt=$('#pr').value;c.persona={name:$('#pn').value.trim()||c.persona.name,gender:$('#pg').value,voice:$('#vid').value.trim()};c.tone=$('#tn').value;c.leadFields=$('#lf').value;toast('Saved in this demo. The real platform sends it to Sarvam as a new agent version.')});
  on('#saveStaff',()=>{const c=clients[cur],s=$('#ss').value,e=$('#se').value,d=DAYS.map((_,i)=>i+1).filter(i=>$('#sd'+i).checked);if(!s||!e||e<=s)return toast('Staff hours must end after they start.');if(!d.length)return toast('Pick at least one day.');c.staff={phone:$('#sp').value.trim(),start:s,end:e,days:d};toast('Hand-off settings saved in this demo only.')});
  on('#test',()=>toast('In the real platform this runs a simulated call with Sarvam\'s test tool.'));
- const up=$('#up');if(up)up.addEventListener('change',e=>{const f=e.target.files[0];if(f){clients[cur].kb.push(f.name);render();toast('Added to this demo only')}});
+ const up=$('#up');if(up)up.addEventListener('change',e=>{if(LIVE){toast('Add knowledge files in Sarvam\'s agent builder.');return}const f=e.target.files[0];if(f){clients[cur].kb.push(f.name);render();toast('Added to this demo only')}});
  on('#newLead',()=>{const p=Object.assign({},pool[pi++%pool.length],{when:'Just now'});p.state=p.consent==='none'||p.scrub==='blocked'?'Blocked':'Calling';leads[cur].unshift(p);$('#ltb').innerHTML=rowsLeads(leads[cur]);runGate(p,$('#gate'))});
  on('#csv',()=>toast('A list upload checks every row for consent and DND before any call. Not active in the demo.'));
  const g=$('#gate');if(g&&!g.innerHTML)g.innerHTML='<p class="note">Press "Simulate a new lead" to watch the checks run.</p>';
@@ -386,7 +470,7 @@ function bind(view){
  on('#topup',()=>toast('Credits are added after the client pays you. The demo takes no payment.'));
 }
 
-ws.addEventListener('change',()=>{if(ws.value==='new'){ws.value=cur;toast('Adding a client creates a workspace, an agent and a line. Not active in the demo.');return}cur=ws.value;selCall=null;render()});
+ws.addEventListener('change',()=>{if(ws.value==='new'){ws.value=cur;toast(LIVE?'Add a client with the setup SQL for now.':'Adding a client creates a workspace, an agent and a line. Not active in the demo.');return}cur=ws.value;selCall=null;render()});
 addEventListener('hashchange',render);
 try{const s=localStorage.getItem('scsv-ws');if(s&&clients[s]){cur=s;ws.value=s}}catch(e){}
 /* ---------- sign-in, shared with the CRM and office pages on this site ---------- */
@@ -409,6 +493,7 @@ async function afterAuth(session,force){
   const st=await sb.from('staff').select('name').eq('id',ri.data).maybeSingle();if(!st.error&&st.data?.name)name=st.data.name;
   ME={role,staff_id:ri.data,name};
   $id('me-t').textContent=name+' · '+(ROLE_NAME[role]||role);
+  await loadLive();
   $id('ag').hidden=true;$id('app').hidden=false;authed=true;render();
  }catch(e){console.error(e);$id('ge-t').textContent=dbMsg(e);gate('g-error')}
 }
