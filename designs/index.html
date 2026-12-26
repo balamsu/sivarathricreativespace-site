@@ -6,6 +6,7 @@
 <title>20 sample website designs · Sivarathri Creative Space</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap">
 <link id="fl" rel="stylesheet" href="">
 <style>
 :root{color-scheme:light dark}
@@ -42,6 +43,9 @@ body{background:#1b1b1f;color:#f4f4f5;font:16px/1.55 system-ui,-apple-system,"Se
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .note{font-size:13px;opacity:.8}
 @media(prefers-reduced-motion:reduce){.site *,.site *::before,.site *::after{animation:none!important;transition:none!important}}
+.bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 "Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;color:rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.2) 10%,rgba(255,255,255,0) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bigname span{background:linear-gradient(180deg,rgba(251,191,36,.5) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
+@media(max-width:700px){.bigname{font-size:15vw;line-height:.95}.bigname b{display:block;font-weight:inherit}}
 </style>
 <style id="dcss"></style>
 </head>
@@ -1697,5 +1701,6 @@ const hot = window.claude && window.claude.hot;
 if (hot) { hot.snapshot && hot.snapshot(() => ({ cur })); hot.ready ? hot.ready(start) : start(hot.data || {}); } else start({});
 }
 </script>
+<div class="bigname" aria-hidden="true"><b>Sivarathri</b> <b>Creative</b> <b><span>Space</span></b></div>
 </body>
 </html>
