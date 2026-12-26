@@ -159,6 +159,8 @@ footer{padding:22px 0 40px;color:var(--soft);font-size:14px}
 .bar-top a,.bar-top button{color:#fff;background:transparent;border:1.5px solid #3a357f;border-radius:9px;min-height:36px;padding:0 12px;font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
 .ro{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:14px;color:var(--soft)}
 form[data-ro] input,form[data-ro] select,form[data-ro] textarea{opacity:.75}
+/* .gate and other blocks set display, so the hidden attribute needs this to win; keep it last */
+[hidden],.gate[hidden]{display:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="/crm/config.js"></script>
@@ -340,14 +342,18 @@ function drawStatic(){
 }
 let CONTENT={};
 function showOffice(){
- $('gate').hidden=true;$('app').hidden=false;
+ watch(false);PANS.forEach(g=>$(g).hidden=true);$('gate').hidden=true;$('app').hidden=false;
  if(!D[S.desk])S.desk=Object.keys(D)[0];
  drawFloor();drawStatic();marks();drawWalk();drawDesk();
  if(!ro&&window.ResizeObserver){ro=new ResizeObserver(moveToken);ro.observe($('floor'))}
 }
 
 /* ---------- sign-in, shared with the CRM page on this site ---------- */
-function gate(id){$('app').hidden=true;$('gate').hidden=false;['g-loading','g-login','g-key','g-config','g-nostaff','g-nosql','g-error'].forEach(g=>$(g).hidden=g!==id);if(playing){clearInterval(playing);playing=null}}
+const PANS=['g-loading','g-login','g-key','g-config','g-nostaff','g-nosql','g-error'];
+/* if the database does not answer, show an error with Try again instead of "Opening the office" forever */
+let wait=null;
+function watch(on){clearTimeout(wait);wait=on?setTimeout(()=>{if(!$('g-loading').hidden&&!$('gate').hidden){$('ge-t').textContent='The CRM database did not answer in time. Check the internet connection, then press Try again.';gate('g-error')}},20000):null}
+function gate(id){$('app').hidden=true;$('gate').hidden=false;PANS.forEach(g=>$(g).hidden=g!==id);watch(id==='g-loading');if(playing){clearInterval(playing);playing=null}}
 const missing=e=>e&&(e.code==='42P01'||e.code==='PGRST205'||/office_(content|answers)|schema cache/i.test(e.message||'')&&/not find|does not exist/i.test(e.message||''));
 async function afterAuth(session,force){
  if(!session){ME=null;lastUid=null;A={};D={};return gate('g-login')}
@@ -406,7 +412,7 @@ document.addEventListener('submit',async e=>{
 });
 document.addEventListener('input',e=>{if(e.target.closest('#dform'))S.drafts[S.desk]=readForm()});
 document.addEventListener('keydown',e=>{if($('app').hidden||e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')go(S.step+1);if(e.key==='ArrowLeft')go(S.step-1)});
-start();
+watch(true);start();
 }
 </script>
 </body>
