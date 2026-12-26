@@ -111,6 +111,9 @@ textarea{resize:vertical;min-height:120px}
 .me b{font-size:15px;overflow-wrap:anywhere}
 .me .links{display:flex;flex-wrap:wrap;gap:8px}
 .me a,.me button{min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;border:1px solid #3d3889;background:transparent;color:#eceaff;font-weight:700;font-size:14px;text-decoration:none}
+.form2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.lbl{font-size:14px;font-weight:700}
+.greet{display:flex;flex-direction:column;gap:6px}.greet p{margin:0;padding:8px 12px;border-radius:12px;background:light-dark(#eceaff,#262257);font-size:15px}
 .samplebar{flex:none;background:var(--saf);color:#1b1300;font-weight:800;font-size:14px;text-align:center;padding:8px 12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
@@ -170,15 +173,20 @@ const fmt=s=>Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s';
 
 const clients={
  fruits:{name:'Sivarathri Fruits',type:'Fruit shop and same-day delivery',line:'+91 80xxx x2041 (inbound)',out:'140xx xx318 (outbound, to set up)',
-  langs:['Telugu','English','Hindi'],voice:'Telugu female, calm',credits:184200,rate:600,
+  langs:['Telugu','English','Hindi'],persona:{name:'Sravya',gender:'female',voice:'kavitha_te_conversation'},tone:'friendly',staff:{phone:'+91 98xxx x1200',start:'09:00',end:'19:00',days:[1,2,3,4,5,6]},leadFields:'name, interest, number_confirmed, callback_consent, callback_window',credits:184200,rate:600,
   prompt:'You are the phone assistant for Sivarathri Fruits in Vijayawada. Start every call by saying you are an AI assistant and that the call is recorded. Help callers order seasonal fruit boxes and subscriptions, check delivery pincodes, and give the 2 PM same-day cut-off. Speak simple everyday Telugu unless the caller prefers English or Hindi. If the caller asks for a person, or is upset, transfer to staff. If the caller says stop, not interested or do not call, say sorry, confirm they will not be called again, and end the call.',
   kb:['Price list (sample).pdf','Delivery pincodes.csv','FAQ: subscriptions and pause.txt'],
   tools:[['create_order','Saves an order to the shared CRM',1],['check_pincode','Checks delivery area',1],['log_callback','Books a call back time',1],['transfer_to_staff','Hands the call to shop staff',1],['mark_opt_out','Stops all future calls to this number',1]]},
  auto:{name:'Sivarathri Auto',type:'Auto parts shop',line:'+91 80xxx x7730 (inbound)',out:'Not set up',
-  langs:['Telugu','English'],voice:'Telugu male, friendly',credits:52600,rate:600,
+  langs:['Telugu','English'],persona:{name:'Karthik',gender:'male',voice:'tarun_te_narration'},tone:'professional',staff:{phone:'+91 94xxx x5530',start:'09:30',end:'20:00',days:[1,2,3,4,5,6]},leadFields:'name, interest, number_confirmed, callback_consent, callback_window',credits:52600,rate:600,
   prompt:'You are the phone assistant for Sivarathri Auto, an auto parts shop in Auto Nagar, Vijayawada. Start every call by saying you are an AI assistant and that the call is recorded. Check if a part is in stock for the caller\'s vehicle model, give the price from the list, and take a pickup order. Garages on credit can add to their monthly bill. Transfer to staff for fitting questions or complaints. Honour any request to stop calling.',
   kb:['Parts list (sample).csv','Vehicle models.csv'],
-  tools:[['create_order','Saves an order to the shared CRM',1],['check_stock','Looks up stock by part and model',1],['log_callback','Books a call back time',1],['transfer_to_staff','Hands the call to shop staff',1],['mark_opt_out','Stops all future calls to this number',1]]}
+  tools:[['create_order','Saves an order to the shared CRM',1],['check_stock','Looks up stock by part and model',1],['log_callback','Books a call back time',1],['transfer_to_staff','Hands the call to shop staff',1],['mark_opt_out','Stops all future calls to this number',1]]},
+ college:{name:'Kondaveedu Ridge College',kind:'college',type:'Engineering and degree college (invented for the demo)',line:'+91 80xxx x5512 (inbound)',out:'Not set up',
+  langs:['Telugu','English'],persona:{name:'Vani',gender:'female',voice:'kavitha_te_conversation'},tone:'friendly',staff:{phone:'+91 97xxx x8840',start:'09:30',end:'17:30',days:[1,2,3,4,5,6]},leadFields:'name, caller_type, interest, score, number_confirmed, callback_consent, callback_window',credits:96400,rate:600,
+  prompt:'You are the admissions phone assistant for Kondaveedu Ridge College. Start every call by saying you are an AI assistant and that the call is recorded. Answer questions on courses, seats, fees, dates, documents and last year\'s closing ranks only from the knowledge base the college supplies. If something is not there, say you will check with the admissions office and offer a call back. Speak simple Telugu with parents and English with students who prefer it. Ask who is calling (student or parent), the course, and the rank or marks, and say clearly that last year\'s closing rank is a guide, not a promise. Before saving a lead, ask if the admissions office may call back, confirm the number, and ask for a good time. Transfer to the admissions office for fee concessions, management quota or complaints. Honour any request to stop calling.',
+  kb:['Courses, seats and fees (sample).csv','Last year closing ranks (sample).csv','Documents to bring.txt'],
+  tools:[['save_lead','Saves the enquiry as a lead in the CRM',1],['check_course','Looks up course, fee and closing rank',1],['log_callback','Books a counsellor call back',1],['transfer_to_staff','Hands the call to the admissions office',1],['mark_opt_out','Stops all future calls to this number',1]]}
 };
 
 const calls={
@@ -197,7 +205,11 @@ const calls={
    sum:'Caller had a damaged box yesterday and asked for a person. Transferred to shop staff after 2 minutes.',
    tx:[['a','Namaste, Sivarathri Fruits ka AI assistant bol raha hoon. Yeh call record ho rahi hai.'],['c','Kal ka box kharab tha, kisi insaan se baat karni hai.'],['a','Maaf kijiye. Main aapko abhi staff se jod raha hoon.']]},
   {id:'c5',t:'Yesterday 18:10',dir:'In',who:'Unknown caller',ph:'+91 63xxx x2210',lang:'English',dur:58,out:'Answered question',tag:'n',
-   sum:'Caller asked if delivery reaches 520002. Yes, same day if ordered before 2 PM.',tx:[['a','Hello, this is the AI assistant for Sivarathri Fruits. This call is recorded.'],['c','Do you deliver to 520002?'],['a','Yes. Order before 2 PM for same-day delivery.']]}
+   sum:'Caller asked if delivery reaches 520002. Yes, same day if ordered before 2 PM.',tx:[['a','Hello, this is the AI assistant for Sivarathri Fruits. This call is recorded.'],['c','Do you deliver to 520002?'],['a','Yes. Order before 2 PM for same-day delivery.']]},
+  {id:'c6',t:'Yesterday 20:40',dir:'In',who:'Srinivas M.',ph:'+91 96xxx x7114',lang:'Telugu',dur:77,out:'Staff call back booked',tag:'w',
+   sum:'Caller wanted to talk to a person about a bulk order for a function. Staff hours were over, so the agent booked a staff call back for tomorrow 9 to 10 AM and saved it as a lead.',
+   lead:{name:'Srinivas M.',caller_type:'Customer',interest:'Bulk fruit order for a function',consent:'Yes, call back',window:'Tomorrow 9 to 10 AM'},
+   tx:[['a','Namaskaram andi, nenu Sravya, Sivarathri Fruits AI assistant ni. Ee call record avutundi. Meeku ela help cheyagalanu?'],['c','Function ki bulk order kavali, shop vallatho matladali.'],['a','Ippudu shop staff samayam aipoyindi, raatri 7 varake untaru. Repu udayam 9 nunchi 10 madhyalo staff meeku call cheyocha?'],['c','Sare, cheyandi.'],['a','Ee number ki ne call chestaru, correct ena? Repu udayam 9 nunchi 10 lopu call vastundi. Dhanyavadalu.']]}
  ],
  auto:[
   {id:'a1',t:'Today 12:30',dir:'In',who:'Garage: Sai Motors (sample)',ph:'+91 94xxx x3307',lang:'Telugu',dur:133,out:'Order placed',tag:'ok',
@@ -206,6 +218,20 @@ const calls={
    tx:[['a','Namaskaram, Sivarathri Auto AI assistant. Ee call record avutundi.'],['c','Front brake pads rendu set kavali.'],['a','Stock undi. Rendu set 2,580 rupayalu. Credit bill lo add cheyana?'],['c','Avunu, 5 ki pick up.'],['a','Order SA-0317 ready untundi.']]},
   {id:'a2',t:'Today 09:55',dir:'In',who:'Unknown caller',ph:'+91 81xxx x6620',lang:'English',dur:64,out:'Sent to staff',tag:'n',
    sum:'Caller asked about fitting charges. Transferred to staff.',tx:[['a','Hello, Sivarathri Auto AI assistant. This call is recorded.'],['c','How much for fitting?'],['a','Let me connect you to our staff for fitting charges.']]}
+ ],
+ college:[
+  {id:'k1',t:'Today 11:15',dir:'In',who:'Venkateswarlu (parent, sample)',ph:'+91 98xxx x2290',lang:'Telugu',dur:246,out:'Lead saved',tag:'ok',
+   sum:'Parent asked about B.Tech CSE for their son, AP EAPCET rank about 35,000. Agent said last year\'s CSE closing rank was about 28,000 (sample) and suggested CSE (AI and Data Science). Counsellor call back booked for tomorrow 3 to 5 PM.',
+   lead:{name:'Venkateswarlu',caller_type:'Parent',interest:'B.Tech CSE, or CSE (AI and Data Science)',score:'AP EAPCET about 35,000',consent:'Yes, call back',window:'Tomorrow 3 to 5 PM'},
+   tx:[['a','Namaskaram andi! Nenu Vani, Kondaveedu Ridge College AI assistant ni. Ee call record avutundi. Admissions, courses leda fees gurinchi adagandi.'],['c','Maa abbayiki B.Tech CSE kavali. Fee entha?'],['a','CSE fee samvatsaraniki 75,000 rupayalu. Abbayi rank entha vachindi?'],['c','Muppai aidu velu.'],['a','Gata samvatsaram CSE closing rank sumaru 28,000. Idi guide matrame, guarantee kaadu. CSE (AI and Data Science) closing rank sumaru 41,000, adi kuda chudandi. Admissions office meeku call cheyocha?'],['c','Cheyandi, repu madhyahnam.'],['a','Ee number correct ena? Repu 3 nunchi 5 madhyalo counsellor call chestaru. Dhanyavadalu andi.']]},
+  {id:'k2',t:'Today 10:02',dir:'In',who:'Student enquiry (sample)',ph:'+91 90xxx x6173',lang:'English',dur:158,out:'Lead saved',tag:'ok',
+   sum:'Student with Inter MEC, 92%, asked about B.Sc Data Science versus BBA, the fee and the last date to apply. Call back booked for Saturday morning.',
+   lead:{name:'Pranav',caller_type:'Student',interest:'B.Sc Data Science',score:'Inter MEC, 92%',consent:'Yes, call back',window:'Saturday 10 AM to 12 PM'},
+   tx:[['a','Hello! I\'m Vani, the AI assistant for Kondaveedu Ridge College. This call is recorded. You can ask about admissions, courses or fees in Telugu or English.'],['c','I finished Inter with MEC. Can I join B.Sc Data Science, or is BBA better?'],['a','Both take MEC students. Data Science has more maths and coding, BBA more business and accounts. If you like spreadsheets more than speeches, Data Science may suit you.'],['c','Data Science then. I got 92 percent.'],['a','Well done. May the admissions office call you back about the fee and dates? Is this number right, and when suits you?'],['c','Yes, Saturday morning.'],['a','Done. Expect a call on Saturday between 10 and 12.']]},
+  {id:'k3',t:'Yesterday 18:20',dir:'In',who:'Subba Rao (parent, sample)',ph:'+91 99xxx x4021',lang:'Telugu',dur:121,out:'Staff call back booked',tag:'w',
+   sum:'Parent asked about a management quota seat and a fee concession. The admissions office was closed, so the agent booked a staff call back for tomorrow 10 to 11 AM.',
+   lead:{name:'Subba Rao',caller_type:'Parent',interest:'B.Tech CSE, management quota',score:'AP EAPCET about 60,000',consent:'Yes, call back',window:'Tomorrow 10 to 11 AM'},
+   tx:[['a','Namaskaram andi, nenu Vani, Kondaveedu Ridge College AI assistant ni. Ee call record avutundi.'],['c','Management quota lo CSE seat entha? Concession untunda?'],['a','Concession gurinchi admissions office matrame cheppagaladu. Office ippudu muusi undi, saayantram 5:30 varake. Repu udayam 10 nunchi 11 madhyalo call cheyamantara?'],['c','Sare.'],['a','Ee number ki call vastundi. Dhanyavadalu andi.']]}
  ]
 };
 
@@ -215,19 +241,26 @@ const leads={
   {name:'Instagram ad form',ph:'+91 88xxx x2914',src:'Lead form with call consent box',when:'Today 13:58',consent:'explicit',scrub:'clear',opt:false,tries:0,state:'Ready'},
   {name:'Walk-in register',ph:'+91 70xxx x4410',src:'Paper register, no consent noted',when:'Dec 20',consent:'none',scrub:'not run',opt:false,tries:0,state:'Blocked'},
   {name:'Old customer list',ph:'+91 90xxx x5502',src:'Campaign: Sankranti boxes',when:'Dec 18',consent:'explicit',scrub:'clear',opt:true,tries:1,state:'Opted out'},
-  {name:'Facebook lead',ph:'+91 95xxx x7781',src:'Lead form with call consent box',when:'Today 10:12',consent:'explicit',scrub:'blocked',opt:false,tries:0,state:'Blocked'}
+  {name:'Facebook lead',ph:'+91 95xxx x7781',src:'Lead form with call consent box',when:'Today 10:12',consent:'explicit',scrub:'blocked',opt:false,tries:0,state:'Blocked'},
+  {name:'Srinivas M.',ph:'+91 96xxx x7114',src:'Incoming call, asked for staff after hours',when:'Yesterday 20:41',consent:'inquiry',scrub:'not run',opt:false,tries:0,state:'Staff call back tomorrow 9:00',details:'Customer · Bulk fruit order for a function'}
  ],
  auto:[
   {name:'Google Business enquiry',ph:'+91 93xxx x1902',src:'Website enquiry form',when:'Today 11:40',consent:'inquiry',scrub:'clear',opt:false,tries:0,state:'Ready'}
+ ],
+ college:[
+  {name:'Venkateswarlu',ph:'+91 98xxx x2290',src:'Incoming call, said yes to a call back',when:'Today 11:19',consent:'inquiry',scrub:'not run',opt:false,tries:0,state:'Call back tomorrow 15:00',details:'Parent · B.Tech CSE · AP EAPCET about 35,000'},
+  {name:'Pranav',ph:'+91 90xxx x6173',src:'Incoming call, said yes to a call back',when:'Today 10:05',consent:'inquiry',scrub:'not run',opt:false,tries:0,state:'Call back Sat 10:00',details:'Student · B.Sc Data Science · Inter MEC, 92%'},
+  {name:'Subba Rao',ph:'+91 99xxx x4021',src:'Incoming call, asked for staff after hours',when:'Yesterday 18:22',consent:'inquiry',scrub:'not run',opt:false,tries:0,state:'Staff call back tomorrow 10:00',details:'Parent · B.Tech CSE, management quota · AP EAPCET about 60,000'}
  ]
 };
 
 const campaigns={
  fruits:[{n:'Sankranti fruit boxes',state:'Paused',list:240,ok:212,called:96,conn:61,orders:14,win:'10:00-19:00, Mon-Sat'},{n:'Instant: new web and ad leads',state:'Active',list:'Live',ok:'Live',called:38,conn:29,orders:9,win:'10:00-19:00, every day'}],
- auto:[]
+ auto:[],
+ college:[]
 };
 
-const usage={fruits:{min:1284,in:802,out:482,cost:449400,bill:770400},auto:{min:342,in:342,out:0,cost:119700,bill:205200}};
+const usage={fruits:{min:1284,in:802,out:482,cost:449400,bill:770400},auto:{min:342,in:342,out:0,cost:119700,bill:205200},college:{min:528,in:528,out:0,cost:184800,bill:316800}};
 
 let cur='fruits',selCall=null,authed=false;
 const ws=$('#ws');
@@ -237,15 +270,22 @@ $('#wallet').textContent=rs(236800);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 const sampleLine='<p class="sample">Sample data for a demo. No real calls, numbers or payments. Prices to check with Sarvam and the telecom provider.</p>';
 
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const daysText=d=>d.length===7?'every day':d.length===6&&!d.includes(7)?'Mon to Sat':d.map(i=>DAYS[i-1]).join(', ');
+const staffText=c=>c.staff.start+' to '+c.staff.end+' IST, '+daysText(c.staff.days);
+function greetings(c,name,tone){name=name||'the assistant';
+ return tone==='professional'
+  ?['Good day. This is '+name+', the AI assistant for '+c.name+'. This call is recorded. How may I help you?','Namaskaram. Nenu '+name+', '+c.name+' AI assistant ni. Ee call record avutundi. Meeku elanti sahayam kavali?']
+  :['Hello! I\'m '+name+', the AI assistant for '+c.name+'. This call is recorded. Ask me anything, I don\'t get tired of questions. How can I help?','Namaskaram andi! Nenu '+name+', '+c.name+' AI assistant ni. Ee call record avutundi. Meeku ela help cheyagalanu?']}
 const views={
 overview(){const c=clients[cur],u=usage[cur],cl=calls[cur];
  const counts={};cl.forEach(x=>counts[x.out]=(counts[x.out]||0)+1);
  const max=Math.max(...Object.values(counts));
  return `<div class="top"><h1>${esc(c.name)} calls today</h1><button class="btn p" id="simIn">Simulate an incoming call</button></div>${sampleLine}
- <div class="kpis"><div class="kpi hi"><b>${cl.length}</b><span>Calls handled by AI</span></div><div class="kpi"><b>${cl.filter(x=>x.order).length}</b><span>Orders into CRM</span></div><div class="kpi"><b>${u.min.toLocaleString('en-IN')}</b><span>Minutes this month</span></div><div class="kpi"><b>${rs(c.credits)}</b><span>Client credits left</span></div></div>
+ <div class="kpis"><div class="kpi hi"><b>${cl.length}</b><span>Calls handled by AI</span></div><div class="kpi"><b>${c.kind==='college'?cl.filter(x=>x.lead).length:cl.filter(x=>x.order).length}</b><span>${c.kind==='college'?'Leads into CRM':'Orders into CRM'}</span></div><div class="kpi"><b>${u.min.toLocaleString('en-IN')}</b><span>Minutes this month</span></div><div class="kpi"><b>${rs(c.credits)}</b><span>Client credits left</span></div></div>
  <div class="grid"><div class="card"><h2>What happened on each call</h2><div class="bars">${Object.entries(counts).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/max*100}%" class="${k==='Order placed'?'s':''}"></i><em>${v}</em></div>`).join('')}</div></div>
- <div class="card"><h2>Lines</h2><dl class="kv"><dt>Incoming</dt><dd>${esc(c.line)}</dd><dt>Lead calling</dt><dd>${esc(c.out)}</dd><dt>Languages</dt><dd>${c.langs.map(esc).join(', ')}</dd><dt>Answer hours</dt><dd>Every day, 8:00 to 21:00 IST</dd><dt>Lead calls</dt><dd>10:00 to 19:00 IST only</dd></dl></div></div>
- <div class="card"><h2>How a call reaches the CRM</h2><div class="flow"><span>Caller or lead</span><i>→</i><span>Sarvam number</span><i>→</i><span>Client's AI agent</span><i>→</i><span>Tools: order, stock, call back, staff</span><i>→</i><span>Call webhook</span><i>→</i><span>Shared CRM: calls, orders, customers</span><i>→</i><span>Usage and credits</span></div></div>`},
+ <div class="card"><h2>Lines</h2><dl class="kv"><dt>Incoming</dt><dd>${esc(c.line)}</dd><dt>Lead calling</dt><dd>${esc(c.out)}</dd><dt>Languages</dt><dd>${c.langs.map(esc).join(', ')}</dd><dt>Answer hours</dt><dd>Every day, 8:00 to 21:00 IST</dd><dt>Lead calls</dt><dd>10:00 to 19:00 IST only</dd><dt>Staff hand-off</dt><dd>${esc(staffText(c))}, then a staff call back</dd><dt>Assistant</dt><dd>${esc(c.persona.name)}, ${c.persona.gender} voice, ${c.tone==='professional'?'professional':'friendly'} tone</dd></dl></div></div>
+ <div class="card"><h2>How a call reaches the CRM</h2><div class="flow"><span>Caller or lead</span><i>→</i><span>Sarvam number</span><i>→</i><span>Client's AI agent</span><i>→</i><span>Tools: order or lead, call back, staff</span><i>→</i><span>Call webhook</span><i>→</i><span>Shared CRM: calls, orders, customers</span><i>→</i><span>Usage and credits</span></div></div>`},
 calls(){const cl=calls[cur];if(!selCall||!cl.find(x=>x.id===selCall))selCall=cl[0].id;const x=cl.find(y=>y.id===selCall);
  return `<div class="top"><h1>Call records</h1><input id="q" class="btn" placeholder="Search name, number or summary" aria-label="Search calls" style="min-width:240px"></div>${sampleLine}
  <div class="split"><div class="card scroll"><table class="stack"><thead><tr><th>When</th><th>Caller</th><th>Way</th><th>Length</th><th>Result</th></tr></thead><tbody id="ctb">${rowsCalls(cl)}</tbody></table></div>
@@ -253,17 +293,25 @@ calls(){const cl=calls[cur];if(!selCall||!cl.find(x=>x.id===selCall))selCall=cl[
 agent(){const c=clients[cur],all=['Telugu','English','Hindi','Tamil','Kannada','Marathi','Bengali'];
  return `<div class="top"><h1>${esc(c.name)} agent</h1><div class="chips"><button class="btn" id="test">Run a test call</button><button class="btn p" id="save">Save and publish</button></div></div>${sampleLine}
  <div class="split"><div class="card"><div class="field"><label for="pr">Instructions</label><textarea id="pr" rows="9">${esc(c.prompt)}</textarea></div>
- <div class="field"><label for="greet">First line (always says AI and recording)</label><input id="greet" value="Namaskaram, this is the AI assistant for ${esc(c.name)}. This call is recorded. How can I help?"></div>
+ <div class="form2"><div class="field"><label for="pn">Assistant's name</label><input id="pn" value="${esc(c.persona.name)}"></div>
+ <div class="field"><label for="pg">Voice</label><select id="pg"><option value="female" ${c.persona.gender==='female'?'selected':''}>Female</option><option value="male" ${c.persona.gender==='male'?'selected':''}>Male</option></select></div>
+ <div class="field"><label for="tn">Tone</label><select id="tn"><option value="friendly" ${c.tone==='friendly'?'selected':''}>Friendly, lightly witty</option><option value="professional" ${c.tone==='professional'?'selected':''}>Professional</option></select></div>
+ <div class="field"><label for="vid">Sarvam voice id</label><input id="vid" value="${esc(c.persona.voice)}"></div></div>
+ <div class="field"><span class="lbl">First line (always says AI and recording)</span><div id="greetbox" class="greet"></div></div>
  <div class="field"><label>Languages</label><div class="chips">${all.map((l,i)=>`<label class="chip"><input type="checkbox" id="lg${i}" ${c.langs.includes(l)?'checked':''}>${l}</label>`).join('')}</div></div>
- <div class="field"><label for="vc">Voice</label><select id="vc">${['Telugu female, calm','Telugu male, friendly','English female, warm','Hindi male, clear'].map(v=>`<option ${v===c.voice?'selected':''}>${v}</option>`).join('')}</select></div></div>
+ <div class="field"><label for="lf">Lead questions, in order</label><input id="lf" value="${esc(c.leadFields)}"></div></div>
  <div style="display:flex;flex-direction:column;gap:16px"><div class="card"><h2>Tools the agent can use</h2><table><tbody>${c.tools.map((t,i)=>`<tr><td><label class="chip" style="border:0;padding:0"><input type="checkbox" id="tl${i}" ${t[2]?'checked':''} ${t[0]==='mark_opt_out'?'disabled':''}><b>${t[0]}</b></label></td><td class="note">${t[1]}${t[0]==='mark_opt_out'?' (always on)':''}</td></tr>`).join('')}</tbody></table></div>
  <div class="card"><h2>Knowledge</h2>${c.kb.map(k=>`<div class="chip" style="margin-bottom:8px">${esc(k)}</div>`).join('')}<label class="btn" style="display:inline-flex;align-items:center" for="up">Add a file</label><input type="file" id="up" hidden></div>
- <div class="card"><h2>Hand off to staff</h2><p class="note" style="margin:0">Transfers to the shop phone when the caller asks for a person, is upset, or the agent can't help. Staff number is set by the client.</p></div></div></div>`},
+ <div class="card"><h2>Hand-off to a person</h2><p class="note">When a caller asks for a person, or the agent can't help, it transfers the call to this number during staff hours. Outside them, or if nobody answers, it books a staff call back and saves it as a lead.</p>
+ <div class="field"><label for="sp">Staff mobile number</label><input id="sp" inputmode="tel" value="${esc(c.staff.phone)}"></div>
+ <div class="form2"><div class="field"><label for="ss">Staff hours from</label><input id="ss" type="time" value="${c.staff.start}"></div><div class="field"><label for="se">to</label><input id="se" type="time" value="${c.staff.end}"></div></div>
+ <div class="chips" style="margin-bottom:12px">${DAYS.map((d,i)=>`<label class="chip"><input type="checkbox" id="sd${i+1}" ${c.staff.days.includes(i+1)?'checked':''}>${d}</label>`).join('')}</div>
+ <button class="btn" id="saveStaff">Save hand-off settings</button></div></div></div>`},
 leads(){const l=leads[cur],cp=campaigns[cur];
  return `<div class="top"><h1>Leads and campaigns</h1><div class="chips"><button class="btn p" id="newLead">Simulate a new lead</button><button class="btn" id="csv">Upload a list (CSV)</button></div></div>${sampleLine}
  <div class="grid"><div class="card"><h2>Instant lead calling</h2><p class="note">Website and ad forms send each new lead here. If every check passes, the agent calls within a minute, inside calling hours. Otherwise the lead waits or is blocked.</p><div id="gate" class="gate"></div></div>
  <div class="card"><h2>Calling rules for this client</h2><dl class="kv"><dt>Hours</dt><dd>10:00 to 19:00 IST</dd><dt>Days</dt><dd>Mon to Sat, no public holidays</dd><dt>Tries</dt><dd>Up to 3, at least 4 hours apart</dd><dt>Call backs</dt><dd>At the time the person asks for</dd><dt>Caller ID</dt><dd>${esc(clients[cur].out)}</dd></dl></div></div>
- <div class="card scroll"><h2>Leads</h2><table class="stack"><thead><tr><th>Lead</th><th>Number</th><th>Source</th><th>Consent</th><th>DND check</th><th>Status</th></tr></thead><tbody id="ltb">${rowsLeads(l)}</tbody></table></div>
+ <div class="card scroll"><h2>Leads</h2><table class="stack"><thead><tr><th>Lead</th><th>Number</th><th>Source</th><th>Details</th><th>Consent</th><th>DND check</th><th>Status</th></tr></thead><tbody id="ltb">${rowsLeads(l)}</tbody></table></div>
  <div class="card scroll"><h2>Campaigns</h2>${cp.length?`<table class="stack"><thead><tr><th>Campaign</th><th>State</th><th>Callable</th><th>Called</th><th>Answered</th><th>Orders</th><th>Window</th></tr></thead><tbody>${cp.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td><span class="tag ${x.state==='Active'?'ok':'n'}">${x.state}</span></td><td>${x.ok}${typeof x.list==='number'?' of '+x.list:''}</td><td>${x.called}</td><td>${x.conn}</td><td>${x.orders}</td><td>${x.win}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No campaigns yet. Lead calling needs a 140-series number for this client first.</p>'}</div>`},
 compliance(){const l=leads[cur];
  return `<div class="top"><h1>Consent and do-not-call</h1></div>${sampleLine}
@@ -285,9 +333,10 @@ function callDetail(x){return `<h2>${esc(x.who)}</h2><p class="note" style="marg
  <div class="wave"><button class="btn" id="play" aria-label="Play recording">▶</button><svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:50},(_,i)=>{const h=4+Math.abs(Math.sin(i*1.7+x.dur))*22;return `<rect x="${i*4}" y="${15-h/2}" width="2.5" height="${h}" rx="1" fill="var(--ind2)"/>`}).join('')}</svg></div>
  <h3 style="margin-top:14px">Summary</h3><p style="margin:0 0 12px">${esc(x.sum)}</p>
  ${x.order?`<h3>Saved to CRM</h3><dl class="kv" style="margin-bottom:12px"><dt>Order</dt><dd>${x.order.no}</dd><dt>Items</dt><dd>${esc(x.order.items)}</dd><dt>Total</dt><dd>${rs(x.order.total)}</dd><dt>Delivery</dt><dd>${esc(x.order.slot)}</dd><dt>Payment</dt><dd>${x.order.pay}</dd><dt>Source</dt><dd>call</dd></dl>`:''}
+ ${x.lead?`<h3>Lead saved to CRM</h3><dl class="kv" style="margin-bottom:12px"><dt>Name</dt><dd>${esc(x.lead.name)}</dd><dt>Caller</dt><dd>${esc(x.lead.caller_type)}</dd><dt>Interest</dt><dd>${esc(x.lead.interest)}</dd>${x.lead.score?`<dt>Rank or marks</dt><dd>${esc(x.lead.score)}</dd>`:''}<dt>Call back</dt><dd>${esc(x.lead.consent)}</dd><dt>Number</dt><dd>Confirmed on the call</dd><dt>When</dt><dd>${esc(x.lead.window)}</dd></dl>`:''}
  <h3>Transcript</h3><div class="tx">${x.tx.map(([w,s])=>`<p class="${w}">${esc(s)}</p>`).join('')}</div>`}
 function rowsLeads(l){const ct={explicit:['ok','Explicit'],inquiry:['ok','Own enquiry'],none:['bad','None']},sc={clear:['ok','Clear'],blocked:['bad','Blocked'],'not run':['n','Not run']};
- return l.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="note">${esc(x.when)}</span></td><td>${esc(x.ph)}</td><td>${esc(x.src)}</td><td><span class="tag ${ct[x.consent][0]}">${ct[x.consent][1]}</span></td><td><span class="tag ${sc[x.scrub][0]}">${sc[x.scrub][1]}</span></td><td><span class="tag ${x.state==='Ready'||x.state.startsWith('Call')?'w':x.state==='Calling'?'ok':'bad'}">${esc(x.state)}</span></td></tr>`).join('')}
+ return l.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="note">${esc(x.when)}</span></td><td>${esc(x.ph)}</td><td>${esc(x.src)}</td><td>${esc(x.details||'')}</td><td><span class="tag ${ct[x.consent][0]}">${ct[x.consent][1]}</span></td><td><span class="tag ${sc[x.scrub][0]}">${sc[x.scrub][1]}</span></td><td><span class="tag ${x.state==='Ready'||x.state.startsWith('Call')||x.state.startsWith('Staff')?'w':x.state==='Calling'?'ok':'bad'}">${esc(x.state)}</span></td></tr>`).join('')}
 
 function runGate(lead,el){
  const now=new Date(),h=now.getHours()+now.getMinutes()/60;
@@ -317,7 +366,7 @@ function render(){
 }
 function bind(view){
  const on=(s,f)=>{const e=$(s);if(e)e.addEventListener('click',f)};
- on('#simIn',()=>{const n={id:'s'+Date.now(),t:'Just now',dir:'In',who:'Demo caller',ph:'+91 90000 0xxxx',lang:'Telugu',dur:88,out:'Answered question',tag:'n',sum:'Demo call: caller asked about today\'s delivery cut-off. Agent said 2 PM.',tx:[['a','Namaskaram, this is the AI assistant for '+clients[cur].name+'. This call is recorded. How can I help?'],['c','Ee roju delivery ki last time enti?'],['a','Madhyahnam 2 gantala lopu order cheste same day delivery.']]};calls[cur].unshift(n);selCall=n.id;location.hash='#calls';toast('Demo call added to the records')});
+ on('#simIn',()=>{const c=clients[cur],g=greetings(c,c.persona.name,c.tone)[1],col=c.kind==='college';const n={id:'s'+Date.now(),t:'Just now',dir:'In',who:'Demo caller',ph:'+91 90000 0xxxx',lang:'Telugu',dur:88,out:'Answered question',tag:'n',sum:col?'Demo call: caller asked for the last date to apply. Agent gave the date from the college\'s knowledge base.':'Demo call: caller asked about today\'s delivery cut-off. Agent said 2 PM.',tx:col?[['a',g],['c','Application ki last date eppudu?'],['a','College ichina vivaralalo last date undi. Admissions office nunchi confirm cheyinchamantara?']]:[['a',g],['c','Ee roju delivery ki last time enti?'],['a','Madhyahnam 2 gantala lopu order cheste same day delivery.']]};calls[cur].unshift(n);selCall=n.id;location.hash='#calls';toast('Demo call added to the records')});
  if(view==='calls'){
   const tb=$('#ctb');
   const pick=e=>{const r=e.target.closest('tr.row');if(!r)return;selCall=r.dataset.id;render()};
@@ -325,7 +374,9 @@ function bind(view){
   $('#q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();tb.innerHTML=rowsCalls(calls[cur].filter(x=>(x.who+x.ph+x.sum+x.out).toLowerCase().includes(q)))});
   on('#play',()=>toast('Recordings play here in the real platform. The demo has no audio.'));
  }
- on('#save',()=>{clients[cur].prompt=$('#pr').value;toast('Saved in this demo. The real platform sends it to Sarvam as a new agent version.')});
+ const gb=$('#greetbox');if(gb){const upd=()=>{const g=greetings(clients[cur],$('#pn').value.trim(),$('#tn').value);gb.innerHTML=g.map(s=>`<p>${esc(s)}</p>`).join('')};['#pn','#tn'].forEach(s=>$(s).addEventListener('input',upd));upd()}
+ on('#save',()=>{const c=clients[cur];c.prompt=$('#pr').value;c.persona={name:$('#pn').value.trim()||c.persona.name,gender:$('#pg').value,voice:$('#vid').value.trim()};c.tone=$('#tn').value;c.leadFields=$('#lf').value;toast('Saved in this demo. The real platform sends it to Sarvam as a new agent version.')});
+ on('#saveStaff',()=>{const c=clients[cur],s=$('#ss').value,e=$('#se').value,d=DAYS.map((_,i)=>i+1).filter(i=>$('#sd'+i).checked);if(!s||!e||e<=s)return toast('Staff hours must end after they start.');if(!d.length)return toast('Pick at least one day.');c.staff={phone:$('#sp').value.trim(),start:s,end:e,days:d};toast('Hand-off settings saved in this demo only.')});
  on('#test',()=>toast('In the real platform this runs a simulated call with Sarvam\'s test tool.'));
  const up=$('#up');if(up)up.addEventListener('change',e=>{const f=e.target.files[0];if(f){clients[cur].kb.push(f.name);render();toast('Added to this demo only')}});
  on('#newLead',()=>{const p=Object.assign({},pool[pi++%pool.length],{when:'Just now'});p.state=p.consent==='none'||p.scrub==='blocked'?'Blocked':'Calling';leads[cur].unshift(p);$('#ltb').innerHTML=rowsLeads(leads[cur]);runGate(p,$('#gate'))});
