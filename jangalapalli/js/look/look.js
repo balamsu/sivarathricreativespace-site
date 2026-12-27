@@ -6,7 +6,7 @@
   const ui = { lang: mem.get('lang', 'en'), bright: mem.get('bright', false), kind: 'all', find: '' }, AISLES = ['veg', 'leaf', 'fruit', 'flower', 'rice'];
   const team = !!window.VILLAGE_DB && window.VILLAGE_DB.stage === 'team', ext = (window.VILLAGE_DB || {}).desk || '', te = () => ui.lang === 'te', nm = o => te() ? o.nameTe : o.name, cn = c => te() ? c.te : c.en, F = V.firstFarm;
   const clock = t => { const h = +t.slice(0, 2), m = t.slice(3); return (h % 12 || 12) + (m === '00' ? '' : ':' + m) + (h < 12 ? '\u00a0AM' : '\u00a0PM'); }, t = V.times;
-  const T = () => ({ v: nm(V), h: nm(V.hub), p: nm(V.point), m: (te() && V.hub.driveMinutesTe) || V.hub.driveMinutes, o: clock(t.ordersOpen), c: clock(t.cutoff), t: clock(t.saleFrom), a: clock(t.saleFrom), b: clock(t.saleTo), f: nm(F), n: ITEMS.length });
+  const T = () => ({ v: nm(V), h: nm(V.hub), p: nm(V.point), k: V.hub.km, o: clock(t.ordersOpen), c: clock(t.cutoff), t: clock(t.saleFrom), a: clock(t.saleFrom), b: clock(t.saleTo), f: nm(F), n: ITEMS.length });
   const tr = (k, x) => esc(W[k][te() ? 1 : 0].replace(/\{(\w+)\}/g, (_, n) => (x || T())[n] ?? ''));
 
   const spot = c => { const rice = c.id === 'rice', art = ART.spot(c.id, true);
@@ -35,7 +35,7 @@
     const h = location.hash.slice(1), v = Object.prototype.hasOwnProperty.call(views, h) ? h : 'home', main = $('view'), a = document.activeElement, typing = a && a.id === 'h-find' ? [a.selectionStart, a.selectionEnd] : null, sx = main.querySelector('.scroll')?.scrollLeft || 0;
     document.documentElement.lang = ui.lang; document.documentElement.toggleAttribute('data-bright', ui.bright); document.title = `${nm(V)} · ${W.soonT[te() ? 1 : 0]}`;
     $('sign').innerHTML = `${esc(nm(V))}<small>${esc(te() ? V.name : V.nameTe)}</small>`; if ($('bag')) $('bag').hidden = true; $('lang').textContent = te() ? 'English' : 'తెలుగు'; $('lang').lang = te() ? 'en' : 'te';
-    $('nav').innerHTML = [['home', 'shop'], ['farmers', 'farmers'], ['village', 'village'], ['how-it-works', 'how'], ['sell', 'sell'], ['contact', 'contact'], ...(ext ? [['desk', 'desk']] : [])].map(([x, k]) => `<a href="${x === 'desk' ? esc(ext) : '#' + x}" ${v === x ? 'aria-current="page"' : ''} ${x === 'desk' ? 'class="deskgo" data-act="desk"' : ''}>${tr(k)}</a>`).join('') + `<button data-act="bright" aria-pressed="${ui.bright}">${tr('bright')}</button>`;
+    $('nav').innerHTML = [['home', 'shop'], ['farmers', 'farmers'], ['village', 'village'], ['how-it-works', 'how'], ['sell', 'sell'], ['contact', 'contact'], ...(ext ? [['desk', 'desk']] : [])].map(([x, k]) => `<a href="${x === 'desk' ? esc(ext) : '#' + x}" ${v === x ? 'aria-current="page"' : ''} ${x === 'desk' ? 'class="deskgo" data-act="desk"' : ''}>${tr(k)}</a>`).join('').replace(/(<a [^>]*class="deskgo".*)?$/, '<span class="tools">$1') + `<button data-act="bright" aria-pressed="${ui.bright}">${tr('bright')}</button></span>`;
     main.innerHTML = (v === 'home' ? '' : `<div class="soonbar"><p class="sample"><b>${tr('soonT')}.</b> ${tr('soonL')}</p></div>`) + views[v](); main.className = v; $('foot').innerHTML = `<p>${tr('notGov')}</p>`;
     const box = $('h-find'); if (typing && box) { box.focus({ preventScroll: true }); try { box.setSelectionRange(...typing); } catch (x) { /* some browsers refuse on a search box */ } }
     if (v !== last) { if (last) scrollTo(0, 0); last = v; } else { const s = main.querySelector('.scroll'); if (s) s.scrollLeft = sx; }
