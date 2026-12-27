@@ -80,8 +80,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .card .r3{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .card select{min-height:36px;border-radius:8px;padding:0 8px;font-size:14px}
 .card.late{border-left:4px solid var(--acc)}
-.log{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-height:440px;overflow:auto}
-.log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px}
+.log{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.log li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 10px;font-size:15px}
+.log li.empty{display:block}
 .log time{color:var(--soft);font-size:13px;white-space:nowrap;padding-top:2px}
 .bars{display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
@@ -172,6 +173,31 @@ body{min-height:100vh}
 .bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 "Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;color:rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.2) 10%,rgba(255,255,255,0) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .bigname span{background:linear-gradient(180deg,rgba(251,191,36,.5) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
 @media(max-width:700px){.bigname{font-size:15vw;line-height:.95}.bigname b{display:block;font-weight:inherit}}
+/* Dashboard boxes: two equal columns, equal heights in a row, long lists scroll inside their own box */
+.scr{overflow:auto;scrollbar-width:thin;margin-inline:-6px;padding-inline:6px;overflow-wrap:anywhere}
+.scr:focus-visible{outline-offset:-3px;border-radius:8px}
+#v-dashboard .pan{position:relative}
+#v-dashboard .pan.more::after{content:"";position:absolute;inset:auto 1px 16px;height:30px;pointer-events:none;background:linear-gradient(rgba(20,18,53,0),rgba(20,18,53,.75))}
+#t-log{max-height:440px}
+.tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.tx.all{display:block;overflow:visible}
+.xb{font-size:14px;min-height:40px;margin-inline-end:10px}.xb[hidden]{display:none}
+@media(max-width:700px){.log li{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(min-width:701px){#t-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#t-kpis .kpi{display:flex;flex-direction:column;justify-content:space-between}
+@media(min-width:1120px){#t-kpis .kpi:not(.hero) b{font-size:28px}#t-kpis{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
+@media(min-width:961px){
+#v-dashboard .cols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#v-dashboard .cols>[hidden]+.pan{grid-column:span 2}
+#v-dashboard .pan:not([hidden]){display:flex;flex-direction:column}
+#v-dashboard .r1 .pan{min-height:240px;max-height:420px}
+#v-dashboard .r2 .pan{min-height:330px}
+#v-dashboard .r2 .scr{flex-basis:0px;contain:size}
+#v-dashboard .scr{flex:1 1 auto;min-height:0;max-height:none;display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+#v-dashboard .scr:has(>.empty){align-content:center;text-align:center}
+#v-dashboard .scr>li.empty{display:block}
+#v-dashboard .bars{flex:1 1 auto;align-content:space-between}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="config.js"></script>
@@ -218,13 +244,13 @@ body{min-height:100vh}
     <div class="head"><div><h1 id="t-title">Today at the agency</h1><p id="t-sub"></p></div>
       <div class="acts"><button class="btn" data-act="add-lead" data-need="sell">Add lead</button><button class="btn o" data-act="new-ticket" data-need="openTicket">New support request</button></div></div>
     <div class="kpis" id="t-kpis"></div>
-    <div class="cols">
-      <div class="pan" data-need="sell"><h2>Follow-ups due</h2><p class="note" style="margin-top:0">Leads who said no or asked not to be contacted never show here.</p><div id="t-fu"></div></div>
-      <div class="pan"><h2>Activity</h2><ul class="log" id="t-log"></ul></div>
+    <div class="cols r1">
+      <div class="pan" data-need="sell"><h2 id="t-fu-h">Follow-ups due</h2><p class="note" style="margin-top:0">Leads who said no or asked not to be contacted never show here.</p><div class="scr" id="t-fu" role="group" aria-labelledby="t-fu-h"></div></div>
+      <div class="pan"><h2 id="t-log-h">Activity</h2><ul class="log scr" id="t-log" aria-labelledby="t-log-h"></ul></div>
     </div>
-    <div class="cols">
+    <div class="cols r2">
       <div class="pan"><h2>Projects by service</h2><div class="bars" id="t-svc"></div><p class="note">Dark: live or in care. Light: being built. Count of clients.</p></div>
-      <div class="pan"><h2>Needs attention</h2><ul class="mini" id="t-att"></ul></div>
+      <div class="pan"><h2 id="t-att-h">Needs attention</h2><ul class="mini scr" id="t-att" aria-labelledby="t-att-h"></ul></div>
     </div>
   </section>
 
@@ -504,7 +530,7 @@ async function reload(){
   if(CAN.manager){try{const [p,t]=await Promise.all([sb.rpc('list_pending_logins').then(ck),sb.rpc('team_logins').then(ck)]);TEAM.pending=p||[];TEAM.emails=Object.fromEntries((t||[]).map(x=>[x.staff_id,x.email]))}
     catch(e){TEAM.err=/PGRST202|Could not find the function|does not exist/i.test((e?.code||'')+' '+(e?.message||''))?'missing':errText(e)}}
   const nm=a=>(a.client_id&&clients.find(c=>c.id===a.client_id)?.business_name)||(a.lead_id&&leads.find(l=>l.id===a.lead_id)?.business_name)||'';
-  S.events=ac.slice(0,80).map(a=>({at:a.happened_at,text:(nm(a)?nm(a)+': ':'')+a.body,src:a.agent||'staff'}));
+  S.events=ac.slice(0,80).map(a=>({id:a.id,at:a.happened_at,text:(nm(a)?nm(a)+': ':'')+a.body,src:a.agent||'staff'}));
   $('#saved').textContent='Up to date · '+ft(new Date().toISOString());
 }
 const errText=e=>{const m=String(e?.message||e||'');
@@ -542,7 +568,7 @@ function rDash(){
   $('#t-sub').textContent=parse(TODAY).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+' · '+S.clients.filter(c=>c.status==='active'||c.status==='onboarding').length+' clients'+(CAN.sell?' · '+openLeads().length+' open leads':'');
   $('#t-kpis').innerHTML=!CAN.sell?kpi(ot.length+(urg.length?' · '+urg.length+' urgent':''),'Open support requests','hero')+kpi(inProg,'Projects being built')+kpi(rs(mrr),'Monthly care income'):kpi(fu.length,'Follow-ups due','hero')+kpi(rsk(sum(openLeads(),l=>l.est_value_paise)),'Open pipeline')+kpi(rs(mrr),'Monthly care income')+kpi(rs(over),'Overdue dues',over?'r':'')+kpi(ot.length+(urg.length?' · '+urg.length+' urgent':''),'Open support requests',urg.length?'r':'')+kpi(inProg,'Projects being built');
   $('#t-fu').innerHTML=fu.length?'<ul class="mini">'+fu.map(l=>'<li><span><button class="lnk" data-act="open-lead" data-id="'+l.id+'">'+esc(l.business_name)+'</button><br><small>'+esc(STN[l.stage])+' · '+esc(l.area)+' · '+(l.owner_name?esc(l.owner_name)+' · ':'')+esc(fph(l.phone))+'</small></span><span class="acts">'+conB(l)+' '+fuTxt(l)+'</span></li>').join('')+'</ul>':'<p class="empty">No follow-ups due. Nice.</p>';
-  $('#t-log').innerHTML=S.events.slice(0,30).map(e=>'<li><time>'+esc(fdt(e.at))+'</time><span>'+esc(e.text)+(e.src&&e.src!=='staff'?' '+badge('b vio',e.src):'')+'</span></li>').join('')||'<li class="empty">Nothing yet today.</li>';
+  $('#t-log').innerHTML=S.events.slice(0,30).map(e=>'<li><time>'+esc(fdt(e.at))+'</time><span><span class="tx'+(openEv.has(String(e.id))?' all':'')+'" id="ev-'+esc(e.id)+'">'+esc(e.text)+'</span><button class="lnk xb" data-more="'+esc(e.id)+'" aria-controls="ev-'+esc(e.id)+'" aria-describedby="ev-'+esc(e.id)+'" hidden></button>'+(e.src&&e.src!=='staff'?badge('b vio',e.src):'')+'</span></li>').join('')||'<li class="empty">Nothing yet today.</li>';
   const mx=S.clients.length||1;
   $('#t-svc').innerHTML=SVC.map(s=>{const ps=S.projects.filter(p=>p.service===s.code&&p.stage!=='cancelled'),live=ps.filter(p=>p.stage==='live'||p.stage==='maintenance').length,b=ps.length-live;return '<div class="bar"><span>'+esc(s.name)+'</span><div><i style="width:'+(live/mx*100)+'%"></i><i class="g" style="width:'+(b/mx*100)+'%"></i></div><em>'+live+' live · '+b+' building</em></div>'}).join('');
   const att=[];
@@ -552,7 +578,19 @@ function rDash(){
   S.projects.filter(p=>p.due_on&&p.due_on<TODAY&&!['live','maintenance','cancelled'].includes(p.stage)).forEach(p=>att.push([2,SV[p.service].name+' past its due date ('+fd(p.due_on)+')',cname(p.client_id),'open-cli',p.client_id]));
   S.quotes.filter(q=>q.status==='sent'&&q.valid_until&&diff(q.valid_until,TODAY)<=3).forEach(q=>att.push([3,'Q-'+q.quote_no+' expires '+fdl(q.valid_until),nameFor(q),q.client_id?'open-cli':'open-lead',q.client_id||q.lead_id]));
   $('#t-att').innerHTML=att.sort((a,b)=>a[0]-b[0]).map(([,t,n,a,id])=>'<li><span>'+esc(t)+(a?'<br><button class="lnk" data-act="'+a+'" data-id="'+esc(id)+'">'+esc(n)+'</button>':'')+'</span></li>').join('')||'<li class="empty">Nothing needs attention.</li>';
+  fitDash();
 }
+// Dashboard lists: show the open/close button only where the two-line cut hides text,
+// and let the keyboard reach a list only when it has more to scroll to.
+const openEv=new Set(),SCR=['#t-fu','#t-log','#t-att'];
+function moreBelow(el){el.closest('.pan').classList.toggle('more',el.scrollHeight-el.clientHeight-el.scrollTop>4)}
+function fitDash(){
+  document.querySelectorAll('#t-log .xb').forEach(b=>{const t=b.previousElementSibling,all=t.classList.contains('all');b.hidden=!all&&t.scrollHeight<=t.clientHeight+1;b.textContent=all?'Show less':'Show all';b.setAttribute('aria-expanded',all)});
+  SCR.forEach(s=>{const el=$(s);el.scrollHeight>el.clientHeight+1?el.tabIndex=0:el.removeAttribute('tabindex');moreBelow(el)});
+}
+SCR.forEach(s=>$(s).addEventListener('scroll',e=>moreBelow(e.currentTarget),{passive:true}));
+{let w=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(w);w=requestAnimationFrame(fitDash)});SCR.forEach(s=>ro.observe($(s)))}
+document.fonts?.ready.then(fitDash);
 
 function rPipe(){
   const q=($('#p-q').value||'').toLowerCase().trim();
@@ -762,6 +800,7 @@ function syncTicket(){const cid=$('#ft-cli').value;$('#ft-svc').innerHTML=S.proj
 // ---------- events ----------
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
+  const m=e.target.closest('[data-more]');if(m){const t=m.previousElementSibling,all=t.classList.toggle('all');all?openEv.add(m.dataset.more):openEv.delete(m.dataset.more);fitDash();if(!all)m.closest('li').scrollIntoView({block:'nearest'});return}
   const b=e.target.closest('[data-act]');if(b){e.preventDefault();act(b.dataset.act,b.dataset.id||'')}
 });
 document.addEventListener('change',e=>{
