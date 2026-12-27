@@ -11,7 +11,7 @@ window.VILLAGE_DB = {
   url: 'https://yildgxcxmebvrclfkzlr.supabase.co',                       // https://<project>.supabase.co
   key: 'sb_publishable_39B7u2-ifUxtIHyVr3PDDQ_qSj8NrxN',                       // sb_publishable_...
   desk: '/jangalapalli/desk/',                      // address of the village desk, '/jangalapalli/desk/'. Empty: the Village desk link is hidden. My stall stays here either way
-  listing: false,                // false: nothing can be listed. My stall's publishing, item saves and photos stay off until it is true
+  listing: true,                // false: nothing can be listed. My stall's publishing, item saves and photos stay off until it is true
   checkFunction: 'public-form',  // the checked function in the same project
   schema: 'village',
   photos: 'village-photos',      // storage bucket
