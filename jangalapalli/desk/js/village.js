@@ -22,7 +22,7 @@ window.VILLAGE = {
   },
 
   /* 24-hour India time. The farmer call is the evening before, so farmers pick only what is ordered. */
-  times: { call: '17:00', cutoff: '21:00', collectFrom: '03:00', collectTo: '06:00', saleFrom: '08:00', saleTo: '10:00' },
+  times: { call: '17:00', cutoff: '21:00', collectFrom: '03:00', collectTo: '05:00', saleFrom: '08:00', saleTo: '10:00' },
 
   /* Starting values. The desk can change these in Settings. */
   settings: {
@@ -33,6 +33,7 @@ window.VILLAGE = {
     crateKg: 20,              // kg in one crate; an estimate
     /* what the stall does with an item: 'on' (the default), 'soon' = spot shown, not sold yet, 'hidden' = no spot */
     state: { milk: 'soon', curd: 'soon', eggs: 'soon', chicken: 'hidden', fish: 'hidden' },
+    shopDelivery: false,      // orders are picked up at the stall only, until the owner switches store delivery on
     model: 'buy',             // 'buy': farmers are paid for all accepted kg. 'commission': paid for what sells
     prices: {}                // the coordinator sets the real ones
   },
