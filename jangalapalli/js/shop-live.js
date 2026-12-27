@@ -12,6 +12,15 @@
   const get = (t, q = '*') => db.from(t).select(q);
   const rpc = (f, a) => ask(db.rpc(f, a)), clock = async () => { ahead = Date.parse((await rpc('village_now')).slice(0, 19) + '+05:30') - Date.now(); };
 
+  /* today's date by the shop's clock, and its hours from Settings. From update 2.2 on, orders nobody confirmed in time are first put away; before it the call does not exist */
+  const hour = (t, half) => { const h = +t.slice(0, 2), m = t.slice(3, 5); return (h % 12 || 12) + (m === '00' ? '' : ':' + m) + (half ? h < 12 ? ' AM' : ' PM' : ''); };
+  const span = (a, b) => a && b ? hour(a, (+a.slice(0, 2) < 12) !== (+b.slice(0, 2) < 12)) + ' to ' + hour(b, true) : '';
+  async function morning() {
+    const [vil] = await Promise.all([ask(get('villages_public', 'hub_id,collect_from,collect_to').eq('id', V).single()), clock(), rpc('settle_orders', { p_village: V }).catch(e => { if (e.code !== 'PGRST202') throw e; })]);
+    const hub = await ask(get('hubs', 'sale_from,sale_to').eq('id', vil.hub_id).single());
+    return { sale: span(hub.sale_from, hub.sale_to), sale_ends: hour(hub.sale_to, true), collect: span(vil.collect_from, vil.collect_to) };
+  }
+
   async function who() {
     const s = (await db.auth.getSession()).data.session; if (!s) return me = null;
     const st = (await ask(get('staff', 'role,name,active').eq('user_id', s.user.id)))[0];
@@ -33,32 +42,32 @@
 
   /* the stall: what is on sale today, what was sold, what was left */
   async function stall(known = []) {
-    await clock();
+    const times = await morning();
     const d = day(), v = q => q.eq('village_id', V).eq('sale_date', d), boss = me.role !== 'seller';
-    const [shop, crops, os, money, left, hs, vil] = await Promise.all([ask(v(get('shop'))), ask(get('crops', 'id,name_en,name_te,unit,sort').order('sort')), ask(v(get('orders', '*, order_lines(*)')).eq('source', 'desk').in('status', ['handed over', 'cancelled']).order('created_at', { ascending: false })), ask(v(get('order_money'))), ask(v(get('leftovers')).is('voided_at', null)),
-      boss ? ask(v(get('harvests', '*, farmers(name), receipt_lines(weighed_kg,grade)')).eq('status', 'removed')) : [], boss ? [] : ask(get('villages_public', 'id').eq('id', V))]);
+    const [shop, crops, os, money, left, hs] = await Promise.all([ask(v(get('shop'))), ask(get('crops', 'id,name_en,name_te,unit,sort').order('sort')), ask(v(get('orders', '*, order_lines(*)')).eq('source', 'desk').in('status', ['handed over', 'cancelled']).order('created_at', { ascending: false })), ask(v(get('order_money'))), ask(v(get('leftovers')).is('voided_at', null)),
+      boss ? ask(v(get('harvests', '*, farmers(name), receipt_lines(weighed_kg,grade)')).eq('status', 'removed')) : []]);
     const pays = os.length ? await ask(get('payments').in('order_id', os.map(o => o.id)).is('voided_at', null)) : [], mon = Object.fromEntries(money.map(m => [m.id, m]));
     const lots = shop.map(h => ({ id: h.id, crop_id: h.crop_id, farmer: h.farmer || '', customer_price_paise: h.customer_price_paise, kg_left: +h.kg_left, status: 'listed' }));
     hs.forEach(h => { const w = one(h.receipt_lines); lots.push({ id: h.id, crop_id: h.crop_id, farmer: h.farmers?.name || '', customer_price_paise: null, kg_left: +(((w ? +w.weighed_kg : +h.kg) - h.sold_kg).toFixed(2)), status: 'removed' }); });
     if (!boss) known.filter(k => k.status === 'removed' && !lots.some(l => l.id === k.id)).forEach(k => lots.push(k));      // a seller cannot read hidden lots, so the page remembers the ones it hid
     const at = Object.fromEntries(crops.map((c, i) => [c.id, i])); lots.sort((a, b) => at[a.crop_id] - at[b.crop_id]);
-    return { day: d, crops, lots, leftovers: left.map(l => ({ request_id: l.request_id, crop_id: l.crop_id, kg: +l.kg, went_to: l.went_to, amount_paise: +l.amount_paise, method: l.method })),
+    return { day: d, times, crops, lots, leftovers: left.map(l => ({ request_id: l.request_id, crop_id: l.crop_id, kg: +l.kg, went_to: l.went_to, amount_paise: +l.amount_paise, method: l.method })),
       sales: os.map(o => { const p = pays.filter(p => p.order_id === o.id), inn = p.find(p => p.kind === 'from customer'), m = mon[o.id] || {}; return { request_id: o.request_id, order_id: o.id, order_no: o.order_no, total_paise: +o.total_paise, status: o.status, method: inn?.method || 'cash', paid: !!inn, due_back: m.state === 'refund due' ? -m.left_paise : 0, refunded: p.some(p => p.kind === 'refund'), back_paise: p.filter(p => p.kind === 'refund').reduce((a, p) => a + +p.amount_paise, 0),
         lines: o.order_lines.map(l => ({ harvest_id: l.harvest_id, kg: +l.kg, crop_id: l.crop_id })) }; }) };
   }
 
   /* the receipts: this morning's farmers, their lots, what customers ordered, what was paid */
   async function receipts() {
-    await clock();
+    const times = await morning();
     const d = day(), v = q => q.eq('village_id', V).eq('sale_date', d);
     const [vil, crops, hs, folk, rc, os] = await Promise.all([ask(get('villages').eq('id', V).single()), ask(get('crops', 'id,name_en,name_te,unit,sort').order('sort')), ask(v(get('harvests', '*, receipt_lines(*)')).not('farmer_id', 'is', null)), ask(get('farmers', 'id,name,name_te').eq('village_id', V).order('name')), ask(v(get('receipt_money'))), ask(v(get('orders', 'status, order_lines(harvest_id,kg)')).not('status', 'in', '(waiting,cancelled)'))]);
     const pays = rc.length ? await ask(get('payments').in('receipt_id', rc.map(r => r.id)).order('recorded_at')) : [], at = Object.fromEntries(crops.map((c, i) => [c.id, i])), sum = (id, f) => +os.filter(f).flatMap(o => o.order_lines).filter(l => l.harvest_id === id).reduce((a, l) => a + +l.kg, 0).toFixed(2);
-    const list = folk.map(f => { const r = rc.find(r => r.farmer_id === f.id), lots = hs.filter(h => h.farmer_id === f.id && (h.status !== 'removed' || +h.sold_kg > 0 || one(h.receipt_lines))).sort((a, b) => at[a.crop_id] - at[b.crop_id]); if (!lots.length) return null;
+    const list = folk.map(f => { const r = rc.find(r => r.farmer_id === f.id), lots = hs.filter(h => h.farmer_id === f.id && (h.status !== 'removed' || sum(h.id, () => true) > 0 || one(h.receipt_lines))).sort((a, b) => at[a.crop_id] - at[b.crop_id]); if (!lots.length) return null;
       const lines = lots.map(h => { const w = one(h.receipt_lines); return { harvest_id: h.id, crop_id: h.crop_id, farmer_price_paise: w ? w.board_price_paise : h.farmer_price_paise, saved_price_paise: w ? w.paid_price_paise : null, saved_grade: w?.grade, expected_kg: +(w ? w.expected_kg : h.kg), ordered_kg: sum(h.id, () => true), handed_kg: sum(h.id, o => o.status === 'handed over'), status: h.status === 'not brought' ? h.status : 'listed', on_receipt: !!w, weighed_kg: w ? String(+w.weighed_kg) : '', grade: w ? w.grade : '', sold_kg: w?.sold_kg == null ? '' : String(+w.sold_kg) }; });
       const came = lines.filter(x => x.status !== 'not brought');
       return { id: r?.id || 'new-' + f.id, farmer_id: f.id, farmer: f.name, farmer_te: f.name_te || f.name, receipt_no: r?.receipt_no || '', sale_date: d, pay_model: r?.pay_model || vil.pay_model, todo: came.every(x => x.on_receipt) && came.length ? '' : 'weights', lines, money: r ? { due_paise: r.due_paise, paid_paise: r.paid_paise, left_paise: r.left_paise, state: r.state } : null,
         payments: r ? pays.filter(p => p.receipt_id === r.id).map(p => ({ id: p.id, request_id: p.request_id, kind: p.kind, amount_paise: +p.amount_paise, method: p.method, reference: p.reference, paid_on: p.paid_on, voided_at: p.voided_at, void_reason: p.void_reason })) : [] }; }).filter(Boolean);
-    return { day: d, crops, village: { order_prefix: vil.order_prefix, grade_b_percent: +vil.grade_b_percent, pay_model: vil.pay_model }, receipts: list };
+    return { day: d, times, crops, village: { order_prefix: vil.order_prefix, grade_b_percent: +vil.grade_b_percent, pay_model: vil.pay_model }, receipts: list };
   }
   window.SHOP_LIVE = { V, gate, rpc, stall, receipts, day, get me() { return me; }, signOut: async () => { await db.auth.signOut({ scope: 'local' }); location.reload(); } };
 })();
