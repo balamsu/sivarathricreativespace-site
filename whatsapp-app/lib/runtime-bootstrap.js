@@ -36,6 +36,7 @@ import('baileys/lib/Socket/Client/websocket.js')
 try {
   const { startAlwaysOnBootstrap } = require('./whatsapp');
   startAlwaysOnBootstrap();
+  require('./automation').startAutomation();
 } catch (err) {
   console.warn('[bootstrap] Unable to start WhatsApp auto-bootstrap:', err?.message || String(err));
 }

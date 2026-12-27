@@ -414,6 +414,8 @@ async function validateCredentials({ instanceId, token }) {
 const WA_DEFAULT_COUNTRY_CODE = String(process.env.WA_DEFAULT_COUNTRY_CODE || '').replace(/\D/g, '');
 
 function normalizeToChatId(number) {
+  // Some chats only have WhatsApp's private ID, not a phone number.
+  if (/^\d+@lid$/.test(String(number))) return String(number);
   let digits = String(number || '').replace(/\D/g, '');
   if (!digits) throw new Error('Invalid number (no digits found)');
   if (WA_DEFAULT_COUNTRY_CODE && digits.length === 10 && !digits.startsWith(WA_DEFAULT_COUNTRY_CODE)) {
@@ -956,6 +958,9 @@ async function getWhatsAppClient(instanceId) {
       socket.ev.on('messages.upsert', async (m) => {
         markSocketActivity(state);
         emitWebhook('messages.upsert', { instanceId: normalizedId, data: m });
+        require('./automation')
+          .handleIncoming(normalizedId, m)
+          .catch((err) => console.error('[automation] Incoming message error:', err.message));
         
         // Save messages to disk for later retrieval (fixes "Waiting for this message")
         if (m.messages && Array.isArray(m.messages)) {

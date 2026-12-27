@@ -17,10 +17,15 @@ if not exist "node_modules\next" (
   call npm install --no-audit --no-fund
   if errorlevel 1 goto failed
 )
-if not exist ".next\BUILD_ID" (
+set "NEEDS_BUILD="
+if not exist ".next\BUILD_ID" set "NEEDS_BUILD=1"
+rem After an update, the version file differs from the one saved with the last build.
+fc "app-version.txt" ".next\built-version.txt" >nul 2>&1 || set "NEEDS_BUILD=1"
+if defined NEEDS_BUILD (
   echo Preparing the app...
   call npm run build
   if errorlevel 1 goto failed
+  copy /y "app-version.txt" ".next\built-version.txt" >nul
 )
 
 echo.

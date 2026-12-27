@@ -784,6 +784,9 @@ export default function LoginPage() {
             <a href="/docs" className="nav-button" style={{ ...styles.navButton, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
               Docs
             </a>
+            <a href="/automation" className="nav-button" style={{ ...styles.navButton, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
+              Automation
+            </a>
             <a href="/downtime" className="nav-button" style={{ ...styles.navButton, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
               Downtime
             </a>

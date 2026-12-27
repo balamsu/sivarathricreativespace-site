@@ -6,7 +6,7 @@
 import { NextResponse } from 'next/server';
 import { COOKIE_NAME, isValidSession } from './lib/auth';
 
-const ADMIN_API = /^\/api\/(init|list_instances|create_instance|auth\/change_password|downtime\/.*)\/?$/;
+const ADMIN_API = /^\/api\/(init|list_instances|create_instance|auth\/change_password|automation|downtime\/.*)\/?$/;
 
 export function middleware(request) {
   const { pathname } = request.nextUrl;
@@ -48,5 +48,5 @@ export function middleware(request) {
 
 export const config = {
   runtime: 'nodejs', // the login is checked against the database
-  matcher: ['/login', '/bulk', '/docs', '/status', '/downtime', '/account', '/api/:path*'],
+  matcher: ['/login', '/bulk', '/docs', '/status', '/downtime', '/account', '/automation', '/api/:path*'],
 };

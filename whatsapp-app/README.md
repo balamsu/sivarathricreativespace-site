@@ -49,6 +49,18 @@ The dashboard, `/api/init`, `/api/list_instances`, `/api/create_instance` and `/
 
 To change the server port, set `PORT` in `.env.local` (this copy uses 8021; without it, the default is 3000).
 
+## Automation
+
+Open **Automation** on the dashboard. It is off until you turn it on.
+
+- **AI replies:** Claude Haiku answers from the business details on that page. Needs a Claude API key.
+- **Hand-over:** when a customer needs a person, the contact is marked and you get an alert. The AI stays quiet in a chat for 12 hours after you reply from your phone.
+- **Follow-ups:** up to two messages to leads who go quiet, in working hours, at most 20 a day.
+- **Reminders and updates:** send now, later, weekly or monthly. A reminder more than 12 hours late is marked missed.
+- **STOP:** anyone who replies STOP gets no more automatic messages.
+
+When you change the app's code, change `app-version.txt` too, so `start-windows.bat` rebuilds it.
+
 ## Database
 
 The app creates a SQLite database at `./data/app.db` on first start. There is no server, user or password to set up. It needs **Node.js 22.13 or newer**, which has SQLite built in.
@@ -59,6 +71,9 @@ The app creates a SQLite database at `./data/app.db` on first start. There is no
 | `instances` | Instance IDs and tokens |
 | `webhook` | Webhook settings |
 | `downtime_schedules` | Scheduled messages |
+| `settings` | Automation settings, including the Claude API key |
+| `contacts`, `chat_messages` | Leads, clients and their chats for the AI |
+| `scheduled_messages` | Reminders and project updates |
 | `messages` | Recent messages, kept 7 days so WhatsApp can retry decryption |
 
 WhatsApp login sessions are stored separately in `./sessions/`. To back up, stop the app and copy `./data/` and `./sessions/`. Keep both private, and run a single server process.
