@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Find my photos</title>
-<meta name="claude:search" content="A working demo of face search for event photographers. The photographer makes an event and adds photos; a guest agrees, takes a selfie and gets only the photos they are in, then downloads them. White gallery look with wedding red and marigold, in English and Telugu. Also called selfie photo finder or wedding photo sharing.">
+<meta name="claude:search" content="A working demo of face search for event photographers. The photographer makes an event and adds photos from the device, a zip file or a Google Drive folder; a guest agrees, takes a selfie and gets only the photos they are in, then downloads them. White gallery look with wedding red and marigold, in English and Telugu. Also called selfie photo finder or wedding photo sharing.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Anek+Telugu:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
@@ -16,6 +16,7 @@
   <nav aria-label="Demo sides">
     <a href="#desk" data-side="desk">Photographer</a>
     <a href="#guest-sample" data-side="guest">Guest</a>
+    <a href="#guide" data-side="guide">Guide</a>
   </nav>
 </header>
 
@@ -39,14 +40,14 @@
   <div class="in three">
     <div><h2>Photographer</h2><p>Makes an event, adds photos and shares one link or QR code. Faces are matched by number patterns, never by name.</p></div>
     <div><h2>Guest</h2><p>Agrees first, in English or Telugu. The selfie searches this one event and is deleted straight after.</p></div>
-    <div><h2>After the event</h2><p>On the closing date all face data is erased. Guests can ask for a photo to be removed at any time before that.</p></div>
+    <div><h2>After the event</h2><p>On the closing date the search closes and this page erases its face data. Guests can ask for a photo to be removed at any time before that.</p></div>
   </div>
-  <p class="in small">This is a working demo. The matching is real and runs inside this browser: photos and selfies are not sent anywhere. Photos you add here stay on this device, so another phone can open only the sample wedding. The sample guests are computer-made people.</p>
+  <p class="in small">This is a working demo. The matching is real and runs inside this browser: selfies are not sent anywhere. Photos you add from this device stay on this device<span class="d-off">, so another phone can open only the sample wedding</span>.<span class="d-on"> Photos in a Google Drive folder stay in your Drive, and anyone who has the folder’s link can open them there. With a guest file in that folder, the event also opens on guests’ own phones.</span> The sample guests are computer-made people.</p>
 </section>
 
 <!-- DESK -->
 <section id="v-desk" class="view" hidden>
-  <div class="in head"><div><h1>Your events</h1><p>Photos you add stay in this browser on this device.</p></div><button class="btn" id="newEvent">New event</button></div>
+  <div class="in head"><div><h1>Your events</h1><p>Events, face data and photos you add from this device stay in this browser. <a href="#guide">Step by step guide</a></p></div><button class="btn" id="newEvent">New event</button></div>
   <div class="in"><div id="events" class="cards"></div></div>
   <form id="eventForm" class="in sheet" hidden>
     <h2>New event</h2>
@@ -76,6 +77,19 @@
         <p>JPEG, PNG or WebP. Each photo is checked for faces on this device. Large photos take a few seconds each, so keep the page open.</p>
         <label class="btn" for="files">Choose photos<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
       </div>
+      <div class="drop solid" id="driveBox">
+        <h2>From Google Drive</h2>
+        <form id="driveForm" class="d-on">
+          <label for="d-link">Folder link<input id="d-link" inputmode="url" autocomplete="off" placeholder="https://drive.google.com/drive/folders/..."></label>
+          <p class="small">Set the folder to “Anyone with the link” in Drive first. Everyone who has that link can then open the photos in it. Folders inside it are included.</p>
+          <p class="err" id="driveErr" role="alert"></p>
+          <p class="go"><button class="btn" id="d-go">Load photos</button></p>
+        </form>
+        <h3 class="d-on">Or without a link</h3>
+        <p>On a phone, press the button, open the menu ☰ and tap Drive. On a computer, download the folder from Drive and choose the zip file here. Don’t unzip it.</p>
+        <p class="go"><label class="btn" for="dFiles">Choose photos or a zip file<input id="dFiles" type="file" multiple></label><a class="btn line" href="#guide">Step by step guide</a></p>
+        <p class="small d-off">Loading a whole folder from its link isn’t switched on yet.</p>
+      </div>
       <div id="scan" class="scan" hidden><p id="scanText" role="status"></p><progress id="scanBar" max="1" value="0"></progress><button class="btn line sm" id="scanStop">Stop</button></div>
       <p id="scanDone" class="note" role="status"></p>
       <div id="reqBox" hidden><h2>Removal requests</h2><div id="reqs"></div></div>
@@ -84,8 +98,11 @@
     </div>
     <aside>
       <div class="box share"><h2>Share with guests</h2><div id="qr"></div><p class="url" id="link"></p><p class="go"><button class="btn sm" id="copyLink">Copy link</button></p><p class="small" id="linkNote"></p></div>
+      <div class="box" id="phones" hidden><h2>Guests’ own phones</h2><p><b>1.</b> Make the guest file. It lets other phones match a selfie.</p><p class="go"><button class="btn line sm" id="mkFile"></button></p>
+        <div id="phoneSteps"><p><b>2.</b> Put <b id="phoneName"></b> in <a id="phoneFolder" target="_blank" rel="noopener">the same Drive folder</a>. If Drive asks, replace the old one.</p><p><b>3.</b> Get the link.</p><p class="go"><button class="btn line sm" id="findFile">Check and get the link</button></p></div>
+        <p class="note" id="phoneNote" role="status"></p><p class="small" id="phoneOld"></p></div>
       <div class="box"><h2>A child’s photos</h2><p>When you have checked in person that someone is the parent or guardian, give them a one-time number. It works for one search.</p><p class="go"><button class="btn line sm" id="mkCode">Make a one-time number</button></p><p class="code" id="codeOut" aria-live="polite"></p></div>
-      <div class="box"><h2>Close the event</h2><p id="closeText"></p><p class="go"><button class="btn line sm" id="closeNow">Erase face data now</button><button class="btn line sm bad" id="delEvent">Delete event</button></p></div>
+      <div class="box"><h2>Close the event</h2><p id="closeText"></p><p id="closeDrive" hidden>Google Drive isn’t cleaned from here. In <a id="closeFolder" target="_blank" rel="noopener">your folder</a>, delete <b id="closeFile"></b> and set access back to Restricted.</p><p class="go"><button class="btn line sm" id="closeNow">Erase face data now</button><button class="btn line sm bad" id="delEvent">Delete event</button></p></div>
     </aside>
   </div>
 </section>
@@ -96,11 +113,11 @@
 
   <div class="in narrow step" id="g-consent" hidden>
     <h2 data-t="c_title"></h2>
-    <ul class="plain"><li data-t="c_1"></li><li data-t="c_2"></li><li data-t="c_3"></li><li data-t="c_4"></li><li id="g-ends"></li></ul>
+    <ul class="plain"><li data-t="c_1"></li><li data-t="c_2"></li><li data-t="c_3"></li><li data-t="c_4"></li><li id="g-far" data-t="c_far" hidden></li><li id="g-ends"></li></ul>
     <fieldset><legend data-t="c_who"></legend>
       <label class="tick" for="w-me"><input type="radio" name="who" id="w-me" value="me"><span data-t="c_me"></span></label>
       <label class="tick" for="w-kid"><input type="radio" name="who" id="w-kid" value="kid"><span data-t="c_kid"></span></label>
-      <div id="kidBox" hidden><p data-t="c_kidhow"></p><label for="g-onetime"><span data-t="c_kidnum"></span><input id="g-onetime" name="one-time" inputmode="numeric" maxlength="6" autocomplete="off"></label></div>
+      <div id="kidBox" hidden><p id="kidHow"></p><label for="g-onetime" id="kidNum"><span data-t="c_kidnum"></span><input id="g-onetime" name="one-time" inputmode="numeric" maxlength="6" autocomplete="off"></label></div>
     </fieldset>
     <label class="tick agree" for="g-agree"><input type="checkbox" id="g-agree"><span id="g-agreeText"></span></label>
     <p class="err" id="g-err" role="alert"></p>
@@ -123,10 +140,16 @@
     <div class="bar" id="r-bar"><button class="btn" id="dlAll" data-t="r_all"></button><button class="btn line" id="dlSel" disabled></button><span class="note" id="dlNote" role="status"></span></div>
     <div id="r-wall" class="wall pick"></div>
     <div class="after"><button class="btn line" id="again" data-t="r_again"></button><button class="btn line" id="finish" data-t="r_finish"></button><button class="btn line bad" id="stopMe" data-t="r_stop"></button></div>
-    <p class="small" data-t="r_stopnote" id="stopNote"></p>
+    <p class="small" id="stopNote"></p>
   </div>
 
   <div class="in narrow step" id="g-msg" hidden><h2 id="m-title"></h2><p id="m-text"></p><p class="go"><button class="btn" id="m-btn"></button></p></div>
+</section>
+
+<!-- GUIDE -->
+<section id="v-guide" class="view" hidden>
+  <div class="cover"><div class="in"><h1 id="gd-title"></h1><p id="gd-intro"></p><div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="te" aria-pressed="false" lang="te">తెలుగు</button></div></div></div>
+  <div class="in narrow guide" id="gd-body"></div>
 </section>
 </main>
 
@@ -137,9 +160,11 @@
 
 <script src="lib/face-api.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="engine.js"></script>
-<script src="words.js"></script>
-<script src="store.js"></script>
-<script src="app.js"></script>
+<script src="engine.js?v=2"></script>
+<script src="words.js?v=2"></script>
+<script src="store.js?v=2"></script>
+<script src="drive-key.js"></script>
+<script src="drive.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

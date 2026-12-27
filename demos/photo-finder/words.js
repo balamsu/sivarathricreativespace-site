@@ -7,6 +7,15 @@ const WORDS = {
     c_3: 'You see only photos that match you. No names, and no list of other guests.',
     c_4: 'You can stop, or ask for any photo of you to be removed, at any time.',
     ends: 'Face data for this event is erased on {date}.',
+    c_far: 'The photos are in the photographer’s Google Drive, and anyone who has a link to them can open them. Google can see which photos this phone asks for. Your selfie is never sent to Google or anyone else.',
+    endsF: 'This search closes on {date}. The photographer is asked to delete the event’s face file from Google Drive then.',
+    c_kidfar: 'A child’s photos can’t be searched from your own phone, because this page can’t check the one-time number here. Please ask the photographer to do it with you on their device.',
+    w_open: 'Opening the event', n_get: 'Getting photo {i} of {n}', n_net: 'A photo didn’t arrive from Google Drive. Check the internet and try again in a few minutes.', n_gone: 'That photo is no longer shared by the photographer.',
+    n_remfar: 'This page can’t change the photographer’s Google Drive. Write to {contact} and ask for this photo to be removed: {name}', a_ok: 'OK',
+    a_stopfar: 'The face data is in the photographer’s file, so it can’t be erased from this phone. Write to {contact} and ask to be taken out of face search for “{name}”.',
+    r_stopfar: 'To stop face search for you, or to have a photo removed, you write to the photographer. The button shows you where.',
+    m_netT: 'The event didn’t open', m_netP: 'Google Drive didn’t answer. Check the internet and try again in a few minutes.', m_again: 'Try again', m_goneT: 'This event isn’t available', m_goneP: 'The photographer may have closed it, or the link may be incomplete. Ask them for the link again.', m_offP: 'Opening events from Google Drive is switched off on this site at the moment. Ask the photographer for your photos.',
+    m_closedF: 'This event’s search closed on its closing date. For photos, write to {contact}.',
     c_who: 'Whose face is in the selfie?',
     c_me: 'Mine, and I am 18 or older',
     c_kid: 'My child’s. I am the parent or legal guardian',
@@ -40,6 +49,15 @@ const WORDS = {
     c_3: 'మీతో సరిపోయిన ఫోటోలు మాత్రమే మీకు కనిపిస్తాయి. పేర్లు ఉండవు, ఇతర అతిథుల జాబితా ఉండదు.',
     c_4: 'మీరు ఎప్పుడైనా ఆపవచ్చు, మీ ఫోటోను తీసేయమని అడగవచ్చు.',
     ends: 'ఈ కార్యక్రమం ముఖ సమాచారం {date} న తొలగించబడుతుంది.',
+    c_far: 'ఫోటోలు ఫోటోగ్రాఫర్ Google Driveలో ఉన్నాయి. వాటి లింక్ ఉన్న ఎవరైనా వాటిని తెరవగలరు. ఈ ఫోన్ ఏ ఫోటోలు అడిగిందో Googleకు తెలుస్తుంది. మీ సెల్ఫీ Googleకు గానీ, మరెవరికీ గానీ వెళ్లదు.',
+    endsF: 'ఈ వెతుకులాట {date} న ముగుస్తుంది. అప్పుడు ముఖ సమాచారం ఫైల్‌ను Google Drive నుంచి తొలగించమని ఫోటోగ్రాఫర్‌కు చెబుతాం.',
+    c_kidfar: 'మీ సొంత ఫోన్‌లో పిల్లల ఫోటోలు వెతకలేరు, ఎందుకంటే ఒకసారి వాడే నంబర్‌ను ఈ పేజీ ఇక్కడ సరిచూడలేదు. ఫోటోగ్రాఫర్ పరికరంలో మీతో కలిసి వెతకమని వారిని అడగండి.',
+    w_open: 'కార్యక్రమం తెరుస్తున్నాం', n_get: '{n} ఫోటోల్లో {i}వది తెస్తున్నాం', n_net: 'Google Drive నుంచి ఒక ఫోటో రాలేదు. ఇంటర్నెట్ చూసుకుని, కొన్ని నిమిషాల తర్వాత మళ్లీ ప్రయత్నించండి.', n_gone: 'ఆ ఫోటోను ఫోటోగ్రాఫర్ ఇప్పుడు పంచుకోవడం లేదు.',
+    n_remfar: 'ఫోటోగ్రాఫర్ Google Driveను ఈ పేజీ మార్చలేదు. ఈ ఫోటోను తీసేయమని {contact} కు రాయండి: {name}', a_ok: 'సరే',
+    a_stopfar: 'ముఖ సమాచారం ఫోటోగ్రాఫర్ ఫైల్‌లో ఉంది, కాబట్టి ఈ ఫోన్ నుంచి తొలగించలేం. “{name}” ముఖ వెతుకులాట నుంచి మిమ్మల్ని తీసేయమని {contact} కు రాయండి.',
+    r_stopfar: 'మీ ముఖ వెతుకులాట ఆపాలన్నా, ఫోటో తీసేయాలన్నా ఫోటోగ్రాఫర్‌కు రాయాలి. ఎవరికి రాయాలో ఈ బటన్ చూపిస్తుంది.',
+    m_netT: 'కార్యక్రమం తెరుచుకోలేదు', m_netP: 'Google Drive స్పందించలేదు. ఇంటర్నెట్ చూసుకుని, కొన్ని నిమిషాల తర్వాత మళ్లీ ప్రయత్నించండి.', m_again: 'మళ్లీ ప్రయత్నించండి', m_goneT: 'ఈ కార్యక్రమం అందుబాటులో లేదు', m_goneP: 'ఫోటోగ్రాఫర్ దీన్ని ముగించి ఉండవచ్చు, లేదా లింక్ పూర్తిగా లేకపోవచ్చు. లింక్ మళ్లీ పంపమని వారిని అడగండి.', m_offP: 'Google Drive కార్యక్రమాలు తెరవడం ఈ సైట్‌లో ప్రస్తుతం ఆపి ఉంది. మీ ఫోటోల కోసం ఫోటోగ్రాఫర్‌ను అడగండి.',
+    m_closedF: 'ముగింపు తేదీ దాటింది, కాబట్టి ఈ కార్యక్రమంలో వెతకడం ముగిసింది. ఫోటోల కోసం {contact} కు రాయండి.',
     c_who: 'సెల్ఫీలో ఎవరి ముఖం ఉంటుంది?',
     c_me: 'నాదే, నాకు 18 ఏళ్లు నిండాయి',
     c_kid: 'నా బిడ్డది. నేను తల్లి, తండ్రి లేదా చట్టబద్ధ సంరక్షకుణ్ణి/సంరక్షకురాలిని',
@@ -65,5 +83,79 @@ const WORDS = {
     n_rem: 'ఫోటో దాచాం. తీసేయమని ఫోటోగ్రాఫర్‌ను అడిగాం.', n_not: 'మీ ఫోటోల నుంచి తీసేశాం.', n_saved: 'సేవ్ అయింది.', n_zip: '{n} ఫోటోలు సిద్ధం చేస్తున్నాం', n_declined: 'ఏదీ సేవ్ కాలేదు.', n_nosave: 'ఇక్కడ సేవ్ చేయడం కుదరదు. పెద్ద ఫోటోపై నొక్కి పట్టుకుని సేవ్ చేయండి.',
     m_stopT: 'మీ ముఖ వెతుకులాట ఆగింది', m_stopP: 'ముఖ సమాచారం తొలగించాం. ఫోటో కూడా తీసేయాలంటే {contact} కు రాయండి.', m_doneT: 'అన్నీ తుడిచేశాం', m_doneP: 'మీ సెల్ఫీ, దాని ముఖ నమూనా, ఫలితాలు ఈ పేజీ నుంచి పోయాయి.', m_back: 'మళ్లీ మొదలుపెట్టండి',
     m_closedT: 'ముఖ వెతుకులాట ముగిసింది', m_closedP: 'ఈ కార్యక్రమం ముఖ సమాచారం తొలగించబడింది. ఫోటోల కోసం {contact} కు రాయండి.', m_noT: 'ఈ కార్యక్రమం ఈ ఫోన్‌లో లేదు', m_noP: 'ఈ డెమోలో ఫోటోగ్రాఫర్ చేర్చిన ఫోటోలు ఆ పరికరంలోనే ఉంటాయి. ఇక్కడ ప్రయత్నించడానికి నమూనా పెళ్లి తెరవండి.', m_noB: 'నమూనా పెళ్లి తెరవండి', m_home: 'మొదటికి వెళ్లండి'
+  }
+};
+
+/* The guide for photographers. Words between stars are shown in bold and match the buttons on this page and in Drive. */
+const GUIDE = {
+  en: {
+    title: 'Use your Google Drive photos', intro: 'For photographers. From a Drive folder to a guest finding their photos.',
+    soon: 'This way isn’t switched on yet on this site. Way 1 works today.',
+    one: { title: 'Way 1: choose the photos yourself', note: 'Works on any phone, tablet or computer. Guests search on your device. Your Drive folder stays private.', steps: [
+      'In Google Drive, make a folder for the event and put the photos in it. Use JPEG, PNG or WebP photos.',
+      'On this page open *Photographer* and press *New event*. Fill in the form and press *Make the event*.',
+      ['*On a phone or tablet:* under *From Google Drive*, press *Choose photos or a zip file*. Open the menu ☰, tap *Drive* and open your folder. Press and hold one photo, tap the others, then tap *Select* or *Open*.', '*On a computer:* in Drive, right-click the folder and press *Download*. Google saves it as a zip file. Press *Choose photos or a zip file* here and pick it. Don’t unzip it. If Google makes more than one zip file, pick them all.'],
+      'Wait while each photo is checked for faces. Keep this page open. If you press *Stop*, choose the same photos again later and it carries on.',
+      'Press *Open as a guest* and give your device to the guest. They read the page, agree, take a selfie and download their photos.',
+      'When you are done, press *Erase face data now* or *Delete event*. Nothing was shared from your Drive, so there is nothing to switch off there.' ] },
+    two: { title: 'Way 2: load the whole folder, and let guests use their own phones', note: 'Your folder must be open to anyone who has its link. Put in only photos you have permission to share.', steps: [
+      'In Google Drive, make a folder for the event and put the photos in it. Use JPEG, PNG or WebP photos. Folders inside it are fine.',
+      ['Open the folder’s *Share* box. Under *General access*, change *Restricted* to *Anyone with the link* and keep *Viewer*. Press *Copy link*, then *Done*.', 'On a phone, tap the three dots beside the folder to find sharing. The words there may be a little different.'],
+      'On this page open *Photographer* and press *New event*. Fill in the form and press *Make the event*.',
+      'Paste the link in *Folder link* and press *Load photos*. Keep this page open while each photo is checked. If you press *Stop*, press *Load new photos* later and it carries on.',
+      'Under *Guests’ own phones*, press *Make the guest file*. A small file is saved on your device. Its name starts with guest-file.',
+      'Put that file in the same Drive folder. Don’t change its name.',
+      'Back on this page, press *Check and get the link*. Open the link on another phone to test it.',
+      'Send the link only to people who were at the event, or let them scan the QR code there.',
+      'The guest opens the link, picks English or Telugu, agrees, takes a selfie and downloads their photos.',
+      'If you add photos later, press *Load new photos*, make the guest file again, and put it in place of the old one. Then do step 7 again.' ] },
+    stop: { title: 'After the event: stop sharing', note: 'If you used way 2, Google Drive keeps sharing until you switch it off.', steps: [
+      'In the Drive folder, delete the guest file. Then delete it from *Trash* (or *Bin*) too.',
+      'Open the folder’s *Share* box and change *Anyone with the link* back to *Restricted*. The folder link and the guests’ links then stop working.',
+      'On this page, open the event and press *Erase face data now*. On the closing date the search closes even if you forget, and the page erases this device’s face data the next time you open it.',
+      'Photos that guests already downloaded stay with them.' ] },
+    know: { title: 'Good to know', lines: [
+      'The selfie never leaves the guest’s phone. It isn’t sent to Google, to you or to us.',
+      'In way 2, anyone who has the folder link can see and download all its photos. Give guests the link or QR code from this page, not the folder link.',
+      'The guests’ link doesn’t show the whole folder. But a person with technical skill could use it to reach the other photos, so share it with care.',
+      'The guest file holds face number patterns, no names and no photos. It is locked, and only the event link opens it.',
+      'In way 2, Google can see which photos each phone asks for from your Drive.',
+      'If a guest asks to be taken out, open the event as a guest on your device with them, search, and press *Stop face search for me*. In way 2, make the guest file again and put it in place of the old one.',
+      'iPhone HEIC photos and camera raw files don’t work here. Save them as JPEG first.' ] }
+  },
+  te: {
+    title: 'మీ Google Drive ఫోటోలు వాడండి', intro: 'ఫోటోగ్రాఫర్ల కోసం. Drive ఫోల్డర్ నుంచి అతిథికి తన ఫోటోలు దొరికే వరకు.',
+    soon: 'ఈ పద్ధతి ఈ సైట్‌లో ఇంకా మొదలుకాలేదు. పద్ధతి 1 ఈరోజే పనిచేస్తుంది.',
+    one: { title: 'పద్ధతి 1: ఫోటోలు మీరే ఎంచుకోండి', note: 'ఏ ఫోన్, ట్యాబ్లెట్, కంప్యూటర్‌లోనైనా పనిచేస్తుంది. అతిథులు మీ పరికరంలోనే వెతుకుతారు. మీ Drive ఫోల్డర్ ఎవరికీ కనిపించదు.', steps: [
+      'Google Driveలో కార్యక్రమం కోసం ఒక ఫోల్డర్ చేసి, ఫోటోలు అందులో పెట్టండి. JPEG, PNG లేదా WebP ఫోటోలు వాడండి.',
+      'ఈ పేజీలో *Photographer* తెరిచి, *New event* నొక్కండి. వివరాలు నింపి *Make the event* నొక్కండి.',
+      ['*ఫోన్ లేదా ట్యాబ్లెట్‌లో:* *From Google Drive* కింద *Choose photos or a zip file* నొక్కండి. ☰ మెనూ తెరిచి, *Drive* నొక్కి, మీ ఫోల్డర్ తెరవండి. ఒక ఫోటోపై నొక్కి పట్టుకోండి, మిగతావాటిపై నొక్కండి, తర్వాత *Select* లేదా *Open* నొక్కండి.', '*కంప్యూటర్‌లో:* Driveలో ఫోల్డర్‌పై రైట్ క్లిక్ చేసి *Download* నొక్కండి. Google దాన్ని zip ఫైల్‌గా సేవ్ చేస్తుంది. ఇక్కడ *Choose photos or a zip file* నొక్కి ఆ ఫైల్ ఎంచుకోండి. దాన్ని విప్పకండి (unzip చేయకండి). ఒకటి కంటే ఎక్కువ zip ఫైళ్లు వస్తే అన్నీ ఎంచుకోండి.'],
+      'ప్రతి ఫోటోలో ముఖాలు చూసే వరకు ఆగండి. ఈ పేజీ మూయకండి. *Stop* నొక్కితే, తర్వాత అవే ఫోటోలు మళ్లీ ఎంచుకోండి; ఆగిన చోటు నుంచి కొనసాగుతుంది.',
+      '*Open as a guest* నొక్కి, మీ పరికరాన్ని అతిథికి ఇవ్వండి. వారు చదివి, ఒప్పుకుని, సెల్ఫీ తీసుకుని, తమ ఫోటోలు డౌన్‌లోడ్ చేసుకుంటారు.',
+      'పని అయ్యాక *Erase face data now* లేదా *Delete event* నొక్కండి. మీ Drive నుంచి ఏదీ పంచుకోలేదు, కాబట్టి అక్కడ ఆపాల్సింది ఏమీ లేదు.' ] },
+    two: { title: 'పద్ధతి 2: మొత్తం ఫోల్డర్ తెచ్చుకోండి, అతిథులు తమ ఫోన్లలోనే వెతుకుతారు', note: 'లింక్ ఉన్న ఎవరైనా మీ ఫోల్డర్ తెరవగలిగేలా ఉండాలి. పంచుకోవడానికి మీకు అనుమతి ఉన్న ఫోటోలే అందులో పెట్టండి.', steps: [
+      'Google Driveలో కార్యక్రమం కోసం ఒక ఫోల్డర్ చేసి, ఫోటోలు అందులో పెట్టండి. JPEG, PNG లేదా WebP ఫోటోలు వాడండి. లోపల మరిన్ని ఫోల్డర్లు ఉన్నా ఫర్వాలేదు.',
+      ['ఫోల్డర్ *Share* బాక్స్ తెరవండి. *General access* కింద *Restricted* బదులు *Anyone with the link* ఎంచుకోండి, *Viewer* అలాగే ఉంచండి. *Copy link* నొక్కి, తర్వాత *Done* నొక్కండి.', 'ఫోన్‌లో అయితే ఫోల్డర్ పక్కన ఉన్న మూడు చుక్కలు నొక్కితే షేరింగ్ కనిపిస్తుంది. అక్కడి పదాలు కొంచెం వేరుగా ఉండవచ్చు.'],
+      'ఈ పేజీలో *Photographer* తెరిచి, *New event* నొక్కండి. వివరాలు నింపి *Make the event* నొక్కండి.',
+      'ఆ లింక్‌ను *Folder link*లో పేస్ట్ చేసి *Load photos* నొక్కండి. ప్రతి ఫోటో చూసే వరకు ఈ పేజీ మూయకండి. *Stop* నొక్కితే, తర్వాత *Load new photos* నొక్కండి; ఆగిన చోటు నుంచి కొనసాగుతుంది.',
+      '*Guests’ own phones* కింద *Make the guest file* నొక్కండి. ఒక చిన్న ఫైల్ మీ పరికరంలో సేవ్ అవుతుంది. దాని పేరు guest-file తో మొదలవుతుంది.',
+      'ఆ ఫైల్‌ను అదే Drive ఫోల్డర్‌లో పెట్టండి. దాని పేరు మార్చకండి.',
+      'మళ్లీ ఈ పేజీకి వచ్చి *Check and get the link* నొక్కండి. ఆ లింక్‌ను మరో ఫోన్‌లో తెరిచి చూడండి.',
+      'కార్యక్రమానికి వచ్చిన వారికి మాత్రమే లింక్ పంపండి, లేదా అక్కడే QR కోడ్ స్కాన్ చేయమనండి.',
+      'అతిథి లింక్ తెరిచి, ఇంగ్లీష్ లేదా తెలుగు ఎంచుకుని, ఒప్పుకుని, సెల్ఫీ తీసుకుని, తమ ఫోటోలు డౌన్‌లోడ్ చేసుకుంటారు.',
+      'తర్వాత ఫోటోలు చేరిస్తే, *Load new photos* నొక్కి, గెస్ట్ ఫైల్ మళ్లీ చేసి, పాతదాని బదులు కొత్తది పెట్టండి. తర్వాత 7వ మెట్టు మళ్లీ చేయండి.' ] },
+    stop: { title: 'కార్యక్రమం తర్వాత: పంచుకోవడం ఆపండి', note: 'పద్ధతి 2 వాడితే, మీరు ఆపే వరకు Google Drive పంచుకుంటూనే ఉంటుంది.', steps: [
+      'Drive ఫోల్డర్‌లోని గెస్ట్ ఫైల్ తొలగించండి. తర్వాత *Trash* (లేదా *Bin*) నుంచి కూడా తొలగించండి.',
+      'ఫోల్డర్ *Share* బాక్స్ తెరిచి, *Anyone with the link* బదులు మళ్లీ *Restricted* ఎంచుకోండి. అప్పుడు ఫోల్డర్ లింక్, అతిథుల లింక్‌లు పనిచేయవు.',
+      'ఈ పేజీలో కార్యక్రమం తెరిచి *Erase face data now* నొక్కండి. మీరు మర్చిపోయినా ముగింపు తేదీన వెతకడం ఆగిపోతుంది. తర్వాత మీరు ఈ పేజీ తెరిచినప్పుడు ఈ పరికరంలోని ముఖ సమాచారం తొలగుతుంది.',
+      'అతిథులు ఇప్పటికే డౌన్‌లోడ్ చేసుకున్న ఫోటోలు వారి దగ్గరే ఉంటాయి.' ] },
+    know: { title: 'తెలుసుకోవాల్సినవి', lines: [
+      'సెల్ఫీ అతిథి ఫోన్ దాటి వెళ్లదు. Googleకు, మీకు, మాకు ఎవరికీ వెళ్లదు.',
+      'పద్ధతి 2లో, ఫోల్డర్ లింక్ ఉన్న ఎవరైనా అందులోని అన్ని ఫోటోలు చూడగలరు, డౌన్‌లోడ్ చేయగలరు. అతిథులకు ఈ పేజీ ఇచ్చిన లింక్ లేదా QR కోడ్ ఇవ్వండి, ఫోల్డర్ లింక్ ఇవ్వకండి.',
+      'అతిథుల లింక్ మొత్తం ఫోల్డర్‌ను చూపించదు. కానీ సాంకేతిక నైపుణ్యం ఉన్నవారు దానితో మిగతా ఫోటోలు కూడా తెరవగలరు, కాబట్టి జాగ్రత్తగా పంచుకోండి.',
+      'గెస్ట్ ఫైల్‌లో ముఖ నమూనా సంఖ్యలు ఉంటాయి, పేర్లు గానీ ఫోటోలు గానీ ఉండవు. దానికి తాళం ఉంటుంది, కార్యక్రమం లింక్ మాత్రమే దాన్ని తెరుస్తుంది.',
+      'పద్ధతి 2లో, ప్రతి ఫోన్ మీ Drive నుంచి ఏ ఫోటోలు అడిగిందో Googleకు తెలుస్తుంది.',
+      'ఎవరైనా అతిథి తమను తీసేయమని అడిగితే, వారితో కలిసి మీ పరికరంలో కార్యక్రమాన్ని అతిథిగా తెరిచి, వెతికి, *Stop face search for me* నొక్కండి. పద్ధతి 2లో అయితే గెస్ట్ ఫైల్ మళ్లీ చేసి, పాతదాని బదులు పెట్టండి.',
+      'iPhone HEIC ఫోటోలు, కెమెరా raw ఫైళ్లు ఇక్కడ పనిచేయవు. ముందుగా వాటిని JPEGగా సేవ్ చేయండి.' ] }
   }
 };
