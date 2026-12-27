@@ -1,0 +1,33 @@
+# Once a day, looks for a newer clear satellite picture of the village and saves it in jangalapalli/sat/.
+# Pictures: Copernicus Sentinel-2, free and open data. No key, no account. To stop it, delete this file.
+name: Village pictures
+on:
+  schedule:
+    - cron: '41 11 * * *'        # 5:11 PM India time; the satellite passes in the morning
+  workflow_dispatch:
+permissions: {}
+concurrency: { group: village-pictures }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write            # to save the pictures
+      pages: write               # a save made by a job does not republish the site by itself, so the last step asks for it
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install --quiet --only-binary :all: rasterio==1.5.2 pillow==12.0.0 'numpy==2.*'
+      - run: /tmp/v/bin/python .github/village-pictures/satellite.py jangalapalli/sat/place.json jangalapalli/sat
+      - name: Save only the picture files
+        env: { TOKEN: '${{ github.token }}' }
+        run: |
+          git add -A -- jangalapalli/sat
+          if git diff --cached --quiet; then echo "No newer clear picture today."; exit 0; fi
+          if git diff --cached --name-only | grep -vE '^jangalapalli/sat/([0-9]{8}\.jpg|pictures\.json)$'; then echo "Unexpected file, nothing saved."; exit 1; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m "Newer satellite picture of Jangalapalli"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" pull -q --rebase origin main
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -q origin HEAD:main
+          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages/builds"

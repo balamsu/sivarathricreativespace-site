@@ -1,0 +1,9 @@
+{
+ "name": "Jangalapalli",
+ "lat": 13.8648,
+ "lon": 79.7927,
+ "satellite": {
+  "tile": "44PLA",
+  "halfMetres": 2000
+ }
+}
