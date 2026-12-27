@@ -22,11 +22,15 @@ h2{font-size:clamp(24px,3vw,32px)}
 h3{font-size:18px}
 p{margin:0 0 1em;max-width:62ch}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
-.logo i{width:30px;height:30px;border-radius:9px;background:var(--deep);display:grid;place-items:center}
+header .wrap{max-width:calc(1240px + 2*max(5vw,16px));display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
+.logo{display:flex;flex:none;white-space:nowrap;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--deep);display:grid;place-items:center}
 .logo i::after{content:"";width:12px;height:12px;border-radius:50%;border:3px solid var(--sun)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--sun);color:#101418;margin-left:auto}
+.btn{flex:none;white-space:nowrap}
+@media(max-width:520px){header .wrap{gap:10px}.logo{font-size:16px}header .btn{padding:0 12px;font-size:15px}}
+@media(max-width:430px){header .wrap{gap:8px}.logo{gap:8px;font-size:14px}.logo i{width:26px;height:26px}header .btn{padding:0 9px;font-size:13.5px}}
+@media(max-width:345px){header .btn{display:none}}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .hero{background:var(--deep);color:var(--deepink)}
 .hero p{color:#c9e4e8;font-size:18px}
@@ -87,7 +91,7 @@ const groups=[
   ["college-call-agent","AI call answering","College admissions call","An assistant answers a parent or a student in Telugu or English and notes the callback."]]],
  ["Wedding and event photography","A sample wedding with computer-made guests. Your selfie stays on your device.",[
   ["photo-finder","Photo sharing","Wedding photo finder","A guest takes one selfie and gets only the photos they are in. See the photographer's side too."]]],
- ["AI sales agent","The agent we use to call and chat with businesses who asked to hear from us.",[
+ ["AI sales agent","A sample of an agent that calls and chats with businesses who asked to hear from us. This page makes no calls.",[
   ["ai-caller","Calls and WhatsApp","AI sales caller","A sample call and a WhatsApp chat in English, Telugu or Hindi, with the lead log."]]]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

@@ -207,7 +207,7 @@ window.APP = (() => {
     traps.forEach(([k, x]) => { const e = main.querySelector(`[data-trap=${k}]`); if (e) e.value = x; });
     main.querySelectorAll('input[id],textarea[id],select[id]').forEach(e => { if (!(e.id in ui.vals) || e.type === 'radio') return; if (e.type === 'checkbox') e.checked = ui.vals[e.id]; else { const was = e.value; e.value = ui.vals[e.id]; if (e.tagName === 'SELECT' && e.selectedIndex < 0) e.value = was; } });
     if (keep && $(keep.id)) { $(keep.id).focus({ preventScroll: true }); try { $(keep.id).setSelectionRange(keep.s, keep.e); } catch (e) { /* not a text field */ } }
-    const key = v + sub; if (key !== last) { if (last) scrollTo(0, 0); last = key; } else main.querySelectorAll('.scroll').forEach((x, i) => x.scrollLeft = sx[i] || 0);
+    const key = v + sub; if (key !== last) { if (last) scrollTo(0, 0); last = key; /* a phone's menu is one line to swipe: bring the open page's tab into view */ { const n = $('nav'), on = n.querySelector('[aria-current]'); if (on) { const a = n.getBoundingClientRect(), b = on.getBoundingClientRect(); n.scrollLeft += b.left - a.left - (a.width - b.width) / 2; } } } else main.querySelectorAll('.scroll').forEach((x, i) => x.scrollLeft = sx[i] || 0);
     if (ui.open) look(); if (after[v]) after[v](sub); const form = { basket: 'order', sell: 'farmer', 'first-farm': 'rice' }[v]; if (ST.live && form && document.querySelector(`[data-trap=${form}]`)) ST.checkReady(form);       // the pass is fetched only where there is a form
   }
 

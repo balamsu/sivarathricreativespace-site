@@ -34,11 +34,13 @@ p,li{max-width:68ch}
 ul{padding-left:1.2em}
 li{margin-bottom:.35em}
 header{position:sticky;top:0;z-index:20;background:rgba(20,18,53,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-size:19px;text-decoration:none;line-height:1.1;color:var(--ink)}
+header .wrap{max-width:calc(1240px + 2*max(5vw,16px));display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
+.logo{display:flex;flex:none;white-space:nowrap;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:19px;text-decoration:none;line-height:1.1;color:var(--ink)}
 .logo img{width:42px;height:42px;border-radius:50%;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;font-weight:700;text-decoration:none;border-radius:14px;background:var(--acc);color:#1E1B4B;margin-left:auto}
-@media(max-width:420px){.logo span{font-size:16px}.btn{padding:0 14px;font-size:15px}}
+@media(max-width:520px){header .wrap{gap:10px}.logo{font-size:16px}.logo span{font-size:inherit}header .btn{padding:0 12px;font-size:15px}}
+@media(max-width:430px){header .wrap{gap:8px}.logo{gap:7px;font-size:14px}.logo img{width:34px;height:34px}header .btn{padding:0 9px;font-size:14px}}
+@media(max-width:355px){header .btn{display:none}}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto}
 .hero{background:var(--bg2);padding:clamp(36px,6vw,72px) max(5vw,16px)}

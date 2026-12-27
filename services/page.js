@@ -1,4 +1,13 @@
 /* Fills prices from prices.js and runs the order form. The form saves to the same place as the home page form. */
+/* small-screen menu: closes on a link, a tap outside or Escape */
+(function () {
+  const menu = document.querySelector('header .menu');
+  if (menu) {
+    document.addEventListener('click', e => { if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+  }
+})();
+
 window.SCSPage = (function () {
   const LEAD_URL = 'https://yildgxcxmebvrclfkzlr.supabase.co/functions/v1/smooth-action';
   const WA = 'https://wa.me/919494891430?text=';

@@ -11,7 +11,7 @@ button{cursor:pointer;border:1px solid var(--line);border-radius:14px;background
 button:disabled{opacity:.45;cursor:default}
 :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--ring);outline-offset:3px}
 .big{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:var(--onred);border:1px solid var(--red);border-radius:14px;padding:8px 20px;font-size:17px;font-weight:800;text-decoration:none;text-align:center}
-.big.two{background:var(--well);color:var(--ink);border-color:var(--line)}
+.big.two{display:inline-flex;gap:0;background:var(--well);color:var(--ink);border-color:var(--line)}
 [aria-pressed=true]{background:var(--amber);color:var(--amberink);border-color:var(--amber)}
 .scroll{overflow-x:auto;display:flex;gap:8px}.scroll>*{flex:none}
 .band{padding:clamp(28px,4vw,60px) max(16px,5vw,calc((100% - 1180px)/2))}

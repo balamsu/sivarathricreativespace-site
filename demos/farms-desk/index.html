@@ -220,7 +220,7 @@ form.add input,form.add select{min-height:44px;border-radius:10px;border:1.5px s
         </div>
         <div>
           <h2>How the AI agent works</h2>
-          <p class="sub" style="margin-bottom:12px">Claude answers as the dairy's phone assistant. It says it is an AI, looks the caller up by phone number and can skip a delivery, change the daily quantity, add an extra item or read out the bill. Every change lands in the CRM and the route.</p>
+          <p class="sub" style="margin-bottom:12px">The agent answers as the dairy's phone assistant. It says it is an AI, looks the caller up by phone number and can skip a delivery, change the daily quantity, add an extra item or read out the bill. Every change lands in the CRM and the route.</p>
           <div class="panel cust" id="ccard"></div>
           <p class="note" id="cmode"></p>
           
@@ -449,7 +449,7 @@ function speak(text){
   lastSaid = String(text||'').slice(0,1900);
   if (!soundOn || !lastSaid) return;
   if (SS) { speakBrowser(lastSaid); return; }
-  if (tts) { sndNote('Speaking · Claude voice'); tts.speak(lastSaid).then(()=>sndNote('')).catch(()=>sndNote('This browser has no built-in voices, so replies show as text only.')); return; }
+  if (tts) { sndNote('Speaking'); tts.speak(lastSaid).then(()=>sndNote('')).catch(()=>sndNote('This browser has no built-in voices, so replies show as text only.')); return; }
   speakBrowser(lastSaid);
 }
 function stopSpeaking(){ try { SS?.cancel(); } catch {} try { tts?.stop?.(); } catch {} }
@@ -472,7 +472,7 @@ function drawCallSide(){
   const c = byId(sel.value); if (!inCall) $('clang').value = ['English','Hindi','Telugu','Kannada','Tamil'].includes(c.lang)?c.lang:'English';
   custCard($('ccard'), c);
   $('cq').innerHTML = CQ.map(q=>`<button type="button">${q}</button>`).join('');
-  $('cmode').textContent = sample ? 'Live: replies come from Claude on your own account and are spoken aloud. The first reply asks your permission. This demo does not use the microphone, so type what the caller says.' : 'Offline mode: Claude isn\'t available in this view, so the agent uses the same simple rules as the WhatsApp bot. Replies are still spoken aloud. Type what the caller says.';
+  $('cmode').textContent = sample ? 'Live: replies come from the AI on your own account and are spoken aloud. The first reply asks your permission. This demo does not use the microphone, so type what the caller says.' : 'Sample mode: the agent uses the same simple rules as the WhatsApp bot. Replies are still spoken aloud. Type what the caller says.';
 }
 function line(who,text,cls){ const d = document.createElement('div'); d.className = 'ln '+(cls||''); const s = document.createElement('span'); s.textContent = who; const p = document.createElement('p'); p.textContent = text; d.append(s,p); $('lines').append(d); $('lines').scrollTop = 1e6; return p; }
 function greet(lang){ return {Hindi:'Namaste, Sivarathri Farms mein aapka swagat hai. Main dairy ka AI assistant hoon. Aapki kya madad karun?',Telugu:'Namaskaram, Sivarathri Farms ki swagatham. Nenu dairy AI assistant ni. Meeku ela sahayam cheyagalanu?',Kannada:'Namaskara, Sivarathri Farms ge swagata. Naanu dairy AI sahaayaka. Nimage hege sahaya maadali?',Tamil:'Vanakkam, Sivarathri Farms-ku varaverkirom. Naan dairy AI udhaviyalar. Ungalukku eppadi udhavalaam?'}[lang] || 'Hello, thanks for calling Sivarathri Farms. I am the dairy\'s AI assistant. How can I help you today?'; }

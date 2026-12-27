@@ -38,7 +38,7 @@
     $('nav').innerHTML = [['home', 'shop'], ['farmers', 'farmers'], ['village', 'village'], ['how-it-works', 'how'], ['sell', 'sell'], ['contact', 'contact'], ...(ext ? [['desk', 'desk']] : [])].map(([x, k]) => `<a href="${x === 'desk' ? esc(ext) : '#' + x}" ${v === x ? 'aria-current="page"' : ''} ${x === 'desk' ? 'class="deskgo" data-act="desk"' : ''}>${tr(k)}</a>`).join('').replace(/(<a [^>]*class="deskgo".*)?$/, '<span class="tools">$1') + `<button data-act="bright" aria-pressed="${ui.bright}">${tr('bright')}</button></span>`;
     main.innerHTML = (v === 'home' ? '' : `<div class="soonbar"><p class="sample"><b>${tr('soonT')}.</b> ${tr('soonL')}</p></div>`) + views[v](); main.className = v; $('foot').innerHTML = `<p>${tr('notGov')}</p>`;
     const box = $('h-find'); if (typing && box) { box.focus({ preventScroll: true }); try { box.setSelectionRange(...typing); } catch (x) { /* some browsers refuse on a search box */ } }
-    if (v !== last) { if (last) scrollTo(0, 0); last = v; } else { const s = main.querySelector('.scroll'); if (s) s.scrollLeft = sx; }
+    if (v !== last) { if (last) scrollTo(0, 0); last = v; /* a phone's menu is one line to swipe: bring the open page's tab into view */ { const n = $('nav'), on = n.querySelector('[aria-current]'); if (on) { const a = n.getBoundingClientRect(), b = on.getBoundingClientRect(); n.scrollLeft += b.left - a.left - (a.width - b.width) / 2; } } } else { const s = main.querySelector('.scroll'); if (s) s.scrollLeft = sx; }
   }
   const acts = {
     desk: () => { try { sessionStorage.removeItem('look'); } catch (e) { /* none kept */ } },
