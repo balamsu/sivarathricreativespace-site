@@ -23,8 +23,12 @@ window.VILLAGE = {
   "point": {
     "name": "Nellore morning stall",
     "nameTe": "నెల్లూరు ఉదయం స్టాల్",
-    "note": "exact place coming soon",
-    "noteTe": "స్థలం త్వరలో చెబుతాము"
+    "note": "Gandhi Nagar, Nellore",
+    "noteTe": "గాంధీ నగర్, నెల్లూరు"
+  },
+  "collect": {
+    "name": "The school in Jangalapalli",
+    "nameTe": "జంగాలపల్లిలోని పాఠశాల"
   },
   "times": window.VILLAGE_DB.times,
   "settings": {
