@@ -1,59 +1,116 @@
 /**
- * Admin session cookie: "<expiry>.<signature>", signed with a key derived from
- * ADMIN_PASSWORD. Changing the password signs everyone out.
- * Uses Web Crypto so it works in both middleware and API routes.
+ * Admin login. The username, a salted password hash and the session signing key
+ * are stored in the database; the password itself is never stored.
+ *
+ * Session cookie: "<expiry>.<signature>". Changing the password replaces the
+ * signing key, which signs out every other device.
  */
 
-export const COOKIE_NAME = 'wa_admin';
-export const SESSION_SECONDS = 7 * 24 * 60 * 60;
+const crypto = require('crypto');
+const { promisify } = require('util');
+const { getAdmin, createAdmin, updateAdminPassword } = require('./db');
 
-const encoder = new TextEncoder();
+const scrypt = promisify(crypto.scrypt);
 
-function adminPassword() {
-  return String(process.env.ADMIN_PASSWORD || '');
+const COOKIE_NAME = 'wa_admin';
+const SESSION_SECONDS = 7 * 24 * 60 * 60;
+const MIN_PASSWORD_LENGTH = 8;
+const MAX_PASSWORD_LENGTH = 200;
+const MAX_FAILURES = 10;
+const WINDOW_MS = 15 * 60 * 1000;
+
+const failures = (globalThis.__loginFailures = globalThis.__loginFailures || []);
+
+function hashPassword(password, salt) {
+  return scrypt(password, Buffer.from(salt, 'hex'), 64);
 }
 
-async function hmac(text) {
-  const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(`wa-admin-session:${adminPassword()}`),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
-  const bytes = new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(text)));
-  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+async function newSecrets(password) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  return {
+    salt,
+    passwordHash: (await hashPassword(password, salt)).toString('hex'),
+    sessionKey: crypto.randomBytes(32).toString('hex'),
+  };
 }
 
-function sameText(a, b) {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
+/** Returns an error message, or null if the password is acceptable. */
+function passwordProblem(password) {
+  if (typeof password !== 'string' || password.length < MIN_PASSWORD_LENGTH) {
+    return `Use at least ${MIN_PASSWORD_LENGTH} characters for the password.`;
+  }
+  if (password.length > MAX_PASSWORD_LENGTH) return 'That password is too long.';
+  return null;
 }
 
-export function isPasswordConfigured() {
-  return adminPassword().length > 0;
+function isLockedOut() {
+  while (failures.length && Date.now() - failures[0] >= WINDOW_MS) failures.shift();
+  return failures.length >= MAX_FAILURES;
 }
 
-export async function checkLogin(username, password) {
-  if (!isPasswordConfigured()) return false;
-  const expectedUser = process.env.ADMIN_USERNAME || 'admin';
-  // Compare signatures, not raw values, so timing reveals nothing.
-  const [u1, u2, p1, p2] = await Promise.all(
-    [String(username ?? ''), expectedUser, String(password ?? ''), adminPassword()].map(hmac)
-  );
-  return sameText(u1, u2) && sameText(p1, p2);
+function isConfigured() {
+  return Boolean(getAdmin());
 }
 
-export async function createSession() {
+/** Create the admin login. Returns false if one already exists. */
+async function setUpAdmin(username, password) {
+  return createAdmin({ username, ...(await newSecrets(password)) });
+}
+
+async function checkPassword(password) {
+  const admin = getAdmin();
+  if (!admin || typeof password !== 'string' || password.length > MAX_PASSWORD_LENGTH) {
+    failures.push(Date.now());
+    return false;
+  }
+  const actual = await hashPassword(password, admin.salt);
+  const ok = crypto.timingSafeEqual(actual, Buffer.from(admin.passwordHash, 'hex'));
+  if (!ok) failures.push(Date.now());
+  return ok;
+}
+
+async function checkLogin(username, password) {
+  const passwordOk = await checkPassword(password);
+  const usernameOk = String(username ?? '').trim() === getAdmin()?.username;
+  if (passwordOk && !usernameOk) failures.push(Date.now());
+  return passwordOk && usernameOk;
+}
+
+async function changePassword(password) {
+  updateAdminPassword(await newSecrets(password));
+}
+
+function sign(expires, sessionKey) {
+  return crypto.createHmac('sha256', Buffer.from(sessionKey, 'hex')).update(expires).digest();
+}
+
+function setSessionCookie(req, res) {
   const expires = String(Date.now() + SESSION_SECONDS * 1000);
-  return `${expires}.${await hmac(expires)}`;
+  const value = `${expires}.${sign(expires, getAdmin().sessionKey).toString('hex')}`;
+  const secure = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
+  res.setHeader(
+    'Set-Cookie',
+    `${COOKIE_NAME}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_SECONDS}${secure}`
+  );
 }
 
-export async function isValidSession(value) {
-  if (!isPasswordConfigured()) return false;
+function isValidSession(value) {
   const [expires, signature] = String(value || '').split('.');
-  if (!expires || !signature || !(Number(expires) > Date.now())) return false;
-  return sameText(signature, await hmac(expires));
+  if (!expires || !/^[0-9a-f]{64}$/.test(signature || '') || !(Number(expires) > Date.now())) return false;
+  const admin = getAdmin();
+  if (!admin) return false;
+  return crypto.timingSafeEqual(Buffer.from(signature, 'hex'), sign(expires, admin.sessionKey));
 }
+
+module.exports = {
+  COOKIE_NAME,
+  passwordProblem,
+  isLockedOut,
+  isConfigured,
+  setUpAdmin,
+  checkPassword,
+  checkLogin,
+  changePassword,
+  setSessionCookie,
+  isValidSession,
+};

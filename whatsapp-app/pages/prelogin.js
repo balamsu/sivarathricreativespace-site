@@ -2,17 +2,32 @@
  * /prelogin
  *
  * Simple admin gate before accessing /login UI.
- * Credentials come from ADMIN_USERNAME / ADMIN_PASSWORD in .env.local.
+ * On first use it creates the admin username and password instead.
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Prelogin() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  // null while checking whether an admin password exists yet
+  const [configured, setConfigured] = useState(null);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/auth/setup')
+      .then((res) => res.json())
+      .then((data) => {
+        if (!data.ok) throw new Error(data.error);
+        setConfigured(data.configured);
+      })
+      .catch(() => setError('Could not reach the server. Reload the page.'));
+  }, []);
+
+  const isSetup = configured === false;
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -24,15 +39,20 @@ export default function Prelogin() {
       return;
     }
 
+    if (isSetup && password !== confirm) {
+      setError('The passwords do not match.');
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(isSetup ? '/api/auth/setup' : '/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || 'Login failed');
+      if (!res.ok) throw new Error(data?.error || 'Something went wrong');
       window.location.href = '/login';
     } catch (err) {
       setError(err?.message || 'Login error');
@@ -156,8 +176,12 @@ export default function Prelogin() {
     <main style={styles.page}>
       <div style={styles.wrap}>
         <form onSubmit={handleSubmit} style={styles.card} aria-busy={isSubmitting}>
-          <h1 style={styles.title}>Admin Login</h1>
-          <p style={styles.subtitle}>Enter credentials to access the WhatsApp dashboard.</p>
+          <h1 style={styles.title}>{isSetup ? 'Create your admin password' : 'Admin Login'}</h1>
+          <p style={styles.subtitle}>
+            {isSetup
+              ? 'First time here: choose a username and a password of at least 8 characters.'
+              : 'Enter credentials to access the WhatsApp dashboard.'}
+          </p>
 
           <label style={styles.label} htmlFor="prelogin-username">
             Username
@@ -188,7 +212,7 @@ export default function Prelogin() {
                 onChange={(e) => setPassword(e.target.value)}
                 style={styles.inputWithToggle}
                 placeholder="Password"
-                autoComplete="current-password"
+                autoComplete={isSetup ? 'new-password' : 'current-password'}
                 required
                 disabled={isSubmitting}
               />
@@ -204,6 +228,24 @@ export default function Prelogin() {
             </div>
           </label>
 
+          {isSetup ? (
+            <label style={styles.label} htmlFor="prelogin-confirm">
+              Type the password again
+              <input
+                id="prelogin-confirm"
+                name="confirm"
+                type={showPassword ? 'text' : 'password'}
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+                style={styles.input}
+                placeholder="Password"
+                autoComplete="new-password"
+                required
+                disabled={isSubmitting}
+              />
+            </label>
+          ) : null}
+
           <div style={styles.srOnly} aria-live="polite">
             {isSubmitting ? 'Signing in…' : ''}
           </div>
@@ -214,8 +256,8 @@ export default function Prelogin() {
             </div>
           ) : null}
 
-          <button type="submit" style={submitButtonStyle} disabled={isSubmitting}>
-            {isSubmitting ? 'Signing in…' : 'Login'}
+          <button type="submit" style={submitButtonStyle} disabled={isSubmitting || configured === null}>
+            {isSubmitting ? 'Signing in…' : isSetup ? 'Create password' : 'Login'}
           </button>
         </form>
       </div>

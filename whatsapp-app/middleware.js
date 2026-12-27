@@ -6,11 +6,11 @@
 import { NextResponse } from 'next/server';
 import { COOKIE_NAME, isValidSession } from './lib/auth';
 
-const ADMIN_API = /^\/api\/(init|list_instances|create_instance|downtime\/.*)\/?$/;
+const ADMIN_API = /^\/api\/(init|list_instances|create_instance|auth\/change_password|downtime\/.*)\/?$/;
 
-export async function middleware(request) {
+export function middleware(request) {
   const { pathname } = request.nextUrl;
-  const isAdmin = await isValidSession(request.cookies.get(COOKIE_NAME)?.value);
+  const isAdmin = isValidSession(request.cookies.get(COOKIE_NAME)?.value);
 
   if (pathname.startsWith('/api/')) {
     const origin = '*';
@@ -47,5 +47,6 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/login', '/bulk', '/docs', '/status', '/downtime', '/api/:path*'],
+  runtime: 'nodejs', // the login is checked against the database
+  matcher: ['/login', '/bulk', '/docs', '/status', '/downtime', '/account', '/api/:path*'],
 };

@@ -32,12 +32,14 @@ curl -X POST "http://localhost:8021/api/reset?instanceId=YOUR_INSTANCE_ID&token=
 
 ```bash
 npm install
-cp .env.example .env.local   # then set ADMIN_PASSWORD
+cp .env.example .env.local
 npm run build
 npm start
 ```
 
-Open `http://localhost:8021` and log in with `ADMIN_USERNAME` and `ADMIN_PASSWORD` from `.env.local`. Never commit that file.
+Open `http://localhost:8021`. The first visit asks you to create the admin username and password, so do this as soon as the app is running: until then, anyone who can open the page can create it.
+
+To change the password, use **Password** on the dashboard. If you forget it, stop the app, run `npm run reset-admin`, start the app and create a new one.
 
 The dashboard, `/api/init`, `/api/list_instances`, `/api/create_instance` and `/api/downtime/*` need this admin login. The other API routes need an `instanceId` and `token`, which you can copy from the dashboard. Use HTTPS in production.
 
@@ -49,6 +51,7 @@ The app creates a SQLite database at `./data/app.db` on first start. There is no
 
 | Table | Contents |
 | --- | --- |
+| `admin` | Admin username and hashed password |
 | `instances` | Instance IDs and tokens |
 | `webhook` | Webhook settings |
 | `downtime_schedules` | Scheduled messages |
@@ -58,7 +61,7 @@ WhatsApp login sessions are stored separately in `./sessions/`. To back up, stop
 
 On first run:
 
-1. Log in at `http://localhost:8021`. The first `instanceId` + `token` are created for you.
+1. Create your admin password at `http://localhost:8021`. The first `instanceId` + `token` are created for you.
 2. Scan the QR shown with WhatsApp → Linked devices.
 
 The login session persists across server restarts because it is stored in `./sessions/`.

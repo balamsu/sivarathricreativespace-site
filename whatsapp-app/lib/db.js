@@ -9,6 +9,13 @@ const fs = require('fs');
 const DB_FILE = path.join(process.cwd(), 'data', 'app.db');
 
 const SCHEMA = `
+  CREATE TABLE IF NOT EXISTS admin (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    username TEXT NOT NULL,
+    salt TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    session_key TEXT NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS instances (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     instance_id TEXT NOT NULL UNIQUE,
@@ -78,6 +85,39 @@ function all(sql, ...params) {
 
 const now = () => new Date().toISOString();
 const toIso = (value) => (value ? new Date(value).toISOString() : null);
+
+// -------------------------------------------------------------------- admin
+
+function getAdmin() {
+  return first(
+    'SELECT username, salt, password_hash AS passwordHash, session_key AS sessionKey FROM admin WHERE id = 1'
+  );
+}
+
+/** Returns false if an admin already exists. */
+function createAdmin({ username, salt, passwordHash, sessionKey }) {
+  const result = run(
+    'INSERT OR IGNORE INTO admin (id, username, salt, password_hash, session_key) VALUES (1, ?, ?, ?, ?)',
+    username,
+    salt,
+    passwordHash,
+    sessionKey
+  );
+  return Number(result.changes) === 1;
+}
+
+function updateAdminPassword({ salt, passwordHash, sessionKey }) {
+  run(
+    'UPDATE admin SET salt = ?, password_hash = ?, session_key = ? WHERE id = 1',
+    salt,
+    passwordHash,
+    sessionKey
+  );
+}
+
+function deleteAdmin() {
+  run('DELETE FROM admin');
+}
 
 // ---------------------------------------------------------------- instances
 
@@ -275,6 +315,10 @@ async function markDowntimeError({ id, nextSendAt, lastError }) {
 }
 
 module.exports = {
+  getAdmin,
+  createAdmin,
+  updateAdminPassword,
+  deleteAdmin,
   listInstances,
   getInstance,
   addInstance,

@@ -787,6 +787,9 @@ export default function LoginPage() {
             <a href="/downtime" className="nav-button" style={{ ...styles.navButton, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
               Downtime
             </a>
+            <a href="/account" className="nav-button" style={{ ...styles.navButton, textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}>
+              Password
+            </a>
             <button
               onClick={async () => {
                 await fetch('/api/auth/logout', { method: 'POST' });
