@@ -115,5 +115,5 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 
 .pho{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}.pho img{width:120px;height:90px;object-fit:cover;border-radius:12px}
 /* orders open soon */
 .soon{margin:0 0 14px;padding:14px 18px;max-width:46ch}.soon h2{margin:0}.hero .soon p{color:inherit;font-size:17px;margin:2px 0 0}.soonbar{padding:14px max(16px,5vw,calc((100% - 1180px)/2)) 0}.soonbar p{margin:0}
-/* the bot check: unseen unless it needs a tap */
-.check{position:fixed;inset:auto 0 0;display:grid;place-items:center;z-index:5;pointer-events:none}.check.ask{pointer-events:auto;padding:18px;background:var(--bg);border-top:1px solid var(--line)}
+/* the field people never see */
+.nn{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

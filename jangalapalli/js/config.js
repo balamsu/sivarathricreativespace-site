@@ -6,11 +6,10 @@ window.VILLAGE_DB = {
      'practice' = samples, saved only in this browser. For trying things out, never for the public address
      'browse'   = look around only
      'team'     = the same for visitors, plus Village desk and My stall for people who sign in. Customers cannot order, sign up or book
-     'open'     = customers order, through the bot check. Without the turnstile key below it stays 'team' */
-  stage: 'team',
+     'open'     = customers order, through the shop's own check. Set it only when the function below is deployed */
+  stage: 'open',
   url: 'https://yildgxcxmebvrclfkzlr.supabase.co',                       // https://<project>.supabase.co
   key: 'sb_publishable_39B7u2-ifUxtIHyVr3PDDQ_qSj8NrxN',                       // sb_publishable_...
-  turnstile: '',                 // the bot check's SITE key (public). Empty only for the team's own trial: then forms go straight to the database
   desk: '/jangalapalli/desk/',                      // address of the village desk, '/jangalapalli/desk/'. Empty: the Village desk link is hidden. My stall stays here either way
   listing: false,                // false: nothing can be listed. My stall's publishing, item saves and photos stay off until it is true
   checkFunction: 'public-form',  // the checked function in the same project

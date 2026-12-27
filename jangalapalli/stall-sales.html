@@ -26,9 +26,9 @@ button[aria-pressed=true],.main{background:var(--amber);color:var(--amberink);bo
 <p class="quiet" id="lead">Nellore stall. Sample crops and prices. Nothing here is saved, sent or paid.</p>
 <nav class="tabs" id="tabs" aria-label="Screens"></nav>
 <div id="view"></div>
-</main><script src="js/config.js?v=ffc0c8ca7c"></script><script src="js/shop-live.js?v=ffc0c8ca7c"></script>
+</main><script src="js/config.js?v=9d040269bc"></script><script src="js/shop-live.js?v=9d040269bc"></script>
 <script>/* No key yet, the wrong stage, or a file that did not load: say so. The sample records never show at the public address */
-{ const C = window.VILLAGE_DB || {}; C.lib = 'js/vendor/supabase.js?v=ffc0c8ca7c';
+{ const C = window.VILLAGE_DB || {}; C.lib = 'js/vendor/supabase.js?v=9d040269bc';
   if (!window.SHOP_LIVE || !['team', 'open'].includes(C.stage) || /^sb_secret_/.test(C.key)) window.SHOP_LIVE = { gate: () => { const p = document.createElement('section'); p.className = 'glass'; p.id = 'gate'; p.textContent = 'This screen is not open yet.'; document.querySelector('header').after(p); return new Promise(() => {}); } }; }
 </script>
 <script>{
