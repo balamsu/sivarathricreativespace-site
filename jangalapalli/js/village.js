@@ -16,26 +16,17 @@ window.VILLAGE = {
     "lineTe": "ఈ సైట్‌లో మొదటి పొలం, జంగాలపల్లి పక్కనే. ఇక్కడ వరి పండిస్తారు."
   },
   "hub": {
-    "name": "Naidupeta",
-    "nameTe": "నాయుడుపేట",
-    "driveMinutes": 23,
-    "driveWords": "35 to 40",
-    "driveWordsTe": "35 నుంచి 40"
+    "name": "Nellore",
+    "nameTe": "నెల్లూరు",
+    "km": 82
   },
   "point": {
-    "name": "Naidupeta morning stall",
-    "nameTe": "నాయుడుపేట ఉదయం స్టాల్",
-    "note": "exact place to be fixed",
-    "noteTe": "స్థలం ఇంకా ఖరారు కాలేదు"
+    "name": "Nellore morning stall",
+    "nameTe": "నెల్లూరు ఉదయం స్టాల్",
+    "note": "exact place coming soon",
+    "noteTe": "స్థలం త్వరలో చెబుతాము"
   },
-  "times": {
-    "call": "17:00",
-    "cutoff": "21:00",
-    "collectFrom": "03:00",
-    "collectTo": "06:00",
-    "saleFrom": "08:00",
-    "saleTo": "10:00"
-  },
+  "times": window.VILLAGE_DB.times,
   "settings": {
     "transportPerKg": 0,
     "platformPercent": 0,

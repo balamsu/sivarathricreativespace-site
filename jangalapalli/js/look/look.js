@@ -6,7 +6,7 @@
   const ui = { lang: mem.get('lang', 'en'), bright: mem.get('bright', false), kind: 'all', find: '' }, AISLES = ['veg', 'leaf', 'fruit', 'flower', 'rice'];
   const team = !!window.VILLAGE_DB && window.VILLAGE_DB.stage === 'team', ext = (window.VILLAGE_DB || {}).desk || '', te = () => ui.lang === 'te', nm = o => te() ? o.nameTe : o.name, cn = c => te() ? c.te : c.en, F = V.firstFarm;
   const clock = t => { const h = +t.slice(0, 2), m = t.slice(3); return (h % 12 || 12) + (m === '00' ? '' : ':' + m) + (h < 12 ? '\u00a0AM' : '\u00a0PM'); }, t = V.times;
-  const T = () => ({ v: nm(V), h: nm(V.hub), p: nm(V.point), m: (te() && V.hub.driveMinutesTe) || V.hub.driveMinutes, o: clock(t.ordersOpen), c: clock(t.cutoff), t: clock(t.saleFrom), a: clock(t.saleFrom), b: clock(t.saleTo), f: nm(F), n: ITEMS.length });
+  const T = () => ({ v: nm(V), h: nm(V.hub), p: nm(V.point), k: V.hub.km, o: clock(t.ordersOpen), c: clock(t.cutoff), t: clock(t.saleFrom), a: clock(t.saleFrom), b: clock(t.saleTo), f: nm(F), n: ITEMS.length });
   const tr = (k, x) => esc(W[k][te() ? 1 : 0].replace(/\{(\w+)\}/g, (_, n) => (x || T())[n] ?? ''));
 
   const spot = c => { const rice = c.id === 'rice', art = ART.spot(c.id, true);
