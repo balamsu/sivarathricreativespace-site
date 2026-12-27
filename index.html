@@ -172,7 +172,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700&family=Quicksand:wght@700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700&family=Quicksand:wght@700&family=Figtree:wght@400;500;600;700;800&family=Young+Serif&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
 <style>
 /* ---------- shared ---------- */
 *{box-sizing:border-box;min-width:0}
@@ -202,15 +202,13 @@ p{margin:0 0 1em;max-width:62ch}
 @media(max-width:760px){.sec-head{grid-template-columns:1fr}}
 
 header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-header .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:var(--hw);font-size:19px;text-decoration:none;line-height:1.1}
+header .wrap{max-width:calc(1240px + 2*max(5vw,16px));display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
+.logo{display:flex;flex:none;white-space:nowrap;align-items:center;gap:10px;font-family:var(--fd);font-weight:var(--hw);font-size:19px;text-decoration:none;line-height:1.1}
 .logo img{width:42px;height:42px;border-radius:50%;flex:none}
-nav{display:flex;gap:2px;margin-left:auto}
-nav a{text-decoration:none;padding:10px 12px;font-weight:600;font-size:15px;color:var(--soft);border-radius:10px}
+nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+nav a{white-space:nowrap;text-decoration:none;padding:10px 12px;font-weight:600;font-size:15px;color:var(--soft);border-radius:10px}
 nav a:hover{color:var(--ink)}
-header .btn{min-height:44px;padding:0 18px}
-@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}}
-@media(max-width:420px){.logo span{font-size:16px}header .btn{padding:0 14px;font-size:15px}}
+header .btn{flex:none;min-height:44px;padding:0 18px;white-space:nowrap}
 
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
@@ -323,7 +321,7 @@ header{background:rgba(20,18,53,.55);border-bottom:1px solid var(--line)}
 .chips li{background:var(--glass);border:1px solid var(--line)}
 .pic img.ph{position:relative;z-index:1;aspect-ratio:4/4.4;border-radius:32px;border:1px solid rgba(255,255,255,.3);box-shadow:0 40px 80px rgba(0,0,0,.35)}
 .pic::before{content:"";position:absolute;inset:8% -6% -6% 8%;border-radius:40px;background:linear-gradient(140deg,rgba(251,191,36,.55),rgba(236,72,153,.35));filter:blur(28px);z-index:0}
-.fc{background:rgba(255,255,255,.14);color:#fff;border-radius:16px;border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(0,0,0,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.fc{background:rgba(20,18,53,.78);color:#fff;border-radius:16px;border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(0,0,0,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .fc span{color:#ece9fd}
 .f1{top:10%;left:-6%}.f2{top:50%;right:-6%}.f3{bottom:6%;left:-2%}
 @media(max-width:560px){.f1{left:0}.f3{left:0}.f2{right:0}}
@@ -436,7 +434,7 @@ footer{border-top:1px solid var(--line)}
 .mock .wv i:nth-child(2n){height:80%;animation-delay:-.3s}.mock .wv i:nth-child(3n){height:60%;animation-delay:-.6s}.mock .wv i:nth-child(5n){height:100%;animation-delay:-.9s}
 @keyframes wv{50%{transform:scaleY(.45)}}
 .mock .call .bu{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}.mock .call .bu.me{background:var(--c2);color:var(--c1)}
-.mock.mk-f svg{position:absolute;inset:0;width:100%;height:100%}
+.mock.mk-f>svg{position:absolute;inset:0;width:100%;height:100%}
 .mock .sl{display:grid;grid-template-columns:auto 1fr;gap:.1em .6em;align-items:center;padding:.45em .55em;border-radius:.5em;background:#F4F2FB;font-size:.76em}
 .mock .sl b{grid-row:span 2;font-size:1.1em;color:var(--c1)}.mock .sl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mock .sl em{justify-self:start;font-size:.85em!important}
 .mock .lg{width:1.5em;height:1.5em;flex:none;display:inline-block;vertical-align:middle}
@@ -447,8 +445,17 @@ footer{border-top:1px solid var(--line)}
 .mock .ph>*{flex-shrink:0}
 .mock.mk-h{background:#FBE3DF;--c1:#6e0f22;--c2:#f6ab1f}
 .mock .pf{display:block;width:100%;height:auto}.mock .pfs{display:block;width:4.6em;height:4.6em}.mock.mk-h .wa{background:var(--c1)}.mock.mk-h .tip{justify-items:center}
-header .btn{white-space:nowrap}
-@media(max-width:600px){.logo span{font-size:16px}}
+/* one line at every width: where the links don't fit, they move into this menu */
+header details.menu{display:none;position:relative;flex:none;border:0}
+header details.menu summary{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+header details.menu summary::after{content:none}
+header details.menu>div{position:absolute;right:0;top:calc(100% + 10px);display:grid;gap:2px;width:max-content;min-width:210px;max-height:calc(100vh - 84px);overflow:auto;padding:8px;border:1px solid var(--line);border-radius:16px;background:#1E1B4B;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+header details.menu>div a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;font-weight:600;font-size:16px;color:#fff;text-decoration:none}
+header details.menu>div a:hover,header details.menu>div a:focus-visible{background:rgba(255,255,255,.12)}
+header details.menu>div a.ph{display:none;background:var(--acc);color:#1E1B4B;font-weight:700}
+@media(max-width:1240px){nav{display:none}header .btn{margin-left:auto}header details.menu{display:block}}
+@media(max-width:600px){header .wrap{gap:12px}.logo{font-size:16px}.logo span{font-size:inherit}header .btn{display:none}header details.menu{margin-left:auto}header details.menu>div a.ph{display:flex}}
+@media(max-width:350px){.logo{font-size:14px}}
 .bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 "Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;color:rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.2) 10%,rgba(255,255,255,0) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .bigname span{background:linear-gradient(180deg,rgba(251,191,36,.5) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
 @media(max-width:700px){.bigname{font-size:15vw;line-height:.95}.bigname b{display:block;font-weight:inherit}}
@@ -470,6 +477,16 @@ header .btn{white-space:nowrap}
       <a href="services/">Prices</a>
     </nav>
     <a class="btn p" href="#contact">Get a quote</a>
+    <details class="menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg></summary><div>
+      <a class="ph" href="#contact">Get a quote</a>
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#packages">Packages</a>
+      <a href="#work">Examples</a>
+      <a href="#faq">FAQ</a>
+      <a href="demos/">All demos</a>
+      <a href="services/">Prices</a>
+    </div></details>
   </div>
 </header>
 
@@ -697,6 +714,12 @@ form.addEventListener('submit', async e => {
 {
 const root = document.documentElement;
 root.classList.add('js');
+// small-screen menu: closes on a link, a tap outside or Escape
+const menu = document.querySelector('header .menu');
+if (menu) {
+  document.addEventListener('click', e => { if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+}
 const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // reveal section headings as they scroll in
 const rio = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } }), {rootMargin:'0px 0px -8% 0px'}) : null;

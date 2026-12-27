@@ -105,7 +105,7 @@ const cx=260,cy=220,R=165;
 let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#20240f" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 8"/>`;
 S.forEach(([n,d,c],i)=>{const a=-Math.PI/2+i*Math.PI/3,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
  g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#20240f" stroke-opacity=".35" stroke-width="3"/>`;
- g+=`<g><rect x="${x-74}" y="${y-30}" width="148" height="60" rx="16" fill="#fff"/><rect x="${x-74}" y="${y-30}" width="8" height="60" rx="4" fill="${c}"/><text x="${x+4}" y="${y-4}" text-anchor="middle" font-size="15" font-weight="800" fill="#20240f">${n}</text><text x="${x+4}" y="${y+15}" text-anchor="middle" font-size="11.5" fill="#5e6450">${d}</text></g>`});
+ g+=`<g><rect x="${x-74}" y="${y-30}" width="148" height="60" rx="16" fill="#fff"/><rect x="${x-74}" y="${y-30}" width="8" height="60" rx="4" fill="${c}"/><text x="${x+4}" y="${y-4}" text-anchor="middle" font-size="15" font-weight="800" fill="#20240f">${n}</text><text x="${x+4}" y="${y+15}" text-anchor="middle" font-size="10.5" fill="#5e6450">${d}</text></g>`});
 g=`${g}<circle cx="${cx}" cy="${cy}" r="62" fill="#20240f"/><text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd166">One database</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="12" fill="#fff">orders · customers</text><text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="12" fill="#fff">riders · payments</text>`;
 $('hub').innerHTML=g;
 /* flow */

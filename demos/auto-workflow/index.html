@@ -116,7 +116,7 @@ const ALT='The same order could come from the website cart or a phone call. The 
 let cur=0;
 function hub(){const on=cur>=0?STEPS[cur][3]:[];
   $('hub').innerHTML=`<rect width="560" height="420" fill="#fff"/>`+SV.map(([k,,x,y])=>`<line x1="280" y1="210" x2="${x}" y2="${y}" stroke="${on.includes(k)?'#d62828':'#d5dade'}" stroke-width="${on.includes(k)?6:3}" ${on.includes(k)?'':'stroke-dasharray="6 6"'}/>`).join('')+
-  `<g><rect x="190" y="166" width="180" height="88" rx="18" fill="#1f252b"/><text x="280" y="204" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="900" font-size="18">Shared database</text><text x="280" y="228" text-anchor="middle" fill="#9aa5af" font-family="Archivo" font-weight="700" font-size="13">parts, customers, orders, dues</text></g>`+
+  `<g><rect x="190" y="166" width="180" height="88" rx="18" fill="#1f252b"/><text x="280" y="204" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="900" font-size="18">Shared database</text><text x="280" y="228" text-anchor="middle" fill="#9aa5af" font-family="Archivo" font-weight="700" font-size="11">parts, customers, orders, dues</text></g>`+
   SV.map(([k,n,x,y,c])=>{const a=on.includes(k);return `<g><rect x="${x-74}" y="${y-26}" width="148" height="52" rx="14" fill="${a?c:'#f3f4f6'}" stroke="${a?c:'#d5dade'}" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="${a?'#fff':'#1b1f23'}" font-family="Archivo" font-weight="800" font-size="15">${n}</text></g>`}).join('');
   $('cap').textContent=`Step ${cur+1} of ${STEPS.length}: ${STEPS[cur][1]}`;
   document.querySelectorAll('.st').forEach((s,i)=>i===cur?s.setAttribute('aria-current','step'):s.removeAttribute('aria-current'));
