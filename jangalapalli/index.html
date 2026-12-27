@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
 <script>
 /* AT: the folder's own address, so the files are found with or without a slash at the end of the page's address. BUILD changes with every version, so no browser mixes old and new files */
-window.AT = /(\/|\.\w+)$/.test(location.pathname) ? '' : location.pathname + '/'; window.BUILD = '?v=ffc0c8ca7c';
+window.AT = /(\/|\.\w+)$/.test(location.pathname) ? '' : location.pathname + '/'; window.BUILD = '?v=9d040269bc';
 document.write('<link rel="stylesheet" href="' + AT + 'css/glass-aurora.css' + BUILD + '"><link rel="stylesheet" href="' + AT + 'css/site.css' + BUILD + '"><link rel="stylesheet" href="' + AT + 'css/village-page.css' + BUILD + '"><script src="' + AT + 'js/config.js' + BUILD + '"><\/script>');
 </script>
 </head>
@@ -28,7 +28,7 @@ document.write('<link rel="stylesheet" href="' + AT + 'css/glass-aurora.css' + B
 (() => {
   const C = window.VILLAGE_DB || {}, keep = (s, f) => { try { return f(window[s]); } catch (e) { return false; } };
   if (!['team', 'open'].includes(C.stage)) C.stage = 'browse';                            // the practice copy never runs at the public address
-  if (C.stage === 'open' && !C.turnstile) C.stage = 'team';
+  if (C.stage === 'open' && !C.checkFunction) C.stage = 'team';
   if (!(C.url && C.key)) C.stage = 'browse';
   /* there is one desk, at its own address on this site. Any other address, or none, hides the link. The practice copy's desk is never opened here: of #desk-..., only My stall is left */
   C.apart = true;

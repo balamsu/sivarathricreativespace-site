@@ -16,7 +16,7 @@ window.LIVE = (S, tell) => {
 
   /* read: [request, more than 1000 rows possible] */
   const PUBLIC = {                                   // what a visitor may read. The two rates are empty unless the village shows how a price is made up
-    village: () => sb.from('villages_public').select('id,hub_id,call_time,orders_open,order_cutoff,orders_per_phone,collect_from,collect_to,pay_model,grade_b_customer_percent,show_price_split,transport_per_kg_paise,platform_percent').eq('id', V.slug).order('id'),
+    village: () => sb.from('villages_public').select('*').eq('id', V.slug).order('id'),
     hub: () => sb.from('hubs').select('id,sale_from,sale_to').order('id'),
     crops: () => sb.from('crops').select('id,name_en,name_te,kind,unit,kg_per_unit,words,photo_url,advance_only').order('sort').order('id'),
     farmers: () => sb.from('farmers_public').select('id,name,name_te,crops,first_farm').eq('village_id', V.slug).order('id'),
@@ -50,7 +50,7 @@ window.LIVE = (S, tell) => {
       if (b && !c.photo_url && c.name_en === b.en && c.name_te === b.te && c.kind === b.kind && unit === (b.unit || 'kg') && wt === (b.wt || 1)) return;      // same as crops.js
       out.items[c.id] = { en: c.name_en, te: c.name_te, kind: c.kind, photo: c.photo_url || '', words: c.words || [], ...(!b || unit !== (b.unit || 'kg') || wt !== (b.wt || 1) ? { unit: unit === 'kg' ? '' : unit, wt } : {}) }; });
     (r.prices && r.prices.length ? r.prices : r.board).forEach(b => { state[b.crop_id] = b.state; if (b.farmer_price_paise) prices[b.crop_id] = rs(b.farmer_price_paise); });
-    out.settings.main = { showSplit: v.show_price_split === true, transportPerKg: rs(rate.transport_per_kg_paise), platformPercent: +rate.platform_percent || 0, gradeBCustomer: +v.grade_b_customer_percent, model: v.pay_model, call: hm(v.call_time), cutoff: hm(v.order_cutoff), collectFrom: hm(v.collect_from), collectTo: hm(v.collect_to), saleFrom: hm(hub.sale_from), saleTo: hm(hub.sale_to), ordersOpen: hm(v.orders_open), ordersPerPhone: v.orders_per_phone, prices, state };
+    out.settings.main = { showSplit: v.show_price_split === true, drops: v.shop_delivery === true, transportPerKg: rs(rate.transport_per_kg_paise), platformPercent: +rate.platform_percent || 0, gradeBCustomer: +v.grade_b_customer_percent, model: v.pay_model, call: hm(v.call_time), cutoff: hm(v.order_cutoff), collectFrom: hm(v.collect_from), collectTo: hm(v.collect_to), saleFrom: hm(hub.sale_from), saleTo: hm(hub.sale_to), ordersOpen: hm(v.orders_open), ordersPerPhone: v.orders_per_phone, prices, state };
     r.farmers.forEach(f => { out.farmers[f.id] = { name: f.name, nameTe: f.name_te || '', crops: f.crops || [], status: 'active', first: f.first_farm }; });
 
     r.shop.forEach(h => { const own = h.own_stock, id = lotKey(own, h), pay = rs(h.customer_price_paise), closed = h.farmer_price_paise == null || h.transport_paise == null, farmer = rs(h.farmer_price_paise), ride = rs(h.transport_paise); key[h.id] = id;
@@ -83,7 +83,7 @@ window.LIVE = (S, tell) => {
   /* the screens' changes to the database. Each returns when the database has said yes, and throws when it said no */
   const yes = async q => { const { data, error, status } = await q; if (error) throw Object.assign({}, { code: error.code || '', message: error.message || '', details: error.details || '', status }); return data; };
   const hit = async q => { const d = await yes(q.select('id')); if (!d || !d.length) throw { code: '42501', message: 'not allowed' }; return d; };        // a change that touched nothing was not allowed
-  const closed = () => { if (C.listing === false) throw { say: 'Listing opens once the collection point and the stall address are set.' }; };
+  const closed = () => { if (C.listing === false) throw { say: 'Listing is not open yet.' }; };
   const call = (fn, args) => yes(sb.rpc(fn, args)), clean = o => Object.fromEntries(Object.entries(o).filter(([, x]) => x !== undefined));
   const VILLAGE_FIELD = { transportPerKg: ['transport_per_kg_paise', paise0], platformPercent: ['platform_percent'], vehicleCost: ['vehicle_cost_paise', paise0], minimumLoad: ['minimum_load_kg'], crateKg: ['crate_kg'], model: ['pay_model'], call: ['call_time'], cutoff: ['order_cutoff'], collectFrom: ['collect_from'], collectTo: ['collect_to'] }, HUB_FIELD = { saleFrom: ['sale_from'], saleTo: ['sale_to'] };
   const fields = (part, map) => Object.fromEntries(Object.entries(map).filter(([k]) => k in part).map(([k, [c, f]]) => [c, f ? f(part[k]) : part[k]]));
@@ -160,24 +160,26 @@ window.LIVE = (S, tell) => {
     for (const p of raw.payments.filter(p => p[col] === id)) await call('void_payment', { p_payment: p.id, p_reason: how });
   }
 
-  /* the three forms a visitor can send. With a bot check in config.js they all go to one checked function ; without one, straight to the database, which lets only the team do that once the direct way in is closed */
-  const checked = () => !!C.turnstile;
-  async function send(form, args, token, signal) {
-    let x, d; try { x = await fetch(C.url + '/functions/v1/' + C.checkFunction, { method: 'POST', headers: { apikey: C.key, 'content-type': 'application/json' }, body: JSON.stringify({ form, token, args }), signal }); d = await x.json(); } catch (e) { return { data: null, error: { message: String(e), code: '' }, status: x ? x.status : 0 }; }
+  /* the three forms a visitor can send. In the ordering stage they all go to one checked function, never to the database. Otherwise (the team's own trial) straight to the database, which lets only the team do that */
+  const checked = () => C.stage === 'open';
+  async function send(body, signal) {
+    let x, d; try { x = await fetch(C.url + '/functions/v1/' + C.checkFunction, { method: 'POST', headers: { apikey: C.key, 'content-type': 'application/json' }, body: JSON.stringify(body), signal }); d = await x.json(); } catch (e) { return { data: null, error: { message: String(e), code: '' }, status: x ? x.status : 0 }; }
     return x.ok ? { data: d, error: null, status: x.status } : { data: null, error: { code: d.code || '', message: d.message || '', details: d.details || '' }, status: x.status };
   }
-  const ORDER = (o, request, token, signal) => { const a = { p_request: request, p_village: V.slug, p_name: o.name, p_phone: full(o.phone), p_buyer: o.type, p_drop: o.drop, p_address: o.where || '', p_lines: o.lines.map(l => ({ harvest_id: l.id, kg: l.kg })), p_whatsapp_ok: o.whatsapp === true, p_language: o.lang, p_expected_paise: Math.round(o.lines.reduce((s, l) => s + Math.round(Math.round(l.pay * 100) * l.kg), 0)) };
-    return checked() ? send('order', a, token, signal) : sb.rpc('place_order', a).abortSignal(signal); };
-  const ORDERED = r => ({ no: r.order_no, total: rs(r.total_paise), day: r.sale_date });
-  const signUp = async f => { const a = { p_village: V.slug, p_name: f.name, p_phone: full(f.phone), p_crops: f.crops, p_calls_ok: f.calls, p_whatsapp_ok: f.whatsapp === true, p_language: f.lang }; return checked() ? yes(send('farmer', a, await human('farmer'))) : call('farmer_join', a); };
-  const bookRice = async b => { const a = { village_id: V.slug, customer_name: b.name, phone: full(b.phone), kg: b.kg }; return checked() ? yes(send('rice', a, await human('rice'))) : yes(sb.from('rice_bookings').insert(a)); };
+  const ORDER = (o, request, pass, signal) => { const a = { p_request: request, p_village: V.slug, p_name: o.name, p_phone: full(o.phone), p_buyer: o.type, p_drop: o.drop, p_address: o.where || '', p_lines: o.lines.map(l => ({ harvest_id: l.id, kg: l.kg })), p_whatsapp_ok: o.whatsapp === true, p_language: o.lang, p_expected_paise: Math.round(o.lines.reduce((s, l) => s + Math.round(Math.round(l.pay * 100) * l.kg), 0)) };
+    return checked() ? send({ form: 'order', pass, trap: trap('order'), args: a }, signal) : sb.rpc('place_order', a).abortSignal(signal); };
+  const ORDERED = r => ({ no: r.order_no, total: rs(r.total_paise), day: r.sale_date, ...(r.state ? { state: r.state } : {}), ...(r.confirm_by ? { by: r.confirm_by } : {}) });
+  const signUp = async f => { const a = { p_village: V.slug, p_name: f.name, p_phone: full(f.phone), p_crops: f.crops, p_calls_ok: f.calls, p_whatsapp_ok: f.whatsapp === true, p_language: f.lang }; return checked() ? door('farmer', a) : call('farmer_join', a); };
+  const bookRice = async b => { const a = { village_id: V.slug, customer_name: b.name, phone: full(b.phone), kg: b.kg }; return checked() ? door('rice', a) : yes(sb.from('rice_bookings').insert(a)); };
+  const orderState = async (no, phone) => { const r = one(await call('order_status', { p_order_no: no, p_phone: full(phone) })); return r ? { state: r.status, ...(r.confirm_by ? { by: r.confirm_by } : {}) } : null; };
   const myRole = async id => one(await yes(sb.from('staff').select('role,name,village_id,active').eq('user_id', id)));
 
   /* what the database's refusals mean, for the person at the desk */
   const SAY = [[/^already handed over/, 'That order was already handed over, so its status is final.'], [/^not accepted at weighing/, 'That lot was not accepted at weighing, so it cannot go back in the shop today.'], [/^not brought/, 'That lot was marked as not brought.'], [/^no longer enough left/, 'There is not enough left to open that order again.'], [/^not collected yet/, 'Weights are saved on the sale morning, not before.'], [/^set the price first/, 'Set the farmer price first, then weigh it.'],
     [/^already paid/, 'That farmer was already paid for this day. The owner has to take the payment back before the weight can change.'], [/^write down what was sold first/, 'The farmers are paid for what sells, so write down what was sold first.'], [/^nothing is due/, 'Nothing is due here. For rice, agree the total first.'], [/one_reference_once/, 'That UPI number is already on another payment.'],
     [/farmer_private_phone_key/, 'That phone number belongs to another farmer.'], [/^at least|sold_kg/, 'More than that is already ordered or weighed.'], [/^the trip has started/, 'The trip has started, so its plan is fixed.'], [/^bad kg/, 'Please check the quantity.']];
-  const why = e => e.code === 'CHECK' ? window.WORDS.checkAgain[document.documentElement.lang === 'te' ? 1 : 0] : e.say || (SAY.find(([r]) => r.test(e.message || '')) || [])[1] || (e.code === '42501' ? 'Your login may not make that change.' : /JWT|^PGRST30/.test(e.code + e.message) ? 'Please sign in again.' : !e.code ? 'No connection, so that change was not saved. Please try again.' : 'That change was not saved. Please try again.');
+  const VISIT = { CHECK: 'checkAgain', TOKEN: 'checkAgain', BUSY: 'busy', 'not sent': 'notSent', 'bad phone': 'badPhone', 'not open': 'formShut' };           // these a visitor sees too, so they are in words.js in both languages
+  const why = e => VISIT[e.code] || VISIT[e.message] ? window.WORDS[VISIT[e.code] || VISIT[e.message]][document.documentElement.lang === 'te' ? 1 : 0] : e.say || (SAY.find(([r]) => r.test(e.message || '')) || [])[1] || (e.code === '42501' ? 'Your login may not make that change.' : /JWT|^PGRST30/.test(e.code + e.message) ? 'Please sign in again.' : !e.code ? 'No connection, so that change was not saved. Please try again.' : 'That change was not saved. Please try again.');
 
   /* ============ PART 2. HOW: loading, saving, signing in and ordering. No database names below ============ */
   const dayAfter = (d, n) => { const [y, m, x] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1, x + n)).toISOString().slice(0, 10); };
@@ -231,31 +233,47 @@ window.LIVE = (S, tell) => {
   const del = (c, id) => write(c, id, () => null, was => can(c, 'del')(id, was));
   async function markPaid(what, on, how) { note = ''; busy++; changes++; try { await pay(what, on, how); return true; } catch (e) { note = why(e); return false; } finally { busy--; lastSeen = ''; tell(); await load(false); } }
 
-  /* The bot check (Cloudflare Turnstile), asked for at the tap. Most people see nothing; if it needs a tap, it opens in its own small panel. Gives a one-time token, or throws CHECK */
-  let script = null;
-  const checkReady = () => { if (!checked() || window.turnstile) return Promise.resolve(); return script ||= new Promise((r, x) => { const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true; s.onload = r; s.onerror = () => { script = null; s.remove(); x({ code: 'CHECK' }); }; document.head.append(s); }); };
-  async function human(form) {
-    await Promise.race([checkReady(), pause(20000).then(() => { if (!window.turnstile) throw { code: 'CHECK' }; })]); const box = document.createElement('div'), t = window.turnstile; box.className = 'check'; document.body.append(box); let id, late;
-    try { return await new Promise((r, x) => { const no = () => x({ code: 'CHECK' }); late = setTimeout(no, 120000); id = t.render(box, { sitekey: C.turnstile, action: form, appearance: 'interaction-only', execution: 'execute', language: 'auto', callback: r, 'error-callback': () => { no(); return true; }, 'timeout-callback': no, 'before-interactive-callback': () => box.classList.add('ask') }); t.execute(id); }); }
-    catch (e) { throw { code: 'CHECK' }; } finally { clearTimeout(late); try { t.remove(id); } catch (e) { /* already gone */ } box.remove(); }
+  /* The shop's own check, with no outside service. When a form opens, the page fetches a signed pass that works once. A form sent within a few seconds of its pass is refused,
+     so a very quick tap waits here for the rest of them. The trap is a field people never see */
+  const passes = {}, tick = () => performance.now();
+  const trap = form => document.querySelector(`[data-trap=${form}]`)?.value ?? '', untrap = form => { const e = document.querySelector(`[data-trap=${form}]`); if (e) e.value = ''; };
+  function fetchPass(form) {
+    const p = passes[form]; if (p && (!p.at || tick() - p.at < p.good)) return p.job;
+    const mine = passes[form] = {}; return mine.job = (async () => { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000), r = await send({ form, ask: 'pass' }, ctl.signal); clearTimeout(t);
+      if (r.error || !r.data.pass) { delete passes[form]; throw { code: '', message: 'not sent', say: '' }; } return Object.assign(mine, { pass: r.data.pass, at: tick(), least: r.data.least * 1000 + 200, good: r.data.most * 750 }); })();
+  }
+  const checkReady = form => { if (checked()) fetchPass(form).catch(() => {}); };
+  async function takePass(form) { const p = await fetchPass(form), left = p.least - (tick() - p.at); if (left > 0) await pause(left); if (passes[form] === p) delete passes[form]; return p.pass; }
+  /* a sign-up or a rice booking. The same pass with the same form may be sent again, so a lost answer cannot save it twice */
+  async function door(form, args) {
+    let pass = await takePass(form), fresh = false, r;
+    for (const wait of [0, 900, 2500]) {
+      if (wait) await pause(wait); const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000); r = await send({ form, pass, trap: trap(form), args }, ctl.signal); clearTimeout(t);
+      if (!r.error) return r.data; if (r.error.code === 'TOKEN' && !fresh) { fresh = true; pass = await takePass(form); continue; } if (r.error.code) break;
+    }
+    untrap(form); throw r.error.code ? { ...r.error, status: r.status } : { code: '', message: 'not sent' };
   }
 
   /* One number per basket, kept in this browser until the database has answered. If the answer is lost, the same number goes again, so one basket can never become two orders */
   async function placeOrder(o) {
-    const again = keep.get('order'), request = again || uuid(); keep.set('order', request); const lines = o.lines.map(l => ({ id: S.harvests[l.lot]?._id, kg: l.kg, pay: l.pay }));
+    const again = keep.get('order'), tries = [0, 900, 2500]; let request = again || uuid(), anew = false; keep.set('order', request); const lines = o.lines.map(l => ({ id: S.harvests[l.lot]?._id, kg: l.kg, pay: l.pay }));
     const gone = lines.findIndex(l => !l.id); if (gone >= 0) return { ok: false, why: 'gone', lot: o.lines[gone].lot };
-    let token = ''; if (checked()) try { token = await human('order'); } catch (e) { return { ok: false, why: 'check' }; }
-    for (const wait of [0, 900, 2500]) {
+    let pass = '', fresh = false; if (checked()) try { pass = await takePass('order'); } catch (e) { return { ok: false, why: 'noReply' }; }
+    for (const wait of tries) {
       if (wait) await pause(wait); const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000); let r;
-      try { r = await ORDER({ ...o, lines }, request, token, ctl.signal); } catch (e) { r = { error: { message: String(e), code: '' } }; } clearTimeout(t);
-      const e = r.error; if (!e) { const d = ORDERED(one(r.data)); keep.set('order', null); later(); return { ok: true, ...d, earlier: !!again && Math.abs(d.total - o.total) > .005 }; }
+      try { r = await ORDER({ ...o, lines }, request, pass, ctl.signal); } catch (e) { r = { error: { message: String(e), code: '' } }; } clearTimeout(t);
+      const e = r.error; if (!e) { const d = ORDERED(one(r.data)); keep.set('order', null); later();
+        if (again && !anew && ['cancelled', 'not accepted', 'not confirmed in time'].includes(d.state)) { anew = true; request = uuid(); keep.set('order', request); try { pass = await takePass('order'); } catch (x) { return { ok: false, why: 'noReply' }; } tries.push(0, 900, 2500); continue; }      // that number belongs to an order that is over, so this basket gets a new one
+        return { ok: true, ...d, earlier: !!again && Math.abs(d.total - o.total) > .005 }; }
       if (!e.code || r.status >= 502 || /^(PGRST0|08|40|53|57)/.test(e.code)) continue;                    // no clear answer: ask again with the same number
-      if (e.code === 'CHECK') return { ok: false, why: 'check' };                                           // nothing was placed; the number is kept, because an earlier tap may have been
+      if (e.code === 'TOKEN' && !fresh) { fresh = true; try { pass = await takePass('order'); } catch (x) { return { ok: false, why: 'noReply' }; } continue; }                  // too old, for example: one new pass, then again
+      if (['CHECK', 'TOKEN'].includes(e.code)) { untrap('order'); return { ok: false, why: 'check' }; }     // nothing was placed; the number is kept, because an earlier tap may have been
+      if (e.code === 'BUSY') return { ok: false, why: 'busy' };
       keep.set('order', null); let d = {}; try { d = JSON.parse(e.details || '{}') || {}; } catch (x) { /* no details */ }
-      const lot = (o.lines.find(l => S.harvests[l.lot]?._id === d.harvest_id) || {}).lot; await load(false);
+      const lot = (o.lines.find(l => S.harvests[l.lot]?._id === d.harvest_id) || {}).lot; await load(/^(stall only|orders closed|not open)/.test(e.message));
       if (/^only .* left/.test(e.message)) return { ok: false, why: 'left', lot, left: +d.left || 0 }; if (/^not available/.test(e.message)) return { ok: false, why: 'gone', lot };
       if (/^price changed/.test(e.message)) return { ok: false, why: 'price' };
-      return { ok: false, why: /^orders closed|^that day/.test(e.message) ? 'closed' : /^too many/.test(e.message) ? 'many' : 'refused' };
+      return { ok: false, most: +d.limit || 0, why: /^not open$/.test(e.message) ? 'shut' : /^stall only/.test(e.message) ? 'pick' : /^too many kg/.test(e.message) && d.limit ? 'kg' : /^orders closed|^that day/.test(e.message) ? 'closed' : /^too many/.test(e.message) ? 'many' : 'refused' };
     }
     return { ok: false, why: 'noReply' };
   }
@@ -290,7 +308,7 @@ window.LIVE = (S, tell) => {
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - last > 15000) { unsure = true; load(true); } });       // somebody may have signed in or out on another of the team's pages meanwhile
   }
 
-  return { live: true, start, ready, checkReady: () => checkReady().catch(() => {}), set, patch, del, placeOrder, signUp, bookRice, markPaid, signIn, signOut, photo, uuid, look: () => load(true),
+  return { live: true, start, ready, checkReady, orderState, set, patch, del, placeOrder, signUp, bookRice, markPaid, signIn, signOut, photo, uuid, look: () => load(true),
     photoBase: C.url + '/storage/v1/object/public/' + C.photos + '/', who: id => who[id], tryNow: async f => { try { await f(); note = ''; return true; } catch (e) { note = why(e); return false; } },
     get staff() { return staff; }, get listing() { return C.listing !== false; }, get skew() { return skew; }, get mode() { return mode; }, get note() { return note; } };
 };
