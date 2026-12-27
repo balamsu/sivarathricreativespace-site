@@ -20,5 +20,5 @@ window.VILLAGE_DB = {
   refreshSeconds: 60,            // how often an open page looks for new stock
   /* THE DAY'S TIMES a visitor reads, 24-hour India time. The vehicle leaves at collectTo. Change them on this one line.
      Signed in, every page takes the day's times from the database instead, so change them in the desk's Settings too */
-  times: { call: '17:00', ordersOpen: '19:00', cutoff: '21:00', collectFrom: '03:00', collectTo: '06:00', setUp: '07:30', saleFrom: '08:00', saleTo: '10:00' }
+  times: { call: '17:00', ordersOpen: '19:00', cutoff: '21:00', collectFrom: '03:00', collectTo: '05:00', setUp: '07:30', saleFrom: '08:00', saleTo: '10:00' }
 };
