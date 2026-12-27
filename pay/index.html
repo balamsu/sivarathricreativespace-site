@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay by UPI | Sivarathri Creative Space</title>
+<meta name="description" content="Pay Sivarathri Creative Space for your website, CRM, WhatsApp or AI call package by PhonePe, Google Pay, Paytm or any UPI app.">
+<link rel="canonical" href="https://sivarathricreativespace.in/pay/">
+<meta name="theme-color" content="#141235">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sivarathri Creative Space">
+<meta property="og:url" content="https://sivarathricreativespace.in/pay/">
+<meta property="og:title" content="Pay by UPI | Sivarathri Creative Space">
+<meta property="og:description" content="Pay for your package by PhonePe, Google Pay, Paytm or any UPI app.">
+<meta property="og:image" content="https://sivarathricreativespace.in/img/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141235;--bg2:rgba(255,255,255,.07);--card:rgba(255,255,255,.06);--ink:#ffffff;--soft:#d9d6f7;--acc:#FBBF24;--link:#FDE68A;--line:rgba(255,255,255,.2);--field:rgba(255,255,255,.08);--err:#fca5a5;--fb:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip;background:radial-gradient(42% 30% at 90% 4%,rgba(245,158,11,.4),transparent 70%),radial-gradient(40% 30% at 0% 30%,rgba(236,72,153,.22),transparent 70%),#141235}
+a{color:var(--link);text-underline-offset:3px}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:rgba(20,18,53,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;text-decoration:none;line-height:1.1;color:var(--ink)}
+.logo img{width:42px;height:42px;border-radius:50%;flex:none}
+header .btn{margin-left:auto}
+@media(max-width:420px){.logo span{font-size:16px}}
+.hero{padding:clamp(30px,5vw,60px) max(5vw,16px) 6px}
+.hero h1{font-size:clamp(32px,6vw,52px);max-width:16ch}
+.hero .sub{color:var(--soft);margin-top:10px;max-width:56ch}
+.apps{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.apps span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+main{display:grid;gap:20px;padding:22px max(5vw,16px) 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:880px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}#pay{position:sticky;top:84px;grid-column:2;grid-row:1 / span 3}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.box h2{font-size:clamp(22px,4vw,28px);margin-bottom:4px}
+.hint{color:var(--soft);font-size:14.5px}
+label{display:block;font-weight:700;font-size:14.5px;margin:14px 0 6px}
+input{width:100%;font:16px var(--fb);color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px}
+input::placeholder{color:rgba(217,214,247,.6)}
+input:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(251,191,36,.35)}
+.amt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.rupee{position:relative}
+.rupee input{padding-left:30px}
+.rupee::before{content:"\20B9";position:absolute;left:13px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--soft)}
+.err{color:var(--err);font-size:14px;font-weight:600;min-height:1.3em;margin-top:6px}
+button,.btn{font:700 15px var(--fb);border-radius:14px;min-height:46px;padding:10px 18px;cursor:pointer;border:1.5px solid rgba(255,255,255,.85);background:#fff;color:#1E1B4B;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+button.s,.btn.s{background:transparent;color:var(--ink);border-color:var(--line)}
+button.acc,.btn.acc{background:var(--acc);border-color:var(--acc);color:#1E1B4B}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.grp{font-size:14px;font-weight:800;color:var(--soft);margin:18px 0 8px}
+.svc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 14px;background:rgba(255,255,255,.04)}
+.svc li.on{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.svc b{font-size:16px;display:block}
+.svc small{color:var(--soft);font-size:13.5px;display:block;line-height:1.35}
+.svc .price{font-size:21px;font-weight:800;display:block;margin-top:2px;color:var(--acc)}
+.sample{font-size:13px;color:var(--soft);margin-top:10px}
+#pay{background:linear-gradient(160deg,#2a2470,#1E1B4B);border:1px solid var(--line);color:#fff;border-radius:24px;padding:20px;display:grid;gap:14px}
+#pay .lab{color:var(--soft);font-size:14px}
+#pay .big{font-size:clamp(38px,10vw,52px);font-weight:800;line-height:1;color:var(--acc)}
+#pay .for{font-size:15px;font-weight:600}
+.qrwrap{background:#fff;border-radius:18px;padding:14px;display:grid;justify-items:center;gap:8px;border:4px solid var(--acc)}
+#qr{width:min(100%,280px);aspect-ratio:1;display:block}
+#qr svg{width:100%;height:100%;display:block}
+.qrwrap p{color:#1E1B4B;font-size:13.5px;font-weight:700;text-align:center}
+.payee{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.payee span{color:var(--soft);font-size:13px;display:block}
+.payee b{font-size:16px;overflow-wrap:anywhere}
+#pay button.s{min-height:42px;padding:8px 14px}
+#open{width:100%;font-size:16.5px;min-height:52px}
+.status{font-size:13.5px;color:var(--soft);min-height:1.3em}
+.steps{display:grid;gap:10px;counter-reset:s;margin:12px 0 0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--acc);color:#1E1B4B;font-weight:800;display:grid;place-items:center}
+.safe{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.5);border-radius:16px;padding:14px 16px;display:grid;gap:6px;margin-top:14px}
+.safe b{color:var(--acc)}
+.safe p{font-size:14.5px}
+#wa{margin-top:14px}
+footer{border-top:1px solid var(--line);padding:30px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:14px;color:var(--soft)}
+footer a{color:inherit}
+.bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;color:rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.2) 10%,rgba(255,255,255,0) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bigname span{background:linear-gradient(180deg,rgba(251,191,36,.5) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
+@media(max-width:700px){.bigname{font-size:15vw;line-height:.95}.bigname b{display:block;font-weight:inherit}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../"><img src="../img/logo-80.png" width="42" height="42" alt=""><span>Sivarathri Creative Space</span></a>
+  <a class="btn acc" href="../#contact">Get a quote</a>
+</div></header>
+<section class="hero"><div class="wrap">
+  <h1>Pay for your services by UPI</h1>
+  <p class="sub">Pick your service or type the amount on your invoice, then scan the QR code or tap to open your UPI app.</p>
+  <div class="apps"><span>PhonePe</span><span>Google Pay</span><span>Paytm</span><span>BHIM</span><span>Any UPI app</span></div>
+</div></section>
+<main class="wrap">
+
+  <section class="box" id="details">
+    <h2>Your details</h2>
+    <p class="hint">These go in the payment note so Bala can match your payment to your invoice.</p>
+    <label for="ref">Your name and invoice number</label>
+    <input id="ref" type="text" maxlength="50" autocomplete="off" placeholder="For example: Ravi Kirana INV-012">
+    <label for="amt">Amount on your invoice</label>
+    <div class="amt">
+      <div class="rupee"><input id="amt" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+      <button type="button" class="acc" id="payamt">Pay this</button>
+    </div>
+    <p class="err" id="amterr" role="alert"></p>
+  </section>
+
+  <aside id="pay" aria-live="polite">
+    <div>
+      <p class="lab" id="paylab">Scan to pay any amount</p>
+      <p class="big" id="payamount">&#8377; your amount</p>
+      <p class="for" id="payfor">You type the amount in your UPI app.</p>
+    </div>
+    <div class="qrwrap">
+      <div id="qr" role="img" aria-label="UPI QR code to pay Sivarathri Creative Space"></div>
+      <p id="qrnote">Scan with PhonePe, Google Pay, Paytm or any UPI app</p>
+    </div>
+    <a class="btn acc" id="open" href="#">Open my UPI app</a>
+    <div class="payee">
+      <div><span>Paying to UPI ID</span><b id="upiid">bsivarathri@ybl</b></div>
+      <button type="button" class="s" id="copy">Copy</button>
+    </div>
+    <p class="status" id="status"></p>
+  </aside>
+
+  <section class="box" id="services">
+    <h2>Services</h2>
+    <p class="hint">Tap Pay next to the service on your invoice.</p>
+    <div id="svclist"></div>
+    <p class="sample">If your invoice shows a different amount, type it in Your details above.</p>
+  </section>
+
+  <section class="box" id="after">
+    <h2>After you pay</h2>
+    <ol class="steps">
+      <li>Wait for your UPI app to show the payment as successful.</li>
+      <li>Send the payment screenshot or the UTR number (the 12-digit transaction number in your app) to Bala on WhatsApp.</li>
+      <li>Bala checks it against your invoice and confirms by message.</li>
+    </ol>
+    <a class="btn" id="wa" href="https://wa.me/919494891430" target="_blank" rel="noopener">Send screenshot on WhatsApp</a>
+    <p class="hint" style="margin-top:8px">WhatsApp: +91 94948 91430</p>
+    <div class="safe">
+      <b>Pay safely</b>
+      <p>Before you enter your PIN, check that your UPI app shows the UPI ID bsivarathri@ybl and the payee name you expect.</p>
+      <p>Bala will never ask for your UPI PIN, OTP or card details. You never need your PIN to receive money.</p>
+      <p>This page can't see your payment. Only your UPI app shows whether it went through.</p>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--ink)">Sivarathri Creative Space</strong> · Payments go straight from your UPI app to bsivarathri@ybl</p>
+    <p><a href="https://wa.me/919494891430" target="_blank" rel="noopener">WhatsApp +91 94948 91430</a> · <a href="mailto:balasubramanyamsivarathri@gmail.com">balasubramanyamsivarathri@gmail.com</a></p>
+    <p><a href="../terms/">Terms of service</a> · <a href="../privacy/">Privacy policy</a> · <a href="../refund/">Refund and cancellation</a></p>
+  </div>
+</footer>
+<div class="bigname" aria-hidden="true"><b>Sivarathri</b> <b>Creative</b> <b><span>Space</span></b></div>
+<script src="upi.js"></script>
+<script src="qrcode.js"></script>
+<script>
+{
+const U = window.SCSUPI;
+const SVCS = [
+  {g:"One-time setup", items:[
+    {id:"starter", n:"Starter setup", d:"Mobile website, domain and hosting, basic CRM, WhatsApp Business set-up", p:21000},
+    {id:"growth", n:"Growth setup", d:"Adds online ordering, WhatsApp order bot and an order dashboard", p:50000},
+    {id:"full", n:"Full suite setup", d:"Adds AI call answering and a delivery app", p:100000}
+  ]},
+  {g:"Monthly plans", items:[
+    {id:"starter-m", n:"Starter monthly", d:"Hosting, updates and support", p:2500},
+    {id:"growth-m", n:"Growth monthly", d:"Hosting, updates, support and order tools", p:4200},
+    {id:"full-m", n:"Full suite monthly", d:"Everything above, plus calls and delivery app upkeep", p:8500}
+  ]}
+];
+const $ = id => document.getElementById(id);
+const fmt = n => "\u20B9" + Number(n).toLocaleString("en-IN", {maximumFractionDigits: 2});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+$("svclist").innerHTML = SVCS.map(g => '<div class="grp">' + esc(g.g) + '</div><ul class="svc">' + g.items.map(s =>
+  '<li data-id="' + s.id + '"><div><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small><span class="price">' + fmt(s.p) + '</span></div>' +
+  '<button type="button" data-pay="' + s.id + '">Pay</button></li>').join("") + '</ul>').join("");
+
+let cur = {amount: 0, label: ""};
+
+function drawQR(text) {
+  const box = $("qr");
+  if (typeof qrcode !== "function") { box.innerHTML = ""; $("qrnote").textContent = "The QR code couldn't load. Tap Open my UPI app, or pay to UPI ID bsivarathri@ybl."; return; }
+  const q = qrcode(0, "M"); q.addData(text); q.make();
+  const n = q.getModuleCount(), m = 2, size = n + m * 2;
+  let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+  box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#1E1B4B"/></svg>';
+  $("qrnote").textContent = "Scan with PhonePe, Google Pay, Paytm or any UPI app";
+}
+
+function note() {
+  const r = U.cleanNote($("ref").value);
+  return [r, cur.label].filter(Boolean).join(" ").slice(0, 50);
+}
+
+function render() {
+  const link = U.upiLink(cur.amount, note());
+  drawQR(link);
+  $("open").href = link;
+  if (cur.amount > 0) {
+    $("paylab").textContent = "You're paying";
+    $("payamount").textContent = fmt(cur.amount);
+    $("payfor").textContent = cur.label ? "for " + cur.label : "to Sivarathri Creative Space";
+  } else {
+    $("paylab").textContent = "Scan to pay any amount";
+    $("payamount").textContent = "\u20B9 your amount";
+    $("payfor").textContent = "You type the amount in your UPI app.";
+  }
+  const msg = "Hi Bala, I paid " + (cur.amount > 0 ? fmt(cur.amount) : "") + " to Sivarathri Creative Space" +
+    (cur.label ? " for " + cur.label : "") + ($("ref").value.trim() ? ". Reference: " + U.cleanNote($("ref").value) : "") + ". UTR: ";
+  $("wa").href = "https://wa.me/919494891430?text=" + encodeURIComponent(msg.replace("paid  to", "paid to"));
+  document.querySelectorAll(".svc li").forEach(li => li.classList.toggle("on", li.dataset.id === cur.id));
+}
+
+function choose(amount, label, id) {
+  cur = {amount, label, id};
+  render();
+  if (window.matchMedia("(max-width:879px)").matches) $("pay").scrollIntoView({block: "start"});
+}
+
+$("svclist").addEventListener("click", e => {
+  const b = e.target.closest("[data-pay]"); if (!b) return;
+  for (const g of SVCS) for (const s of g.items) if (s.id === b.dataset.pay) { $("amterr").textContent = ""; choose(s.p, s.n, s.id); }
+});
+
+function readAmt() {
+  const raw = $("amt").value.replace(/[,\s\u20B9]/g, "");
+  if (!raw) return {err: "Type the amount on your invoice."};
+  if (!/^\d+(\.\d{1,2})?$/.test(raw)) return {err: "Use numbers only, like 15000 or 15000.50."};
+  const n = Number(raw);
+  if (n < 1) return {err: "The amount must be at least \u20B91."};
+  if (n > 100000) return {err: "UPI usually allows up to \u20B91,00,000 per payment. Please pay in parts, or ask Bala on WhatsApp."};
+  return {n};
+}
+$("payamt").addEventListener("click", () => {
+  const r = readAmt();
+  $("amterr").textContent = r.err || "";
+  if (r.err) return;
+  choose(r.n, "", "custom");
+});
+$("amt").addEventListener("keydown", e => { if (e.key === "Enter") $("payamt").click(); });
+let t; $("ref").addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 250); });
+
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(U.PA); $("status").textContent = "UPI ID copied."; }
+  catch (e) { $("status").textContent = "Couldn't copy here. The UPI ID is bsivarathri@ybl."; }
+});
+$("open").addEventListener("click", () => {
+  $("status").textContent = "If no app opens, scan the QR code from another phone, or pay to UPI ID bsivarathri@ybl in your app.";
+});
+
+render();
+}
+</script>
+
+</body>
+</html>
