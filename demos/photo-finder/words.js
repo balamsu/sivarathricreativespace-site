@@ -86,11 +86,11 @@ const WORDS = {
   }
 };
 
-/* The guide for photographers. Words between stars are shown in bold and match the buttons on this page and in Drive. */
+/* The guide for photographers. Way 2 (two, stop, know.two) shows only when drive-key.js holds a key. Words between stars are shown in bold and match the buttons on this page and in Drive. */
 const GUIDE = {
   en: {
     title: 'Use your Google Drive photos', intro: 'For photographers. From a Drive folder to a guest finding their photos.',
-    soon: 'This way isn’t switched on yet on this site. Way 1 works today.',
+    solo: 'What to do',
     one: { title: 'Way 1: choose the photos yourself', note: 'Works on any phone, tablet or computer. Guests search on your device. Your Drive folder stays private.', steps: [
       'In Google Drive, make a folder for the event and put the photos in it. Use JPEG, PNG or WebP photos.',
       'On this page open *Photographer* and press *New event*. Fill in the form and press *Make the event*.',
@@ -115,17 +115,19 @@ const GUIDE = {
       'On this page, open the event and press *Erase face data now*. On the closing date the search closes even if you forget, and the page erases this device’s face data the next time you open it.',
       'Photos that guests already downloaded stay with them.' ] },
     know: { title: 'Good to know', lines: [
-      'The selfie never leaves the guest’s phone. It isn’t sent to Google, to you or to us.',
+      'The selfie never leaves the device it is taken on. It isn’t sent to Google, to you or to us.',
+      'Photos you choose from Drive are copied into this browser on your device, and nowhere else.',
+      'If a guest asks to be taken out, open the event as a guest on your device with them, search, and press *Stop face search for me*.',
+      'iPhone HEIC photos and camera raw files don’t work here. Save them as JPEG first.' ], two: [
       'In way 2, anyone who has the folder link can see and download all its photos. Give guests the link or QR code from this page, not the folder link.',
       'The guests’ link doesn’t show the whole folder. But a person with technical skill could use it to reach the other photos, so share it with care.',
       'The guest file holds face number patterns, no names and no photos. It is locked, and only the event link opens it.',
       'In way 2, Google can see which photos each phone asks for from your Drive.',
-      'If a guest asks to be taken out, open the event as a guest on your device with them, search, and press *Stop face search for me*. In way 2, make the guest file again and put it in place of the old one.',
-      'iPhone HEIC photos and camera raw files don’t work here. Save them as JPEG first.' ] }
+      'In way 2, when a guest has been taken out, make the guest file again and put it in place of the old one.' ] }
   },
   te: {
     title: 'మీ Google Drive ఫోటోలు వాడండి', intro: 'ఫోటోగ్రాఫర్ల కోసం. Drive ఫోల్డర్ నుంచి అతిథికి తన ఫోటోలు దొరికే వరకు.',
-    soon: 'ఈ పద్ధతి ఈ సైట్‌లో ఇంకా మొదలుకాలేదు. పద్ధతి 1 ఈరోజే పనిచేస్తుంది.',
+    solo: 'ఏం చేయాలి',
     one: { title: 'పద్ధతి 1: ఫోటోలు మీరే ఎంచుకోండి', note: 'ఏ ఫోన్, ట్యాబ్లెట్, కంప్యూటర్‌లోనైనా పనిచేస్తుంది. అతిథులు మీ పరికరంలోనే వెతుకుతారు. మీ Drive ఫోల్డర్ ఎవరికీ కనిపించదు.', steps: [
       'Google Driveలో కార్యక్రమం కోసం ఒక ఫోల్డర్ చేసి, ఫోటోలు అందులో పెట్టండి. JPEG, PNG లేదా WebP ఫోటోలు వాడండి.',
       'ఈ పేజీలో *Photographer* తెరిచి, *New event* నొక్కండి. వివరాలు నింపి *Make the event* నొక్కండి.',
@@ -150,12 +152,14 @@ const GUIDE = {
       'ఈ పేజీలో కార్యక్రమం తెరిచి *Erase face data now* నొక్కండి. మీరు మర్చిపోయినా ముగింపు తేదీన వెతకడం ఆగిపోతుంది. తర్వాత మీరు ఈ పేజీ తెరిచినప్పుడు ఈ పరికరంలోని ముఖ సమాచారం తొలగుతుంది.',
       'అతిథులు ఇప్పటికే డౌన్‌లోడ్ చేసుకున్న ఫోటోలు వారి దగ్గరే ఉంటాయి.' ] },
     know: { title: 'తెలుసుకోవాల్సినవి', lines: [
-      'సెల్ఫీ అతిథి ఫోన్ దాటి వెళ్లదు. Googleకు, మీకు, మాకు ఎవరికీ వెళ్లదు.',
+      'సెల్ఫీ తీసిన పరికరం దాటి వెళ్లదు. Googleకు, మీకు, మాకు ఎవరికీ వెళ్లదు.',
+      'మీరు Drive నుంచి ఎంచుకున్న ఫోటోలు మీ పరికరంలోని ఈ బ్రౌజర్‌లోకి మాత్రమే కాపీ అవుతాయి, ఇంకెక్కడికీ వెళ్లవు.',
+      'ఎవరైనా అతిథి తమను తీసేయమని అడిగితే, వారితో కలిసి మీ పరికరంలో కార్యక్రమాన్ని అతిథిగా తెరిచి, వెతికి, *Stop face search for me* నొక్కండి.',
+      'iPhone HEIC ఫోటోలు, కెమెరా raw ఫైళ్లు ఇక్కడ పనిచేయవు. ముందుగా వాటిని JPEGగా సేవ్ చేయండి.' ], two: [
       'పద్ధతి 2లో, ఫోల్డర్ లింక్ ఉన్న ఎవరైనా అందులోని అన్ని ఫోటోలు చూడగలరు, డౌన్‌లోడ్ చేయగలరు. అతిథులకు ఈ పేజీ ఇచ్చిన లింక్ లేదా QR కోడ్ ఇవ్వండి, ఫోల్డర్ లింక్ ఇవ్వకండి.',
       'అతిథుల లింక్ మొత్తం ఫోల్డర్‌ను చూపించదు. కానీ సాంకేతిక నైపుణ్యం ఉన్నవారు దానితో మిగతా ఫోటోలు కూడా తెరవగలరు, కాబట్టి జాగ్రత్తగా పంచుకోండి.',
       'గెస్ట్ ఫైల్‌లో ముఖ నమూనా సంఖ్యలు ఉంటాయి, పేర్లు గానీ ఫోటోలు గానీ ఉండవు. దానికి తాళం ఉంటుంది, కార్యక్రమం లింక్ మాత్రమే దాన్ని తెరుస్తుంది.',
       'పద్ధతి 2లో, ప్రతి ఫోన్ మీ Drive నుంచి ఏ ఫోటోలు అడిగిందో Googleకు తెలుస్తుంది.',
-      'ఎవరైనా అతిథి తమను తీసేయమని అడిగితే, వారితో కలిసి మీ పరికరంలో కార్యక్రమాన్ని అతిథిగా తెరిచి, వెతికి, *Stop face search for me* నొక్కండి. పద్ధతి 2లో అయితే గెస్ట్ ఫైల్ మళ్లీ చేసి, పాతదాని బదులు పెట్టండి.',
-      'iPhone HEIC ఫోటోలు, కెమెరా raw ఫైళ్లు ఇక్కడ పనిచేయవు. ముందుగా వాటిని JPEGగా సేవ్ చేయండి.' ] }
+      'పద్ధతి 2లో, ఒక అతిథిని తీసేశాక గెస్ట్ ఫైల్ మళ్లీ చేసి, పాతదాని బదులు పెట్టండి.' ] }
   }
 };
