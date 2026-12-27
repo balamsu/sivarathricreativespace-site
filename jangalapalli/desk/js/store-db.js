@@ -17,10 +17,10 @@
   /* from 2.2 an online order waits for a tap. Why a sale's amounts are not final yet, the same rule as the database's: 'open', 'waiting' or '' */
   const notFinal = d => { const s = { ...V.times, ...(S.settings.main || {}) }; if (s.confirmUntil === undefined) return ''; const n = villageNow(), eve = plus(d, -1), last = s.confirmUntil > s.cutoff ? s.confirmUntil : s.cutoff;
     return n.day < eve || n.day === eve && n.time < s.cutoff ? 'open' : n.day === eve && n.time < last && Object.values(S.orders).some(o => o.status === 'waiting' && o.date === d) ? 'waiting' : ''; };
-  let form = false, asked = 0, trouble = ''; const HIDDEN = 'The shop’s database is not open to web pages yet. In Supabase open Integrations, Data API, Settings. Under Exposed schemas add village, keep every name already there, and save. Then come back and try again.';
+  let form = false, asked = 0, trouble = ''; const HIDDEN = 'In Supabase open Integrations, Data API, Settings. Under Exposed schemas add village, keep every name already there, and save. Then come back and try again.';
   const guard = async () => { if (form || !C.desk || Date.now() - asked < 30000) return; asked = Date.now(); try { const { data } = await db.rpc('shop_version'), v = /version (\d+)\.(\d+)/.exec(data || ''); form = !!v && (+v[1] > 2 || +v[1] === 2 && +v[2] >= 2); } catch (e) { form = false; } };
   const closed = () => { const s = S.settings.main || {}; return !!s.ordersOpen && s.ordersOpen >= s.cutoff; }, locked = () => !!C.desk && !form;
-  const LOCK = 'Nothing can be listed yet. Listing opens by itself once the website’s checked order form and the last database update are in.';
+  const LOCK = 'The desk is still checking the shop, so this was not saved. Wait a minute and try again. If it stays like this, tell the shop’s owner.';
 
   /* what went wrong, in words a person can act on */
   const clock = t => { const h = +t.slice(0, 2), m = t.slice(3, 5); return (h % 12 || 12) + (m === '00' ? '' : ':' + m) + (h < 12 ? ' AM' : ' PM'); };
@@ -31,14 +31,14 @@
     if (/^only .* left/.test(m) || /not available|no longer enough/.test(m)) return `Part of this is no longer available${/^only/.test(m) ? ': ' + m : ''}. Please check the basket.`;
     if (/orders still open/.test(m)) return `Orders are open until ${clock(s.cutoff)}, so the stops cannot be made yet.`; if (/orders still waiting/.test(m)) return 'Some online orders still wait to be confirmed or turned down. Do that first, then make the stops.';
     if (/not confirmed yet/.test(m)) return 'This order is not confirmed yet.'; if (/lapsed/.test(m)) return 'The time to confirm this order is over, so it stays out.'; if (/already confirmed/.test(m)) return 'Someone has already confirmed this order.'; if (/turned down/.test(m)) return 'Someone has already turned this order down.';
-    if (/van price not known/.test(m)) return 'Type in the van’s price first.'; if (/vehicle_cost_paise/.test(m) && e.code === '23502') return 'The van’s price can be left empty only after the next database step.'; if (/stall only/.test(m)) return 'Orders are picked up at the stall only. The owner can switch on store delivery under Settings.'; if (/too many bookings/.test(m)) return 'This phone already has an open rice booking.'; if (/too many kg/.test(m)) return 'That is more kg than one phone may order online for one day.';
+    if (/van price not known/.test(m)) return 'Type in the van’s price first.'; if (/vehicle_cost_paise/.test(m) && e.code === '23502') return 'The van’s price cannot be left empty. Type a price, or ask the shop’s owner.'; if (/stall only/.test(m)) return 'Orders are picked up at the stall only. The owner can switch on store delivery under Settings.'; if (/too many bookings/.test(m)) return 'This phone already has an open rice booking.'; if (/too many kg/.test(m)) return 'That is more kg than one phone may order online for one day.';
     if (/too many orders/.test(m)) return 'This phone already has the most orders allowed for that day.'; if (/not collected yet/.test(m)) return 'Weights can be entered from the sale morning on.';
     if (/already paid, void/.test(m)) return 'This slip is already paid. The owner has to take the payment back before it can change.'; if (/set the price first/.test(m)) return 'Set the farmer price first.';
     if (/what was sold first/.test(m)) return 'Write down what was sold first.'; if (/one_reference_once/.test(m)) return 'That transaction number is already written on another payment.'; if (/only .* is due/.test(m)) return 'That is more than what is due.'; if (/nothing is due/.test(m)) return 'Nothing is due here.';
     if (/payments_check|payments_.*check/.test(m)) return 'A UPI or bank payment needs its transaction number, 6 characters or more.'; if (/farmer_private_phone_key/.test(m)) return 'That phone number already belongs to another farmer.'; if (/already weighed/.test(m)) return 'This is already weighed. Change the weight or grade instead.'; if (/already handed over/.test(m)) return 'That order is already handed over, so it stays that way. The owner can give money back on it.'; if (/only .* was paid/.test(m)) return 'That is more than the customer paid.'; if (/at least .* already ordered or weighed/.test(m)) return 'That is less than what is already ordered or weighed.'; if (/not accepted at weighing/.test(m)) return 'This was not accepted at weighing, so it cannot go on sale.'; if (/less than the/.test(m)) return 'That is less than what was handed over on orders.'; if (/trip has started/.test(m)) return 'The trip has started, so its stops stay as they are.';
-    if (e.code === '42501' || /not allowed|row-level security|permission denied/.test(m)) return me ? 'Your sign-in is not allowed to do that.' : 'Please sign in at the desk first.';
+    if (e.code === '42501' || /not allowed|row-level security|permission denied/.test(m)) return me ? 'Your sign-in is not allowed to do that. Ask the shop’s owner.' : 'Please sign in at the desk first.';
     if (/fetch|network/i.test(m)) return 'The shop could not be reached. Check the connection and try again.';
-    return 'That change was not saved. Please try again.'; }
+    return 'That change was not saved. Please try again. If it happens again, tell the shop’s owner.'; }
   const ask = async q => { const { data, error } = await q; if (error) { last = error; throw error; } return data; };
   const rpc = (f, a) => ask(db.rpc(f, a));
   async function write(fn, undo) { await ready; busy++; try { const r = await fn(); note = ''; last = null; later(); return r === undefined ? true : r; } catch (e) { last = e; note = words(e); if (undo) undo(); later(); tell(); return false; } finally { busy--; } }
@@ -155,7 +155,7 @@
     if (!was && !['trips', 'settings'].includes(col)) return set(col, id, part);
     if (col === 'harvests' && part.source === 'call') return no(PRACTICE);
     if (locked() && col === 'harvests' && part.status !== 'off') return no(LOCK);                                     // no new kg, no weighing, no putting back
-    if (locked() && col === 'settings' && part.ordersOpen && part.ordersOpen < (part.cutoff || was?.cutoff || V.times.cutoff)) return no('Online orders cannot be opened yet.');
+    if (locked() && col === 'settings' && part.ordersOpen && part.ordersOpen < (part.cutoff || was?.cutoff || V.times.cutoff)) return no('Online orders cannot be opened while the desk is still checking the shop. Wait a minute and try again.');
     const prev = copy(was || {}); S[col][id] = { ...prev, ...copy(part), ...(col === 'farmers' ? { consentWas: prev.consent } : {}) }; tell(); const undo = () => { if (was) S[col][id] = was; else delete S[col][id]; };
     if (col === 'harvests') return write(async () => { const h = prev, x = {}, own = h.source === 'stall';
       if ('kg' in part) x.kg = part.kg; if ('price' in part && !own) x.farmer_price_paise = part.price > 0 ? paise(part.price) : null; if ('pay' in part) x.fixed_price_paise = part.pay > 0 ? paise(part.pay) : null; if (own && 'status' in part && part.status !== h.status) await rpc('hide_item', { p_harvest: h.dbId, p_hidden: part.status === 'off' });
@@ -180,7 +180,7 @@
     return no('That cannot be removed here.'); }
 
   const signedIn = { get trouble() { return trouble; }, get email() { return me?.email || ''; }, get role() { return me?.role || ''; }, get name() { return me?.name || ''; },
-    async signIn(email, password) { const { error } = await db.auth.signInWithPassword({ email, password }); if (error) return /confirm/i.test(error.message) ? 'Open the confirmation mail first, then sign in.' : /fetch|network/i.test(error.message) ? 'The shop could not be reached. Try again.' : 'That email and password do not match.'; await load(); return ''; },                                // no role and a database that cannot be reached have their own words on the page
+    async signIn(email, password) { const { error } = await db.auth.signInWithPassword({ email, password }); if (error) return /confirm/i.test(error.message) ? 'Open the confirmation mail first, then sign in.' : /fetch|network/i.test(error.message) ? 'The shop could not be reached. Try again.' : 'That email and password do not match. Try again, or ask the shop’s owner.'; await load(); return ''; },                                // no role and a database that cannot be reached have their own words on the page
     async signOut() { await db.auth.signOut({ scope: 'local' }); me = null; await load(); } };        // this device only, never the person's other phones
   Object.defineProperty(window, 'STORE', { value: { S, ready, set, patch, del, split, live: true, auth: signedIn, reload: load,
     get locked() { return locked(); }, get closed() { return closed(); },
