@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="light">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#141235">
+<meta name="theme-color" content="#1E1B4B">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="same-origin">
-<title>Sivarathri Voice dashboard</title>
+<title>Sivarathri Voice: AI phone answering</title>
+<meta name="description" content="An AI assistant that answers your shop's phone in Telugu, Hindi and English, by Sivarathri Creative Space. Clients and staff sign in here to see their calls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;700&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('scsv-look')==='dark')document.documentElement.dataset.look='dark'}catch(e){}</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f7fb,#0d0c1d);--panel:light-dark(#fff,#17152e);--ink:light-dark(#14122b,#ecebf7);--mute:light-dark(#5b5875,#a6a3c2);
 --line:light-dark(#e3e2ee,#2c2950);--ind:#1E1B4B;--ind2:light-dark(#2f2a78,#8e88f0);--saf:#F59E0B;--saf2:light-dark(#fff4dc,#3a2a08);
 --ok:light-dark(#0f7a43,#4fd18b);--okbg:light-dark(#e3f6ec,#0d2a1b);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde8e6,#351513);--warnbg:light-dark(#fff4dc,#33260a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -118,42 +119,227 @@ textarea{resize:vertical;min-height:120px}
 .ask{position:fixed;inset:0;background:rgba(10,8,30,.55);display:grid;place-items:center;padding:16px;z-index:40}.ask form{width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto}
 .rec{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.rec audio{width:100%;max-width:420px}
 .samplebar{flex:none;background:var(--saf);color:#1b1300;font-weight:800;font-size:14px;text-align:center;padding:8px 12px}
-/* Glass aurora look, the same as the main site. Colours and fonts only. */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#141235;--panel:rgba(255,255,255,.07);--ink:#fff;--mute:#d9d6f7;--line:rgba(255,255,255,.18);--ind:#1E1B4B;--ind2:#818CF8;--saf:#FBBF24;--saf2:rgba(251,191,36,.16);--fx:"Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif}
-body{font-family:var(--fx);background:radial-gradient(42% 34% at 88% 6%,rgba(245,158,11,.42),transparent 70%),radial-gradient(46% 40% at 4% 26%,rgba(236,72,153,.24),transparent 70%),radial-gradient(52% 44% at 74% 62%,rgba(20,184,166,.2),transparent 70%),radial-gradient(40% 30% at 10% 92%,rgba(245,158,11,.18),transparent 70%),#141235;background-attachment:fixed}
-@media(max-width:860px){body{background-attachment:scroll}}
-h1,h2,h3,.brand b{letter-spacing:-.02em}
-aside{background:rgba(20,18,53,.62);border-inline-end:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.brand small,.ws label,.credit span{color:var(--mute)}
-.ws select{background:rgba(255,255,255,.08);border-color:var(--line)}
-nav a{color:#ecebff}nav a:hover{background:rgba(255,255,255,.08)}
-nav a.on{background:#FBBF24;color:#1E1B4B;box-shadow:0 6px 18px rgba(251,191,36,.28)}
-.credit,.me{background:rgba(255,255,255,.08);border:1px solid var(--line)}
-.me a,.me button{border-color:var(--line);color:#fff}
-.card,.kpi{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.kpi.hi{background:linear-gradient(135deg,#FBBF24,#F59E0B);border-color:transparent;color:#1E1B4B}.kpi.hi span{color:#3d2a00}
-.btn{background:rgba(255,255,255,.08);color:#fff}
-.btn.p{background:#FBBF24;border-color:#FBBF24;color:#1E1B4B}
-.btn.i{background:#4338CA;border-color:#4338CA;color:#fff}
-.bar i{background:#818CF8}.bar i.s{background:#FBBF24}
-.tag.n{background:rgba(255,255,255,.1)}
-.tx .a,.greet p{background:rgba(129,140,248,.2)}
-.field input,.field select,.field textarea,.ag input{background:rgba(255,255,255,.08);color:#fff}
-input::placeholder,textarea::placeholder{color:#b7b3dd}
-option,optgroup{background:#1E1B4B;color:#fff}
-.wave,.step,.flow span{background:rgba(255,255,255,.06)}
-.toast{background:#fff;color:#141235}
-.ag{background:transparent}
-.ag .pan{background:rgba(255,255,255,.09);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.ag a{color:#FDE68A}
-.ask{background:rgba(10,8,30,.7)}.ask form{background:linear-gradient(#1E1B4B,#141235)}
-.samplebar{background:#FBBF24;color:#1E1B4B}
-.cglow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(253,230,138,.18),rgba(251,191,36,.08) 35%,transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+/* Two looks from one set of names: data-look="light" or "dark" on <html>. Dark is the Glass aurora look of the main site. */
+:root{--ind:#1E1B4B;--saf:#FBBF24;--fx:"Plus Jakarta Sans","Noto Sans Telugu","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Kannada",system-ui,sans-serif;--deep:#141235}
+:root[data-look=light]{color-scheme:light;--bg:#fcfcfe;--panel:#fff;--soft:#f4f4fa;--ink:#14122b;--mute:#565373;--line:#e2e1ee;--ind2:#4338CA;--saf2:#fff3d1;--lnk:#3730A3;--grid:rgba(30,27,75,.075);--sh:0 1px 2px rgba(20,18,53,.05),0 14px 34px rgba(30,27,75,.08);--bub:#ecebfa;--glow:rgba(251,191,36,.3)}
+:root[data-look=dark]{color-scheme:dark;--bg:#141235;--panel:rgba(255,255,255,.07);--soft:rgba(255,255,255,.07);--ink:#fff;--mute:#d9d6f7;--line:rgba(255,255,255,.18);--ind2:#818CF8;--saf2:rgba(251,191,36,.16);--lnk:#FDE68A;--grid:rgba(255,255,255,.045);--sh:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.18);--bub:rgba(129,140,248,.2);--glow:rgba(253,230,138,.18)}
+:root{--ok:light-dark(#0f7a43,#4fd18b);--okbg:light-dark(#e3f6ec,#0d2a1b);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde8e6,#351513);--warnbg:light-dark(#fff4dc,#33260a)}
+html{scroll-behavior:smooth;scroll-padding-top:104px;background:var(--bg)}
+body{font-family:var(--fx);background:none}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(var(--grid) 1px,transparent 1px) 50% 0/66px 66px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 50% 0/66px 66px;-webkit-mask-image:radial-gradient(90% 80% at 50% 20%,#000 35%,transparent);mask-image:radial-gradient(90% 80% at 50% 20%,#000 35%,transparent)}
+:root[data-look=dark]{background:radial-gradient(42% 34% at 88% 6%,rgba(245,158,11,.42),transparent 70%),radial-gradient(46% 40% at 4% 26%,rgba(236,72,153,.24),transparent 70%),radial-gradient(52% 44% at 74% 62%,rgba(20,184,166,.2),transparent 70%),#141235;background-attachment:fixed}
+.cglow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,var(--glow),transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
 .cglow.on{opacity:1}
-@media(prefers-reduced-motion:reduce){.cglow{display:none}}
-.bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 "Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;color:rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.2) 10%,rgba(255,255,255,0) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.bigname span{background:linear-gradient(180deg,rgba(251,191,36,.5) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
+h1,h2,h3,.brand b{letter-spacing:-.025em}
+option,optgroup{background:light-dark(#fff,#1E1B4B);color:light-dark(#14122b,#fff)}
+input::placeholder,textarea::placeholder{color:light-dark(#6d6a88,#b7b3dd)}
+
+/* dashboard: a floating rounded menu, white cards and one deep figures panel */
+.app{grid-template-columns:264px minmax(0,1fr);gap:8px;max-width:1500px;width:100%;margin:0 auto;padding:14px}
+aside{background:light-dark(rgba(255,255,255,.92),rgba(20,18,53,.62));color:var(--ink);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);padding:20px 14px;position:sticky;top:14px;align-self:start;min-height:calc(100vh - 28px)}
+.brand small,.ws label,.credit span{color:var(--mute)}
+.ws select{background:var(--soft);border-color:var(--line);color:var(--ink);border-radius:14px}
+nav a{color:var(--ink);border-radius:999px;padding:11px 14px}nav a:hover{background:var(--soft)}
+nav a.on{background:var(--saf);color:var(--ind);box-shadow:0 6px 18px rgba(251,191,36,.28)}
+.credit,.me{background:var(--soft);border:1px solid var(--line);border-radius:18px}
+.me a,.me button{border-color:var(--line);color:var(--ink);border-radius:999px}
+.app>main{padding:18px clamp(4px,2vw,28px) 48px}
+.app h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.04em}
+.btn{border-radius:999px;background:var(--panel);color:var(--ink);padding:0 20px}
+.btn:hover{border-color:var(--ind2)}
+.btn.p{background:var(--saf);border-color:var(--saf);color:var(--ind)}
+.btn.i{background:#4338CA;border-color:#4338CA;color:#fff}
+input.btn{border-radius:14px}
+.card{border-radius:22px;padding:20px;box-shadow:var(--sh)}
+.kpis{gap:0;background:radial-gradient(46% 130% at 78% 0,rgba(45,212,191,.24),transparent 70%),radial-gradient(40% 130% at 12% 100%,rgba(245,158,11,.26),transparent 70%),#1E1B4B;border:1px solid light-dark(#1E1B4B,rgba(255,255,255,.18));border-radius:26px;padding:10px;box-shadow:var(--sh)}
+.kpi,.kpi.hi{background:none;border:0;box-shadow:none;color:#fff;padding:16px 18px}
+.kpi b{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.04em}.kpi.hi b{color:#FBBF24}
+.kpi span,.kpi.hi span{color:#d9d6f7}
+.bar i{background:var(--ind2)}.bar i.s{background:#FBBF24}
+.tag.n{background:light-dark(#ecebf5,rgba(255,255,255,.1))}
+.tx .a,.greet p{background:var(--bub)}
+.field input,.field select,.field textarea,.ag input{background:var(--soft);color:var(--ink);border-radius:14px}
+.wave,.step,.flow span{background:var(--soft);border-radius:14px}
+.chip{background:var(--soft)}
+.toast{background:light-dark(#1E1B4B,#fff);color:light-dark(#fff,#141235);z-index:60}
+.ag{background:none}
+.ag .pan{border-radius:26px;border:1px solid var(--line);box-shadow:var(--sh);background:light-dark(#fff,rgba(255,255,255,.09))}
+.ag a{color:var(--lnk)}
+.ag .back{display:block;margin-top:16px;font-weight:700}
+.ask{background:rgba(10,8,30,.6)}.ask form{background:light-dark(#fff,#1E1B4B)}
+.samplebar{background:var(--saf);color:var(--ind)}
+
+/* front page */
+#home{display:block}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.strip{background:var(--deep);color:#fff;font-size:15px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;padding-block:8px;text-align:center}
+.strip a{color:var(--ind);background:var(--saf);border-radius:999px;padding:0 16px;min-height:36px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none;white-space:nowrap}
+.top-bar{position:sticky;top:10px;z-index:30;margin-top:14px;display:flex;align-items:center;gap:18px;background:light-dark(rgba(255,255,255,.94),rgba(30,27,75,.86));border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh);padding:8px 10px 8px 16px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.mark img{width:36px;height:36px;border-radius:50%;background:#fff}
+.top-bar .links{display:flex;gap:4px;margin-inline-end:auto}
+.top-bar a.l{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;white-space:nowrap}
+.top-bar a.l:hover{background:var(--soft)}
+#home a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;min-height:48px;text-align:center}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line)}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:54px;background:light-dark(#fff,#1E1B4B);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:8px;display:grid;width:220px}
+.hero{text-align:center;padding-block:clamp(40px,7vw,84px) 0}
+.pill{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;background:light-dark(#fff,rgba(255,255,255,.09));border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh);padding:5px 18px 5px 6px;font-size:15px;color:var(--mute)}
+.pill .ic{width:36px;height:36px;border-radius:50%;background:#1E1B4B;display:grid;place-items:center;flex:none}
+.pill .hi{font-weight:700;color:var(--ink);font-size:18px;min-width:6.2em;text-align:center}
+.pill a{color:var(--lnk);font-weight:800;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.eq{display:inline-flex;gap:3px;align-items:center;height:20px}.eq i{width:3px;border-radius:2px;background:#F59E0B;height:40%;animation:eq 1.1s ease-in-out infinite alternate}.eq i:nth-child(2){height:90%;animation-delay:-.3s}.eq i:nth-child(3){height:60%;animation-delay:-.6s}.eq i:nth-child(4){height:100%;animation-delay:-.2s}.eq i:nth-child(5){height:45%;animation-delay:-.8s}
+@keyframes eq{to{transform:scaleY(.45)}}
+.hero h1{font-size:clamp(42px,7.6vw,98px);line-height:1;letter-spacing:-.052em;font-weight:800;max-width:11.5em;margin:26px auto 0;text-wrap:balance}
+.hero .sub{font-size:clamp(22px,3.7vw,46px);line-height:1.25;letter-spacing:-.035em;font-weight:700;color:var(--mute);margin:18px auto 0;text-wrap:balance}
+.hero .sub span{color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(transparent 66%,light-dark(#FBBF24,rgba(251,191,36,.55)) 66%,light-dark(#FBBF24,rgba(251,191,36,.55)) 92%,transparent 92%)}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:light-dark(#fff,rgba(255,255,255,.08));border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);margin-top:clamp(28px,4vw,46px);text-align:start}
+.uses>div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 14px;padding:20px 22px;align-content:start}
+.uses>div+div{border-inline-start:1px solid var(--line)}
+.uses .i{grid-row:span 2;width:46px;height:46px;border-radius:15px;background:var(--saf2);display:grid;place-items:center;color:light-dark(#1E1B4B,#FDE68A)}
+.uses b{font-size:18px;letter-spacing:-.02em}.uses p{margin:0;color:var(--mute);font-size:15px;line-height:1.45}
+.tl{display:inline-block;font-size:13px;font-weight:700;letter-spacing:0;border-radius:999px;padding:1px 9px;background:light-dark(#ecebf5,rgba(255,255,255,.14));color:var(--mute);margin-inline-start:4px}
+.ask-ai{margin-top:clamp(28px,4.4vw,56px);text-align:start;color:#fff;border-radius:32px;padding:clamp(20px,3.2vw,40px);background:radial-gradient(44% 70% at 74% 8%,rgba(45,212,191,.3),transparent 70%),radial-gradient(48% 70% at 10% 100%,rgba(245,158,11,.32),transparent 70%),#1E1B4B;border:1px solid light-dark(#1E1B4B,rgba(255,255,255,.22));box-shadow:light-dark(0 0 0 8px #fff,0 0 0 8px rgba(255,255,255,.05)),0 30px 70px rgba(30,27,75,.3)}
+.ask-ai h2{font-size:clamp(23px,2.7vw,34px);margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.ask-ai h2 label{display:inline-flex;align-items:center;gap:8px;color:#d9d6f7;font-weight:600}
+.ask-ai select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23FBBF24' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E") right 4px center no-repeat;border:0;border-bottom:2px solid rgba(251,191,36,.5);color:#FBBF24;font-weight:800;padding:4px 26px 4px 2px;min-height:44px;letter-spacing:inherit}
+.ask-ai select option{font-size:16px}
+.ask-ai textarea,.ask-ai input{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:20px;color:#fff;font-size:18px;padding:16px 18px}
+.ask-ai textarea{min-height:140px;margin-top:18px;display:block}
+.ask-ai input{font-size:16px;min-height:52px;padding-block:8px;border-radius:999px}
+.ask-ai ::placeholder{color:#c5c1ea}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;color:#d9d6f7}
+.try button{min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:15px;padding:0 16px}
+.try button:hover,.try button[aria-pressed=true]{background:rgba(251,191,36,.22);border-color:#FBBF24}
+.go{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:20px}
+.mic{display:flex;align-items:center;gap:12px;text-align:start;min-height:60px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:6px 22px 6px 8px;line-height:1.25}
+.mic>span:first-child{width:46px;height:46px;border-radius:50%;background:#FBBF24;color:#1E1B4B;display:grid;place-items:center;flex:none}
+.mic small{display:block;color:#d9d6f7;font-size:14px}
+.mic.rec-on>span:first-child{background:#fff;animation:pul 1s infinite alternate}@keyframes pul{to{box-shadow:0 0 0 8px rgba(255,255,255,.2)}}
+.make{min-height:60px;border-radius:20px;border:0;background:#fff;color:#1E1B4B;font-weight:800;font-size:18px;padding:0 28px}
+.make:hover{background:#FDE68A}
+.say{margin:12px 0 0;min-height:1.5em;color:#FDE68A;font-size:15px}
+.draft{background:#fff;color:#14122b;border-radius:24px;padding:clamp(18px,2.6vw,28px);margin-top:8px}
+.draft h3{font-size:22px;margin:0}
+.draft .n{color:#565373;margin:4px 0 16px;font-size:15px}
+.draft dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px 18px;margin:0}
+.draft dt{font-weight:700;color:#565373}.draft dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.draft dd.f{font-size:18px;font-weight:600}
+.draft .acts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.draft .btn{color:#14122b;background:#fff;border-color:#c9c7dd;min-height:48px;font-weight:800}.draft .btn.p{background:#FBBF24;border-color:#FBBF24;color:#1E1B4B}
+.sec{padding-block:clamp(60px,9vw,120px) 0}
+.sec>.wrap>h2,.qs h2,.last h2{font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:-.045em;margin:0 0 14px;max-width:16em;text-wrap:balance}
+.sec .lead{color:var(--mute);font-size:18px;max-width:40em;margin:0 0 28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;padding:0 18px}
+.tabs button[aria-pressed=true]{background:light-dark(#1E1B4B,#fff);border-color:transparent;color:light-dark(#fff,#1E1B4B)}
+.callbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:light-dark(#fff,rgba(255,255,255,.08));border:1px solid var(--line);border-radius:30px;box-shadow:var(--sh);overflow:hidden}
+.talk{padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:12px;min-height:440px}
+.who{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.who div{flex:1}.who b{display:block;font-size:18px}.who small{color:var(--mute);font-size:14px}
+.talk p{margin:0;max-width:86%;padding:12px 16px;border-radius:20px;font-size:17px;line-height:1.45;transition:opacity .3s,transform .3s}
+.talk p.a{background:var(--bub);align-self:flex-start;border-end-start-radius:6px}
+.talk p.c{background:var(--saf2);align-self:flex-end;border-end-end-radius:6px}
+.talk p.w{opacity:0;transform:translateY(8px)}
+.recd{background:var(--soft);border-inline-start:1px solid var(--line);padding:clamp(18px,2.6vw,30px);transition:opacity .3s}
+.recd.w{opacity:.25}
+.recd h3{font-size:20px;margin:0 0 14px}.recd dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;margin:0}
+.recd dt{color:var(--mute)}.recd dd{margin:0;font-weight:600}
+.small{font-size:14px;color:var(--mute);margin:14px 0 0}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line);margin-top:8px}
+.rules div{padding:26px 22px 26px 0}.rules div+div{border-inline-start:1px solid var(--line);padding-inline-start:22px}
+.rules b{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:6px;line-height:1.25}.rules p{margin:0;color:var(--mute)}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.62fr) minmax(0,1fr);background:light-dark(#fff,rgba(255,255,255,.06));border:1px solid var(--line);border-radius:32px;box-shadow:var(--sh);padding:clamp(14px,2.4vw,30px)}
+.hub ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr;gap:12px}
+.hub li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:light-dark(#fff,rgba(255,255,255,.08));border:1px solid var(--line);border-radius:18px;padding:11px 14px}
+.hub li .i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#1E1B4B;color:#FBBF24}
+.hub li.soon{background:none;border-style:dashed}
+.hub li.soon .i{background:var(--soft);color:var(--mute)}.hub li.test .i{background:var(--saf2);color:light-dark(#1E1B4B,#FDE68A)}
+.hub b{display:block;line-height:1.25;letter-spacing:-.015em}.hub small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.hub em{font-style:normal;font-size:13px;font-weight:700;color:var(--ok);white-space:nowrap}.hub .test em{color:light-dark(#8a5a00,#ffc65a)}.hub .soon em{color:var(--mute)}
+.mid{position:relative;display:grid;place-items:center}.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lines path{fill:none;stroke:#F59E0B;stroke-width:2.5;vector-effect:non-scaling-stroke}.lines .soon{stroke:light-dark(#a9a5cc,#8f8bb8);stroke-dasharray:3 7}.lines .test{stroke-dasharray:9 6}
+.core{position:relative;text-align:center;width:150px}.core svg{width:150px;height:150px;display:block;filter:drop-shadow(0 14px 26px rgba(30,27,75,.35))}
+.core b,.core small{background:light-dark(#fff,#1E1B4B);width:max-content;margin-inline:auto;padding:0 10px;border-radius:8px}.core b{font-size:20px;margin-top:8px}
+.who-t{border-top:1px solid var(--line)}.who-t>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.1fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.who-t b{font-size:clamp(19px,1.9vw,24px);letter-spacing:-.025em;line-height:1.25}.who-t span:last-child{color:var(--mute)}.who-t i{display:none;font-style:normal;font-weight:700;font-size:13px;color:var(--mute)}
+.who-t .hd{padding:12px 0;font-weight:700;font-size:14px;color:var(--mute)}
+#home .small a,#home .lead a{color:var(--lnk);font-weight:700}
+.vox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vx{display:flex;flex-direction:column;gap:12px;background:light-dark(#fff,rgba(255,255,255,.08));border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);padding:22px}
+.vx.on{border-color:#F59E0B}
+.vh b{display:block;font-size:30px;line-height:1.2;letter-spacing:-.02em}.vh small,.vv{color:var(--mute);font-size:14px}
+.vx p{margin:0;flex:1;font-size:17px}
+.vp{display:flex;align-items:center;gap:14px}.vp button{width:54px;height:54px;border-radius:50%;border:0;background:#FBBF24;color:#1E1B4B;display:grid;place-items:center;flex:none}.vp button:disabled{background:var(--soft);color:var(--mute);cursor:default}
+.wv{flex:1;height:38px;display:flex;align-items:center;gap:3px}.wv i{flex:1;border-radius:2px;background:light-dark(#cfcde4,rgba(255,255,255,.28))}.vx.on .wv i{background:#F59E0B;animation:eq .7s ease-in-out infinite alternate}.vx.on .wv i:nth-child(3n){animation-delay:-.3s}.vx.on .wv i:nth-child(3n+1){animation-delay:-.5s}
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:26px}
+.steps{list-style:none;margin:0;padding:0}
+.steps>li{position:relative;padding:0 0 30px 40px}.steps>li::before{content:"";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:var(--saf);box-shadow:0 0 0 4px light-dark(#1E1B4B,rgba(255,255,255,.25)) inset}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:9px;top:31px;bottom:1px;width:2px;background:var(--line)}
+.steps b{font-size:22px;letter-spacing:-.025em;line-height:1.3}.steps p{margin:4px 0 0;color:var(--mute)}.steps ul{margin:6px 0 0;padding-inline-start:20px;color:var(--mute)}
+#h-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:light-dark(#fff,rgba(255,255,255,.08));border:1px solid var(--line);border-radius:30px;box-shadow:var(--sh);padding:clamp(18px,2.6vw,32px)}
+#h-form h3{grid-column:1/-1;font-size:26px;margin:0}#h-form label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}
+#h-form input:not([type=checkbox]),#h-form select,#h-form textarea{min-height:48px;width:100%;border:1px solid light-dark(#c9c7dd,rgba(255,255,255,.26));border-radius:14px;background:var(--soft);color:var(--ink);padding:10px 14px;font-size:16px;font-weight:400}
+#h-form .yes{flex-direction:row;align-items:center;font-weight:600;gap:10px}#h-form .yes input{width:22px;height:22px;flex:none;accent-color:#4338CA}#h-form .btn{width:100%;min-height:54px;font-size:18px;font-weight:800}
+#hf-ok{margin:8px 0 0;font-weight:600}#hf-ok a{color:var(--lnk)}#hf-ok:empty{display:none}.hp{position:absolute;left:-9999px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px;font-size:18px}.ticks li{padding-inline-start:38px;position:relative}.ticks li::before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:#1E1B4B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBBF24' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.5 3.5L17 9'/%3E%3C/svg%3E")}
+.qs h3{font-size:18px;color:var(--mute);margin:8px 0 6px;letter-spacing:0}
+.qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px}
+.qs h2{margin-top:0}
+.qs details{border-bottom:1px solid var(--line)}.qs summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0}.qs details p{margin:0 0 20px;color:var(--mute);max-width:40em}
+.last{margin-top:clamp(60px,9vw,120px);background:var(--saf);color:#1E1B4B}
+.last .wrap{padding-block:clamp(44px,7vw,88px);display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between}
+.last p{margin:0;font-size:18px;max-width:34em}.last h2{max-width:12em}
+.last .btns{display:flex;flex-wrap:wrap;gap:12px}
+#home .last .btn{background:#1E1B4B;border-color:#1E1B4B;color:#fff;min-height:56px;padding:0 26px;font-size:18px}#home .last .btn.o{background:transparent;color:#1E1B4B}
+.foot{border-top:1px solid var(--line);margin:0;font-size:15px;overflow:hidden;background:light-dark(#fcfcfe,rgba(20,18,53,.6))}
+.cols{display:grid;grid-template-columns:1.7fr repeat(4,1fr);gap:32px;padding-block:clamp(40px,5vw,72px) 24px}
+.cols>div{display:flex;flex-direction:column;gap:2px}.cols p{margin:8px 0 0;color:var(--mute);max-width:20em;display:flex;flex-direction:column}.cols b{margin-bottom:6px}
+.cols a:not(.mark){color:var(--mute);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}.cols a:not(.mark):hover{color:var(--ink);text-decoration:underline}
+@media(max-width:1000px){.top-bar .links{display:none}.top-bar .mark{margin-inline-end:auto}.menu{display:block}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rules div:nth-child(3){border-inline-start:0;padding-inline-start:0}.rules div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:820px){
+.app{grid-template-columns:minmax(0,1fr);align-content:start;padding:8px;gap:0}.kvw{grid-template-columns:minmax(0,1fr)}aside{position:static;min-height:0;border-radius:22px;padding:14px}nav a{padding:11px 16px}.me{flex-direction:row;flex-wrap:wrap;align-items:center}
+.uses,.join,.callbox,.qs,.hub{grid-template-columns:minmax(0,1fr)}.uses>div+div{border-inline-start:0;border-top:1px solid var(--line)}
+.recd{border-inline-start:0;border-top:1px solid var(--line)}.talk{min-height:0}.go{grid-template-columns:minmax(0,1fr)}.mic,.make{width:100%}}
+@media(max-width:1000px){.vox{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.cols>div:first-child{grid-column:1/-1}.hub li{grid-template-columns:44px minmax(0,1fr)}.hub em{grid-column:2}}
+@media(max-width:820px){.hub{gap:18px}.mid{order:-1;padding:8px 0}.lines{display:none}.hub ul{grid-auto-rows:auto}.hub li{grid-template-columns:44px minmax(0,1fr) auto}.hub em{grid-column:auto}}
+@media(max-width:560px){.vox,#h-form{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.hub li{grid-template-columns:44px minmax(0,1fr)}.hub em{grid-column:2}.who-t .hd{display:none}.who-t>div{grid-template-columns:minmax(0,1fr)}.who-t i{display:block}.strip span{display:none}.top-bar{gap:8px;padding-inline-start:10px}#home .top-bar .btn.p{display:none}.mark{font-size:17px}.pill{border-radius:26px;padding:8px 14px}.pill .d{display:none}.draft dl,.recd dl{grid-template-columns:minmax(0,1fr);gap:2px}.draft dd,.recd dd{margin-bottom:10px}.rules{grid-template-columns:minmax(0,1fr)}.rules div,.rules div+div{padding:18px 0;padding-inline-start:0;border-inline-start:0}.rules div+div{border-top:1px solid var(--line)}.ask-ai{border-radius:26px}.last .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.cglow{display:none}html{scroll-behavior:auto}.eq i,.mic.rec-on>span:first-child{animation:none}.talk p,.recd{transition:none}}
+/* more dashboard screens */
+nav h4{margin:14px 14px 4px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:0}
+nav a{min-height:40px;padding:8px 14px}nav a em{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);margin-inline-start:auto}nav a.on em{color:var(--ind)}
+aside{max-height:calc(100vh - 28px);overflow-y:auto}.navb{display:none}
+.app main a:not(.btn){color:var(--lnk);font-weight:700}.lk{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.stt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-radius:16px;padding:12px 16px;background:var(--soft);border:1px solid var(--line)}
+.stt b{font-size:14px;border-radius:999px;padding:3px 12px;white-space:nowrap;background:light-dark(#dddbee,rgba(255,255,255,.16))}.stt span{flex:1 1 260px}
+.stt.live b{background:var(--okbg);color:var(--ok)}.stt.test b{background:var(--warnbg);color:light-dark(#8a5a00,#ffc65a)}.stt.off b{background:var(--badbg);color:var(--bad)}
+.card>.stt{margin-bottom:16px}.card p{margin-top:0}.card>p:last-child{margin-bottom:0}
+.sws{padding-block:6px}.swr{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:16px 0}.swr+.swr{border-top:1px solid var(--line)}.swr p{margin:2px 0 0;color:var(--mute)}
+.sw{flex:none;width:56px;height:32px;border-radius:999px;border:1px solid light-dark(#8f8bb0,rgba(255,255,255,.5));background:none;position:relative;padding:0}.sw::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:light-dark(#6d6a88,#d9d6f7);transition:transform .15s}
+.sw[aria-checked=true]{background:#4338CA;border-color:#4338CA}.sw[aria-checked=true]::after{transform:translateX(24px);background:#fff}.sw:disabled{opacity:.55;cursor:default}
+.flow2{list-style:none;margin:0;padding:0;counter-reset:f}.flow2 li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0 14px 40px;position:relative}.flow2 li+li{border-top:1px solid var(--line)}
+.flow2 li::before{content:"";position:absolute;left:6px;top:21px;width:14px;height:14px;border-radius:50%;background:var(--saf)}.flow2 li:not(:last-child)::after{content:"";position:absolute;left:12px;top:38px;bottom:-20px;width:2px;background:var(--line)}
+.flow2 p{margin:2px 0 0;color:var(--mute)}.flow2 span{display:flex;gap:6px}.flow2 .btn{padding:0;width:44px}
+.btn:disabled{opacity:.5;cursor:default}
+.code{background:light-dark(#1E1B4B,rgba(0,0,0,.35));color:#ecebff;border-radius:16px;padding:16px;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0 0 10px}
+.addrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.draftbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--saf2);border:1px solid #F59E0B;border-radius:22px;padding:18px 20px}.draftbar p{margin:2px 0 0}
+.kvw{grid-template-columns:minmax(9em,14em) minmax(0,1fr)}
+.srcs{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.srcs>div{padding:12px 0}.srcs p{margin:2px 0 8px;color:var(--mute)}
+.camp fieldset{border:0;margin:0;padding:0 0 22px}.camp legend{font-weight:800;font-size:18px;padding:0 0 10px}.camp fieldset:disabled{opacity:.6}
+.listinfo{margin-top:12px}.listinfo p{margin:0 0 8px}
+.plist{display:flex;flex-direction:column;gap:4px;padding:10px;max-height:640px;overflow:auto}.plist button{text-align:start;border:0;background:none;border-radius:14px;padding:12px;display:grid;gap:2px}.plist button.on,.plist button:hover{background:var(--soft)}.plist span,.plist small{color:var(--mute);font-size:14px}
+.conv{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.ent+.ent{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.qa>div{padding:10px 0;border-bottom:1px solid var(--line)}.qa p{margin:2px 0 0}.qa{margin-bottom:16px}
+@media(max-width:820px){aside{max-height:none;overflow:visible}.navb{display:flex;align-items:center;gap:10px;justify-content:flex-start;width:100%}nav#nav{display:none;flex-direction:column;overflow:visible}nav#nav.open{display:flex}.conv{grid-template-columns:minmax(0,1fr)}}
+/* full name at the bottom, the same as the other pages */
+.bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 var(--fx);letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;background:linear-gradient(180deg,light-dark(rgba(30,27,75,.24),rgba(255,255,255,.2)) 10%,light-dark(rgba(30,27,75,0),rgba(255,255,255,0)) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.bigname span{background:linear-gradient(180deg,light-dark(rgba(245,158,11,.75),rgba(251,191,36,.5)) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
 @media(max-width:700px){.bigname{font-size:15vw;line-height:.95}.bigname b{display:block;font-weight:inherit}}
+@media(max-width:600px){.kvw{grid-template-columns:minmax(0,1fr);gap:2px}.kvw dd{margin-bottom:10px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="/crm/config.js"></script>
@@ -161,7 +347,7 @@ option,optgroup{background:#1E1B4B;color:#fff}
 </head>
 <body>
 <div class="cglow" id="cglow" aria-hidden="true"></div>
-<div class="ag" id="ag">
+<div class="ag" id="ag" hidden>
   <div class="pan" id="g-loading"><h2>Opening Sivarathri Voice…</h2><p class="note">Connecting to the CRM database.</p></div>
   <div class="pan" id="g-login" hidden>
     <h2>Sign in to Sivarathri Voice</h2>
@@ -173,28 +359,170 @@ option,optgroup{background:#1E1B4B;color:#fff}
       <div class="acts"><button class="btn p" type="submit" id="gl-go">Sign in</button></div>
     </form>
     <p class="note" style="margin-top:14px">To make a login or reset your password, use the <a href="/crm/">CRM page</a>. Once you are signed in there, this page opens too.</p>
+    <a class="back" href="#top">Back to the front page</a>
   </div>
   <div class="pan" id="g-key" hidden><h2>This device is not connected yet</h2><p>Open the <a href="/crm/">CRM page</a> on this device and sign in there once. Then come back to this page.</p></div>
   <div class="pan" id="g-config" hidden><h2>Sivarathri Voice is not connected yet</h2><p>The CRM settings file is missing or has no project address. Fix <code>crm/config.js</code> in the website repository first.</p></div>
   <div class="pan" id="g-nostaff" hidden><h2>Your login is not on the team</h2><p>You are signed in as <b id="gs-email"></b>, but this login has no active staff role, so this page stays closed.</p><p class="note">The owner adds you in the CRM's Team tab.</p><div class="acts"><button class="btn p" type="button" data-act="retry">Try again</button><button class="btn" type="button" data-act="sign-out">Sign out</button></div></div>
   <div class="pan" id="g-error" hidden><h2>Sivarathri Voice could not load</h2><p class="err" id="ge-t"></p><div class="acts"><button class="btn p" type="button" data-act="retry">Try again</button><button class="btn" type="button" data-act="sign-out">Sign out</button></div></div>
 </div>
+<div id="home">
+<div class="strip"><div class="wrap"><span>Sravya, our own AI assistant, answers this number.</span><a href="tel:+917971545617">Call +91 79715 45617</a></div></div>
+<header class="wrap top-bar" id="top">
+  <a class="mark" href="#top"><img src="/img/logo-80.png" width="36" height="36" alt="">Sivarathri Voice</a>
+  <div class="links"><a class="l" href="#h-does">Services</a><a class="l" href="#h-who">Who uses it</a><a class="l" href="#h-voices">Voices</a><a class="l" href="#h-qs">Questions</a><a class="l" href="/">Main site</a></div>
+  <a class="l" href="#signin">Sign in</a>
+  <a class="btn p" href="#h-join">Get started</a>
+  <details class="menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg></summary><div><a class="l" href="#h-join">Get started</a><a class="l" href="#h-does">Services</a><a class="l" href="#h-who">Who uses it</a><a class="l" href="#h-voices">Voices</a><a class="l" href="#h-qs">Questions</a><a class="l" href="/">Main site</a></div></details>
+</header>
+<section class="hero"><div class="wrap">
+  <div class="pill"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FBBF24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="hi" id="h-hi" lang="te">నమస్కారం</span><span class="d">Says it is an AI, every time</span><a href="#h-call" id="h-see"><svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor" aria-hidden="true"><path d="M0 0l11 6L0 12z"/></svg>See a sample call</a></div>
+  <h1>Your shop's phone, answered by AI.</h1>
+  <p class="sub">She speaks <span>Telugu, Hindi and English</span>.</p>
+  <div class="uses">
+    <div><span class="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2M21 3l-6 6M15 4v5h5"/></svg></span><b>Answers your calls</b><p>Common questions, in the caller's own language, with your prices and hours</p></div>
+    <div><span class="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M2 20c.6-4 3-6 6-6s5.4 2 6 6M15 9h7M19 6l3 3-3 3"/></svg></span><b>Passes calls to staff <span class="tl">In testing</span></b><p>When someone asks for a person, or takes a message if you're closed</p></div>
+    <div><span class="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><b>Calls new leads <span class="tl">Coming later</span></b><p>Only people who agreed to a call, from a registered 140 number</p></div>
+  </div>
+  <form class="ask-ai" id="h-ask" novalidate>
+    <h2>What should she do on your phone? <label for="h-lang">in <select id="h-lang"><option value="te">Telugu</option><option value="hi">Hindi</option><option value="en">English</option></select></label></h2>
+    <textarea id="h-job" maxlength="600" aria-label="What the assistant should do on your calls"></textarea>
+    <div class="try" id="h-try"><span>Try</span></div>
+    <div class="go">
+      <button class="mic" type="button" id="h-mic"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b id="h-mic-t">Say it instead</b><small>Speak, and your words appear above</small></span></button>
+      <input id="h-biz" maxlength="60" autocomplete="organization" placeholder="Business name, if you like" aria-label="Business name">
+      <button class="make" type="submit">Make a first draft</button>
+    </div>
+    <p class="say" id="h-say" role="status"></p>
+    <div class="draft" id="h-draft" hidden>
+      <h3>A first draft for your phone</h3>
+      <p class="n">Made from your words on this page. We tell you what works today, then write and test the real one with you.</p>
+      <dl><dt>First line</dt><dd class="f" id="h-first"></dd><dt>Her job</dt><dd id="h-jobt"></dd><dt>She asks for</dt><dd id="h-asks"></dd><dt>If she can't help</dt><dd>She takes a message for your staff.</dd></dl>
+      <div class="acts2"><a class="btn p" id="h-wa" target="_blank" rel="noopener">Send it to us on WhatsApp</a><button class="btn" type="button" id="h-copy">Copy the draft</button></div>
+    </div>
+  </form>
+</div></section>
+<section class="sec" id="h-does"><div class="wrap">
+  <h2>What she can do for your business</h2>
+  <p class="lead">First what works now, then what we're adding next.</p>
+  <div class="hub">
+    <ul><li class="live"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b>Answers your number</b><small>Picks up when a customer calls</small></span><em>Works today</em></li><li class="live"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h10M8 3v3M5 6c1 4 4 7 7 8M11 6c-1 4-4 7-8 8"/><path d="M12 21l4.5-10L21 21M13.8 17h5.4"/></svg></span><span><b>Telugu, Hindi and English</b><small>Follows the language of the caller</small></span><em>Works today</em></li><li class="live"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 8h7M8 12h5"/></svg></span><span><b>Knows your business</b><small>Your services, prices, areas and hours</small></span><em>Works today</em></li><li class="live"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h7"/><circle cx="17" cy="17" r="4"/></svg></span><span><b>Writes down each call</b><small>Summary, conversation and recording</small></span><em>Works today</em></li><li class="test"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><path d="M2 20c.6-4 3-6 6-6s5.4 2 6 6M15 9h7M19 6l3 3-3 3"/></svg></span><span><b>Passes calls to your staff</b><small>When someone asks for a person</small></span><em>In testing</em></li><li class="test"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 8h8M8 12h5"/></svg></span><span><b>Saves messages as leads</b><small>Name, number and reason, in your list</small></span><em>In testing</em></li></ul>
+    <div class="mid"><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="live" d="M50 50C22 50 22 8.3 0 8.3"/><path class="live" d="M50 50C22 50 22 25.0 0 25.0"/><path class="live" d="M50 50C22 50 22 41.7 0 41.7"/><path class="live" d="M50 50C22 50 22 58.3 0 58.3"/><path class="test" d="M50 50C22 50 22 75.0 0 75.0"/><path class="test" d="M50 50C22 50 22 91.7 0 91.7"/><path class="soon" d="M50 50C78 50 78 8.3 100 8.3"/><path class="soon" d="M50 50C78 50 78 25.0 100 25.0"/><path class="soon" d="M50 50C78 50 78 41.7 100 41.7"/><path class="soon" d="M50 50C78 50 78 58.3 100 58.3"/><path class="soon" d="M50 50C78 50 78 75.0 100 75.0"/><path class="soon" d="M50 50C78 50 78 91.7 100 91.7"/></svg>
+      <div class="core"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="76" fill="#1E1B4B"/><path d="M80 10a70 70 0 1 1-60.600 35" fill="none" stroke="#FBBF24" stroke-width="7" stroke-linecap="round"/><path d="M54 46c-7 3-9 10-7 19 6 24 23 42 47 49 9 3 16 0 20-7 2-3 1-5-2-7l-15-9c-3-1-5-1-7 1l-6 6c-10-5-18-13-23-23l6-6c2-2 2-4 1-7l-8-15c-1-2-3-3-6-1z" fill="#fff"/><path d="M92 46a26 26 0 0 1 22 22M94 58a14 14 0 0 1 9 9" fill="none" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/></svg><b>Sravya</b><small>on your phone line</small></div>
+    </div>
+    <ul><li class="soon"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg></span><span><b>Books visits</b><small>Puts them in your calendar</small></span><em>Coming soon</em></li><li class="soon"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.5 12h7M8.5 9h5"/></svg></span><span><b>Follows up on WhatsApp</b><small>Sends the details after the call</small></span><em>Coming soon</em></li><li class="soon"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.5"/><path d="M4 4v4.5h4.5M12 8v5l3 2"/></svg></span><span><b>Remembers callers</b><small>Knows what they asked last time</small></span><em>Coming soon</em></li><li class="soon"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l7 4V6L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg></span><span><b>Calls new leads</b><small>People who agreed to a call</small></span><em>Coming soon</em></li><li class="soon"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><b>Tamil and Kannada</b><small>Next after Telugu, Hindi and English</small></span><em>Coming soon</em></li><li class="soon"><span class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2M15 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/></svg></span><span><b>Connects to your software</b><small>An API for your own systems</small></span><em>Coming soon</em></li></ul>
+  </div>
+</div></section>
+<section class="sec" id="h-who"><div class="wrap">
+  <h2>Who uses it, and for what</h2>
+  <div class="who-t"><div class="hd"><span>Business</span><span>She answers today</span><span>Coming soon</span></div><div><b>Dairies and milk delivery</b><span><i>She answers today</i>Delivery time, prices, "no milk tomorrow"</span><span><i>Coming soon</i>Changes the milk plan in your order list</span></div><div><b>Kirana, fruit and grocery shops</b><span><i>She answers today</i>What's in stock, delivery areas, last order time</span><span><i>Coming soon</i>Takes the order and sends it on WhatsApp</span></div><div><b>Clinics and labs</b><span><i>She answers today</i>Timings, which doctor, home sample visits</span><span><i>Coming soon</i>Books the visit in your calendar</span></div><div><b>Colleges and coaching</b><span><i>She answers today</i>Courses, fees, dates, documents to bring</span><span><i>Coming soon</i>Calls back students who asked for a call</span></div><div><b>Restaurants and bakeries</b><span><i>She answers today</i>Menu, opening hours, cake and party orders</span><span><i>Coming soon</i>Books tables and takes the order</span></div><div><b>Garages and auto parts</b><span><i>She answers today</i>Part prices, vehicle models, pickup time</span><span><i>Coming soon</i>Checks your stock list during the call</span></div></div>
+  <p class="small">Yours isn't here? If people call you with the same questions each day, she can probably help. <a href="#h-join">Ask us</a>.</p>
+</div></section>
+<section class="sec" id="h-voices"><div class="wrap">
+  <h2>Hear the voices</h2>
+  <p class="lead">One short sample for each voice. To talk to Sravya herself, call <a href="tel:+917971545617">+91 79715 45617</a>.</p>
+  <div class="vox" id="h-vox"></div>
+  <p class="small" id="h-voxn" role="status"></p>
+</div></section>
+<section class="sec" id="h-call"><div class="wrap">
+  <h2>A call, and what you see after it</h2>
+  <p class="lead">Each call is saved with a summary and the full conversation, so you can read it on your phone.</p>
+  <div class="tabs" id="h-tabs"></div>
+  <div class="callbox"><div class="talk" id="h-talk"></div><div class="recd" id="h-recd"></div></div>
+  <p class="small">Sample calls for made-up businesses. To hear the real voice, call Sravya on +91 79715 45617.</p>
+</div></section>
+<section class="sec" id="h-rules"><div class="wrap">
+  <h2>What she does on every call</h2>
+  <div class="rules"><div><b>Says she is an AI</b><p>In her first line, before anything else.</p></div><div><b>Says it's recorded</b><p>The caller hears it in the same first line.</p></div><div><b>Keeps to your facts</b><p>If she doesn't have a price or an answer, she takes a message.</p></div><div><b>Respects a no</b><p>If someone isn't interested, she says sorry and ends the call.</p></div></div>
+</div></section>
+<section class="sec" id="h-join"><div class="wrap">
+  <h2>From your first message to your first call</h2>
+  <div class="join">
+    <ol class="steps">
+      <li><b>Send your details</b><p>Fill in the form. We call you back to learn about your calls. It's free, about 20 minutes.</p></li>
+      <li><b>Give us what she needs</b><ul><li>What you sell, with prices</li><li>Your hours and areas</li><li>Questions people ask most</li><li>Languages your callers speak</li><li>A staff number for calls that need a person</li></ul></li>
+      <li><b>Test her yourself</b><p>We set up her voice and script. You call her, and we change what you don't like.</p></li>
+      <li><b>Go live</b><p>You approve the quote and the final script. Then she starts answering, and your team gets a login to see the calls.</p></li>
+    </ol>
+    <form id="h-form" novalidate>
+      <h3>Start here</h3>
+      <label>Your name<input id="hf-name" autocomplete="name" required></label>
+      <label>Business name<input id="hf-biz" autocomplete="organization" required></label>
+      <label>Phone or WhatsApp<input id="hf-phone" type="tel" autocomplete="tel" required></label>
+      <label>Town or city<input id="hf-city" autocomplete="address-level2"></label>
+      <label>Type of business<select id="hf-type"><option data-t="Dairy or milk delivery">Dairy or milk delivery</option><option data-t="Kirana or grocery">Kirana, fruit or grocery shop</option><option data-t="Something else">Clinic or lab</option><option data-t="Something else">College or coaching</option><option data-t="Restaurant or cloud kitchen">Restaurant or cloud kitchen</option><option data-t="Bakery or sweet shop">Bakery or sweet shop</option><option data-t="Other retail">Garage or auto parts</option><option data-t="Something else">Something else</option></select></label>
+      <label>Main language of your callers<select id="hf-lang"><option>Telugu</option><option>Hindi</option><option>English</option><option>Tamil (coming soon)</option><option>Kannada (coming soon)</option></select></label>
+      <label class="full">What do people call you about?<textarea id="hf-msg" maxlength="1200" placeholder="Prices, timings, orders, bookings. And how many calls you get in a day"></textarea></label>
+      <label class="full yes"><input type="checkbox" id="hf-wa">Yes, you can message me on WhatsApp about this</label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input id="hf-site" tabindex="-1" autocomplete="off"></label></div>
+      <div class="full"><button class="btn p" type="submit" id="hf-send">Send my details</button><p class="small">We keep these in our customer list so we can reply. See our <a href="/privacy/">privacy policy</a>.</p><p id="hf-ok" role="status"></p></div>
+    </form>
+  </div>
+</div></section>
+<section class="sec" id="h-qs"><div class="wrap qs">
+  <div><h2>Every set-up comes with</h2><ul class="ticks"><li>A script written from your own details</li><li>A phone number for her to answer</li><li>Test calls before she goes live</li><li>Logins for you and your team</li><li>A summary and recording of each call</li><li>Changes when your prices or hours change</li></ul></div>
+  <div><h3>Questions owners ask</h3>
+    <details><summary>Will my customers know it's an AI?</summary><p>Yes. She says so at the start of each call, and says that the call is recorded.</p></details>
+    <details><summary>What does it cost?</summary><p>Ask us. It depends on how many calls you get and what she has to do, so we send a written quote after the free call.</p></details>
+    <details><summary>Can I hear her before I decide?</summary><p>Yes. Call +91 79715 45617 and talk to Sravya, the assistant who answers for us. After that, you test your own before it goes live.</p></details>
+    <details><summary>What if she can't answer something?</summary><p>She takes a message with the caller's name, number and reason. Passing the call straight to your staff is in testing now.</p></details>
+    <details><summary>Can she call my customers for me?</summary><p>Not yet. In India, automated calls to leads need the person's consent and a registered 140-series number. We'll offer it once that is in place.</p></details>
+    <details><summary>Who can see my calls?</summary><p>You, the people you ask us to add, and our team, who look after the assistant. Each person signs in with their own login.</p></details>
+    <details><summary>Which languages does she speak?</summary><p>Telugu, Hindi and English today. Tamil and Kannada are next.</p></details>
+  </div>
+</div></section>
+<section class="last"><div class="wrap"><div><h2>Call her and see</h2><p>Sravya answers for Sivarathri Creative Space. Ask her what we do, in Telugu, Hindi or English.</p></div><div class="btns"><a class="btn" href="tel:+917971545617">Call +91 79715 45617</a><a class="btn o" href="https://wa.me/919494891430" target="_blank" rel="noopener">WhatsApp +91 94948 91430</a></div></div></section>
+<footer class="foot"><div class="wrap">
+  <div class="cols"><div><a class="mark" href="#top"><img src="/img/logo-80.png" width="36" height="36" alt="">Sivarathri Voice</a><p>AI phone answering for local businesses, by Sivarathri Creative Space.</p><p><a href="tel:+917971545617">Call +91 79715 45617</a><a href="https://wa.me/919494891430" target="_blank" rel="noopener">WhatsApp +91 94948 91430</a></p></div>
+  <div><b>Voice</b><a href="#h-does">Services</a><a href="#h-voices">Voices</a><a href="#h-call">Sample call</a><a href="#h-join">Get started</a><a href="#signin">Sign in</a></div>
+  <div><b>For your business</b><a href="#h-who">Who uses it</a><a href="#h-ask">Plan your assistant</a><a href="#h-qs">Questions</a><a href="help/">Help centre</a></div>
+  <div><b>Our other work</b><a href="/">Main site</a><a href="/#services">All services</a><a href="/designs/">Website designs</a><a href="/demos/">Demos</a></div>
+  <div><b>Policies</b><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refund/">Refunds</a></div></div>
+  </div></footer>
+</div>
+<script>
+/* someone with a saved login, or a link to a dashboard tab, sees the opening card, not the front page */
+{let has=/^#(signin|overview|calls|agent|leads|compliance|billing|voice|actions|data|versions|training|inbound|instant|bulk|numbers|conversations|analytics|statements|notifications|settings)$/.test(location.hash);try{has=has||Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){}
+if(has){document.getElementById('home').hidden=true;document.getElementById('ag').hidden=false}}
+</script>
 <div id="app" hidden>
 <div class="samplebar" id="modebar">Sample data only. Sarvam is not connected yet, so no real calls, numbers or payments are shown here.</div>
 <div class="app">
 <aside>
   <div class="brand">
-    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="none" stroke="#FBBF24" stroke-width="3"/><path d="M12 16c0 6 4 10 10 10l2.5-2.5-3-3-2 1c-1.5-.7-2.8-2-3.5-3.5l1-2-3-3z" fill="#fff"/></svg>
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="none" stroke="#FBBF24" stroke-width="3"/><path d="M12 16c0 6 4 10 10 10l2.5-2.5-3-3-2 1c-1.5-.7-2.8-2-3.5-3.5l1-2-3-3z" fill="currentColor"/></svg>
     <div><b>Sivarathri Voice</b><small>by Sivarathri Creative Space</small></div>
   </div>
   <div class="ws"><label for="ws">Client workspace</label><select id="ws"></select></div>
-  <nav id="nav">
-    <a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Overview</a>
-    <a href="#calls" data-v="calls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Calls</a>
-    <a href="#agent" data-v="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Agent setup</a>
-    <a href="#leads" data-v="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Leads and campaigns</a>
-    <a href="#compliance" data-v="compliance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Consent and DND</a>
-    <a href="#billing" data-v="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Usage and credits</a>
+  <button class="btn navb" type="button" id="navb" aria-expanded="false" aria-controls="nav"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><span id="navt">Menu</span></button>
+  <nav id="nav" aria-label="Dashboard">
+    <a href="#overview" data-v="overview">Overview</a>
+    <h4>Your assistant</h4>
+    <a href="#agent" data-v="agent">Script and flow</a>
+    <a href="#voice" data-v="voice">Voice and sound</a>
+    <a href="#actions" data-v="actions">Actions</a>
+    <a href="#data" data-v="data">Call data</a>
+    <a href="#versions" data-v="versions">Draft and versions</a>
+    <a href="#training" data-v="training">Teach her</a>
+    <h4>Calling</h4>
+    <a href="#inbound" data-v="inbound">Incoming calls</a>
+    <a href="#instant" data-v="instant">Instant lead calls<em>off</em></a>
+    <a href="#bulk" data-v="bulk">Bulk calls<em>off</em></a>
+    <a href="#compliance" data-v="compliance">Consent and do-not-call</a>
+    <a href="#numbers" data-v="numbers">Phone numbers</a>
+    <h4>Calls and people</h4>
+    <a href="#calls" data-v="calls">Call log</a>
+    <a href="#leads" data-v="leads">Leads</a>
+    <a href="#conversations" data-v="conversations">Conversations</a>
+    <a href="#analytics" data-v="analytics">Reports</a>
+    <h4>Money</h4>
+    <a href="#billing" data-v="billing">Usage and credits</a>
+    <a href="#statements" data-v="statements">Statements</a>
+    <h4>Account</h4>
+    <a href="#notifications" data-v="notifications">Alerts<em>soon</em></a>
+    <a href="#settings" data-v="settings">Settings</a>
+    <a href="help/">Help centre</a>
+    <a href="help/#api">API<em>soon</em></a>
   </nav>
   <div class="me"><span>Signed in as</span><b id="me-t"></b><div class="links"><a href="/crm/" id="crmlink">CRM</a><a href="/office/" id="officelink">Office</a><button type="button" data-act="sign-out">Sign out</button></div></div>
   <div class="credit"><span>Agency wallet (Sarvam)</span><b id="wallet"></b><span id="walletnote">Sample figure. Prices to check.</span></div>
@@ -341,7 +669,7 @@ async function loadLive(){
  const since=new Date();since.setDate(1);since.setHours(0,0,0,0);
  const rs_=await Promise.all([
   V().from('phone_lines').select('client_id,number,direction,series,active'),
-  V().from('agents').select('client_id,version,prompt,greeting,languages,voice,tools,knowledge_files,status,persona_name,persona_gender,tone,lead_fields').order('version',{ascending:false}),
+  V().from('agents').select('client_id,version,prompt,greeting,languages,voice,tools,knowledge_files,status,persona_name,persona_gender,tone,lead_fields,created_at').order('version',{ascending:false}),
   V().from('calls').select('id,client_id,direction,caller_phone,started_at,duration_sec,language,outcome,summary,transcript').order('started_at',{ascending:false}).limit(300),
   V().from('leads').select('id,client_id,phone,name,source,status,tries,caller_type,details,callback_at,created_at').order('created_at',{ascending:false}).limit(500),
   V().from('consents').select('client_id,phone,kind,withdrawn_at,expires_at'),
@@ -355,14 +683,14 @@ async function loadLive(){
  const now=Date.now();
  for(const r of c.data){const k=r.slug,a=ag.find(x=>x.client_id===r.id)||{},lines=pl.filter(x=>x.client_id===r.id&&x.active!==false);
   const tools=(a.tools||['mark_opt_out']);if(!tools.includes('mark_opt_out'))tools.push('mark_opt_out');
-  clients[k]={id:r.id,live:true,version:a.version||0,greeting:a.greeting||'How can I help you today?',name:r.name,kind:/college|school/i.test(r.business_type||'')?'college':'',type:r.business_type||'',
+  clients[k]={id:r.id,live:true,vers:ag.filter(x=>x.client_id===r.id).map(x=>({version:x.version,at:ist(x.created_at),what:x.persona_name||'',row:x})),version:a.version||0,greeting:a.greeting||'How can I help you today?',name:r.name,kind:/college|school/i.test(r.business_type||'')?'college':'',type:r.business_type||'',
    line:lines.filter(x=>x.direction==='in').map(x=>x.number+' (inbound)').join(', ')||'No incoming number yet',
    out:lines.filter(x=>x.direction==='out').map(x=>x.number+' (outbound)').join(', ')||'Not set up',
    langs:(a.languages||[]).map(x=>LN[x]||x),persona:{name:a.persona_name||'',gender:a.persona_gender||'female',voice:a.voice||''},tone:a.tone||'friendly',
    staff:{phone:r.staff_phone||'',start:hm(r.staff_start)||'09:00',end:hm(r.staff_end)||'19:00',days:(r.staff_days||[1,2,3,4,5,6]).map(Number)},
    leadFields:(a.lead_fields||[]).join(', '),credits:Number((bal.find(x=>x.client_id===r.id)||{}).balance_paise||0),rate:r.rate_paise_per_min,
    prompt:a.prompt||'',kb:a.knowledge_files||[],tools:tools.map(t=>[t,TD[t]||'',1])};
-  calls[k]=ca.filter(x=>x.client_id===r.id).map(x=>({id:x.id,t:ist(x.started_at),dir:x.direction==='in'?'In':'Out',who:x.direction==='in'?'Caller':'Lead call',ph:x.caller_phone||'',lang:LN[x.language]||x.language||'',dur:x.duration_sec||0,out:x.outcome||'',tag:tagOf(x.outcome||''),sum:x.summary||'No summary from Sarvam yet.',tx:txOf(x.transcript)}));
+  calls[k]=ca.filter(x=>x.client_id===r.id).map(x=>({id:x.id,at:x.started_at,t:ist(x.started_at),dir:x.direction==='in'?'In':'Out',who:x.direction==='in'?'Caller':'Lead call',ph:x.caller_phone||'',lang:LN[x.language]||x.language||'',dur:x.duration_sec||0,out:x.outcome||'',tag:tagOf(x.outcome||''),sum:x.summary||'No summary from Sarvam yet.',tx:txOf(x.transcript)}));
   leads[k]=le.filter(x=>x.client_id===r.id).map(x=>{const cs=co.filter(y=>y.client_id===r.id&&y.phone===x.phone&&!y.withdrawn_at&&(!y.expires_at||new Date(y.expires_at).getTime()>now));
    const consent=cs.some(y=>y.kind==='explicit')?'explicit':cs.length?'inquiry':'none';
    const state=x.status==='callback'?'Call back '+ist(x.callback_at):x.status==='staff_callback'?'Staff call back '+ist(x.callback_at):STATE[x.status]||x.status;
@@ -509,6 +837,112 @@ billing(){const rows=Object.entries(clients).map(([k,c])=>({k,c,u:usage[k]}));co
  <p class="note">Our cost uses ₹3.50 a minute for the agent from Sarvam's pricing page, before GST and phone charges. The ₹6 client rate is a suggestion. Both to check before quoting.</p></div>`}
 };
 
+/* ---------- dashboard screens for the calling features ----------
+   st() says on each screen what works today. On live data, parts that are not built yet stay switched off and show no sample figures. */
+const ST={live:'Works today',test:'In testing',soon:'Coming soon',off:'Off for now'};
+const st=(k,t)=>`<div class="stt ${k}"><b>${ST[k]}</b><span>${t}</span></div>`;
+const X={},xk=k=>cur+'.'+k,xv=(k,d)=>X[xk(k)]??d;
+const off=()=>LIVE?' disabled':'';
+const top=(t,b='')=>`<div class="top"><h1>${t}</h1>${b?`<div class="chips">${b}</div>`:''}</div>`;
+const inp=(k,l,d,a='')=>`<div class="field"><label for="x_${k}">${l}</label><input id="x_${k}" data-x="${k}" value="${esc(xv(k,LIVE?'':d))}" ${a}${off()}></div>`;
+const sel=(k,l,o,d)=>`<div class="field"><label for="x_${k}">${l}</label><select id="x_${k}" data-x="${k}"${off()}>${o.map(v=>`<option${v===xv(k,d)?' selected':''}>${v}</option>`).join('')}</select></div>`;
+const sw=(k,t,p,s,d,lock)=>`<div class="swr"><div><b>${t}</b>${s?` <span class="tl">${ST[s]}</span>`:''}<p>${p}</p></div><button type="button" class="sw" role="switch" aria-label="${t}" aria-checked="${lock||(!LIVE&&xv(k,d))?'true':'false'}" data-sw="${k}"${lock||LIVE||s==='off'?' disabled':''}></button></div>`;
+const bars=(o,hi)=>{const m=Math.max(1,...Object.values(o));return `<div class="bars">${Object.entries(o).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/m*100}%"${k===hi?' class="s"':''}></i><em>${v}</em></div>`).join('')||'<p class="note">Nothing to show yet.</p>'}</div>`};
+const count=(a,f)=>a.reduce((o,x)=>{const k=f(x)||'Not noted';o[k]=(o[k]||0)+1;return o},{});
+const waLink=(t,l)=>`<a class="btn p lk" target="_blank" rel="noopener" href="https://wa.me/919494891430?text=${encodeURIComponent(t+' ('+clients[cur].name+')')}">${l}</a>`;
+const need140='<div class="gate"><div class="step bad"><span class="d">1</span><div><b>A 140-series number</b><small>Automated calls to leads may go out only from a registered 140 number.</small></div></div><div class="step bad"><span class="d">2</span><div><b>The person\'s consent</b><small>They asked for a call, or ticked a box that says you will call.</small></div></div><div class="step bad"><span class="d">3</span><div><b>Automated calls declared</b><small>The phone company has to know that an AI makes these calls.</small></div></div></div>';
+const agentView=views.agent,leadsView=views.leads;
+const flowOf=()=>X[xk('flow')]||=[['Opens the call','Says her name, that she is an AI, and that the call is recorded.'],['Finds out why they called','One short question, then she listens.'],['Answers from your details','Services, prices, areas and hours. She doesn\'t guess.'],['Asks what you need to know',clients[cur].leadFields.replace(/_/g,' ')||'Name, number and reason.'],['Takes a message or passes the call on','To your staff in office hours, and as a message after that.'],['Closes','Reads the details back, thanks the caller and ends the call.']];
+Object.assign(views,{
+agent(){const f=flowOf();return agentView().replace(/<h1>.*?<\/h1>/,'<h1>Script and flow</h1>')+`<div class="card"><h2>How the call goes</h2>${st(LIVE?'soon':'test',LIVE?'This is the order she follows now. Changing it here comes later. Until then, write it in Instructions above.':'Move a step up or down to see how it will work. The first step always stays first.')}<ol class="flow2">${f.map((s,i)=>`<li><div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>${i&&!LIVE?`<span><button class="btn" data-up="${i}" aria-label="Move ${esc(s[0])} up"${i<2?' disabled':''}>↑</button><button class="btn" data-dn="${i}" aria-label="Move ${esc(s[0])} down"${i===f.length-1?' disabled':''}>↓</button></span>`:''}</li>`).join('')}</ol></div>`},
+voice(){const c=clients[cur];return top('Voice and sound')+sampleLine+`<div class="split"><div class="card"><h2>${esc(c.persona.name||'Your assistant')}'s voice now</h2><dl class="kv"><dt>Voice</dt><dd>${c.persona.gender==='male'?'Male':'Female'}</dd><dt>Tone</dt><dd>${c.tone==='professional'?'Professional':'Friendly'}</dd><dt>Languages</dt><dd>${c.langs.map(esc).join(', ')}</dd></dl><p class="note">Change her name, voice and tone under <a href="#agent">Script and flow</a>.</p></div>
+ <div class="card"><h2>A voice for each language</h2><table><tbody>${[['Telugu','live'],['Hindi','live'],['English','live'],['Tamil','soon'],['Kannada','soon']].map(([l,s])=>`<tr><td><b>${l}</b></td><td><span class="tag ${s==='live'?'ok':'n'}">${ST[s]}</span></td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h2>Fine tuning</h2>${st('soon','For now our team sets these for you. Tell us if she speaks too fast or too softly.')}<div class="form2">${sel('speed','Speaking speed',['Slower','Normal','Faster'],'Normal')}${sel('room','Sound behind her',['None','Quiet office','Shop','Restaurant'],'None')}${sel('rvol','How loud the background is',['Very low','Low','Medium'],'Very low')}</div></div>`},
+actions(){return top('Actions')+sampleLine+`<p class="note">What she can do during a call besides talking. Turn on only what this business needs.</p><div class="card sws">
+ ${sw('a_opt','Stops when asked','If someone says "don\'t call", she says sorry and ends the call.','',true,true)}
+ ${sw('a_staff','Passes the call to staff','Rings your staff number in office hours when a caller asks for a person.','test',true)}
+ ${sw('a_msg','Saves a message as a lead','Puts the name, number and reason in your Leads list.','test',true)}
+ ${sw('a_cal','Books a visit','Finds a free time and puts it in your calendar.','soon',false)}
+ ${sw('a_wa','Sends a WhatsApp message','Sends the address, price list or booking details after the call.','soon',false)}
+ ${sw('a_mem','Remembers the caller','Knows their name and what they asked last time.','soon',false)}
+ ${sw('a_sheet','Uses your Google Sheet','Looks up stock or prices, and adds a row for each enquiry.','soon',false)}
+ ${sw('a_api','Asks your own software','Checks an order or a booking in the system you already use.','soon',false)}
+ </div>${LIVE?'<p class="note">To change what is on, use Tools under <a href="#agent">Script and flow</a>.</p>':''}`},
+data(){const c=clients[cur],L={name:'The caller\'s name',caller_type:'Student, parent or someone else',interest:'What they asked about',score:'Rank or marks',number_confirmed:'Whether the number was read back',callback_consent:'Whether they said yes to a call back',callback_window:'A good time to call'},f=xv('fields',c.leadFields.split(',').map(s=>s.trim()).filter(Boolean));
+ return top('Call data')+sampleLine+`<div class="card"><h2>What she writes down from each call</h2><table class="stack"><thead><tr><th>Detail</th><th>What she listens for</th></tr></thead><tbody>${f.map(k=>`<tr><td><b>${esc(k.replace(/_/g,' '))}</b></td><td>${esc(L[k]||'As the caller says it')}</td></tr>`).join('')||'<tr><td colspan="2">Nothing set yet.</td></tr>'}</tbody></table>${LIVE?'<p class="note">Change this list under <a href="#agent">Script and flow</a>, in Lead questions.</p>':'<div class="addrow"><input id="x_nf" class="btn" placeholder="For example: vehicle model" aria-label="New detail"><button class="btn" id="addField">Add a detail</button></div>'}</div>
+ <div class="card"><h2>Send each call to your own software</h2>${st('soon','We send the record to an address you give, a moment after the call ends.')}<div class="form2">${inp('hook','Address to send to','https://example.com/calls','type="url"')}${sel('hookw','Send it for',['Each answered call','Only messages taken','Only call backs asked for'],'Each answered call')}</div><button class="btn" id="hookTest"${off()}>Send a test record</button><h3 style="margin-top:18px">What a record will look like</h3><pre class="code">{
+  "result": "Message taken",
+  "caller": "+91 90000 00000",
+  "language": "Telugu",
+  "seconds": 38,
+  "summary": "Lakshmi doesn't want milk tomorrow.",
+  "details": { "name": "Lakshmi", "interest": "Skip milk" }
+}</pre><p class="note">An example. The names may change before this is switched on.</p></div>`},
+versions(){const c=clients[cur],vs=LIVE?(c.vers||[]):(X[xk('vers')]||=[{version:3,at:'Today 10:20',what:'Changed the delivery cut-off to 2 PM',live:true},{version:2,at:'20 Dec, 16:05',what:'Added Hindi'},{version:1,at:'18 Dec, 11:30',what:'First script'}]),d=!LIVE&&xv('draft',true);
+ return top('Draft, live and versions')+sampleLine+(LIVE?st('test','Saving under Script and flow keeps a new version here. Our team then moves it to the phone line, so callers hear it once we tell you it\'s done.'):`<div class="draftbar"${d?'':' hidden'}><div><b>You have changes that callers don't hear yet</b><p>Script: "Offer the festival box to callers who ask about gifts."</p></div><div class="chips"><button class="btn p" id="applyLive">Put on live calls</button><button class="btn" id="undoDraft">Drop the changes</button></div></div>${d?'':'<p class="note">No waiting changes. Callers hear version '+vs.find(v=>v.live).version+'.</p>'}`)
+ +`<div class="card scroll"><h2>Saved versions</h2>${vs.length?`<table class="stack"><thead><tr><th>Version</th><th>Saved</th><th>${LIVE?'Assistant':'What changed'}</th><th></th></tr></thead><tbody>${vs.map((v,i)=>`<tr><td><b>${v.version}</b>${v.live?' <span class="tag ok">On live calls</span>':''}</td><td>${esc(v.at)}</td><td>${esc(v.what||'')}</td><td>${v.live&&!LIVE?'':`<button class="btn" data-ver="${i}">${LIVE?'Open in the editor':'Go back to this one'}</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No saved versions yet.</p>'}</div>
+ <div class="card"><h2>What changes at once, and what waits</h2><dl class="kv kvw"><dt>Waits for your go-ahead</dt><dd>What she says and does: script, flow and actions</dd><dt>Changes at once</dt><dd>Staff hours, staff number and the do-not-call list</dd></dl></div>`},
+inbound(){const c=clients[cur],g=greetings(c,c.persona.name,c.tone);return top('Incoming calls')+sampleLine+st('live','She answers calls to your number in Telugu, Hindi or English.')+`<div class="split"><div class="card"><h2>Who answers, and when</h2><dl class="kv"><dt>Number</dt><dd>${esc(c.line)}</dd><dt>Assistant</dt><dd>${esc(c.persona.name)}</dd><dt>Languages</dt><dd>${c.langs.map(esc).join(', ')}</dd><dt>Staff hours</dt><dd>${esc(staffText(c))}</dd></dl><p class="note">Change staff hours under <a href="#agent">Script and flow</a>.</p></div>
+ <div class="card"><h2>What callers hear first</h2><div class="greet">${g.map(s=>`<p>${esc(s)}</p>`).join('')}</div></div></div>
+ <div class="card"><h2>When she can't help</h2><div class="flow"><span>Caller asks for a person</span><i>→</i><span>In staff hours: rings your staff</span><i>→</i><span>No answer, or after hours: takes a message</span><i>→</i><span>You call back</span></div><p class="note">Ringing your staff is in testing. Taking a message works today.</p></div>`},
+instant(){return top('Instant lead calls',LIVE?'':'<button class="btn p" id="newLead">Try it with a sample lead</button>')+sampleLine+st('off','She doesn\'t call leads yet. It starts only after these three are in place.')+`<div class="split"><div class="card"><h2>Needed first</h2>${need140}</div><div class="card"><h2>${LIVE?'Checks before each call':'Checks on a sample lead'}</h2><p class="note">Each new lead has to pass every check. If one fails, no call is made.</p><div id="gate" class="gate"></div></div></div>
+ <div class="card"><h2>Where leads come from</h2><div class="srcs">${[['Your website form','Someone fills in your form and asks for a call.'],['Google Sheet','You add a row, she calls that person.'],['Facebook and Instagram ads','Lead forms with a consent box.'],['Your own software','Anything that can send us a name and number.']].map(([a,b])=>`<div><b>${a}</b><p>${b}</p><span class="tag n">Coming soon</span></div>`).join('')}</div></div>
+ <div class="card"><h2>Calling hours and tries</h2><div class="form2">${inp('i_from','Call from','10:00','type="time" min="10:00" max="19:00"')}${inp('i_to','until','19:00','type="time" min="10:00" max="19:00"')}${sel('i_try','Tries for each lead',['1','2','3'],'3')}${sel('i_gap','Wait between tries',['4 hours','Next day'],'4 hours')}</div></div>
+ ${LIVE?'':`<div class="card scroll"><h2>Sample leads</h2><table class="stack"><thead><tr><th>Lead</th><th>Number</th><th>Source</th><th>Details</th><th>Consent</th><th>DND check</th><th>Status</th></tr></thead><tbody id="ltb">${rowsLeads(leads[cur])}</tbody></table></div>`}`},
+bulk(){const cp=campaigns[cur],n=xv('contacts',''),r=n?checkList(n):null;return top('Bulk calls')+sampleLine+st('off','Calling a list needs a 140-series number and each person\'s consent. '+(LIVE?'':'You can build a campaign here and save it as a draft. The Start button stays off.'))+`
+ <div class="card scroll"><h2>Your campaigns</h2>${cp.length?`<table class="stack"><thead><tr><th>Campaign</th><th>State</th><th>People</th><th>Called</th><th>Answered</th></tr></thead><tbody>${cp.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td><span class="tag n">${LIVE?esc(x.state):x.state==='Draft'?'Draft':'Sample'}</span></td><td>${x.ok}</td><td>${x.called}</td><td>${x.conn}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No campaigns yet.</p>'}</div>
+ <form class="card camp" id="camp"><h2>New campaign</h2>
+ <fieldset${off()}><legend>Name and assistant</legend><div class="form2">${inp('b_name','Campaign name','')}<div class="field"><label for="x_b_who">Who calls</label><select id="x_b_who"><option>${esc(clients[cur].persona.name||'Your assistant')}</option></select></div></div></fieldset>
+ <fieldset${off()}><legend>People to call</legend><div class="field"><label for="x_contacts">Paste names and numbers, one person on each line, or choose a CSV file</label><textarea id="x_contacts" rows="5" data-x="contacts" placeholder="name, phone, product&#10;Ravi, 9000000001, mango box">${esc(n)}</textarea></div><div class="chips"><label class="btn lk" for="x_csv">Choose a CSV file</label><input type="file" id="x_csv" accept=".csv,text/csv" hidden><button class="btn" type="button" id="useSample">Use a sample list</button></div><div id="listInfo" class="listinfo">${r?listInfo(r):''}</div></fieldset>
+ <fieldset${off()}><legend>Hours and days</legend><div class="form2">${inp('b_from','Call from','10:00','type="time" min="10:00" max="19:00"')}${inp('b_to','until','19:00','type="time" min="10:00" max="19:00"')}${sel('b_many','Calls at the same time',['1','2','3','5'],'1')}${inp('b_skip','Dates to skip','','placeholder="14 Jan, 26 Jan"')}</div><div class="chips">${DAYS.map((d,i)=>`<label class="chip"><input type="checkbox"${i<6?' checked':''}>${d}</label>`).join('')}</div><p class="note">People on your do-not-call list are always skipped. This can't be turned off.</p></fieldset>
+ <fieldset${off()}><legend>If nobody answers</legend><div class="form2">${sel('b_try','Try again',['No','Once more','Twice more'],'Once more')}${sel('b_when','When',['Later the same day','The next day'],'The next day')}${sel('b_recent','Skip people called in the last',['7 days','14 days','30 days'],'14 days')}</div></fieldset>
+ <fieldset${off()}><legend>When to start</legend><div class="form2">${sel('b_start','Start',['As soon as I press Start','On a date','Each week','Each month'],'As soon as I press Start')}${inp('b_date','Date and time','','type="datetime-local"')}</div></fieldset>
+ <div class="chips"><button class="btn p" type="button" disabled>Start calling</button><button class="btn" type="submit"${off()}>Save as a draft</button></div><p class="note" id="campNote" role="status"></p></form>`},
+leads(){const l=leads[cur];return top('Leads',LIVE?'':'')+sampleLine+st('test','People who left a message or asked for a call back. Saving them here from a call is in testing.')+`<div class="kpis"><div class="kpi hi"><b>${l.length}</b><span>Leads</span></div><div class="kpi"><b>${l.filter(x=>/call back/i.test(x.state)).length}</b><span>Waiting for a call back</span></div><div class="kpi"><b>${l.filter(x=>x.opt).length}</b><span>Don't want calls</span></div></div><div class="card scroll"><div class="top" style="margin-bottom:12px"><h2 style="margin:0">All leads</h2><input id="lq" class="btn" placeholder="Search leads" aria-label="Search leads"></div><table class="stack"><thead><tr><th>Lead</th><th>Number</th><th>Source</th><th>Details</th><th>Consent</th><th>DND check</th><th>Status</th></tr></thead><tbody id="ltb">${rowsLeads(l)||'<tr><td colspan="7">No leads yet.</td></tr>'}</tbody></table></div>`},
+conversations(){const g=people(),ks=Object.keys(g),k=g[xv('person')]?xv('person'):ks[0];return top('Conversations')+sampleLine+(ks.length?`<p class="note">Calls grouped by person, so you see their whole story in one place.</p><div class="split conv"><div class="card plist">${ks.map((p,i)=>`<button type="button" data-p="${i}" class="${p===k?'on':''}"><b>${esc(g[p][0].who==='Caller'?p||'Hidden number':g[p][0].who)}</b><span>${g[p].length} call${g[p].length>1?'s':''} · last ${esc(g[p][0].t)}</span><small>${esc(g[p][0].sum)}</small></button>`).join('')}</div><div class="card">${k===undefined?'':`<h2>${esc(k||'Hidden number')}</h2>`+g[k].map(x=>`<div class="ent"><p class="note">${esc(x.t)} · ${esc(x.lang)} · ${fmt(x.dur)} · <span class="tag ${x.tag}">${esc(x.out)}</span></p><p>${esc(x.sum)}</p><div class="tx">${x.tx.map(([w,s])=>`<p class="${w}">${esc(s)}</p>`).join('')}</div></div>`).join('')}</div></div>`:'<div class="card"><p class="note">No calls yet.</p></div>')},
+analytics(){const c=calls[cur],n=c.length,s=c.reduce((a,x)=>a+x.dur,0),days=LIVE?lastDays(c):{Mon:6,Tue:9,Wed:7,Thu:11,Fri:8,Sat:14,Sun:n};return top('Reports')+sampleLine+(n?`<div class="kpis"><div class="kpi hi"><b>${n}</b><span>${LIVE&&n>=300?'Latest calls counted':'Calls'}</span></div><div class="kpi"><b>${fmt(Math.round(s/n))}</b><span>Average length</span></div><div class="kpi"><b>${c.filter(x=>/message|lead|order|call back/i.test(x.out)).length}</b><span>Left something to do</span></div><div class="kpi"><b>${Math.round(c.filter(x=>/staff/i.test(x.out)).length/n*100)}%</b><span>Needed your staff</span></div></div>
+ <div class="grid"><div class="card"><h2>Calls each day</h2>${bars(days)}</div><div class="card"><h2>How calls ended</h2>${bars(count(c,x=>x.out))}</div><div class="card"><h2>Languages</h2>${bars(count(c,x=>x.lang))}</div><div class="card"><h2>How long callers stay</h2>${bars({'Under 1 minute':c.filter(x=>x.dur<60).length,'1 to 3 minutes':c.filter(x=>x.dur>=60&&x.dur<180).length,'Over 3 minutes':c.filter(x=>x.dur>=180).length})}</div></div>`:'<div class="card"><p class="note">Reports fill in after the first calls.</p></div>')},
+numbers(){const c=clients[cur];return top('Phone numbers',waLink('I need a phone number for my AI assistant','Ask for a number'))+sampleLine+`<div class="card scroll"><table class="stack"><thead><tr><th>Number</th><th>Used for</th><th>State</th></tr></thead><tbody><tr><td><b>${esc(c.line)}</b></td><td>Incoming calls</td><td><span class="tag ok">Works today</span></td></tr><tr><td><b>${esc(c.out)}</b></td><td>Calls to leads</td><td><span class="tag n">Off for now</span></td></tr></tbody></table></div>
+ <div class="grid"><div class="card"><h2>A number for incoming calls</h2><p>We arrange it with you. Tell us your business name and town, and how many calls you get. It takes one call at a time, and we can ask for more lines.</p></div><div class="card"><h2>Keep the number you have</h2><p>Your customers can go on calling your own number. Your phone company can forward calls to the assistant when you're busy or closed. We help you set that up and test it.</p></div><div class="card"><h2>A 140 number for calls to leads</h2><p>This one needs your business papers and approval from the phone company. We'll tell you what to send when lead calling opens.</p></div></div>`},
+training(){const c=clients[cur],q=xv('qa',LIVE?[]:[['Do you deliver on Sundays?','Yes, from 7 AM to 11 AM.'],['What is the last time for same-day delivery?','2 PM.']]);return top('Teach her',waLink('I have new details for my AI assistant','Send us your details'))+sampleLine+st(LIVE?'test':'soon','Today you send us your price list and answers, and we add them for you. Adding them yourself on this page comes later.')+`<div class="split"><div class="card"><h2>Questions and answers</h2><div class="qa">${q.map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')||'<p class="note">None here yet.</p>'}</div>${LIVE?'':'<div class="field"><label for="x_q">A question callers ask</label><input id="x_q"></div><div class="field"><label for="x_a">The answer she should give</label><input id="x_a"></div><button class="btn" id="addQa">Add it</button>'}</div>
+ <div class="card"><h2>Files and pages she knows</h2>${c.kb.map(k=>`<div class="chip" style="margin-bottom:8px">${esc(k)}</div>`).join('')||'<p class="note">No files yet.</p>'}<h3 style="margin-top:16px">Good things to send</h3><ul class="note"><li>Price list or menu</li><li>Areas you deliver to</li><li>Opening hours and holidays</li><li>What to bring or prepare</li></ul></div></div>`},
+statements(){return top('Statements')+sampleLine+`<div class="card scroll"><h2>Credits in and out</h2><div id="ledger">${LIVE?'<p class="note">Loading…</p>':ledger([{at:'Today 13:45',kind:'usage',ref:'Incoming call, 3 min',amt:-1800},{at:'Today 11:20',kind:'usage',ref:'Incoming call, 4 min',amt:-2400},{at:'24 Dec, 10:02',kind:'topup',ref:'Paid by UPI',amt:200000},{at:'20 Dec, 17:31',kind:'usage',ref:'Incoming call, 2 min',amt:-1200}],clients[cur].credits)}</div></div><p class="note">Money you pay adds credits. Each answered call uses some. Ask us for an invoice whenever you need one.</p>`},
+notifications(){return top('Alerts')+sampleLine+st('soon','We\'ll send these on WhatsApp or by email. Until then, please check Leads each morning.')+`<div class="card"><div class="form2">${inp('n_wa','WhatsApp number for alerts','','type="tel" placeholder="10-digit number"')}${inp('n_em','Email for alerts','','type="email"')}</div></div><div class="card sws">${sw('n_msg','New message or call back','As soon as someone leaves a message.','soon',false)}${sw('n_miss','Staff didn\'t pick up','When she tried your staff and nobody answered.','soon',false)}${sw('n_low','Credits are low','Before calls would stop.','soon',false)}${sw('n_day','Daily summary','One short list of yesterday\'s calls, each morning.','soon',false)}</div>`},
+settings(){const c=clients[cur],l=document.documentElement.dataset.look;return top('Settings')+`<div class="grid"><div class="card"><h2>Look of this page</h2><div class="tabs" style="margin:0"><button type="button" data-look-set="light" aria-pressed="${l==='light'}">Light</button><button type="button" data-look-set="dark" aria-pressed="${l==='dark'}">Dark</button></div><p class="note">Saved on this device.</p></div><div class="card"><h2>This business</h2><dl class="kv"><dt>Name</dt><dd>${esc(c.name)}</dd><dt>Type</dt><dd>${esc(c.type||'Not set')}</dd><dt>Assistant</dt><dd>${esc(c.persona.name||'Not set')}</dd></dl></div><div class="card"><h2>People who can sign in</h2><p>${LIVE&&AGENCY?'Add or remove people under <a href="#overview">Overview</a>.':'To add or remove someone, message us. Each person gets their own login.'}</p></div><div class="card"><h2>Start again or close</h2><p>Want a new script from scratch, or to stop the service? Message us first. We'll tell you what is deleted and what you keep.</p>${waLink('I want to change or close my AI assistant','Message us')}</div></div>`}
+});
+function people(){const g={};calls[cur].forEach(x=>(g[x.ph||'']||=[]).push(x));return g}
+function lastDays(c){const o={};for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5);o[d.toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric'})]=0}
+ c.forEach(x=>{if(!x.at||Date.now()-new Date(x.at)>7*864e5)return;const k=new Date(x.at).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric'});if(k in o)o[k]++});return o}
+function ledger(r,bal){let b=bal;return r.length?`<table class="stack"><thead><tr><th>When</th><th>What</th><th>Credits</th><th>Balance after</th></tr></thead><tbody>${r.map(x=>{const row=`<tr><td>${esc(x.at)}</td><td>${x.kind==='topup'?'<b>Credits added</b>':x.kind==='adjust'?'<b>Correction</b>':'Call'}${x.ref?' · '+esc(x.ref):''}</td><td>${x.amt>0?'+':'−'}${rs(Math.abs(x.amt))}</td><td>${rs(b)}</td></tr>`;b-=x.amt;return row}).join('')}</tbody></table>`:'<p class="note">No credits recorded yet.</p>'}
+async function loadLedger(){const c=clients[cur],r=await V().from('credit_ledger').select('amount_paise,kind,ref,created_at').eq('client_id',c.id).order('created_at',{ascending:false}).limit(100);if(!$('#ledger')||clients[cur]!==c)return;$('#ledger').innerHTML=r.error?`<p class="note">${esc(whyNot(r.error))}</p>`:ledger(r.data.map(x=>({at:ist(x.created_at),kind:x.kind,ref:x.kind==='usage'?'':x.ref,amt:x.amount_paise})),c.credits)}
+/* contact list check: finds the phone column, counts good, repeated and opted-out numbers */
+function parseCsv(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===','||ch==='\t'){r.push(f.trim());f=''}else if(ch==='\n'){r.push(f.trim());rows.push(r);r=[];f=''}else if(ch!=='\r')f+=ch}r.push(f.trim());rows.push(r);return rows.filter(x=>x.some(Boolean))}
+function checkList(t){const rows=parseCsv(t),isP=v=>/^\+91[6-9]\d{9}$/.test(plus91(v)||'');const head=rows.length&&!rows[0].some(isP)?rows.shift():null,w=Math.max(0,...rows.map(r=>r.length));let pc=0,best=-1;for(let i=0;i<w;i++){const n=rows.filter(r=>isP(r[i])).length;if(n>best){best=n;pc=i}}
+ const seen=new Set(),bad=[],good=[];let dup=0,opt=0;const no=new Set((dncs[cur]||leads[cur].filter(l=>l.opt)).map(x=>plus91(x.ph)));rows.forEach(r=>{const p=isP(r[pc])?plus91(r[pc]):null;if(!p)bad.push(r.join(', '));else if(seen.has(p))dup++;else{seen.add(p);if(no.has(p))opt++;else good.push(r)}});
+ const cols=Array.from({length:w},(_,i)=>i).filter(i=>i!==pc).map(i=>head?.[i]||'Column '+(i+1));return {good:good.length,dup,opt,bad,cols}}
+const listInfo=r=>`<p><b>${r.good}</b> ${r.good===1?'person':'people'} ready${r.dup?`, ${r.dup} repeated`:''}${r.opt?`, ${r.opt} on do-not-call`:''}${r.bad.length?`, ${r.bad.length} without a proper mobile number`:''}.</p>${r.bad.length?`<p class="note">Check: ${esc(r.bad.slice(0,3).join(' / '))}</p>`:''}${r.cols.length?`<div class="form2">${r.cols.map((c,i)=>`<div class="field"><label for="mp${i}">"${esc(c)}" is</label><select id="mp${i}"><option${/name/i.test(c)?' selected':''}>The person's name</option><option${/name/i.test(c)?'':' selected'}>Something she can say on the call</option><option>Not needed</option></select></div>`).join('')}</div>`:''}`;
+function bindMore(view){
+ document.querySelectorAll('#main [data-x]').forEach(e=>e.addEventListener('input',()=>{X[xk(e.dataset.x)]=e.value}));
+ document.querySelectorAll('#main [data-sw]').forEach(b=>b.addEventListener('click',()=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',String(v));X[xk(b.dataset.sw)]=v;toast('Changed in this preview only')}));
+ const click=(s,f)=>{const e=$('#main '+s);if(e)e.addEventListener('click',f)};
+ document.querySelectorAll('#main [data-up],#main [data-dn]').forEach(b=>b.addEventListener('click',()=>{const f=flowOf(),i=Number(b.dataset.up??b.dataset.dn),j=b.dataset.up!==undefined?i-1:i+1;[f[i],f[j]]=[f[j],f[i]];const pr=$('#pr').value;clients[cur].prompt=pr;const y=scrollY;render();scrollTo(0,y)}));
+ click('#addField',()=>{const v=$('#x_nf').value.trim();if(!v)return $('#x_nf').focus();X[xk('fields')]=[...xv('fields',clients[cur].leadFields.split(',').map(s=>s.trim())),v];render();toast('Added in this preview only')});
+ click('#hookTest',()=>toast('In the real app this sends one sample record. Nothing is sent from the preview.'));
+ click('#applyLive',()=>{const v=X[xk('vers')];v.forEach(x=>x.live=false);v.unshift({version:Math.max(...v.map(x=>x.version))+1,at:'Just now',what:'Offers the festival box',live:true});X[xk('draft')]=false;render();toast('Now on live calls, in this preview')});
+ click('#undoDraft',()=>{X[xk('draft')]=false;render();toast('Changes dropped')});
+ document.querySelectorAll('#main [data-ver]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.ver);if(LIVE){const c=clients[cur],o=c.vers[i];Object.assign(c,{prompt:o.row.prompt||'',greeting:o.row.greeting||c.greeting,langs:(o.row.languages||[]).map(x=>LN[x]||x),persona:{name:o.row.persona_name||'',gender:o.row.persona_gender||'female',voice:o.row.voice||''},tone:o.row.tone||'friendly',leadFields:(o.row.lead_fields||[]).join(', '),tools:(o.row.tools||['mark_opt_out']).map(t=>[t,TD[t]||'',1])});location.hash='#agent';toast('Version '+o.version+' is in the editor. Press Save to use it.');return}
+  const v=X[xk('vers')];v.forEach((x,k)=>x.live=k===i);render();toast('Back on version '+v[i].version+', in this preview')}));
+ const ct=$('#x_contacts');if(ct){const up=()=>{X[xk('contacts')]=ct.value;$('#listInfo').innerHTML=ct.value.trim()?listInfo(checkList(ct.value)):''};ct.addEventListener('input',up);
+  click('#useSample',()=>{ct.value='name, phone, product\nRavi, 9000000001, mango box\nLakshmi, 9000000002, weekly plan\nAnitha, 90000, gift box\nRavi, 9000000001, mango box';up()});
+  $('#x_csv').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6)return toast('Use a file under 2 MB.');ct.value=await f.text();up()});
+  $('#camp').addEventListener('submit',e=>{e.preventDefault();if(LIVE)return;const n=$('#x_b_name').value.trim(),t=ct.value.trim();if(!n||!t){$('#campNote').textContent=!n?'Give the campaign a name.':'Add the people to call.';return}campaigns[cur].unshift({n,state:'Draft',ok:checkList(t).good,called:0,conn:0});['b_name','contacts'].forEach(k=>delete X[xk(k)]);render();scrollTo(0,0);toast('Saved as a draft in this preview')})}
+ click('#addQa',()=>{const q=$('#x_q').value.trim(),a=$('#x_a').value.trim();if(!q||!a)return toast('Write both the question and the answer.');X[xk('qa')]=[...xv('qa',[['Do you deliver on Sundays?','Yes, from 7 AM to 11 AM.'],['What is the last time for same-day delivery?','2 PM.']]),[q,a]];render();toast('Added in this preview only')});
+ document.querySelectorAll('#main [data-p]').forEach(b=>b.addEventListener('click',()=>{X[xk('person')]=Object.keys(people())[Number(b.dataset.p)];render();if(innerWidth<=820)$('.conv>.card:last-child').scrollIntoView()}));
+ document.querySelectorAll('#main [data-look-set]').forEach(b=>b.addEventListener('click',()=>{document.documentElement.dataset.look=b.dataset.lookSet;try{localStorage.setItem('scsv-look',b.dataset.lookSet)}catch(e){}render()}));
+ const lq=$('#lq');if(lq)lq.addEventListener('input',()=>{const q=lq.value.toLowerCase();$('#ltb').innerHTML=rowsLeads(leads[cur].filter(x=>(x.name+x.ph+x.src+(x.details||'')+x.state).toLowerCase().includes(q)))||'<tr><td colspan="7">No match.</td></tr>'});
+ if(view==='statements'&&LIVE)loadLedger();
+}
+
 function rowsCalls(cl){return cl.map(x=>`<tr class="row ${x.id===selCall?'sel':''}" data-id="${x.id}" tabindex="0"><td>${esc(x.t)}</td><td><b>${esc(x.who)}</b><br><span class="note">${esc(x.ph)}</span></td><td>${x.dir}</td><td>${fmt(x.dur)}</td><td><span class="tag ${x.tag}">${esc(x.out)}</span></td></tr>`).join('')}
 function callDetail(x){return `<h2>${esc(x.who)}</h2><p class="note" style="margin:0 0 10px">${esc(x.t)} · ${x.dir==='In'?'Incoming':'Lead call'} · ${esc(x.lang)} · ${fmt(x.dur)}</p>
  ${LIVE?`<div class="rec"><button class="btn i" id="recPlay" data-call="${esc(x.id)}">Play recording</button><audio id="recAudio" controls hidden></audio><span class="note" id="recNote" role="status"></span></div>`:`<div class="wave"><button class="btn" id="play" aria-label="Play recording">▶</button><svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:50},(_,i)=>{const h=4+Math.abs(Math.sin(i*1.7+x.dur))*22;return `<rect x="${i*4}" y="${15-h/2}" width="2.5" height="${h}" rx="1" fill="var(--ind2)"/>`}).join('')}</svg></div>`}
@@ -542,7 +976,9 @@ function render(){
  const v=(location.hash||'#overview').slice(1);const view=views[v]?v:'overview';
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
  $('#main').innerHTML=views[view]();
- bind(view);
+ bind(view);bindMore(view);
+ const cu=document.querySelector('#nav a.on');$('#navt').textContent=cu?cu.firstChild.textContent:'Menu';$('#nav').classList.remove('open');$('#navb').setAttribute('aria-expanded','false');
+ if(render.last!==view){if(render.last)scrollTo(0,0);render.last=view}
  if(LIVE&&AGENCY&&view==='overview')loadMembers();
  try{localStorage.setItem(LIVE?'scsv-ws-live':'scsv-ws',cur)}catch(e){}
 }
@@ -571,7 +1007,8 @@ function bind(view){
 }
 
 ws.addEventListener('change',()=>{if(ws.value==='new'){ws.value=cur;if(LIVE){addClient();return}toast('Adding a client creates a workspace, an agent and a line. Not active in the demo.');return}cur=ws.value;selCall=null;render()});
-addEventListener('hashchange',render);
+$('#navb').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#navb').setAttribute('aria-expanded',String(o))});
+addEventListener('hashchange',()=>{if(authed)return render();const w=INHASH.test(location.hash);if(w===wantIn)return;wantIn=w;gate(pend);if(w){scrollTo(0,0);if(pend==='g-login')$id('gl-email').focus()}});
 try{const s=localStorage.getItem('scsv-ws');if(s&&clients[s]){cur=s;ws.value=s}}catch(e){}
 /* ---------- sign-in, shared with the CRM and office pages on this site ---------- */
 const CFG=window.SCS_CRM_CONFIG||{};
@@ -579,10 +1016,15 @@ const KEYSTORE='scs-crm-anon-key';
 const ROLE_NAME={owner:'Owner',manager:'Manager',sales:'Sales',builder:'Builder',support:'Support'};
 let sb=null,lastUid=null,ME=null;
 const $id=id=>document.getElementById(id);
-function gate(id){authed=false;$id('app').hidden=true;$id('ag').hidden=false;['g-loading','g-login','g-key','g-config','g-nostaff','g-error'].forEach(g=>$id(g).hidden=g!==id)}
+/* Signed-out visitors get the front page. The sign-in card opens on #signin or a dashboard link. */
+const INHASH=/^#(signin|overview|calls|agent|leads|compliance|billing|voice|actions|data|versions|training|inbound|instant|bulk|numbers|conversations|analytics|statements|notifications|settings)$/;
+let wantIn=INHASH.test(location.hash),pend='g-loading';
+const setHash=h=>{try{history.replaceState(null,'',h)}catch(e){}};
+const savedLogin=()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}};
+function gate(id){authed=false;pend=id;const front=!wantIn&&(id==='g-login'||(!lastUid&&!savedLogin()));$id('app').hidden=true;$id('home').hidden=!front;$id('ag').hidden=front;['g-loading','g-login','g-key','g-config','g-nostaff','g-error'].forEach(g=>$id(g).hidden=g!==id)}
 const dbMsg=e=>{const m=String(e?.message||e||'');if(/fetch|network/i.test(m))return 'No connection. Check the internet and press Try again.';return m||'Something went wrong.'};
 async function afterAuth(session,force){
- if(!session){ME=null;lastUid=null;return gate('g-login')}
+ if(!session){if(ME){wantIn=false;setHash('#top');scrollTo(0,0)}ME=null;lastUid=null;return gate('g-login')}
  if(!force&&lastUid===session.user.id&&ME)return;
  lastUid=session.user.id;gate('g-loading');
  try{
@@ -601,7 +1043,8 @@ async function afterAuth(session,force){
   $id('me-t').textContent=name+' · '+(ROLE_NAME[role]||role);
   }
   await loadLive();
-  $id('ag').hidden=true;$id('app').hidden=false;authed=true;render();
+  if(location.hash==='#signin'||!INHASH.test(location.hash))setHash('#overview');
+  $id('ag').hidden=true;$id('home').hidden=true;$id('app').hidden=false;authed=true;render();scrollTo(0,0);
  }catch(e){console.error(e);$id('ge-t').textContent=dbMsg(e);gate('g-error')}
 }
 const jwtRole=k=>{try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role}catch(e){return null}};
@@ -629,6 +1072,114 @@ document.addEventListener('submit',async e=>{
 });
 start();
 
+}
+</script>
+<script>
+/* front page only: greeting, first-draft form, sample calls. Nothing here is saved or sent until the visitor presses WhatsApp. */
+{
+const $h=id=>document.getElementById('h-'+id),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LANG={te:'Telugu',hi:'Hindi',en:'English'};
+const HI=[['te','నమస్కారం'],['hi','नमस्ते'],['en','Hello']];let hi=0;
+if(!still)setInterval(()=>{hi=(hi+1)%3;$h('hi').lang=HI[hi][0];$h('hi').textContent=HI[hi][1]},2600);
+document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{a.closest('details').open=false}));
+const PH={te:'ఉదా: రేపటి పాల ఆర్డర్లు తీసుకోవాలి',hi:'जैसे: कल के दूध के ऑर्डर लेना',en:'For example: take milk orders for tomorrow'};
+const FIRST={
+ te:b=>'నమస్కారం! నేను '+(b||'మా షాప్')+' AI అసిస్టెంట్‌ని. ఈ కాల్ రికార్డ్ అవుతుంది. మీకు ఎలా సహాయం చేయగలను?',
+ hi:b=>'नमस्ते! मैं '+(b||'हमारी दुकान')+' की AI असिस्टेंट हूँ। यह कॉल रिकॉर्ड हो रही है। मैं आपकी क्या मदद कर सकती हूँ?',
+ en:b=>'Hello! I\'m the AI assistant for '+(b||'our shop')+'. This call is recorded. How can I help you?'};
+const TRY=[
+ ['Take milk orders','Take milk orders for tomorrow, and note who wants to skip a day.','Name and address, items and quantity, which day'],
+ ['Book clinic visits','Book visits at my clinic between 9 AM and 1 PM, and note the patient\'s name.','Patient\'s name, phone number, day and time'],
+ ['Answer admission questions','Answer questions about courses, fees and dates at my college, and offer a call back.','Name, parent or student, course, good time to call back'],
+ ['Check parts in stock','Tell garages if a part is in stock and what it costs, and take pickup orders.','Garage name, vehicle model, part and quantity'],
+ ['Take messages after hours','After 7 PM, take a message and tell the caller when the shop opens.','Name, phone number, what they need']];
+const job=$h('job'),lang=$h('lang'),say=$h('say');
+const setPh=()=>{job.placeholder=PH[lang.value]};setPh();
+$h('try').insertAdjacentHTML('beforeend',TRY.map((t,i)=>'<button type="button" id="h-t'+i+'" aria-pressed="false">'+t[0]+'</button>').join(''));
+const btns=[...$h('try').querySelectorAll('button')];
+const mark=()=>btns.forEach((b,i)=>b.setAttribute('aria-pressed',String(job.value===TRY[i][1])));
+btns.forEach((b,i)=>b.addEventListener('click',()=>{job.value=TRY[i][1];mark();say.textContent='';if(!$h('draft').hidden)draft()}));
+job.addEventListener('input',mark);
+lang.addEventListener('change',()=>{setPh();if(!$h('draft').hidden)draft()});
+function draft(){
+ const t=job.value.trim(),b=$h('biz').value.trim(),l=lang.value,p=TRY.find(x=>x[1]===t),asks=p?p[2]:'Name, phone number, what they need',first=FIRST[l](b);
+ $h('first').textContent=first;$h('first').lang=l;$h('jobt').textContent=t;$h('asks').textContent=asks;
+ const msg='Hi Sivarathri Creative Space, I\'d like an AI phone assistant.\n'+(b?'Business: '+b+'\n':'')+'Language: '+LANG[l]+'\nWhat she should do: '+t;
+ $h('wa').href='https://wa.me/919494891430?text='+encodeURIComponent(msg);
+ draft.text='First line: '+first+'\nHer job: '+t+'\nShe asks for: '+asks+'\nIf she can\'t help: she passes the call to your staff, or takes a message.';
+ $h('draft').hidden=false}
+$h('ask').addEventListener('submit',e=>{e.preventDefault();if(!job.value.trim()){say.textContent='Write what she should do, or pick one of the examples.';job.focus();return}
+ say.textContent='';draft();$h('draft').scrollIntoView({block:'center'})});
+$h('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft.text);$h('copy').textContent='Copied'}catch(e){$h('copy').textContent='Select the text to copy it'}setTimeout(()=>{$h('copy').textContent='Copy the draft'},2200)});
+/* speech to text by the visitor's own browser; hidden where the browser has none */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$h('mic');let rec=null;
+if(!SR)mic.hidden=true;else mic.addEventListener('click',()=>{
+ if(rec){rec.stop();return}
+ const before=job.value.trim();rec=new SR();rec.lang=lang.value+'-IN';rec.interimResults=true;
+ const end=()=>{rec=null;mic.classList.remove('rec-on');$h('mic-t').textContent='Say it instead'};
+ rec.onresult=e=>{job.value=((before?before+' ':'')+[...e.results].map(r=>r[0].transcript).join('')).slice(0,600);mark()};
+ rec.onerror=e=>{say.textContent=/not-allowed|service/.test(e.error)?'The microphone is off for this page. Allow it in your browser, or type instead.':e.error==='no-speech'?'I didn\'t hear anything. Press and try again.':'That didn\'t work here. You can type instead.'};
+ rec.onend=end;
+ try{rec.start();say.textContent='';mic.classList.add('rec-on');$h('mic-t').textContent='Listening, press to stop'}catch(x){end();say.textContent='That didn\'t work here. You can type instead.'}});
+/* sample calls */
+const CALLS=[
+ {tab:'Dairy, Telugu',l:'te',who:'Sivarathri Farms',sub:'Sample dairy, call in Telugu',tx:[['a','నమస్కారం! నేను శివరాత్రి ఫార్మ్స్ AI అసిస్టెంట్‌ని. ఈ కాల్ రికార్డ్ అవుతుంది. మీకు ఎలా సహాయం చేయగలను?'],['c','రేపు పాలు వద్దు అండి.'],['a','సరే అండి, షాప్ వాళ్ళకి చెప్తాను. మీ పేరు చెప్తారా?'],['c','లక్ష్మి.'],['a','ధన్యవాదాలు లక్ష్మి గారు. రేపు పాలు వద్దని రాసుకున్నాను.']],
+  rec:[['Result','Message taken'],['Summary','Lakshmi doesn\'t want milk tomorrow.'],['Language','Telugu'],['Length','38 seconds']]},
+ {tab:'Clinic, English',l:'en',who:'Sample clinic',sub:'Made-up clinic, call in English',tx:[['a','Hello! I\'m the AI assistant for the clinic. This call is recorded. How can I help you?'],['c','Is the doctor in tomorrow morning?'],['a','Yes, from 9 AM to 1 PM. Shall I ask the clinic to call you about a visit?'],['c','Yes please. My name is Anitha.'],['a','Thank you, Anitha. I\'ll note that you\'d like a visit tomorrow morning. Is this the right number to call?'],['c','Yes, it is.']],
+  rec:[['Result','Message taken'],['Summary','Anitha wants a visit tomorrow morning. Call her back on the same number.'],['Language','English'],['Length','1 minute 5 seconds']]},
+ {tab:'Fruit shop, Hindi',l:'hi',who:'Sivarathri Fruits',sub:'Sample fruit shop, call in Hindi',tx:[['a','नमस्ते! मैं शिवरात्रि फ्रूट्स की AI असिस्टेंट हूँ। यह कॉल रिकॉर्ड हो रही है। मैं आपकी क्या मदद कर सकती हूँ?'],['c','क्या आज डिलीवरी हो जाएगी?'],['a','जी हाँ, दोपहर दो बजे से पहले ऑर्डर करें तो आज ही पहुँच जाएगा।'],['c','ठीक है, धन्यवाद।']],
+  rec:[['Result','Answered question'],['Summary','Caller asked about same-day delivery. Told them to order before 2 PM.'],['Language','Hindi'],['Length','31 seconds']]}];
+let run=0;
+function show(i,play){const c=CALLS[i],me=++run,talk=$h('talk'),rd=$h('recd');
+ [...$h('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ talk.innerHTML='<div class="who"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><b>'+c.who+'</b><small>'+c.sub+'</small></div><button class="btn" type="button" id="h-again">Play again</button></div>'+c.tx.map(([w,s])=>'<p class="'+w+'" lang="'+c.l+'">'+s+'</p>').join('');
+ rd.innerHTML='<h3>In your dashboard</h3><dl>'+c.rec.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>';
+ $h('again').addEventListener('click',()=>show(i,true));
+ rd.classList.remove('w');
+ if(!play||still)return;
+ const ps=[...talk.querySelectorAll('p')];ps.forEach(p=>p.classList.add('w'));rd.classList.add('w');let t=250;
+ ps.forEach(p=>{setTimeout(()=>{if(me===run)p.classList.remove('w')},t);t+=700+p.textContent.length*16});
+ setTimeout(()=>{if(me===run)rd.classList.remove('w')},t)}
+$h('tabs').innerHTML=CALLS.map((c,i)=>'<button type="button" id="h-c'+i+'">'+c.tab+'</button>').join('');
+[...$h('tabs').children].forEach((b,i)=>b.addEventListener('click',()=>show(i,true)));
+$h('see').addEventListener('click',()=>show(0,true));
+show(0,false);
+/* voice samples: put the file's address in clip (for example clips/telugu-sravya.mp3) and the card starts playing it */
+const VOX=[
+ {l:'te',own:'తెలుగు',en:'Telugu',v:'Sravya',use:'Dairy',t:'నమస్కారం! నేను శ్రావ్య, AI అసిస్టెంట్‌ని. రేపటి పాలు ఉదయం ఆరున్నరకి వస్తాయి అండి. ఇంకేమైనా కావాలా?',clip:''},
+ {l:'te',own:'తెలుగు',en:'Telugu',v:'Karthik',use:'Auto parts',t:'నమస్కారం! నేను కార్తీక్, AI అసిస్టెంట్‌ని. మీ బైక్ బ్రేక్ ప్యాడ్స్ స్టాక్‌లో ఉన్నాయి. ఈ రోజు సాయంత్రం తీసుకోవచ్చు.',clip:''},
+ {l:'hi',own:'हिन्दी',en:'Hindi',v:'Sravya',use:'Fruit shop',t:'नमस्ते! मैं श्रव्या, AI असिस्टेंट हूँ। दोपहर दो बजे से पहले ऑर्डर करें, तो फल आज ही पहुँच जाएँगे।',clip:''},
+ {l:'en',own:'English',en:'English',v:'Sravya',use:'Clinic',t:'Hello! I\'m Sravya, an AI assistant. The clinic is open from nine to one today. Shall I note a message for the doctor?',clip:''},
+ {l:'ta',own:'தமிழ்',en:'Tamil',v:'Coming soon',use:'Bakery',t:'வணக்கம்! நான் AI உதவியாளர். உங்கள் பிறந்தநாள் கேக் மாலை ஐந்து மணிக்கு தயாராக இருக்கும்.',clip:''},
+ {l:'kn',own:'ಕನ್ನಡ',en:'Kannada',v:'Coming soon',use:'Coaching class',t:'ನಮಸ್ಕಾರ! ನಾನು AI ಸಹಾಯಕಿ. ಹೊಸ ತರಗತಿಗಳು ಸೋಮವಾರ ಬೆಳಿಗ್ಗೆ ಒಂಬತ್ತು ಗಂಟೆಗೆ ಶುರುವಾಗುತ್ತವೆ.',clip:''}];
+const PLAY='<svg width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true"><path d="M1 1l16 9L1 19z"/></svg>',STOP='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect width="16" height="16" rx="3"/></svg>';
+/* only the private preview sets this: it reads the line in the browser's own voice so the owner can try the buttons */
+const STANDIN=!!window.SCS_VOICE_STANDIN&&'speechSynthesis' in window,note=$h('voxn');let on=null,audio=null;
+const wave=i=>Array.from({length:34},(_,k)=>'<i style="height:'+Math.round(18+Math.abs(Math.sin(k*1.3+i*2)*Math.cos(k*.37+i))*78)+'%"></i>').join('');
+$h('vox').innerHTML=VOX.map((v,i)=>'<div class="vx" id="h-v'+i+'"><div class="vh"><b lang="'+v.l+'">'+v.own+'</b><small>'+v.en+' · '+v.use+'</small></div><p lang="'+v.l+'">'+v.t+'</p><div class="vp"><button type="button" aria-label="Play '+v.en+', '+v.use+'"'+(v.clip||STANDIN?'':' disabled')+'>'+PLAY+'</button><span class="wv" aria-hidden="true">'+wave(i)+'</span></div><small class="vv">'+(v.clip?v.v:STANDIN?(v.v==='Coming soon'?'Voice coming soon':v.v+'\'s clip coming soon')+'. This plays a stand-in.':v.v==='Coming soon'?'Voice coming soon':v.v+' · clip coming soon')+'</small></div>').join('');
+const cards=[...$h('vox').children];
+function hush(){if(audio){audio.pause();audio=null}if(STANDIN)speechSynthesis.cancel();if(on!==null){cards[on].classList.remove('on');cards[on].querySelector('button').innerHTML=PLAY;on=null}}
+cards.forEach((c,i)=>c.querySelector('button').addEventListener('click',()=>{const v=VOX[i],was=on;hush();note.textContent='';if(was===i)return;
+ on=i;c.classList.add('on');c.querySelector('button').innerHTML=STOP;const done=()=>{if(on===i)hush()};
+ if(v.clip){audio=new Audio(v.clip);audio.onended=done;audio.onerror=()=>{done();note.textContent='That clip could not load. Check the connection and try again.'};audio.play().catch(()=>{done()});return}
+ const vs=speechSynthesis.getVoices(),pick=vs.find(x=>x.lang.replace('_','-').toLowerCase()===v.l+'-in')||vs.find(x=>x.lang.toLowerCase().startsWith(v.l));
+ if(!pick&&vs.length){done();note.textContent='This device has no '+v.en+' voice of its own, so there is no stand-in to play.';return}
+ const u=new SpeechSynthesisUtterance(v.t);u.lang=v.l+'-IN';if(pick)u.voice=pick;u.onend=done;u.onerror=done;speechSynthesis.speak(u);note.textContent='Playing your device\'s own voice as a stand-in. This is not Sravya.'}));
+if(STANDIN)speechSynthesis.getVoices();
+/* new client form: saves to the CRM the same way as the main site's quote form */
+{const LEAD_URL='https://yildgxcxmebvrclfkzlr.supabase.co/functions/v1/smooth-action',f=$h('form'),q=id=>document.getElementById('hf-'+id),v=id=>q(id).value.trim(),ok=q('ok'),opened=Date.now();let busy=false;
+ f.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
+  const miss=['name','biz','phone'].filter(x=>!v(x));if(miss.length){ok.textContent='Please add your name, business name and phone.';q(miss[0]).focus();return}
+  const opt=q('type').selectedOptions[0],message='From the Voice page.\nType: '+opt.textContent+'\nCallers speak: '+v('lang')+(v('msg')?'\nCalls are about: '+v('msg'):'');
+  const wa='https://wa.me/919494891430?text='+encodeURIComponent('Hi Sivarathri Creative Space, I\'d like an AI phone assistant.\nName: '+v('name')+'\nBusiness: '+v('biz')+'\nPhone: '+v('phone')+(v('city')?'\nTown: '+v('city'):'')+'\n'+message);
+  const link=Object.assign(document.createElement('a'),{href:wa,target:'_blank',rel:'noopener',textContent:'Send it on WhatsApp'});
+  busy=true;q('send').disabled=true;ok.textContent='Sending your details…';let r={};
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
+  try{const x=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:JSON.stringify({name:v('name'),business:v('biz'),phone:v('phone'),email:'',city:v('city'),type:opt.dataset.t,package:'Not sure yet',needs:['AI call answering'],message,whatsapp_ok:q('wa').checked,website:v('site'),t:Date.now()-opened})});const j=await x.json().catch(()=>({}));r=x.ok&&j.ok?{ok:true}:{error:x.status===400?j.error:''}}catch(x){}finally{clearTimeout(timer)}
+  busy=false;q('send').disabled=false;
+  if(r.ok){ok.textContent='Thank you, '+v('name')+'. We have your details and will contact you within two working days. For a faster reply: ';ok.append(link);f.reset()}
+  else if(r.error)ok.textContent=r.error;
+  else{ok.textContent='Your details were not saved just now, and nothing has been sent. ';ok.append(link)}});}
 }
 </script>
 <script>

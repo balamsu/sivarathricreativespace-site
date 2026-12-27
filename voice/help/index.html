@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-look="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sivarathri Voice help centre</title>
+<meta name="description" content="How Sivarathri Voice works: your assistant, calls, credits and what is coming next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;700&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('scsv-look')==='dark')document.documentElement.dataset.look='dark'}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f7fb,#0d0c1d);--panel:light-dark(#fff,#17152e);--ink:light-dark(#14122b,#ecebf7);--mute:light-dark(#5b5875,#a6a3c2);
+--line:light-dark(#e3e2ee,#2c2950);--ind:#1E1B4B;--ind2:light-dark(#2f2a78,#8e88f0);--saf:#F59E0B;--saf2:light-dark(#fff4dc,#3a2a08);
+--ok:light-dark(#0f7a43,#4fd18b);--okbg:light-dark(#e3f6ec,#0d2a1b);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde8e6,#351513);--warnbg:light-dark(#fff4dc,#33260a)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
+aside{background:var(--ind);color:#eceaff;padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.brand b{font-size:19px;font-weight:800;line-height:1.1}
+.brand small{display:block;font-size:13px;color:#b9b5e8;font-weight:600}
+.ws label{font-size:13px;color:#b9b5e8;padding:0 6px}
+.ws select{width:100%;margin-top:6px;min-height:44px;border-radius:10px;border:1px solid #3d3889;background:#2a2667;color:#fff;padding:0 10px;font-size:16px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;align-items:center;gap:10px;color:#dcd9ff;text-decoration:none;padding:11px 12px;border-radius:10px;font-weight:600;min-height:44px}
+nav a:hover{background:#2a2667}
+nav a.on{background:var(--saf);color:#1b1300}
+nav svg{width:18px;height:18px;flex:none}
+.credit{margin-top:auto;background:#2a2667;border-radius:12px;padding:14px}
+.credit b{font-size:24px;display:block}
+.credit span{font-size:13px;color:#b9b5e8}
+main{padding:22px clamp(16px,3vw,36px) 40px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.05;margin:0;font-weight:800}
+h2{font-size:20px;margin:0 0 10px}
+h3{font-size:16px;margin:0 0 6px}
+.sample{font-size:13px;color:var(--mute);background:var(--saf2);border-radius:8px;padding:6px 10px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font-weight:700}
+.btn.p{background:var(--saf);border-color:var(--saf);color:#1b1300}
+.btn.i{background:var(--ind2);border-color:var(--ind2);color:#fff}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.hi{background:var(--ind);color:#fff;border-color:var(--ind)}.kpi.hi span{color:#c9c5f5}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--ind2)}
+.bar i.s{background:var(--saf)}
+.bar em{font-style:normal;text-align:end;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--saf2)}
+tr.sel td{background:var(--saf2)}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.w{background:var(--warnbg);color:light-dark(#8a5a00,#ffc65a)}.tag.n{background:light-dark(#ecebf5,#26234a);color:var(--mute)}
+.split{display:grid;gap:16px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.tx{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;padding-right:4px}
+.tx p{margin:0;padding:8px 12px;border-radius:12px;max-width:88%;font-size:15px}
+.tx .a{background:light-dark(#eceaff,#262257);align-self:flex-start}
+.tx .c{background:var(--saf2);align-self:flex-end}
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600}
+.wave{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:8px 10px}
+.wave svg{flex:1;height:30px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:14px;font-weight:700}
+.field input,.field select,.field textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:16px}
+textarea{resize:vertical;min-height:120px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;font-size:15px}
+.chip input{width:18px;height:18px;accent-color:var(--saf)}
+.gate{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border-radius:10px;background:var(--bg)}
+.step .d{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--line)}
+.step.ok .d{background:var(--ok);color:#fff}.step.bad .d{background:var(--bad);color:#fff}
+.step small{display:block;color:var(--mute);font-size:14px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.flow span{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.flow i{color:var(--saf);font-style:normal}
+.note{font-size:14px;color:var(--mute)}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--ind);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.scroll{overflow-x:auto}
+.mob{display:none}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}aside{padding:12px 14px;gap:10px}nav{flex-direction:row;overflow-x:auto}nav a{flex:none}.credit{display:none}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+[hidden]{display:none!important}
+#app{min-height:100%;display:flex;flex-direction:column}
+#app>.app{flex:1}
+.ag{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--ind)}
+.ag .pan{background:var(--panel);color:var(--ink);border-radius:16px;padding:22px;width:100%;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.ag h2{font-size:24px;margin-bottom:10px}
+.ag p{margin:0 0 10px}
+.ag label{display:block;font-weight:700;font-size:15px;margin:12px 0 0}
+.ag input{width:100%;min-height:44px;padding:9px 11px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:5px;font-size:16px}
+.ag .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ag .err{color:var(--bad);font-size:14px;margin:8px 0 0;min-height:1em}
+.ag a{color:var(--ind2)}
+.me{background:#2a2667;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.me b{font-size:15px;overflow-wrap:anywhere}
+.me .links{display:flex;flex-wrap:wrap;gap:8px}
+.me a,.me button{min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;border:1px solid #3d3889;background:transparent;color:#eceaff;font-weight:700;font-size:14px;text-decoration:none}
+.form2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.lbl{font-size:14px;font-weight:700}
+.greet{display:flex;flex-direction:column;gap:6px}.greet p{margin:0;padding:8px 12px;border-radius:12px;background:light-dark(#eceaff,#262257);font-size:15px}
+.ask{position:fixed;inset:0;background:rgba(10,8,30,.55);display:grid;place-items:center;padding:16px;z-index:40}.ask form{width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto}
+.rec{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.rec audio{width:100%;max-width:420px}
+.samplebar{flex:none;background:var(--saf);color:#1b1300;font-weight:800;font-size:14px;text-align:center;padding:8px 12px}
+/* Two looks from one set of names: data-look="light" or "dark" on <html>. Dark is the Glass aurora look of the main site. */
+:root{--ind:#1E1B4B;--saf:#FBBF24;--fx:"Plus Jakarta Sans","Noto Sans Telugu","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Kannada",system-ui,sans-serif;--deep:#141235}
+:root[data-look=light]{color-scheme:light;--bg:#fcfcfe;--panel:#fff;--soft:#f4f4fa;--ink:#14122b;--mute:#565373;--line:#e2e1ee;--ind2:#4338CA;--saf2:#fff3d1;--lnk:#3730A3;--grid:rgba(30,27,75,.075);--sh:0 1px 2px rgba(20,18,53,.05),0 14px 34px rgba(30,27,75,.08);--bub:#ecebfa;--glow:rgba(251,191,36,.3)}
+:root[data-look=dark]{color-scheme:dark;--bg:#141235;--panel:rgba(255,255,255,.07);--soft:rgba(255,255,255,.07);--ink:#fff;--mute:#d9d6f7;--line:rgba(255,255,255,.18);--ind2:#818CF8;--saf2:rgba(251,191,36,.16);--lnk:#FDE68A;--grid:rgba(255,255,255,.045);--sh:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.18);--bub:rgba(129,140,248,.2);--glow:rgba(253,230,138,.18)}
+:root{--ok:light-dark(#0f7a43,#4fd18b);--okbg:light-dark(#e3f6ec,#0d2a1b);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde8e6,#351513);--warnbg:light-dark(#fff4dc,#33260a)}
+html{scroll-behavior:smooth;scroll-padding-top:104px;background:var(--bg)}
+body{font-family:var(--fx);background:none}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(var(--grid) 1px,transparent 1px) 50% 0/66px 66px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 50% 0/66px 66px;-webkit-mask-image:radial-gradient(90% 80% at 50% 20%,#000 35%,transparent);mask-image:radial-gradient(90% 80% at 50% 20%,#000 35%,transparent)}
+:root[data-look=dark]{background:radial-gradient(42% 34% at 88% 6%,rgba(245,158,11,.42),transparent 70%),radial-gradient(46% 40% at 4% 26%,rgba(236,72,153,.24),transparent 70%),radial-gradient(52% 44% at 74% 62%,rgba(20,184,166,.2),transparent 70%),#141235;background-attachment:fixed}
+.cglow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,var(--glow),transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+.cglow.on{opacity:1}
+h1,h2,h3,.brand b{letter-spacing:-.025em}
+option,optgroup{background:light-dark(#fff,#1E1B4B);color:light-dark(#14122b,#fff)}
+input::placeholder,textarea::placeholder{color:light-dark(#6d6a88,#b7b3dd)}
+
+/* dashboard: a floating rounded menu, white cards and one deep figures panel */
+.app{grid-template-columns:264px minmax(0,1fr);gap:8px;max-width:1500px;width:100%;margin:0 auto;padding:14px}
+aside{background:light-dark(rgba(255,255,255,.92),rgba(20,18,53,.62));color:var(--ink);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);padding:20px 14px;position:sticky;top:14px;align-self:start;min-height:calc(100vh - 28px)}
+.brand small,.ws label,.credit span{color:var(--mute)}
+.ws select{background:var(--soft);border-color:var(--line);color:var(--ink);border-radius:14px}
+nav a{color:var(--ink);border-radius:999px;padding:11px 14px}nav a:hover{background:var(--soft)}
+nav a.on{background:var(--saf);color:var(--ind);box-shadow:0 6px 18px rgba(251,191,36,.28)}
+.credit,.me{background:var(--soft);border:1px solid var(--line);border-radius:18px}
+.me a,.me button{border-color:var(--line);color:var(--ink);border-radius:999px}
+.app>main{padding:18px clamp(4px,2vw,28px) 48px}
+.app h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.04em}
+.btn{border-radius:999px;background:var(--panel);color:var(--ink);padding:0 20px}
+.btn:hover{border-color:var(--ind2)}
+.btn.p{background:var(--saf);border-color:var(--saf);color:var(--ind)}
+.btn.i{background:#4338CA;border-color:#4338CA;color:#fff}
+input.btn{border-radius:14px}
+.card{border-radius:22px;padding:20px;box-shadow:var(--sh)}
+.kpis{gap:0;background:radial-gradient(46% 130% at 78% 0,rgba(45,212,191,.24),transparent 70%),radial-gradient(40% 130% at 12% 100%,rgba(245,158,11,.26),transparent 70%),#1E1B4B;border:1px solid light-dark(#1E1B4B,rgba(255,255,255,.18));border-radius:26px;padding:10px;box-shadow:var(--sh)}
+.kpi,.kpi.hi{background:none;border:0;box-shadow:none;color:#fff;padding:16px 18px}
+.kpi b{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.04em}.kpi.hi b{color:#FBBF24}
+.kpi span,.kpi.hi span{color:#d9d6f7}
+.bar i{background:var(--ind2)}.bar i.s{background:#FBBF24}
+.tag.n{background:light-dark(#ecebf5,rgba(255,255,255,.1))}
+.tx .a,.greet p{background:var(--bub)}
+.field input,.field select,.field textarea,.ag input{background:var(--soft);color:var(--ink);border-radius:14px}
+.wave,.step,.flow span{background:var(--soft);border-radius:14px}
+.chip{background:var(--soft)}
+.toast{background:light-dark(#1E1B4B,#fff);color:light-dark(#fff,#141235);z-index:60}
+.ag{background:none}
+.ag .pan{border-radius:26px;border:1px solid var(--line);box-shadow:var(--sh);background:light-dark(#fff,rgba(255,255,255,.09))}
+.ag a{color:var(--lnk)}
+.ag .back{display:block;margin-top:16px;font-weight:700}
+.ask{background:rgba(10,8,30,.6)}.ask form{background:light-dark(#fff,#1E1B4B)}
+.samplebar{background:var(--saf);color:var(--ind)}
+
+/* front page */
+#home{display:block}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.strip{background:var(--deep);color:#fff;font-size:15px}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:center;padding-block:8px;text-align:center}
+.strip a{color:var(--ind);background:var(--saf);border-radius:999px;padding:0 16px;min-height:36px;display:inline-flex;align-items:center;font-weight:800;text-decoration:none;white-space:nowrap}
+.top-bar{position:sticky;top:10px;z-index:30;margin-top:14px;display:flex;align-items:center;gap:18px;background:light-dark(rgba(255,255,255,.94),rgba(30,27,75,.86));border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh);padding:8px 10px 8px 16px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.mark img{width:36px;height:36px;border-radius:50%;background:#fff}
+.top-bar .links{display:flex;gap:4px;margin-inline-end:auto}
+.top-bar a.l{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;white-space:nowrap}
+.top-bar a.l:hover{background:var(--soft)}
+#home a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;min-height:48px;text-align:center}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1px solid var(--line)}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:54px;background:light-dark(#fff,#1E1B4B);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:8px;display:grid;width:220px}
+.hero{text-align:center;padding-block:clamp(40px,7vw,84px) 0}
+.pill{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;background:light-dark(#fff,rgba(255,255,255,.09));border:1px solid var(--line);border-radius:999px;box-shadow:var(--sh);padding:5px 18px 5px 6px;font-size:15px;color:var(--mute)}
+.pill .ic{width:36px;height:36px;border-radius:50%;background:#1E1B4B;display:grid;place-items:center;flex:none}
+.pill .hi{font-weight:700;color:var(--ink);font-size:18px;min-width:6.2em;text-align:center}
+.pill a{color:var(--lnk);font-weight:800;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.eq{display:inline-flex;gap:3px;align-items:center;height:20px}.eq i{width:3px;border-radius:2px;background:#F59E0B;height:40%;animation:eq 1.1s ease-in-out infinite alternate}.eq i:nth-child(2){height:90%;animation-delay:-.3s}.eq i:nth-child(3){height:60%;animation-delay:-.6s}.eq i:nth-child(4){height:100%;animation-delay:-.2s}.eq i:nth-child(5){height:45%;animation-delay:-.8s}
+@keyframes eq{to{transform:scaleY(.45)}}
+.hero h1{font-size:clamp(42px,7.6vw,98px);line-height:1;letter-spacing:-.052em;font-weight:800;max-width:11.5em;margin:26px auto 0;text-wrap:balance}
+.hero .sub{font-size:clamp(22px,3.7vw,46px);line-height:1.25;letter-spacing:-.035em;font-weight:700;color:var(--mute);margin:18px auto 0;text-wrap:balance}
+.hero .sub span{color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(transparent 66%,light-dark(#FBBF24,rgba(251,191,36,.55)) 66%,light-dark(#FBBF24,rgba(251,191,36,.55)) 92%,transparent 92%)}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:light-dark(#fff,rgba(255,255,255,.08));border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);margin-top:clamp(28px,4vw,46px);text-align:start}
+.uses>div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 14px;padding:20px 22px;align-content:start}
+.uses>div+div{border-inline-start:1px solid var(--line)}
+.uses .i{grid-row:span 2;width:46px;height:46px;border-radius:15px;background:var(--saf2);display:grid;place-items:center;color:light-dark(#1E1B4B,#FDE68A)}
+.uses b{font-size:18px;letter-spacing:-.02em}.uses p{margin:0;color:var(--mute);font-size:15px;line-height:1.45}
+.tl{display:inline-block;font-size:13px;font-weight:700;letter-spacing:0;border-radius:999px;padding:1px 9px;background:light-dark(#ecebf5,rgba(255,255,255,.14));color:var(--mute);margin-inline-start:4px}
+.ask-ai{margin-top:clamp(28px,4.4vw,56px);text-align:start;color:#fff;border-radius:32px;padding:clamp(20px,3.2vw,40px);background:radial-gradient(44% 70% at 74% 8%,rgba(45,212,191,.3),transparent 70%),radial-gradient(48% 70% at 10% 100%,rgba(245,158,11,.32),transparent 70%),#1E1B4B;border:1px solid light-dark(#1E1B4B,rgba(255,255,255,.22));box-shadow:light-dark(0 0 0 8px #fff,0 0 0 8px rgba(255,255,255,.05)),0 30px 70px rgba(30,27,75,.3)}
+.ask-ai h2{font-size:clamp(23px,2.7vw,34px);margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.ask-ai h2 label{display:inline-flex;align-items:center;gap:8px;color:#d9d6f7;font-weight:600}
+.ask-ai select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23FBBF24' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 2l5 5 5-5'/%3E%3C/svg%3E") right 4px center no-repeat;border:0;border-bottom:2px solid rgba(251,191,36,.5);color:#FBBF24;font-weight:800;padding:4px 26px 4px 2px;min-height:44px;letter-spacing:inherit}
+.ask-ai select option{font-size:16px}
+.ask-ai textarea,.ask-ai input{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:20px;color:#fff;font-size:18px;padding:16px 18px}
+.ask-ai textarea{min-height:140px;margin-top:18px;display:block}
+.ask-ai input{font-size:16px;min-height:52px;padding-block:8px;border-radius:999px}
+.ask-ai ::placeholder{color:#c5c1ea}
+.try{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;color:#d9d6f7}
+.try button{min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:15px;padding:0 16px}
+.try button:hover,.try button[aria-pressed=true]{background:rgba(251,191,36,.22);border-color:#FBBF24}
+.go{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:20px}
+.mic{display:flex;align-items:center;gap:12px;text-align:start;min-height:60px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:6px 22px 6px 8px;line-height:1.25}
+.mic>span:first-child{width:46px;height:46px;border-radius:50%;background:#FBBF24;color:#1E1B4B;display:grid;place-items:center;flex:none}
+.mic small{display:block;color:#d9d6f7;font-size:14px}
+.mic.rec-on>span:first-child{background:#fff;animation:pul 1s infinite alternate}@keyframes pul{to{box-shadow:0 0 0 8px rgba(255,255,255,.2)}}
+.make{min-height:60px;border-radius:20px;border:0;background:#fff;color:#1E1B4B;font-weight:800;font-size:18px;padding:0 28px}
+.make:hover{background:#FDE68A}
+.say{margin:12px 0 0;min-height:1.5em;color:#FDE68A;font-size:15px}
+.draft{background:#fff;color:#14122b;border-radius:24px;padding:clamp(18px,2.6vw,28px);margin-top:8px}
+.draft h3{font-size:22px;margin:0}
+.draft .n{color:#565373;margin:4px 0 16px;font-size:15px}
+.draft dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px 18px;margin:0}
+.draft dt{font-weight:700;color:#565373}.draft dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+.draft dd.f{font-size:18px;font-weight:600}
+.draft .acts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.draft .btn{color:#14122b;background:#fff;border-color:#c9c7dd;min-height:48px;font-weight:800}.draft .btn.p{background:#FBBF24;border-color:#FBBF24;color:#1E1B4B}
+.sec{padding-block:clamp(60px,9vw,120px) 0}
+.sec>.wrap>h2,.qs h2,.last h2{font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:-.045em;margin:0 0 14px;max-width:16em;text-wrap:balance}
+.sec .lead{color:var(--mute);font-size:18px;max-width:40em;margin:0 0 28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;padding:0 18px}
+.tabs button[aria-pressed=true]{background:light-dark(#1E1B4B,#fff);border-color:transparent;color:light-dark(#fff,#1E1B4B)}
+.callbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:light-dark(#fff,rgba(255,255,255,.08));border:1px solid var(--line);border-radius:30px;box-shadow:var(--sh);overflow:hidden}
+.talk{padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:12px;min-height:440px}
+.who{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.who div{flex:1}.who b{display:block;font-size:18px}.who small{color:var(--mute);font-size:14px}
+.talk p{margin:0;max-width:86%;padding:12px 16px;border-radius:20px;font-size:17px;line-height:1.45;transition:opacity .3s,transform .3s}
+.talk p.a{background:var(--bub);align-self:flex-start;border-end-start-radius:6px}
+.talk p.c{background:var(--saf2);align-self:flex-end;border-end-end-radius:6px}
+.talk p.w{opacity:0;transform:translateY(8px)}
+.recd{background:var(--soft);border-inline-start:1px solid var(--line);padding:clamp(18px,2.6vw,30px);transition:opacity .3s}
+.recd.w{opacity:.25}
+.recd h3{font-size:20px;margin:0 0 14px}.recd dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;margin:0}
+.recd dt{color:var(--mute)}.recd dd{margin:0;font-weight:600}
+.small{font-size:14px;color:var(--mute);margin:14px 0 0}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line);margin-top:8px}
+.rules div{padding:26px 22px 26px 0}.rules div+div{border-inline-start:1px solid var(--line);padding-inline-start:22px}
+.rules b{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:6px;line-height:1.25}.rules p{margin:0;color:var(--mute)}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.62fr) minmax(0,1fr);background:light-dark(#fff,rgba(255,255,255,.06));border:1px solid var(--line);border-radius:32px;box-shadow:var(--sh);padding:clamp(14px,2.4vw,30px)}
+.hub ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr;gap:12px}
+.hub li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:light-dark(#fff,rgba(255,255,255,.08));border:1px solid var(--line);border-radius:18px;padding:11px 14px}
+.hub li .i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#1E1B4B;color:#FBBF24}
+.hub li.soon{background:none;border-style:dashed}
+.hub li.soon .i{background:var(--soft);color:var(--mute)}.hub li.test .i{background:var(--saf2);color:light-dark(#1E1B4B,#FDE68A)}
+.hub b{display:block;line-height:1.25;letter-spacing:-.015em}.hub small{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+.hub em{font-style:normal;font-size:13px;font-weight:700;color:var(--ok);white-space:nowrap}.hub .test em{color:light-dark(#8a5a00,#ffc65a)}.hub .soon em{color:var(--mute)}
+.mid{position:relative;display:grid;place-items:center}.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lines path{fill:none;stroke:#F59E0B;stroke-width:2.5;vector-effect:non-scaling-stroke}.lines .soon{stroke:light-dark(#a9a5cc,#8f8bb8);stroke-dasharray:3 7}.lines .test{stroke-dasharray:9 6}
+.core{position:relative;text-align:center;width:150px}.core svg{width:150px;height:150px;display:block;filter:drop-shadow(0 14px 26px rgba(30,27,75,.35))}
+.core b,.core small{background:light-dark(#fff,#1E1B4B);width:max-content;margin-inline:auto;padding:0 10px;border-radius:8px}.core b{font-size:20px;margin-top:8px}
+.who-t{border-top:1px solid var(--line)}.who-t>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.1fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.who-t b{font-size:clamp(19px,1.9vw,24px);letter-spacing:-.025em;line-height:1.25}.who-t span:last-child{color:var(--mute)}.who-t i{display:none;font-style:normal;font-weight:700;font-size:13px;color:var(--mute)}
+.who-t .hd{padding:12px 0;font-weight:700;font-size:14px;color:var(--mute)}
+#home .small a,#home .lead a{color:var(--lnk);font-weight:700}
+.vox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vx{display:flex;flex-direction:column;gap:12px;background:light-dark(#fff,rgba(255,255,255,.08));border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);padding:22px}
+.vx.on{border-color:#F59E0B}
+.vh b{display:block;font-size:30px;line-height:1.2;letter-spacing:-.02em}.vh small,.vv{color:var(--mute);font-size:14px}
+.vx p{margin:0;flex:1;font-size:17px}
+.vp{display:flex;align-items:center;gap:14px}.vp button{width:54px;height:54px;border-radius:50%;border:0;background:#FBBF24;color:#1E1B4B;display:grid;place-items:center;flex:none}.vp button:disabled{background:var(--soft);color:var(--mute);cursor:default}
+.wv{flex:1;height:38px;display:flex;align-items:center;gap:3px}.wv i{flex:1;border-radius:2px;background:light-dark(#cfcde4,rgba(255,255,255,.28))}.vx.on .wv i{background:#F59E0B;animation:eq .7s ease-in-out infinite alternate}.vx.on .wv i:nth-child(3n){animation-delay:-.3s}.vx.on .wv i:nth-child(3n+1){animation-delay:-.5s}
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:26px}
+.steps{list-style:none;margin:0;padding:0}
+.steps>li{position:relative;padding:0 0 30px 40px}.steps>li::before{content:"";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:var(--saf);box-shadow:0 0 0 4px light-dark(#1E1B4B,rgba(255,255,255,.25)) inset}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:9px;top:31px;bottom:1px;width:2px;background:var(--line)}
+.steps b{font-size:22px;letter-spacing:-.025em;line-height:1.3}.steps p{margin:4px 0 0;color:var(--mute)}.steps ul{margin:6px 0 0;padding-inline-start:20px;color:var(--mute)}
+#h-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:light-dark(#fff,rgba(255,255,255,.08));border:1px solid var(--line);border-radius:30px;box-shadow:var(--sh);padding:clamp(18px,2.6vw,32px)}
+#h-form h3{grid-column:1/-1;font-size:26px;margin:0}#h-form label{font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:6px}.full{grid-column:1/-1}
+#h-form input:not([type=checkbox]),#h-form select,#h-form textarea{min-height:48px;width:100%;border:1px solid light-dark(#c9c7dd,rgba(255,255,255,.26));border-radius:14px;background:var(--soft);color:var(--ink);padding:10px 14px;font-size:16px;font-weight:400}
+#h-form .yes{flex-direction:row;align-items:center;font-weight:600;gap:10px}#h-form .yes input{width:22px;height:22px;flex:none;accent-color:#4338CA}#h-form .btn{width:100%;min-height:54px;font-size:18px;font-weight:800}
+#hf-ok{margin:8px 0 0;font-weight:600}#hf-ok a{color:var(--lnk)}#hf-ok:empty{display:none}.hp{position:absolute;left:-9999px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px;font-size:18px}.ticks li{padding-inline-start:38px;position:relative}.ticks li::before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:#1E1B4B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBBF24' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.5 3.5L17 9'/%3E%3C/svg%3E")}
+.qs h3{font-size:18px;color:var(--mute);margin:8px 0 6px;letter-spacing:0}
+.qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px}
+.qs h2{margin-top:0}
+.qs details{border-bottom:1px solid var(--line)}.qs summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0}.qs details p{margin:0 0 20px;color:var(--mute);max-width:40em}
+.last{margin-top:clamp(60px,9vw,120px);background:var(--saf);color:#1E1B4B}
+.last .wrap{padding-block:clamp(44px,7vw,88px);display:flex;flex-wrap:wrap;gap:24px 40px;align-items:end;justify-content:space-between}
+.last p{margin:0;font-size:18px;max-width:34em}.last h2{max-width:12em}
+.last .btns{display:flex;flex-wrap:wrap;gap:12px}
+#home .last .btn{background:#1E1B4B;border-color:#1E1B4B;color:#fff;min-height:56px;padding:0 26px;font-size:18px}#home .last .btn.o{background:transparent;color:#1E1B4B}
+.foot{border-top:1px solid var(--line);margin:0;font-size:15px;overflow:hidden;background:light-dark(#fcfcfe,rgba(20,18,53,.6))}
+.cols{display:grid;grid-template-columns:1.7fr repeat(4,1fr);gap:32px;padding-block:clamp(40px,5vw,72px) 24px}
+.cols>div{display:flex;flex-direction:column;gap:2px}.cols p{margin:8px 0 0;color:var(--mute);max-width:20em;display:flex;flex-direction:column}.cols b{margin-bottom:6px}
+.cols a:not(.mark){color:var(--mute);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}.cols a:not(.mark):hover{color:var(--ink);text-decoration:underline}
+@media(max-width:1000px){.top-bar .links{display:none}.top-bar .mark{margin-inline-end:auto}.menu{display:block}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rules div:nth-child(3){border-inline-start:0;padding-inline-start:0}.rules div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:820px){
+.app{grid-template-columns:minmax(0,1fr);align-content:start;padding:8px;gap:0}.kvw{grid-template-columns:minmax(0,1fr)}aside{position:static;min-height:0;border-radius:22px;padding:14px}nav a{padding:11px 16px}.me{flex-direction:row;flex-wrap:wrap;align-items:center}
+.uses,.join,.callbox,.qs,.hub{grid-template-columns:minmax(0,1fr)}.uses>div+div{border-inline-start:0;border-top:1px solid var(--line)}
+.recd{border-inline-start:0;border-top:1px solid var(--line)}.talk{min-height:0}.go{grid-template-columns:minmax(0,1fr)}.mic,.make{width:100%}}
+@media(max-width:1000px){.vox{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.cols>div:first-child{grid-column:1/-1}.hub li{grid-template-columns:44px minmax(0,1fr)}.hub em{grid-column:2}}
+@media(max-width:820px){.hub{gap:18px}.mid{order:-1;padding:8px 0}.lines{display:none}.hub ul{grid-auto-rows:auto}.hub li{grid-template-columns:44px minmax(0,1fr) auto}.hub em{grid-column:auto}}
+@media(max-width:560px){.vox,#h-form{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.hub li{grid-template-columns:44px minmax(0,1fr)}.hub em{grid-column:2}.who-t .hd{display:none}.who-t>div{grid-template-columns:minmax(0,1fr)}.who-t i{display:block}.strip span{display:none}.top-bar{gap:8px;padding-inline-start:10px}#home .top-bar .btn.p{display:none}.mark{font-size:17px}.pill{border-radius:26px;padding:8px 14px}.pill .d{display:none}.draft dl,.recd dl{grid-template-columns:minmax(0,1fr);gap:2px}.draft dd,.recd dd{margin-bottom:10px}.rules{grid-template-columns:minmax(0,1fr)}.rules div,.rules div+div{padding:18px 0;padding-inline-start:0;border-inline-start:0}.rules div+div{border-top:1px solid var(--line)}.ask-ai{border-radius:26px}.last .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.cglow{display:none}html{scroll-behavior:auto}.eq i,.mic.rec-on>span:first-child{animation:none}.talk p,.recd{transition:none}}
+/* more dashboard screens */
+nav h4{margin:14px 14px 4px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:0}
+nav a{min-height:40px;padding:8px 14px}nav a em{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);margin-inline-start:auto}nav a.on em{color:var(--ind)}
+aside{max-height:calc(100vh - 28px);overflow-y:auto}.navb{display:none}
+.app main a:not(.btn){color:var(--lnk);font-weight:700}.lk{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.stt{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-radius:16px;padding:12px 16px;background:var(--soft);border:1px solid var(--line)}
+.stt b{font-size:14px;border-radius:999px;padding:3px 12px;white-space:nowrap;background:light-dark(#dddbee,rgba(255,255,255,.16))}.stt span{flex:1 1 260px}
+.stt.live b{background:var(--okbg);color:var(--ok)}.stt.test b{background:var(--warnbg);color:light-dark(#8a5a00,#ffc65a)}.stt.off b{background:var(--badbg);color:var(--bad)}
+.card>.stt{margin-bottom:16px}.card p{margin-top:0}.card>p:last-child{margin-bottom:0}
+.sws{padding-block:6px}.swr{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:16px 0}.swr+.swr{border-top:1px solid var(--line)}.swr p{margin:2px 0 0;color:var(--mute)}
+.sw{flex:none;width:56px;height:32px;border-radius:999px;border:1px solid light-dark(#8f8bb0,rgba(255,255,255,.5));background:none;position:relative;padding:0}.sw::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:light-dark(#6d6a88,#d9d6f7);transition:transform .15s}
+.sw[aria-checked=true]{background:#4338CA;border-color:#4338CA}.sw[aria-checked=true]::after{transform:translateX(24px);background:#fff}.sw:disabled{opacity:.55;cursor:default}
+.flow2{list-style:none;margin:0;padding:0;counter-reset:f}.flow2 li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0 14px 40px;position:relative}.flow2 li+li{border-top:1px solid var(--line)}
+.flow2 li::before{content:"";position:absolute;left:6px;top:21px;width:14px;height:14px;border-radius:50%;background:var(--saf)}.flow2 li:not(:last-child)::after{content:"";position:absolute;left:12px;top:38px;bottom:-20px;width:2px;background:var(--line)}
+.flow2 p{margin:2px 0 0;color:var(--mute)}.flow2 span{display:flex;gap:6px}.flow2 .btn{padding:0;width:44px}
+.btn:disabled{opacity:.5;cursor:default}
+.code{background:light-dark(#1E1B4B,rgba(0,0,0,.35));color:#ecebff;border-radius:16px;padding:16px;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:0 0 10px}
+.addrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.draftbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--saf2);border:1px solid #F59E0B;border-radius:22px;padding:18px 20px}.draftbar p{margin:2px 0 0}
+.kvw{grid-template-columns:minmax(9em,14em) minmax(0,1fr)}
+.srcs{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.srcs>div{padding:12px 0}.srcs p{margin:2px 0 8px;color:var(--mute)}
+.camp fieldset{border:0;margin:0;padding:0 0 22px}.camp legend{font-weight:800;font-size:18px;padding:0 0 10px}.camp fieldset:disabled{opacity:.6}
+.listinfo{margin-top:12px}.listinfo p{margin:0 0 8px}
+.plist{display:flex;flex-direction:column;gap:4px;padding:10px;max-height:640px;overflow:auto}.plist button{text-align:start;border:0;background:none;border-radius:14px;padding:12px;display:grid;gap:2px}.plist button.on,.plist button:hover{background:var(--soft)}.plist span,.plist small{color:var(--mute);font-size:14px}
+.conv{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.ent+.ent{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.qa>div{padding:10px 0;border-bottom:1px solid var(--line)}.qa p{margin:2px 0 0}.qa{margin-bottom:16px}
+@media(max-width:820px){aside{max-height:none;overflow:visible}.navb{display:flex;align-items:center;gap:10px;justify-content:flex-start;width:100%}nav#nav{display:none;flex-direction:column;overflow:visible}nav#nav.open{display:flex}.conv{grid-template-columns:minmax(0,1fr)}}
+/* full name at the bottom, the same as the other pages */
+.bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 var(--fx);letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;background:linear-gradient(180deg,light-dark(rgba(30,27,75,.24),rgba(255,255,255,.2)) 10%,light-dark(rgba(30,27,75,0),rgba(255,255,255,0)) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.bigname span{background:linear-gradient(180deg,light-dark(rgba(245,158,11,.75),rgba(251,191,36,.5)) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
+@media(max-width:700px){.bigname{font-size:15vw;line-height:.95}.bigname b{display:block;font-weight:inherit}}
+@media(max-width:600px){.kvw{grid-template-columns:minmax(0,1fr);gap:2px}.kvw dd{margin-bottom:10px}}
+
+.hc{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(20px,4vw,64px);max-width:1240px;margin:0 auto;padding:14px 16px 60px}
+.hc main{padding:18px 0 0;display:block;max-width:760px}.hc aside{gap:12px}
+.hs{width:100%;min-height:50px;border-radius:999px;border:1px solid light-dark(#c9c7dd,rgba(255,255,255,.3));background:var(--panel);color:var(--ink);padding:0 20px;font-size:16px}
+.hc h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.045em;margin:0 0 18px}
+article{border-top:1px solid var(--line);padding:34px 0}.js article{display:none;border:0;padding:26px 0}.js article.on{display:block}
+article h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.04em;margin:0 0 8px}article h3{font-size:20px;margin:26px 0 8px}article .lead{font-size:19px;color:var(--mute);margin:0 0 12px}.gr{color:var(--mute);font-weight:700;font-size:14px;margin:0 0 6px}
+article ul,article ol{padding-inline-start:22px;display:grid;gap:6px}article .kv{gap:12px 18px}article dt{font-weight:700;color:var(--ink)}article dd{font-weight:400}
+.eg{background:var(--saf2);border-radius:18px;padding:16px 20px;margin:18px 0}.eg p{margin:4px 0 0}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}.pn a{border:1px solid var(--line);border-radius:18px;padding:14px 18px;color:var(--ink);text-decoration:none;font-weight:700}.pn a:hover{border-color:var(--ind2)}.pn small{display:block;font-weight:600;color:var(--mute);font-size:14px}.pn a:only-child{grid-column:1/-1}
+.res{list-style:none;padding:0}.res a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}.res small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+@media(max-width:820px){.hc{grid-template-columns:minmax(0,1fr)}.pn{grid-template-columns:minmax(0,1fr)}article .kv{grid-template-columns:minmax(0,1fr);gap:2px}article dd{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<div class="cglow" id="cglow" aria-hidden="true"></div>
+<div class="hc">
+<aside><a class="mark" href="../"><img src="/img/logo-80.png" width="36" height="36" alt="">Sivarathri Voice</a><a class="btn lk" href="../#overview">Back to the dashboard</a>
+<button class="btn navb" type="button" id="navb" aria-expanded="false" aria-controls="nav">Topics</button><nav id="nav" aria-label="Help topics"><h4>Start here</h4><a href="#start" data-t="start">What Sivarathri Voice does</a><a href="#begin" data-t="begin">Getting started</a><a href="#parts" data-t="parts">How the parts fit together</a><h4>Your assistant</h4><a href="#script" data-t="script">Script and flow</a><a href="#voice" data-t="voice">Voice and sound</a><a href="#actions" data-t="actions">Actions<em>soon</em></a><a href="#data" data-t="data">Call data</a><a href="#versions" data-t="versions">Draft, live and going back</a><a href="#teach" data-t="teach">Teaching her about your business</a><h4>Calling</h4><a href="#incoming" data-t="incoming">Incoming calls</a><a href="#instant" data-t="instant">Instant lead calls<em>off</em></a><a href="#bulk" data-t="bulk">Bulk calls<em>off</em></a><a href="#rules" data-t="rules">Calling rules in India</a><a href="#numbers" data-t="numbers">Phone numbers</a><h4>Calls and people</h4><a href="#log" data-t="log">Call log</a><a href="#leads" data-t="leads">Leads</a><a href="#people" data-t="people">Conversations</a><a href="#reports" data-t="reports">Reports</a><h4>Money</h4><a href="#credits" data-t="credits">How credits work</a><a href="#adding" data-t="adding">Adding credits</a><a href="#statements" data-t="statements">Statements</a><h4>Account</h4><a href="#alerts" data-t="alerts">Alerts<em>soon</em></a><a href="#account" data-t="account">Settings and logins</a><a href="#trouble" data-t="trouble">If something isn't right</a><a href="#limits" data-t="limits">What to expect from an AI</a><h4>For developers</h4><a href="#api" data-t="api">API overview<em>soon</em></a><a href="#api-calls" data-t="api-calls">Reading calls<em>soon</em></a><a href="#api-leads" data-t="api-leads">Sending us a lead<em>soon</em></a></nav></aside>
+<main><h1>Help centre</h1><input class="hs" id="q" type="search" placeholder="Search the help centre" aria-label="Search the help centre"><div id="res" role="status"></div><div id="arts"><article id="start"><p class="gr">Start here</p><h2>What Sivarathri Voice does</h2><p class="lead">An AI assistant that answers your business phone.</p><p><span class="tag ok">Works today</span></p><p>A customer calls your number. The assistant picks up, says she is an AI and that the call is recorded, and answers from the details you gave us. Afterwards you see a summary, the conversation and the recording on your dashboard.</p><p>Our own assistant is called Sravya. To hear her, call +91 79715 45617.</p><h3>What works now</h3><ul><li>Answering your calls in Telugu, Hindi and English</li><li>A summary, transcript and recording of each call</li><li>Separate logins for you and your team</li></ul><h3>What is being tested</h3><ul><li>Passing a call to your staff</li><li>Saving a message as a lead in your list</li></ul><h3>What comes later</h3><p>Tamil and Kannada, calendar bookings, WhatsApp messages, remembering callers, calls to leads, and links to your own software. Each page here says where it stands.</p><div class="pn"><a href="#begin"><small>Next</small>Getting started</a></div></article><article id="begin"><p class="gr">Start here</p><h2>Getting started</h2><p class="lead">From your first message to the first answered call.</p><p><span class="tag ok">Works today</span></p><ol><li>Send us your details from the front page, or on WhatsApp.</li><li>We talk for about 20 minutes, free, about what people call you for.</li><li>You send your price list, hours, areas and common questions.</li><li>We write her script and set up her number. You call and test her.</li><li>You approve the quote and the script. Then she goes live.</li></ol><div class="pn"><a href="#start"><small>Before this</small>What Sivarathri Voice does</a><a href="#parts"><small>Next</small>How the parts fit together</a></div></article><article id="parts"><p class="gr">Start here</p><h2>How the parts fit together</h2><p class="lead">The number, the assistant and the dashboard.</p><p><span class="tag ok">Works today</span></p><dl class="kv kvw"><dt>Phone number</dt><dd>What your customers call. It can be a new one, or your own number forwarded to her.</dd><dt>Assistant</dt><dd>Her name, voice, script and what she knows about you.</dd><dt>Call record</dt><dd>What was said, how it ended, and what to do next.</dd><dt>Credits</dt><dd>What pays for the minutes she talks.</dd></dl><div class="pn"><a href="#begin"><small>Before this</small>Getting started</a><a href="#script"><small>Next</small>Script and flow</a></div></article><article id="script"><p class="gr">Your assistant</p><h2>Script and flow</h2><p class="lead">What she says, and in what order.</p><p><span class="tag ok">Works today</span></p><p>The script is in plain words. Write it as you would explain the job to a new person at the counter.</p><h3>A good script says</h3><ul><li>What your business does, in one or two lines</li><li>What she may promise, and what she may not</li><li>What to ask before she ends the call</li><li>When to stop and take a message</li></ul><div class="eg"><b>For example</b><p>"If someone asks for a cake for today, say we need four hours. Ask the size, the name to write on it, and a phone number."</p></div><h3>The order of the call</h3><p>She opens, finds out why they called, answers, asks what you need to know, and closes. Changing the order yourself on the dashboard comes later.</p><div class="pn"><a href="#parts"><small>Before this</small>How the parts fit together</a><a href="#voice"><small>Next</small>Voice and sound</a></div></article><article id="voice"><p class="gr">Your assistant</p><h2>Voice and sound</h2><p class="lead">How she sounds to your callers.</p><p><span class="tag w">In testing</span></p><p>You choose a woman's or a man's voice, and a friendly or a professional tone. Our team sets the voice for you and you test it on a call.</p><h3>Languages</h3><dl class="kv kvw"><dt>Working today</dt><dd>Telugu, Hindi, English</dd><dt>Coming soon</dt><dd>Tamil, Kannada</dd></dl><h3>Later on this page</h3><p>Speaking speed, and a soft shop or office sound behind her.</p><div class="pn"><a href="#script"><small>Before this</small>Script and flow</a><a href="#actions"><small>Next</small>Actions</a></div></article><article id="actions"><p class="gr">Your assistant</p><h2>Actions</h2><p class="lead">What she can do besides talking.</p><p><span class="tag n">Coming soon</span></p><dl class="kv kvw"><dt>Stops when asked</dt><dd>Says sorry and ends the call when someone isn't interested. Works today.</dd><dt>Passes the call to staff</dt><dd>In office hours, when a caller asks for a person. In testing.</dd><dt>Saves a message as a lead</dt><dd>Name, number and reason. In testing.</dd><dt>Books a visit</dt><dd>Puts it in your calendar. Coming soon.</dd><dt>Sends a WhatsApp message</dt><dd>Address, price list or booking details. Coming soon.</dd><dt>Remembers callers</dt><dd>Coming soon.</dd><dt>Uses your Google Sheet or your own software</dt><dd>Coming soon.</dd></dl><p>Turn on only what your callers need. Fewer choices keep calls short.</p><div class="pn"><a href="#voice"><small>Before this</small>Voice and sound</a><a href="#data"><small>Next</small>Call data</a></div></article><article id="data"><p class="gr">Your assistant</p><h2>Call data</h2><p class="lead">What she writes down, and where it goes.</p><p><span class="tag ok">Works today</span></p><p>For each call you get a summary, how it ended, the language, the length and the full conversation. You can also ask her to note certain details, such as a course, a vehicle model or a delivery area.</p><h3>Sending it to your own software</h3><p>We plan to send each record to an address you choose, a moment after the call. You will be able to pick which calls to send and try it with a test record. This is not switched on yet.</p><div class="pn"><a href="#actions"><small>Before this</small>Actions</a><a href="#versions"><small>Next</small>Draft, live and going back</a></div></article><article id="versions"><p class="gr">Your assistant</p><h2>Draft, live and going back</h2><p class="lead">Changes don't reach callers by accident.</p><p><span class="tag w">In testing</span></p><p>Each time you save the script, the dashboard keeps it as a new version. Our team then moves it to the phone line and tells you when callers can hear it.</p><h3>Going back</h3><p>Open an older version, check it in the editor and save. It becomes the newest version.</p><h3>What changes at once</h3><p>Staff hours, your staff number and the do-not-call list.</p><div class="pn"><a href="#data"><small>Before this</small>Call data</a><a href="#teach"><small>Next</small>Teaching her about your business</a></div></article><article id="teach"><p class="gr">Your assistant</p><h2>Teaching her about your business</h2><p class="lead">Better details, better answers.</p><p><span class="tag w">In testing</span></p><p>Send us your price list, menu, areas and common questions on WhatsApp. We add them and test them with you. Adding them yourself comes later.</p><h3>What helps most</h3><ul><li>Real questions, in the words your customers use</li><li>One clear answer for each</li><li>Holidays and special hours, before they start</li></ul><p>When she doesn't know, she takes a message. She is told not to guess a price.</p><div class="pn"><a href="#versions"><small>Before this</small>Draft, live and going back</a><a href="#incoming"><small>Next</small>Incoming calls</a></div></article><article id="incoming"><p class="gr">Calling</p><h2>Incoming calls</h2><p class="lead">She answers when a customer calls.</p><p><span class="tag ok">Works today</span></p><p>She can take the calls you miss, the calls after closing, or all of them.</p><h3>When a caller wants a person</h3><ol><li>In staff hours, she rings your staff number. This part is in testing.</li><li>If nobody answers, or you are closed, she takes a message.</li><li>You see the message on the dashboard and call back.</li></ol><div class="pn"><a href="#teach"><small>Before this</small>Teaching her about your business</a><a href="#instant"><small>Next</small>Instant lead calls</a></div></article><article id="instant"><p class="gr">Calling</p><h2>Instant lead calls</h2><p class="lead">A quick call to someone who just asked for one.</p><p><span class="tag bad">Off for now</span></p><p>When this opens, a new enquiry from your website or an ad form can get a call within minutes, in calling hours.</p><h3>Why it is off</h3><p>Automated calls to leads need a registered 140-series number, the person's consent, and a declaration to the phone company. We won't switch it on before all three are in place.</p><h3>Checks before each call</h3><ul><li>The person asked for a call, and we have their words saved</li><li>They haven't opted out</li><li>It is between 10 AM and 7 PM</li><li>We haven't tried too many times</li></ul><div class="pn"><a href="#incoming"><small>Before this</small>Incoming calls</a><a href="#bulk"><small>Next</small>Bulk calls</a></div></article><article id="bulk"><p class="gr">Calling</p><h2>Bulk calls</h2><p class="lead">Calls to a list, such as reminders.</p><p><span class="tag bad">Off for now</span></p><p>On the dashboard you can see how a campaign will be built. Starting one is off for the same reasons as lead calls.</p><h3>How it will work</h3><ol><li>Name the campaign.</li><li>Add people by pasting a list or choosing a CSV file. We show repeated numbers, wrong numbers and people who opted out before anything starts.</li><li>Say what each extra column means, so she can use it on the call.</li><li>Set hours, days, dates to skip and how many calls run together.</li><li>Choose what happens when nobody answers.</li><li>Start, or pick a date.</li></ol><p>People on your do-not-call list are always skipped. That can't be turned off.</p><div class="pn"><a href="#instant"><small>Before this</small>Instant lead calls</a><a href="#rules"><small>Next</small>Calling rules in India</a></div></article><article id="rules"><p class="gr">Calling</p><h2>Calling rules in India</h2><p class="lead">What you and we both have to follow.</p><p><span class="tag ok">Works today</span></p><ul><li>She says who is calling, that she is an AI, and that the call is recorded.</li><li>Calls to leads need the person's consent, or their own recent enquiry.</li><li>Those calls go out only from a 140-series number, between 10 AM and 7 PM.</li><li>Someone who says no is not called again.</li><li>Never ask callers for OTPs, card numbers or passwords.</li></ul><p>This is a short guide and not legal advice. Your own trade may have more rules.</p><div class="pn"><a href="#bulk"><small>Before this</small>Bulk calls</a><a href="#numbers"><small>Next</small>Phone numbers</a></div></article><article id="numbers"><p class="gr">Calling</p><h2>Phone numbers</h2><p class="lead">A new number, or the one you have.</p><p><span class="tag ok">Works today</span></p><h3>A new number</h3><p>We arrange it and connect it to your assistant.</p><h3>Your own number</h3><p>Ask your phone company to forward calls when you are busy, when you don't answer, or after hours. Customers go on calling the number they know. We help you test it.</p><div class="pn"><a href="#rules"><small>Before this</small>Calling rules in India</a><a href="#log"><small>Next</small>Call log</a></div></article><article id="log"><p class="gr">Calls and people</p><h2>Call log</h2><p class="lead">Each call, with what was said.</p><p><span class="tag ok">Works today</span></p><p>Open <b>Call log</b>. Tap a call to read the summary and the conversation, or to play the recording. Search by number or by a word in the summary.</p><p>A new recording can take a minute to appear after the call ends.</p><div class="pn"><a href="#numbers"><small>Before this</small>Phone numbers</a><a href="#leads"><small>Next</small>Leads</a></div></article><article id="leads"><p class="gr">Calls and people</p><h2>Leads</h2><p class="lead">People to call back.</p><p><span class="tag w">In testing</span></p><p>A lead is someone who left a message or asked for a call back. The list shows their number, what they want and when to call. Saving leads straight from a call is in testing, so check the call summaries too.</p><div class="pn"><a href="#log"><small>Before this</small>Call log</a><a href="#people"><small>Next</small>Conversations</a></div></article><article id="people"><p class="gr">Calls and people</p><h2>Conversations</h2><p class="lead">One person's calls, together.</p><p><span class="tag ok">Works today</span></p><p>If someone has called three times, you see the three calls in one place, newest first. It helps before you ring them back.</p><div class="pn"><a href="#leads"><small>Before this</small>Leads</a><a href="#reports"><small>Next</small>Reports</a></div></article><article id="reports"><p class="gr">Calls and people</p><h2>Reports</h2><p class="lead">What your calls tell you.</p><p><span class="tag ok">Works today</span></p><ul><li>How many calls came each day</li><li>How they ended</li><li>Which languages people used</li><li>How long they stayed on the line</li></ul><p>If many calls end with a message on the same question, send us the answer and we'll teach her.</p><div class="pn"><a href="#people"><small>Before this</small>Conversations</a><a href="#credits"><small>Next</small>How credits work</a></div></article><article id="credits"><p class="gr">Money</p><h2>How credits work</h2><p class="lead">You pay first, and calls use it up.</p><p><span class="tag ok">Works today</span></p><p>Credits are in rupees. Each answered call uses credits for the minutes she talked, at the rate in your quote. Calls nobody answered use none.</p><p>Your balance is under <b>Usage and credits</b>.</p><h3>What is the rate?</h3><p>Ask us. It depends on your set-up, and it is written in your quote.</p><div class="pn"><a href="#reports"><small>Before this</small>Reports</a><a href="#adding"><small>Next</small>Adding credits</a></div></article><article id="adding"><p class="gr">Money</p><h2>Adding credits</h2><p class="lead">Pay us, then see it on your balance.</p><p><span class="tag ok">Works today</span></p><p>Message us on WhatsApp with the amount. We send you the payment details, and record your credits after the money arrives. Paying from the dashboard is not available yet.</p><div class="pn"><a href="#credits"><small>Before this</small>How credits work</a><a href="#statements"><small>Next</small>Statements</a></div></article><article id="statements"><p class="gr">Money</p><h2>Statements</h2><p class="lead">Credits in, credits out.</p><p><span class="tag ok">Works today</span></p><p><b>Statements</b> lists what you paid and what each call used, with the balance after it. Need an invoice? Ask us.</p><div class="pn"><a href="#adding"><small>Before this</small>Adding credits</a><a href="#alerts"><small>Next</small>Alerts</a></div></article><article id="alerts"><p class="gr">Account</p><h2>Alerts</h2><p class="lead">So you don't have to keep checking.</p><p><span class="tag n">Coming soon</span></p><p>We plan alerts for new messages, calls your staff missed, low credits and a daily summary, on WhatsApp or email. Until then, look at the dashboard each morning.</p><div class="pn"><a href="#statements"><small>Before this</small>Statements</a><a href="#account"><small>Next</small>Settings and logins</a></div></article><article id="account"><p class="gr">Account</p><h2>Settings and logins</h2><p class="lead">Who can see what.</p><p><span class="tag ok">Works today</span></p><p>Each person has their own login. Ask us to add or remove someone. A person from your business sees only your business.</p><h3>Light or dark</h3><p>Change the look of the dashboard under <b>Settings</b>. It is saved on that device.</p><div class="pn"><a href="#alerts"><small>Before this</small>Alerts</a><a href="#trouble"><small>Next</small>If something isn't right</a></div></article><article id="trouble"><p class="gr">Account</p><h2>If something isn't right</h2><p class="lead">Quick checks before you message us.</p><p><span class="tag ok">Works today</span></p><dl class="kv kvw"><dt>She doesn't pick up</dt><dd>Check that your credits haven't run out and that call forwarding is still on.</dd><dt>She gives a wrong answer</dt><dd>Send us the call's time and the right answer.</dd><dt>No recording</dt><dd>Wait a minute and open the call again.</dd><dt>Can't sign in</dt><dd>Use the same email as before. If you forgot the password, reset it on the sign-in page of the CRM.</dd></dl><p>For anything urgent, WhatsApp us on +91 94948 91430.</p><div class="pn"><a href="#account"><small>Before this</small>Settings and logins</a><a href="#limits"><small>Next</small>What to expect from an AI</a></div></article><article id="limits"><p class="gr">Account</p><h2>What to expect from an AI</h2><p class="lead">Where she is good, and where she isn't.</p><p><span class="tag ok">Works today</span></p><ul><li>She can mishear a name or a number, so she reads numbers back.</li><li>A bad line or a noisy street makes it harder.</li><li>She shouldn't be used for emergencies.</li><li>Read a few calls each week, above all after a change.</li></ul><div class="pn"><a href="#trouble"><small>Before this</small>If something isn't right</a><a href="#api"><small>Next</small>API overview</a></div></article><article id="api"><p class="gr">For developers</p><h2>API overview</h2><p class="lead">Read your own calls and leads from your own software.</p><p><span class="tag n">Coming soon</span></p><p>An API for clients is being built. It is not switched on, and there are no keys to ask for yet. This page shows the plan, so names and addresses may change.</p><h3>What you will be able to do</h3><ul><li>List your calls, with summary, result and transcript</li><li>List your leads, and see which ones need a call back</li><li>Get a message at your own address when a call ends</li></ul><h3>How it will be kept safe</h3><ul><li>A separate key for each business, which you can cancel</li><li>A key reads only that business's records</li><li>Keys belong on your server, never in a web page or an app</li></ul><div class="pn"><a href="#limits"><small>Before this</small>What to expect from an AI</a><a href="#api-calls"><small>Next</small>Reading calls</a></div></article><article id="api-calls"><p class="gr">For developers</p><h2>Reading calls</h2><p class="lead">The planned shape of a request.</p><p><span class="tag n">Coming soon</span></p><p>A planned example. Please don't build on it yet.</p><pre class="code">GET /calls?from=2027-01-01&amp;limit=50
+Authorization: Bearer YOUR_KEY
+
+{
+  "calls": [
+    {
+      "started_at": "2027-01-01T10:42:00+05:30",
+      "caller": "+91 90000 00000",
+      "language": "te",
+      "seconds": 38,
+      "result": "Message taken",
+      "summary": "Lakshmi doesn't want milk tomorrow."
+    }
+  ]
+}</pre><div class="pn"><a href="#api"><small>Before this</small>API overview</a><a href="#api-leads"><small>Next</small>Sending us a lead</a></div></article><article id="api-leads"><p class="gr">For developers</p><h2>Sending us a lead</h2><p class="lead">The planned shape of a lead from your form.</p><p><span class="tag n">Coming soon</span></p><p>Each lead must carry the person's consent, in the words they saw. Without it, the lead is saved nowhere and nobody is called.</p><pre class="code">POST /leads
+Authorization: Bearer YOUR_KEY
+Content-Type: application/json
+
+{
+  "phone": "+91 90000 00000",
+  "name": "Ravi",
+  "source": "website form",
+  "enquiry": "Price of the weekly fruit box",
+  "consent": {
+    "kind": "explicit",
+    "words": "Yes, call me about my enquiry",
+    "captured_at": "2027-01-01T10:40:00+05:30"
+  }
+}</pre><p>Calls to leads stay off until a 140-series number is ready.</p><div class="pn"><a href="#api-calls"><small>Before this</small>Reading calls</a></div></article></div>
+<p>Still stuck? <a style="color:var(--lnk);font-weight:700" href="https://wa.me/919494891430" target="_blank" rel="noopener">WhatsApp us on +91 94948 91430</a>. See also our <a style="color:var(--lnk)" href="/terms/">terms</a>, <a style="color:var(--lnk)" href="/privacy/">privacy policy</a> and <a style="color:var(--lnk)" href="/refund/">refund policy</a>.</p></main>
+</div>
+<script>
+{const $=s=>document.querySelector(s),as=[...document.querySelectorAll('article')],q=$('#q'),res=$('#res');document.documentElement.classList.add('js');
+const show=()=>{const id=location.hash.slice(1),a=as.find(x=>x.id===id)||as[0];as.forEach(x=>x.classList.toggle('on',x===a));document.querySelectorAll('#nav a').forEach(l=>l.classList.toggle('on',l.dataset.t===a.id));q.value='';res.innerHTML='';$('#arts').hidden=false;$('#nav').classList.remove('open');$('#navb').setAttribute('aria-expanded','false');document.title=a.querySelector('h2').textContent+' · Sivarathri Voice help';scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+document.addEventListener('click',e=>{const l=e.target.closest('#nav a,.res a');if(l&&l.hash===location.hash)show()});
+$('#navb').addEventListener('click',()=>$('#navb').setAttribute('aria-expanded',String($('#nav').classList.toggle('open'))));
+q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);$('#arts').hidden=w.length>0;res.textContent='';if(!w.length)return;
+ const m=as.filter(a=>w.every(x=>a.textContent.toLowerCase().includes(x)));if(!m.length){res.innerHTML='<p>Nothing found. Try another word, or WhatsApp us.</p>';return}
+ const ul=document.createElement('ul');ul.className='res';m.forEach(a=>{const l=document.createElement('a'),s=document.createElement('small');l.href='#'+a.id;l.textContent=a.querySelector('h2').textContent;s.textContent=a.querySelector('.lead').textContent;l.append(s);const li=document.createElement('li');li.append(l);ul.append(li)});res.append(ul)});}
+</script>
+<script>
+(()=>{const g=document.getElementById('cglow');if(!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let x=0,y=0,raf=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;g.classList.add('on');if(!raf)raf=requestAnimationFrame(()=>{g.style.transform='translate('+x+'px,'+y+'px)';raf=0})},{passive:true})})();
+</script>
+<div class="bigname" aria-hidden="true"><b>Sivarathri</b> <b>Creative</b> <b><span>Space</span></b></div>
+</body>
+</html>
