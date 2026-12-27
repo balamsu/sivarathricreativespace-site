@@ -13,9 +13,11 @@ window.VILLAGE = {
     lineTe: 'ఈ సైట్‌లో మొదటి పొలం, జంగాలపల్లి పక్కనే. ఇక్కడ వరి పండిస్తారు.'
   },
 
-  hub: { name: 'Naidupeta', nameTe: 'నాయుడుపేట', driveMinutes: 23 },
+  /* the town where it is sold. With a real database behind the page, the name comes from there. The drive is by car, from Google Maps on 27 December 2026 */
+  hub: { name: 'Nellore', nameTe: 'నెల్లూరు', drive: '1 hr 40 min to 2 hr 20 min by car', driveTe: 'కారులో సుమారు 1 గంట 40 నిమిషాల నుంచి 2 గంటల 20 నిమిషాలు' },
+  drives: { Nellore: ['1 hr 40 min to 2 hr 20 min by car', 'కారులో సుమారు 1 గంట 40 నిమిషాల నుంచి 2 గంటల 20 నిమిషాలు'], Naidupeta: ['35 to 40 minutes', 'సుమారు 35 నుంచి 40 నిమిషాలు'] },
   point: {
-    name: 'Naidupeta morning stall', nameTe: 'నాయుడుపేట ఉదయం స్టాల్',
+    name: 'Nellore morning stall', nameTe: 'నెల్లూరు ఉదయం స్టాల్',
     note: 'exact place to be fixed', noteTe: 'స్థలం ఇంకా ఖరారు కాలేదు'
   },
 
@@ -26,7 +28,7 @@ window.VILLAGE = {
   settings: {
     transportPerKg: 3,        // added to each kg; from the plan's 400 kg example
     platformPercent: 10,      // share on top of the farmer's price; a suggestion
-    vehicleCost: 1200,        // per morning; an estimate, not a quote
+    vehicleCost: null,        // per morning; null = not known yet. Nobody has given a price for the trip to Nellore
     minimumLoad: 200,         // kg below which a goods auto is suggested
     crateKg: 20,              // kg in one crate; an estimate
     /* what the stall does with an item: 'on' (the default), 'soon' = spot shown, not sold yet, 'hidden' = no spot */

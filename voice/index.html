@@ -638,7 +638,7 @@ const campaigns={
  college:[]
 };
 
-const usage={fruits:{min:1284,in:802,out:482,cost:449400,bill:770400},auto:{min:342,in:342,out:0,cost:119700,bill:205200},college:{min:528,in:528,out:0,cost:184800,bill:316800}};
+const usage={fruits:{min:1284,in:802,out:482,bill:770400},auto:{min:342,in:342,out:0,bill:205200},college:{min:528,in:528,out:0,bill:316800}};
 
 let cur='fruits',selCall=null,authed=false;
 const ws=$('#ws');
@@ -672,12 +672,19 @@ function setMode(live,why){LIVE=live;
  $('#modebar').textContent=live?'Live data from the CRM database. Lead calling is off until a 140-series number is set up.':'Sample data only. '+(why||'Sarvam is not connected yet')+(why&&!/\.$/.test(why)?'.':'')+' No real calls, numbers or payments are shown here.';
  sampleLine=live?'<p class="sample">Live data. Only CRM owners and managers can see this page\'s records.</p>':'<p class="sample">Sample data for a demo. No real calls, numbers or payments. Prices to check with Sarvam and the telecom provider.</p>';
  if(live){$('#wallet').textContent='In Sarvam';$('#walletnote').textContent='Check the balance in Sarvam\'s billing page.'}}
+// Agency staff read the usage table with our cost. A client login gets minutes and its own price only.
+async function usageSince(t){
+ if(AGENCY)return V().from('usage').select('client_id,agent_minutes,cost_paise,billed_paise,created_at,calls(direction)').gte('created_at',t);
+ const r=await V().rpc('client_usage',{since:t});
+ if(!r.error)return {data:r.data.map(x=>({...x,calls:{direction:x.direction}}))};
+ return V().from('usage').select('client_id,agent_minutes,billed_paise,created_at,calls(direction)').gte('created_at',t)}
 async function loadLive(){
  if(!sb||!sb.schema)return setMode(false,'');
  try{
  const c=await V().from('clients').select('id,slug,name,business_type,staff_phone,staff_start,staff_end,staff_days,rate_paise_per_min,status').order('name');
  if(c.error)return setMode(false,whyNot(c.error));
  if(!c.data.length)return setMode(false,'The voice tables have no clients yet');
+ const ia=await V().rpc('is_agency');AGENCY=!ia.error&&ia.data===true;
  const since=new Date();since.setDate(1);since.setHours(0,0,0,0);
  const rs_=await Promise.all([
   V().from('phone_lines').select('client_id,number,direction,series,active'),
@@ -687,7 +694,7 @@ async function loadLive(){
   V().from('consents').select('client_id,phone,kind,withdrawn_at,expires_at'),
   V().from('do_not_call').select('client_id,phone,reason,added_at').order('added_at',{ascending:false}),
   V().from('campaigns').select('client_id,name,kind,status'),
-  V().from('usage').select('client_id,agent_minutes,cost_paise,billed_paise,created_at,calls(direction)').gte('created_at',since.toISOString()),
+  usageSince(since.toISOString()),
   V().from('client_credit_balance').select('client_id,balance_paise')]);
  const bad=rs_.find(r=>r.error);if(bad)return setMode(false,whyNot(bad.error));
  const [pl,ag,ca,le,co,dn,cp,us,bal]=rs_.map(r=>r.data||[]);
@@ -710,11 +717,11 @@ async function loadLive(){
   dncs[k]=dn.filter(x=>x.client_id===r.id).map(x=>({ph:x.phone,when:ist(x.added_at),why:x.reason}));
   campaigns[k]=cp.filter(x=>x.client_id===r.id).map(x=>({n:x.name,state:x.status[0].toUpperCase()+x.status.slice(1),list:'',ok:'',called:'',conn:'',orders:'',win:'10:00-19:00'}));
   const u=us.filter(x=>x.client_id===r.id),sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0);
-  usage[k]={min:sum(u,x=>x.agent_minutes),in:sum(u.filter(x=>x.calls?.direction==='in'),x=>x.agent_minutes),out:sum(u.filter(x=>x.calls?.direction==='out'),x=>x.agent_minutes),cost:sum(u,x=>x.cost_paise),bill:sum(u,x=>x.billed_paise)};
+  usage[k]={min:sum(u,x=>x.agent_minutes),in:sum(u.filter(x=>x.calls?.direction==='in'),x=>x.agent_minutes),out:sum(u.filter(x=>x.calls?.direction==='out'),x=>x.agent_minutes),...(AGENCY?{cost:sum(u,x=>x.cost_paise)}:{}),bill:sum(u,x=>x.billed_paise)};
  }
  if(!clients[cur])cur=Object.keys(clients)[0];
  try{const s=localStorage.getItem('scsv-ws-live');if(s&&clients[s])cur=s}catch(e){}
- const ia=await V().rpc('is_agency');AGENCY=!ia.error&&ia.data===true;await probe();menuMarks();
+ await probe();menuMarks();
  selCall=null;setMode(true);fillWs();
  }catch(e){console.error(e);setMode(false,whyNot(e))}
 }
@@ -867,12 +874,12 @@ compliance(){const l=leads[cur],dl=dncs[cur]??l.filter(x=>x.opt).map(x=>({ph:x.p
  <div class="card"><h2>On every call</h2><ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px"><li>The first line says it's an AI assistant and that the call is recorded</li><li>"Stop", "don't call" or "not interested" ends the call and adds the number to do-not-call, in any language</li><li>No new consent request to an opted-out number for 90 days</li><li>Recordings and transcripts kept for a set time, then deleted</li></ul></div></div>
  <div class="card scroll"><h2>Do-not-call list</h2><table class="stack"><thead><tr><th>Number</th><th>Added</th><th>Why</th></tr></thead><tbody>${dl.map(x=>`<tr><td>${esc(x.ph)}</td><td>${esc(x.when)}</td><td>${esc(x.why)}</td></tr>`).join('')||'<tr><td colspan="3" class="note">No numbers yet.</td></tr>'}<tr><td><input id="dncAdd" class="btn" placeholder="Add a number" aria-label="Add a number to do-not-call"></td><td colspan="2"><button class="btn" id="dncBtn">Add</button></td></tr></tbody></table></div>`},
 billing(){const rows=Object.entries(clients).map(([k,c])=>({k,c,u:usage[k]}));const max=Math.max(...rows.map(r=>r.u.min));
- const tc=rows.reduce((a,r)=>a+r.u.cost,0),tb=rows.reduce((a,r)=>a+r.u.bill,0);
+ const own=LIVE&&AGENCY,tc=own?rows.reduce((a,r)=>a+r.u.cost,0):0,tb=rows.reduce((a,r)=>a+r.u.bill,0);
  return `<div class="top"><h1>Usage and credits</h1>${!LIVE||AGENCY?`<button class="btn p" id="topup">${LIVE?'Record credits':'Add credits'} for ${esc(clients[cur].name)}</button>`:''}</div>${sampleLine}
- <div class="kpis"><div class="kpi hi"><b>${rs(tb-tc)}</b><span>Margin this month, all clients</span></div><div class="kpi"><b>${rs(tc)}</b><span>Our Sarvam cost</span></div><div class="kpi"><b>${rs(tb)}</b><span>Billed to clients</span></div></div>
- <div class="card"><h2>Minutes by client</h2><div class="bars">${rows.map(r=>`<div class="bar"><span>${esc(r.c.name)}</span><i style="width:${r.u.min/max*100}%"></i><em>${r.u.min}</em></div>`).join('')}</div></div>
- <div class="card scroll"><table class="stack"><thead><tr><th>Client</th><th>Incoming min</th><th>Lead min</th><th>Our cost</th><th>Client rate</th><th>Billed</th><th>Credits left</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.c.name)}</b></td><td>${r.u.in}</td><td>${r.u.out}</td><td>${rs(r.u.cost)}</td><td>${rs(r.c.rate)}/min</td><td>${rs(r.u.bill)}</td><td>${rs(r.c.credits)}</td></tr>`).join('')}</tbody></table>
- <p class="note">Our cost uses ₹3.50 a minute for the agent from Sarvam's pricing page, before GST and phone charges. The ₹6 client rate is a suggestion. Both to check before quoting.</p></div>`}
+ <div class="kpis">${own?`<div class="kpi hi"><b>${rs(tb-tc)}</b><span>Margin this month, all clients</span></div><div class="kpi"><b>${rs(tc)}</b><span>Our Sarvam cost</span></div><div class="kpi"><b>${rs(tb)}</b><span>Billed to clients</span></div>`:`<div class="kpi hi"><b>${rows.reduce((a,r)=>a+r.u.min,0).toLocaleString('en-IN')}</b><span>Minutes this month</span></div><div class="kpi"><b>${rs(tb)}</b><span>Used this month</span></div><div class="kpi"><b>${rs(rows.reduce((a,r)=>a+r.c.credits,0))}</b><span>Credits left</span></div>`}</div>
+ <div class="card"><h2>${own?'Minutes by client':'Minutes used'}</h2><div class="bars">${rows.map(r=>`<div class="bar"><span>${esc(r.c.name)}</span><i style="width:${r.u.min/max*100}%"></i><em>${r.u.min}</em></div>`).join('')}</div></div>
+ <div class="card scroll"><table class="stack"><thead><tr><th>Client</th><th>Incoming min</th><th>Lead min</th>${own?'<th>Our cost</th>':''}<th>${own?'Client rate':'Rate'}</th><th>${own?'Billed':'Used'}</th><th>Credits left</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.c.name)}</b></td><td>${r.u.in}</td><td>${r.u.out}</td>${own?`<td>${rs(r.u.cost)}</td>`:''}<td>${rs(r.c.rate)}/min</td><td>${rs(r.u.bill)}</td><td>${rs(r.c.credits)}</td></tr>`).join('')}</tbody></table>
+ ${own?'<p class="note">Our cost is worked out from the Sarvam rates saved in the database, before GST. Only agency staff see it.</p>':''}</div>`}
 };
 
 /* ---------- dashboard screens for the calling features ----------

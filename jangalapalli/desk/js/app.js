@@ -54,7 +54,7 @@ window.APP = (() => {
   const match = (c, q) => { const n = q.toLowerCase().trim(); return !n || [c.en, c.te, ...c.words].some(w => w.toLowerCase().includes(n)); };
   const cart = () => Object.entries(ui.basket).map(([id, kg]) => S.harvests[id] && CROP[S.harvests[id].crop] ? { lot: id, h: { id, ...S.harvests[id] }, kg, p: ST.split(S.harvests[id], set()) } : null).filter(Boolean);
   const sum = c => Math.round(c.reduce((a, l) => a + l.kg * l.p.pay, 0) * 100) / 100;
-  const T = () => { const t = times(); return { v: te() ? V.nameTe : V.name, h: te() ? V.hub.nameTe : V.hub.name, c: clock(t.cutoff), t: clock(t.saleFrom), a: clock(t.saleFrom), b: clock(t.saleTo), p: te() ? V.point.nameTe : V.point.name, m: V.hub.driveMinutes }; };
+  const T = () => { const t = times(); return { v: te() ? V.nameTe : V.name, h: te() ? V.hub.nameTe : V.hub.name, c: clock(t.cutoff), t: clock(t.saleFrom), a: clock(t.saleFrom), b: clock(t.saleTo), p: te() ? V.point.nameTe : V.point.name, m: te() ? V.hub.driveTe : V.hub.drive }; };
   const hasSample = d => lots(d).some(h => h.sample);
 
   const phoneOk = p => { const d = p.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); return /^[6-9]\d{9}$/.test(d) ? d : ''; };
