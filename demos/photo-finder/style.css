@@ -142,3 +142,16 @@ footer p{margin:0}
 :lang(te){line-height:1.65}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero::before{background:#5a0a1abf}.cols{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:520px){.cam{width:min(100%,250px);margin-inline:auto}.brand span{display:none}.faces{grid-template-columns:repeat(3,minmax(0,1fr))}.req{grid-template-columns:110px minmax(0,1fr)}.go .btn.big{flex:1 1 100%}}
+/* Google Drive and guide */
+.drop.solid{border-style:solid;border-width:1.5px}
+.drop .go:last-child,.drop .small:last-child{margin-bottom:0}
+.drop h3{margin-top:20px}
+#driveForm label+.small{margin-top:10px}
+.wall img.lost{opacity:.25}
+.guide{padding-block:32px 48px}
+.guide section{margin-bottom:36px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid var(--line);min-height:62px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btnink);font-weight:700;display:grid;place-items:center}
+.steps p{margin:0 0 .4em}.steps p:last-child{margin:0}
+@media(max-width:520px){nav a{padding-inline:10px}nav{gap:0}}
