@@ -1,0 +1,4 @@
+face-api 1.7.15 by Vladimir Mandic, MIT licence (see face-api-LICENSE.txt). Includes TensorFlow.js 4.22.0, Apache License 2.0.
+TensorFlow.js WebAssembly files 4.22.0, Apache License 2.0.
+qrcode-generator 2.0.4 by Kazuhiko Arase, MIT licence.
+Sample guests: made from MakeHuman data, CC0 1.0. No real person is shown.
