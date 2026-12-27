@@ -1,0 +1,109 @@
+/* What the desk's screens share: words, days, money, the page itself. The shop's public pages and forms are not here. */
+window.APP = (() => {
+  const V = window.VILLAGE, ST = window.STORE, W = window.WORDS, CROP = window.CROP, ART = window.ART, S = ST.S;
+  const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem('ui-' + V.slug + '-' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('ui-' + V.slug + '-' + k, JSON.stringify(v)); } catch (e) { /* not kept */ } } };
+  const ui = { lang: mem.get('lang', 'en'), buyer: mem.get('buyer', 'home'), kind: 'all', bright: mem.get('bright', false), basket: mem.get('basket', {}), mine: mem.get('mine', []), msg: {}, open: null, drop: 'stall', vals: {}, busy: false };
+  const views = {}, acts = {}, after = {};
+
+  const tr = (k, x = {}) => (W[k] ? W[k][ui.lang === 'te' ? 1 : 0] : k).replace(/\{(\w+)\}/g, (_, n) => x[n] ?? '');
+  const te = () => ui.lang === 'te', nm = o => (te() && o.nameTe) || o.name, cn = id => te() ? CROP[id].te : CROP[id].en;
+  const set = () => ({ ...V.settings, ...V.times, ...(S.settings.main || {}) }), times = () => { const s = set(); return Object.fromEntries(Object.keys(V.times).map(k => [k, s[k]])); };
+  const clock = t => { const h = +t.slice(0, 2), m = t.slice(3); return (h % 12 || 12) + (m === '00' ? '' : ':' + m) + (h < 12 ? ' AM' : ' PM'); };
+  const rs = n => '₹' + (Math.round(n * 100) / 100).toLocaleString('en-IN'), num = n => (Math.round(n * 100) / 100).toLocaleString('en-IN');
+  const unit = id => CROP[id].unit || 'kgs', per = id => tr({ L: 'perL', dozen: 'perDozen', piece: 'perPiece', bunch: 'perBunch' }[CROP[id].unit] || 'perKg'), weigh = (id, q) => q * (CROP[id]?.wt || 1);
+
+  /* days run on village time, whatever clock the visitor has */
+  const now = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: V.timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value])); return { day: `${p.year}-${p.month}-${p.day}`, time: `${p.hour === '24' ? '00' : p.hour}:${p.minute}` }; };
+  const plus = (d, n) => { const [y, m, x] = d.split('-').map(Number), t = new Date(Date.UTC(y, m - 1, x + n)); return t.toISOString().slice(0, 10); };
+  const saleDay = () => { const n = now(); return plus(n.day, n.time < times().cutoff ? 1 : 2); };
+  const dayName = d => { const [y, m, x] = d.split('-').map(Number); return new Intl.DateTimeFormat(te() ? 'te-IN' : 'en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, x))); };
+  const rows = (c, day) => Object.entries(S[c]).map(([id, r]) => ({ id, ...r })).filter(r => !day || r.date === day || r.date === 'sample');
+  const state = id => ({ ...V.settings.state, ...set().state })[id] || 'on';
+  const lots = day => rows('harvests', day).filter(h => CROP[h.crop] && !['rejected', 'off'].includes(h.status) && !CROP[h.crop].advance && (h.price > 0 || h.pay > 0) && state(h.crop) === 'on');
+  const free = h => Math.max(0, Math.round((h.kg - (h.sold || 0)) * 100) / 100), farmer = id => S.farmers[id] || (id === 'stall' && { name: V.name + ' stall', nameTe: V.nameTe + ' స్టాల్' }) || { name: 'Farmer', nameTe: 'రైతు' };
+
+  const say = (where, text, bad) => { ui.msg[where] = text ? { text, bad } : null; paint(); };
+  const note = w => ui.msg[w] ? `<p class="msg ${ui.msg[w].bad ? 'bad' : ''}" role="status">${esc(ui.msg[w].text)}</p>` : '';
+  const field = (id, label, attr = '', hint = '') => `<label class="f" for="${id}"><span>${label}</span><input id="${id}" ${attr}>${hint ? `<small>${hint}</small>` : ''}</label>`;
+  const val = i => ($(i)?.value ?? ui.vals[i] ?? '').trim();
+  const wipe = (...ids) => ids.forEach(i => { delete ui.vals[i]; const e = $(i); if (e) e.value = ''; });
+
+  const TINT = { brinjal: '#f6cfe6', beetroot: '#f6cfe6', onion: '#ffe39a', milk: '#8fb3ff', curd: '#ffd3b8', jasmine: '#a79bff', chrysanthemum: '#cfe8a8', coconut: '#cfe8a8', eggs: '#cfe8a8', rice: '#cfe8a8', radish: '#ff9db0', fish: '#ffe39a', chicken: '#ffe39a' }; CROPS.forEach(c => { TINT[c.id] ||= { veg: '#ffe39a', leaf: '#ffd3b8', fruit: '#cbe3f3', flower: '#d9c8ee' }[c.kind] || '#ffe39a'; });
+  const splitBar = (p) => { const parts = [['toFarmer', p.farmer, 'a'], ['toRide', p.transport, 'b'], ['toVillage', p.platform, 'c']]; return `<div class="split">${parts.map(([k, v, c]) => `<div class="${c}" style="flex:${Math.max(v, .01)} 1 0"></div>`).join('')}</div><dl class="keys">${parts.map(([k, v, c]) => `<div><dt><i class="${c}"></i>${tr(k)}</dt><dd>${rs(v)}</dd></div>`).join('')}</dl>`; };
+  const step = id => { const c = CROP[S.harvests[id]?.crop], whole = c && ['dozen', 'piece', 'bunch'].includes(c.unit); return ui.buyer === 'shop' ? (whole ? 10 : 5) : whole ? 1 : .5; };
+  const stepper = h => { const q = ui.basket[h.id] || 0, f = free(h), x = cn(h.crop); return q ? `<div class="step"><button data-act="less" data-id="${esc(h.id)}" aria-label="${esc(tr('less', { x }))}">−</button><output>${num(q)} ${tr(unit(h.crop))}</output><button data-act="more" data-id="${esc(h.id)}" aria-label="${esc(tr('more', { x }))}" ${q >= f ? 'disabled' : ''}>+</button></div>` : f > 0 ? `<button class="add" data-act="more" data-id="${esc(h.id)}" aria-label="${esc(tr('add') + ' ' + x)}">${tr('add')}</button>` : `<span class="gone">${tr('gone')}</span>`; };
+  /* what the owner adds or changes in My stall is laid over the starting list. Names are stripped of markup here, so every screen can print them. */
+  const BASE = CROPS.map(c => ({ ...c })), plain = s => String(s || '').replace(/[<>&"'`]/g, '').trim().slice(0, 40);
+  function syncItems() {
+    const all = BASE.map(c => ({ ...c }));
+    Object.entries(S.items).forEach(([id, x]) => { if (!/^[a-z0-9]+$/i.test(id)) return; const old = all.find(c => c.id === id), en = plain(x.en) || old?.en || 'Item', teName = plain(x.te) || old?.te || en;
+      const it = { ...(old || { id, custom: true, words: [] }), en, te: teName, kind: AISLES.includes(x.kind) && x.kind !== 'rice' ? x.kind : old?.kind || 'veg', photo: /^(https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/village-photos\/[\w./-]+|data:image\/jpeg;base64,[A-Za-z0-9+/=]+)$/.test(x.photo || '') ? x.photo : '' };
+      if ('unit' in x) { delete it.unit; delete it.wt; if (['L', 'dozen', 'piece', 'bunch'].includes(x.unit)) { it.unit = x.unit; it.wt = { L: 1, dozen: .7, piece: .6, bunch: .25 }[x.unit]; } }
+      it.words = [...new Set([...it.words, en.toLowerCase(), teName])]; if (old) all[all.indexOf(old)] = it; else all.push(it); });
+    CROPS.splice(0, CROPS.length, ...all); Object.keys(CROP).forEach(k => delete CROP[k]); all.forEach(c => { CROP[c.id] = c; TINT[c.id] ||= '#ffe39a'; });
+  }
+  const picture = (c, full) => c.photo ? `<img class="crate photo ${full ? '' : 'dim'}" src="${c.photo}" alt="" loading="lazy">` : ART.spot(c.id, full);
+  /* a fixed spot: filled when a farmer has the item, and still there, empty, when nobody does */
+  const spot = (c, all) => {
+    const here = all.filter(h => h.crop === c.id).sort((a, b) => (free(b) > 0) - (free(a) > 0) || a.price - b.price), h = here.find(x => ui.basket[x.id]) || here[0], st = state(c.id), full = !!h && free(h) > 0;
+    const head = `<h3>${cn(c.id)}<span lang="${te() ? 'en' : 'te'}">${te() ? c.en : c.te}</span></h3>`, art = picture(c, full || c.advance);
+    if (c.advance) return `<article class="spot"><a class="shelf" href="#first-farm" aria-label="${esc(cn(c.id))}">${art}</a>${head}<p class="who">${esc(nm(V.firstFarm))}</p><a class="add link" href="#first-farm">${tr('book')}</a></article>`;
+    if (!h) return `<article class="spot none"><div class="shelf">${art}</div>${head}<p class="who">${tr(st === 'soon' ? 'soon' : 'notToday')}</p></article>`;
+    return `<article class="spot"><button class="shelf" data-act="look" data-id="${esc(h.id)}" aria-label="${esc(cn(c.id) + ', ' + nm(farmer(h.farmerId)))}">${art}</button>${head}<p class="price"><b>${rs(ST.split(h, set()).pay)}</b> ${per(c.id)}</p><p class="who">${here.length > 1 ? tr('many', { n: here.length }) : esc(nm(farmer(h.farmerId)))}</p><p class="left">${tr('left', { k: num(here.reduce((a, x) => a + free(x), 0)), u: tr(unit(c.id)) })}</p>${stepper(h)}</article>`; };
+  const match = (c, q) => { const n = q.toLowerCase().trim(); return !n || [c.en, c.te, ...c.words].some(w => w.toLowerCase().includes(n)); };
+  const cart = () => Object.entries(ui.basket).map(([id, kg]) => S.harvests[id] && CROP[S.harvests[id].crop] ? { lot: id, h: { id, ...S.harvests[id] }, kg, p: ST.split(S.harvests[id], set()) } : null).filter(Boolean);
+  const sum = c => Math.round(c.reduce((a, l) => a + l.kg * l.p.pay, 0) * 100) / 100;
+  const T = () => { const t = times(); return { v: te() ? V.nameTe : V.name, h: te() ? V.hub.nameTe : V.hub.name, c: clock(t.cutoff), t: clock(t.saleFrom), a: clock(t.saleFrom), b: clock(t.saleTo), p: te() ? V.point.nameTe : V.point.name, m: V.hub.driveMinutes }; };
+  const hasSample = d => lots(d).some(h => h.sample);
+
+  const phoneOk = p => { const d = p.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); return /^[6-9]\d{9}$/.test(d) ? d : ''; };
+  const code = () => V.orderPrefix + '-' + now().day.slice(5).replace('-', '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[O0I1]/g, 'X');
+  const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+  Object.assign(acts, {
+    lang: () => { ui.lang = te() ? 'en' : 'te'; mem.set('lang', ui.lang); paint(); }, bright: () => { ui.bright = !ui.bright; mem.set('bright', ui.bright); paint(); }
+  });
+
+  const forms = {};
+
+  /* shared by the form, the farmer call and the desk: one lot per farmer, crop and day, so a second call corrects the first */
+  async function addLot(farmerId, crop, kg, source, asked) {
+    const day = saleDay(), old = rows('harvests', day).find(h => h.farmerId === farmerId && h.crop === crop && h.status === 'listed'), price = set().prices[crop] || 0;
+    const part = { kg: Math.max(kg, old?.sold || 0), source, ...(asked > 0 ? { asked } : {}) };
+    if (old) { return await ST.patch('harvests', old.id, part) ? { ...old, ...part } : null; }
+    const h = { farmerId, crop, sold: 0, price, date: day, status: 'listed', ...part };
+    return await ST.set('harvests', newId('h'), h) ? h : null;
+  }
+  const addFarmer = (id, name, crops, calls, how) => ST.set('farmers', id, { name, crops, status: how === 'website form' ? 'new' : 'active', consent: { calls, how, on: now().day }, callTime: times().call });
+
+  const route = () => { const h = location.hash.slice(1); return ['desk', h.startsWith('desk-') ? h.slice(5) : 'today']; };
+  let last = '';
+  function paint() {
+    syncItems();
+    const [v, sub] = route(), main = $('view'), a = document.activeElement, keep = a && a.id && main.contains(a) ? { id: a.id, s: a.selectionStart, e: a.selectionEnd } : null, sx = [...main.querySelectorAll('.scroll')].map(x => x.scrollLeft);
+    document.documentElement.lang = ui.lang;
+    $('nav').innerHTML = '<a href="../">Shop page</a>' + `<button data-act="bright" aria-pressed="${ui.bright}">${tr('bright')}</button>`; document.documentElement.toggleAttribute('data-bright', ui.bright);
+    $('sign').innerHTML = `${esc(te() ? V.nameTe : V.name)}<small>${esc(te() ? V.name : V.nameTe)}</small>`;
+    $('foot').innerHTML = `<p>${tr('notGov')}</p>${ST.auth.role ? `<p>${esc(ST.note)}</p>` : ''}`;
+    const lb = $('lang'); lb.textContent = te() ? 'English' : 'తెలుగు'; lb.lang = te() ? 'en' : 'te';
+    main.innerHTML = views[v](sub); main.className = v;
+    main.querySelectorAll('input[id],textarea[id],select[id]').forEach(e => { if (!(e.id in ui.vals) || e.type === 'radio') return; if (e.type === 'checkbox') e.checked = ui.vals[e.id]; else { const was = e.value; e.value = ui.vals[e.id]; if (e.tagName === 'SELECT' && e.selectedIndex < 0) e.value = was; } });
+    if (keep && $(keep.id)) { $(keep.id).focus({ preventScroll: true }); try { $(keep.id).setSelectionRange(keep.s, keep.e); } catch (e) { /* not a text field */ } }
+    const key = v + sub; if (key !== last) { if (last) scrollTo(0, 0); last = key; } else main.querySelectorAll('.scroll').forEach((x, i) => x.scrollLeft = sx[i] || 0);
+    if (after[v]) after[v](sub);
+  }
+
+  function start() {
+    addEventListener('hashchange', () => { ui.msg = {}; paint(); });
+    document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && b.tagName !== 'INPUT' && b.tagName !== 'SELECT' && acts[b.dataset.act]) acts[b.dataset.act](b); });
+    document.addEventListener('change', e => { const b = e.target; if (b.id) ui.vals[b.id] = b.type === 'checkbox' ? b.checked : b.value; if (b.dataset?.act && acts[b.dataset.act]) acts[b.dataset.act](b); });
+    document.addEventListener('input', e => { if (e.target.id) ui.vals[e.target.id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if ('live' in e.target.dataset && !e.isComposing) paint(); });
+    document.addEventListener('compositionend', e => { if ('live' in e.target.dataset) paint(); });
+    document.addEventListener('submit', e => { e.preventDefault(); const f = forms[e.target.dataset.form]; if (f && !ui.busy) f(e.target); });
+    const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ vals: ui.vals, drop: ui.drop }));
+    const go = d => { if (d && d.vals) { ui.vals = d.vals; ui.drop = d.drop || 'stall'; } document.body.insertAdjacentHTML('beforeend', ART.sprite()); ST.on(paint); paint(); ST.start(); };
+    if (hot && hot.ready) hot.ready(go); else go(hot && hot.data);
+  }
+  return { state, weigh, picture, plain, syncItems, views, acts, forms, after, ui, $, esc, tr, cn, nm, set, times, clock, rs, num, now, plus, saleDay, dayName, rows, lots, free, farmer, unit, note, say, field, val, wipe, addLot, addFarmer, newId, paint, start, splitBar, phoneOk, TINT };
+})();
