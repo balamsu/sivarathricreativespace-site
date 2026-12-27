@@ -17,10 +17,10 @@ window.WORDS = {
   riceT: ['Rice from {f}', '{f} నుంచి బియ్యం'], riceL: ['Rice is harvested by season and keeps well, so it is booked ahead instead of bought daily. Booking opens soon.', 'బియ్యం సీజన్ ప్రకారం వస్తుంది, నిల్వ ఉంటుంది. అందుకే ముందుగా బుక్ చేసుకోవాలి. బుకింగ్ త్వరలో ప్రారంభం.'],   // riceL new
   howT: ['One evening call, one vehicle, one morning sale', 'సాయంత్రం ఒక కాల్, ఒకే బండి, ఉదయం అమ్మకం'], howL: ['This is the plan for each day once orders open. The times may still change.', 'ఆర్డర్లు మొదలయ్యాక ప్రతి రోజూ ఇలా చేయాలనుకుంటున్నాము. సమయాలు మారవచ్చు.'],   // howL new
   h1: ['The village is asked', 'గ్రామాన్ని అడుగుతాము'], h1b: ['Each farmer gets a short Telugu call: what will you pick, and how many kg?', 'ప్రతి రైతుకు తెలుగులో చిన్న కాల్: ఏమి కోస్తారు, ఎన్ని కిలోలు?'],
-  h2: ['You order', 'మీరు ఆర్డర్ చేస్తారు'], h2b: ['Tomorrow’s list opens. Order until {c}, for your home or your shop.', 'రేపటి జాబితా వస్తుంది. {c} వరకు ఇంటికి లేదా దుకాణానికి ఆర్డర్ చేయండి.'],
+  h2: ['You order', 'మీరు ఆర్డర్ చేస్తారు'], h2b: ['Tomorrow’s list opens. Order until {c}, then collect it at the stall.', 'రేపటి జాబితా వస్తుంది. {c} వరకు ఆర్డర్ చేసి, స్టాల్ దగ్గర తీసుకోండి.'],
   h3: ['Picked and weighed', 'కోత, తూకం'], h3b: ['Farmers pick what is ordered. It is weighed in front of them and they get a receipt.', 'ఆర్డర్ అయినంతే కోస్తారు. రైతు ముందే తూకం వేసి రసీదు ఇస్తారు.'],
   h4: ['One vehicle leaves', 'ఒకే బండి బయలుదేరుతుంది'], h4b: ['Everything travels together, about {k} km by road to {h}. Sharing one vehicle splits the cost.', 'అన్నీ కలిసి వెళ్తాయి, {h}కి రోడ్డు మార్గంలో సుమారు {k} కి.మీ. ఒకే బండి కావడంతో రవాణా ఖర్చు పంచుకోవచ్చు.'],
-  h5: ['You collect', 'మీరు తీసుకుంటారు'], h5b: ['Fresh from the village at the {p}, or dropped at your shop in {h}.', 'గ్రామం నుంచి తాజాగా {p} దగ్గర, లేదా {h}లోని మీ దుకాణానికి.'],
+  h5: ['You collect', 'మీరు తీసుకుంటారు'], h5b: ['Fresh from the village at the {p}.', 'గ్రామం నుంచి తాజాగా {p} దగ్గర.'],
   h6: ['Farmers are paid', 'రైతులకు చెల్లింపు'], h6b: ['By UPI, the same day.', 'అదే రోజు UPI ద్వారా.'], sameDay: ['Same day', 'అదే రోజు'],
   gradeT: ['Grades', 'గ్రేడ్లు'], gradeA: ['A: for homes and shops', 'A: ఇళ్లకు, దుకాణాలకు'], gradeB: ['B: for hotels, at a lower price', 'B: హోటళ్లకు, తక్కువ ధరకు'], gradeR: ['Not accepted: goes home with the farmer', 'తీసుకోనిది: రైతు ఇంటికి తీసుకెళ్తారు'],
   sellT: ['Say what you will pick. We bring the buyers and the vehicle.', 'ఏమి కోస్తారో చెప్పండి. కొనేవారు, బండి మా బాధ్యత.'],

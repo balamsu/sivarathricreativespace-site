@@ -27,7 +27,7 @@
     'how-it-works': () => { const st = [[clock(t.call), 'h1'], [`${clock(t.ordersOpen)} – ${clock(t.cutoff)}`, 'h2'], [`${clock(t.collectFrom)} – ${clock(t.collectTo)}`, 'h3'], [clock(t.collectTo), 'h4'], [`${clock(t.saleFrom)} – ${clock(t.saleTo)}`, 'h5'], [tr('sameDay'), 'h6']];
       return `<section class="band"><h1>${tr('howT')}</h1><p class="lead">${tr('howL')}</p>${ART.dawn(esc(V.name))}<ol class="day">${st.map(([a, k]) => `<li><b>${a}</b><div><h2>${tr(k)}</h2><p>${tr(k + 'b')}</p></div></li>`).join('')}</ol></section><section class="band"><h2>${tr('gradeT')}</h2><ul class="plain grades"><li>${tr('gradeA')}</li><li>${tr('gradeB')}</li><li>${tr('gradeR')}</li></ul></section>`; },
     sell: () => `<section class="band sun glass"><div class="two"><div><h1>${tr('sellT')}</h1><p class="lead">${tr('sellL')}</p></div><div class="callcard glass"><h2>${tr('joinSoonT')}</h2><p>${tr('joinSoonL')}</p><a class="big" href="#how-it-works">${tr('how')}</a></div></div></section>`,
-    contact: () => `<section class="band"><h1>${tr('contactT')}</h1><dl class="facts"><div><dt>${tr('cPhone')}</dt><dd>${tr('tba')}</dd></div><div><dt>${tr('cPlace')}</dt><dd>${esc(nm(V))}, ${tr('tba')}</dd></div><div><dt>${tr('cStall')}</dt><dd>${esc(nm(V.point))} (${esc(te() ? V.point.noteTe : V.point.note)})</dd></div></dl><p class="empty">${tr('noData')}</p></section>`
+    contact: () => `<section class="band"><h1>${tr('contactT')}</h1><dl class="facts"><div><dt>${tr('cPhone')}</dt><dd>${tr('tba')}</dd></div><div><dt>${tr('cPlace')}</dt><dd>${esc(nm(V.collect))}</dd></div><div><dt>${tr('cStall')}</dt><dd>${esc(nm(V.point))} (${esc(te() ? V.point.noteTe : V.point.note)})</dd></div></dl><p class="empty">${tr('noData')}</p></section>`
   };
 
   let last = '';
