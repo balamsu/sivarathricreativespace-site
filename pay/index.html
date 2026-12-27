@@ -39,7 +39,7 @@ header .btn{margin-left:auto}
 .hero .sub{color:var(--soft);margin-top:10px;max-width:56ch}
 .apps{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .apps span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
-main{display:grid;gap:20px;padding:22px max(5vw,16px) 40px;grid-template-columns:minmax(0,1fr)}
+main{box-sizing:content-box;display:grid;gap:20px;padding:22px max(5vw,16px) 40px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:880px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}#pay{position:sticky;top:84px;grid-column:2;grid-row:1 / span 3}}
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .box h2{font-size:clamp(22px,4vw,28px);margin-bottom:4px}
