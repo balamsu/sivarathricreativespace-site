@@ -4,6 +4,10 @@ import { BRAND_NAME } from '../lib/brand';
 export default function App({ Component, pageProps }) {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <style jsx global>{`
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; }
+      `}</style>
       <Head>
         <title>{`${BRAND_NAME} | WhatsApp`}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,7 +25,7 @@ export default function App({ Component, pageProps }) {
       >
         {BRAND_NAME}
       </header>
-      <div style={{ flex: 1 }}>
+      <div style={{ flex: 1, minWidth: 0 }}>
         <Component {...pageProps} />
       </div>
       <footer style={{ textAlign: 'center', fontSize: 12, color: '#64748b', padding: '12px 0 18px' }}>

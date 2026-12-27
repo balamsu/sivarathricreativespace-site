@@ -176,7 +176,7 @@ export default function Prelogin() {
     <main style={styles.page}>
       <div style={styles.wrap}>
         <form onSubmit={handleSubmit} style={styles.card} aria-busy={isSubmitting}>
-          <h1 style={styles.title}>{isSetup ? 'Create your admin password' : 'Admin Login'}</h1>
+          <h1 style={styles.title}>{isSetup ? 'Create your admin account' : 'Admin Login'}</h1>
           <p style={styles.subtitle}>
             {isSetup
               ? 'First time here: choose a username and a password of at least 8 characters.'
@@ -257,7 +257,7 @@ export default function Prelogin() {
           ) : null}
 
           <button type="submit" style={submitButtonStyle} disabled={isSubmitting || configured === null}>
-            {isSubmitting ? 'Signing in…' : isSetup ? 'Create password' : 'Login'}
+            {isSubmitting ? 'Signing in…' : isSetup ? 'Create account' : 'Login'}
           </button>
         </form>
       </div>
