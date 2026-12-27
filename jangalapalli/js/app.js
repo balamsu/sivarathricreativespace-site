@@ -62,7 +62,7 @@ window.APP = (() => {
   const hasSample = d => lots(d).some(h => h.sample);
 
   /* the owner opens and closes online orders on the desk. Closed = the opening time is not before the closing time, and then no hours are printed */
-  const noOrders = () => ST.live && !!set().ordersOpen && set().ordersOpen >= set().cutoff;
+  const noOrders = () => ST.live && !((S.settings.main || {}).ordersOpen < set().cutoff);       // also while the shop's own hours have not arrived yet: nobody is invited too early
   const drops = () => set().drops === true, dropTo = () => drops() ? ui.drop : 'stall';                     // a drop at a shop is offered only while the owner has it switched on (shop_delivery in the database). Otherwise everybody collects at the stall
 
   views.home = () => {
@@ -102,8 +102,8 @@ window.APP = (() => {
   views['how-it-works'] = () => { const t = times(), x = T(), ex = lots(saleDay()).find(h => !h.pay) || { crop: 'tomato', price: set().prices.tomato || V.settings.prices.tomato, sample: true };
     const st = [[clock(t.call), 'h1', 'h1b'], [clock(t.cutoff), 'h2', 'h2b'], [`${clock(t.collectFrom)} – ${clock(t.collectTo)}`, 'h3', 'h3b'], [clock(t.collectTo), 'h4', 'h4b'], [`${clock(t.saleFrom)} – ${clock(t.saleTo)}`, 'h5', 'h5b'], [te() ? 'అదే రోజు' : 'Same day', 'h6', 'h6b']];
     return `<section class="band"><h1>${tr('howT')}</h1>${noOrders() ? `<p class="lead">${tr('howClosed')}</p>` : ''}${ART.dawn(esc(V.name))}<ol class="day">${st.map(([a, b, c]) => `<li><b>${a}</b><div><h2>${tr(b)}</h2><p>${esc(tr(c, x))}</p></div></li>`).join('')}</ol></section>
-    ${hidden() ? '' : `<section class="band sun glass"><div class="two top"><div><h2>${tr('priceT')}</h2><p>${esc(tr('priceL', { x: cn(ex.crop) }))}</p><p>${tr(set().model === 'commission' ? 'modelCommission' : 'modelBuy')}</p></div><div><p class="price xl"><b>${rs(ST.split(ex, set()).pay)}</b> ${per(ex.crop)}</p>${splitBar(ST.split(ex, set()))}${ST.live && !ex.sample ? '' : `<p class="quiet">${tr('sampleNote')}</p>`}</div></div></section>`}
-    <section class="band"><h2>${tr('gradeT')}</h2>${hidden() ? `<p>${tr(set().model === 'commission' ? 'modelCommission' : 'modelBuy')}</p>` : ''}<ul class="plain grades"><li>${tr('gradeA')}</li><li>${tr('gradeB')}</li><li>${tr('gradeR')}</li></ul></section>`; };
+    ${hidden() || ST.live && ex.sample ? '' : `<section class="band sun glass"><div class="two top"><div><h2>${tr('priceT')}</h2><p>${esc(tr('priceL', { x: cn(ex.crop) }))}</p><p>${tr(set().model === 'commission' ? 'modelCommission' : 'modelBuy')}</p></div><div><p class="price xl"><b>${rs(ST.split(ex, set()).pay)}</b> ${per(ex.crop)}</p>${splitBar(ST.split(ex, set()))}${ST.live && !ex.sample ? '' : `<p class="quiet">${tr('sampleNote')}</p>`}</div></div></section>`}
+    <section class="band"><h2>${tr('gradeT')}</h2>${hidden() || ST.live && ex.sample ? `<p>${tr(set().model === 'commission' ? 'modelCommission' : 'modelBuy')}</p>` : ''}<ul class="plain grades"><li>${tr('gradeA')}</li><li>${tr('gradeB')}</li><li>${tr('gradeR')}</li></ul></section>`; };
 
   views.sell = () => { const fs = rows('farmers').filter(f => f.status === 'active'), on = CROPS.filter(c => !c.advance && state(c.id) === 'on');
     return `<section class="band sun glass"><div class="two"><div><h1>${tr('sellT')}</h1><p class="lead">${tr('sellL')}</p></div><div class="callcard glass"><h2>${tr('callT')}</h2>${views.call ? `<p>${tr('callL')}</p><a class="big" href="#call">${tr('callGo')}</a>` : `<p>${tr('callLive')}</p>`}</div></div></section>
