@@ -47,8 +47,8 @@ main{padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(40px,6vw,80px)}
 main .wrap{max-width:780px;margin:0}
 .box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:1.2em 0}
 .box p:last-child{margin-bottom:0}
-mark.chk{background:#1e3a8a;color:inherit;padding:0 4px;border-radius:4px}
-mark.todo{background:#FDE68A;color:#1E1B4B;padding:0 4px;border-radius:4px;font-weight:600}
+
+
 footer{border-top:1px solid var(--line);padding:30px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:14px;color:var(--soft)}
 footer p{margin:0}
@@ -80,8 +80,6 @@ main .wrap.doc{max-width:1240px;margin:0 auto;display:grid;grid-template-columns
 .toc a.on{font-weight:700}
 @media(min-width:1000px){main .wrap.doc{grid-template-columns:270px minmax(0,780px);gap:64px}.toc{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 20px}.toc summary::after{display:none}.toc a{padding:6px 0}.body section:first-of-type{border-top:0;padding-top:0}}
 @media print{header,.tabs,.toc,.bigname{display:none}body{background:#fff!important;color:#000}}
-mark.ask{background:#FDE68A;color:#1E1B4B;padding:0 5px;border-radius:4px;font-weight:600}
-mark.ask sup{font-size:.7em;margin-left:3px;line-height:0}
 /*end doc*/
 </style>
 </head>
@@ -202,7 +200,7 @@ mark.ask sup{font-size:.7em;margin-left:3px;line-height:0}
 <ul>
 <li>Enquiries that don't turn into work, including calls to our own number: up to 12 months, then deleted.</li>
 <li>Client details: while we work together, and up to 6 months after the work ends, unless you ask us to delete them sooner.</li>
-<li>Call transcripts, summaries and call details on a client's line: while the client uses the service, then deleted within <mark class="ask" data-choice="6">30 days<sup>6</sup></mark> after it ends. A client can ask us to delete a call sooner.</li>
+<li>Call transcripts, summaries and call details on a client's line: while the client uses the service, then deleted within 30 days after it ends. A client can ask us to delete a call sooner.</li>
 <li>Call recordings: Sarvam holds these under its own rules. When we delete a call at your request, we also ask Sarvam to delete the recording.</li>
 <li>Invoices and payment records: as long as tax and accounting laws require.</li>
 </ul><p>If a law tells us to keep something longer, we keep only that part and only for that long.</p>
