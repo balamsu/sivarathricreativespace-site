@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Find my photos</title>
-<meta name="claude:search" content="A working demo of face search for event photographers. The photographer makes an event and adds photos from the device, a zip file or a Google Drive folder; a guest agrees, takes a selfie and gets only the photos they are in, then downloads them. White gallery look with wedding red and marigold, in English and Telugu. Also called selfie photo finder or wedding photo sharing.">
+<meta name="claude:search" content="A working demo of face search for event photographers. The photographer makes an event and adds photos from the device, Google Drive or a zip file; a guest agrees, takes a selfie and gets only the photos they are in, then downloads them. White gallery look with wedding red and marigold, in English and Telugu. Also called selfie photo finder or wedding photo sharing.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Anek+Telugu:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header>
@@ -88,7 +88,6 @@
         <h3 class="d-on">Or without a link</h3>
         <p>On a phone, press the button, open the menu ☰ and tap Drive. On a computer, download the folder from Drive and choose the zip file here. Don’t unzip it.</p>
         <p class="go"><label class="btn" for="dFiles">Choose photos or a zip file<input id="dFiles" type="file" multiple></label><a class="btn line" href="#guide">Step by step guide</a></p>
-        <p class="small d-off">Loading a whole folder from its link isn’t switched on yet.</p>
       </div>
       <div id="scan" class="scan" hidden><p id="scanText" role="status"></p><progress id="scanBar" max="1" value="0"></progress><button class="btn line sm" id="scanStop">Stop</button></div>
       <p id="scanDone" class="note" role="status"></p>
@@ -160,11 +159,11 @@
 
 <script src="lib/face-api.js"></script>
 <script src="lib/qrcode.js"></script>
-<script src="engine.js?v=2"></script>
-<script src="words.js?v=2"></script>
-<script src="store.js?v=2"></script>
+<script src="engine.js?v=3"></script>
+<script src="words.js?v=3"></script>
+<script src="store.js?v=3"></script>
 <script src="drive-key.js"></script>
-<script src="drive.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="drive.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

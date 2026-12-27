@@ -130,7 +130,7 @@ function sharing(e, ps) {
   $('link').textContent = link || 'The link appears once this page is published.'; $('copyLink').hidden = !link;
   $('qr').innerHTML = ''; if (link) { const q = qrcode(0, 'M'); q.addData(link); q.make(); $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
   $('linkNote').textContent = e.id === SAMPLE ? 'The sample wedding opens on any phone that can open this page.' : phones ? `This link opens on guests’ own phones, for the ${e.share.n} photo${e.share.n === 1 ? '' : 's'} in the guest file.`
-    : `This link opens only on this device. ${!Drive.on ? 'Guests’ own phones need the Drive folder link, which isn’t switched on yet.' : mine ? 'To let guests use their own phones, make the guest file below.' : 'To let guests use their own phones, load the photos from a Drive folder link.'}`;
+    : !Drive.on ? 'This event opens only on this device, so guests search here.' : `This link opens only on this device. ${mine ? 'To let guests use their own phones, make the guest file below.' : 'To let guests use their own phones, load the photos from a Drive folder link.'}`;
   $('phones').hidden = !Drive.on || !mine || !!e.closed || e.id === SAMPLE; if ($('phones').hidden) return;
   $('phoneFolder').href = Drive.folderUrl(e.drive); $('mkFile').textContent = e.share ? 'Make the guest file again' : 'Make the guest file';
   $('phoneSteps').hidden = !e.share; $('phoneName').textContent = e.share?.name ?? '';
@@ -158,7 +158,7 @@ const LEFT = { video: n => many(n, 'video'), heic: n => `${many(n, 'iPhone HEIC 
 const leftWords = l => { const t = Object.entries(l).map(([k, n]) => LEFT[k](n)); return t.length ? ` Not included: ${t.join(', ')}.` : ''; };
 const names = l => l.length > 6 ? `${l.slice(0, 6).join(', ')} and ${l.length - 6} more` : l.join(', ');
 const DRIVE_SAYS = {
-  off: 'Folder links aren’t switched on yet.', empty: 'Paste the folder’s link first.',
+  off: 'Folder links are off on this site.', empty: 'Paste the folder’s link first.',
   notdrive: 'That isn’t a Google Drive link. In Drive, open the folder’s Share box, press Copy link and paste it here.',
   onefile: 'That link opens a single file, not a folder. Copy the link of the folder that holds the photos.',
   mydrive: 'That link opens your own Drive page, not one folder. Open the event’s folder, press Share, then Copy link.',
@@ -293,7 +293,7 @@ async function driveGuest(part) {
     guestPage();
   } catch (z) {
     if (location.hash !== here) return; const again = ['net', 'slow'].includes(z?.code);
-    again ? tell('m_netT', 'm_netP', 'm_again', () => driveGuest(part)) : tell('m_goneT', z?.code === 'off' || z?.code === 'key' ? 'm_offP' : 'm_goneP', 'm_home', () => { location.hash = 'start'; });
+    again ? tell('m_netT', 'm_netP', 'm_again', () => driveGuest(part)) : tell('m_goneT', z?.code === 'key' ? 'm_offP' : 'm_goneP', 'm_home', () => { location.hash = 'start'; });
   }
 }
 function guestPage() {
@@ -365,8 +365,8 @@ const bold = t => t.split('*').map((x, i) => i % 2 ? el('b', { textContent: x })
 function guide() {
   const g = GUIDE[lang], v = $('v-guide'); v.lang = lang; $('gd-title').textContent = g.title; $('gd-intro').textContent = g.intro;
   const part = p => { const o = el('ol', { className: 'steps' }, ...p.steps.map(s => el('li', {}, ...[].concat(s).map(l => el('p', {}, ...bold(l)))))); return [el('h2', { textContent: p.title }), ...(p.note ? [el('p', {}, ...bold(p.note))] : []), o]; };
-  const two = el('section', {}, ...part(g.two)); if (!Drive.on) two.querySelector('h2').after(el('p', { className: 'agree', textContent: g.soon }));
-  $('gd-body').replaceChildren(el('section', {}, ...part(g.one)), two, el('section', {}, ...part(g.stop)), el('section', {}, el('h2', { textContent: g.know.title }), el('ul', { className: 'plain' }, ...g.know.lines.map(l => el('li', {}, ...bold(l))))));
+  const all = Drive.on ? [g.one, g.two, g.stop] : [{ ...g.one, title: g.solo }];
+  $('gd-body').replaceChildren(...all.map(p => el('section', {}, ...part(p))), el('section', {}, el('h2', { textContent: g.know.title }), el('ul', { className: 'plain' }, ...g.know.lines.concat(Drive.on ? g.know.two : []).map(l => el('li', {}, ...bold(l))))));
 }
 for (const n of document.querySelectorAll('.d-on')) n.hidden = !Drive.on; for (const n of document.querySelectorAll('.d-off')) n.hidden = Drive.on;
 
