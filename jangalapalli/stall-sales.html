@@ -26,9 +26,9 @@ button[aria-pressed=true],.main{background:var(--amber);color:var(--amberink);bo
 <p class="quiet" id="lead">Nellore stall. Sample crops and prices. Nothing here is saved, sent or paid.</p>
 <nav class="tabs" id="tabs" aria-label="Screens"></nav>
 <div id="view"></div>
-</main><script src="js/config.js?v=6dd819b1ca"></script><script src="js/shop-live.js?v=6dd819b1ca"></script>
+</main><script src="js/config.js?v=4788d5728e"></script><script src="js/shop-live.js?v=4788d5728e"></script>
 <script>/* No key yet, the wrong stage, or a file that did not load: say so. The sample records never show at the public address */
-{ const C = window.VILLAGE_DB || {}; C.lib = 'js/vendor/supabase.js?v=6dd819b1ca'; window.AT_TIME = k => { const [h, m] = C.times[k].split(':'); return (h % 12 || 12) + (m === '00' ? '' : ':' + m) + (h < 12 ? ' AM' : ' PM'); };
+{ const C = window.VILLAGE_DB || {}; C.lib = 'js/vendor/supabase.js?v=4788d5728e'; window.AT_TIME = k => { const [h, m] = C.times[k].split(':'); return (h % 12 || 12) + (m === '00' ? '' : ':' + m) + (h < 12 ? ' AM' : ' PM'); };
   if (!window.SHOP_LIVE || !['team', 'open'].includes(C.stage) || /^sb_secret_/.test(C.key)) window.SHOP_LIVE = { gate: () => { const p = document.createElement('section'); p.className = 'glass'; p.id = 'gate'; p.textContent = 'This screen is not open yet.'; document.querySelector('header').after(p); return new Promise(() => {}); } }; }
 </script>
 <script>{
