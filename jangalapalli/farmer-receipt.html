@@ -38,9 +38,9 @@ label{display:block;font-weight:700;font-size:14px}label input,label select{disp
 <div class="pay"><label for="amt">Amount ₹<input id="amt" inputmode="decimal" autocomplete="off"></label><label for="how">Paid by<select id="how"><option value="upi">UPI</option><option value="cash">Cash</option><option value="bank">Bank</option></select></label><label for="ref" id="refl">Transaction number<input id="ref" autocomplete="off" maxlength="40"></label><button class="main" id="paid">Record payment</button></div><p class="msg" id="msg" role="status"></p><ul id="past" class="past"></ul></section></div>
 <div><section class="slip" id="slip" aria-label="Receipt"></section><div class="row under"><button class="main" id="copy">Copy receipt for WhatsApp</button></div></div></div>
 <section class="glass list"><h2 id="sumup"></h2><ul id="all"></ul></section>
-</main><script src="js/config.js?v=9d040269bc"></script><script src="js/shop-live.js?v=9d040269bc"></script>
+</main><script src="js/config.js?v=82f64e4c86"></script><script src="js/shop-live.js?v=82f64e4c86"></script>
 <script>/* No key yet, the wrong stage, or a file that did not load: say so. The sample records never show at the public address */
-{ const C = window.VILLAGE_DB || {}; C.lib = 'js/vendor/supabase.js?v=9d040269bc';
+{ const C = window.VILLAGE_DB || {}; C.lib = 'js/vendor/supabase.js?v=82f64e4c86';
   if (!window.SHOP_LIVE || !['team', 'open'].includes(C.stage) || /^sb_secret_/.test(C.key)) window.SHOP_LIVE = { gate: () => { const p = document.createElement('section'); p.className = 'glass'; p.id = 'gate'; p.textContent = 'This screen is not open yet.'; document.querySelector('header').after(p); return new Promise(() => {}); } }; }
 </script>
 <script>{
