@@ -36,7 +36,7 @@ nav a:hover{color:#fff}
 header .btn{flex:none;min-height:44px;padding:6px 18px;white-space:nowrap}
 /* one line at every width: where the links don't fit, they move into this menu */
 header details.menu{display:none;position:relative;flex:none;border:0}
-header details.menu summary{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+header details.menu summary{display:grid;place-items:center;place-content:center;width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
 header details.menu summary::after{content:none}
 header details.menu>div{position:absolute;right:0;top:calc(100% + 10px);display:grid;gap:2px;width:max-content;min-width:210px;max-height:calc(100vh - 84px);overflow:auto;padding:8px;border:1px solid var(--line);border-radius:16px;background:#1E1B4B;box-shadow:0 18px 44px rgba(0,0,0,.45)}
 header details.menu>div a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;font-weight:600;font-size:16px;color:#fff;text-decoration:none}
