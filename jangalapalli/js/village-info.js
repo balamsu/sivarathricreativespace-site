@@ -13,7 +13,7 @@ window.VILLAGE_INFO = {
 "satellite": {"tile": "44PLA", "halfMetres": 2000},
 "sky": {"south": 10, "west": 76, "north": 18, "east": 84, "towns": [{"name": "Chennai", "nameTe": "చెన్నై", "lat": 13.083, "lon": 80.27}, {"name": "Bengaluru", "nameTe": "బెంగళూరు", "lat": 12.972, "lon": 77.594}, {"name": "Vijayawada", "nameTe": "విజయవాడ", "lat": 16.506, "lon": 80.648}]},
 "facts": [
-  {"label": ["Where it is", "ఎక్కడ ఉంది"], "text": ["A hamlet in Pellakur mandal, Tirupati district, Andhra Pradesh", "ఆంధ్రప్రదేశ్, తిరుపతి జిల్లా, పెళ్లకూరు మండలంలోని ఒక పల్లె"], "year": "", "from": ["gp", "mandal", "osm"]},
+  {"label": ["Where it is", "ఎక్కడ ఉంది"], "text": ["A hamlet in Anakavolu panchayat, Pellakur mandal, Tirupati district, Andhra Pradesh", "ఆంధ్రప్రదేశ్, తిరుపతి జిల్లా, పెళ్లకూరు మండలం, అనకవోలు పంచాయతీలోని ఒక పల్లె"], "year": "", "from": ["gp", "mandal", "osm"]},
   {"label": ["Nearest town", "దగ్గరి పట్టణం"], "text": ["Naidupeta, 17 to 18 km by road, about 35 to 40 minutes by car", "నాయుడుపేట, రోడ్డు మార్గంలో 17 నుంచి 18 కి.మీ., కారులో సుమారు 35 నుంచి 40 నిమిషాలు"], "year": "2026", "from": ["gmap"]},
   {"label": ["Nearest railway station", "దగ్గరి రైల్వే స్టేషన్"], "text": ["Naidupeta (NYP), on the Chennai to Vijayawada line", "నాయుడుపేట (NYP), చెన్నై - విజయవాడ మార్గంలో"], "year": "", "from": ["rail"]},
   {"label": ["River", "నది"], "text": ["Swarnamukhi, about 2 km to the south-east", "స్వర్ణముఖి, ఆగ్నేయంగా సుమారు 2 కి.మీ."], "year": "", "from": ["osm"]},

@@ -26,9 +26,9 @@ button[aria-pressed=true],.main{background:var(--amber);color:var(--amberink);bo
 <p class="quiet" id="lead">Naidupeta stall, 28 Dec 2026, 8 to 10 AM. Sample crops and prices. Nothing here is saved, sent or paid.</p>
 <nav class="tabs" id="tabs" aria-label="Screens"></nav>
 <div id="view"></div>
-</main><script src="js/config.js?v=0972a58bef"></script><script src="js/shop-live.js?v=0972a58bef"></script>
+</main><script src="js/config.js?v=eb4d79185f"></script><script src="js/shop-live.js?v=eb4d79185f"></script>
 <script>/* No key yet, the wrong stage, or a file that did not load: say so. The sample records never show at the public address */
-{ const C = window.VILLAGE_DB || {}; C.lib = 'js/vendor/supabase.js?v=0972a58bef';
+{ const C = window.VILLAGE_DB || {}; C.lib = 'js/vendor/supabase.js?v=eb4d79185f';
   if (!window.SHOP_LIVE || !['team', 'open'].includes(C.stage) || /^sb_secret_/.test(C.key)) window.SHOP_LIVE = { gate: () => { const p = document.createElement('section'); p.className = 'glass'; p.id = 'gate'; p.textContent = 'This screen is not open yet.'; document.querySelector('header').after(p); return new Promise(() => {}); } }; }
 </script>
 <script>{
