@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Find my photos</title>
+<meta name="claude:search" content="A working demo of face search for event photographers. The photographer makes an event and adds photos; a guest agrees, takes a selfie and gets only the photos they are in, then downloads them. White gallery look with wedding red and marigold, in English and Telugu. Also called selfie photo finder or wedding photo sharing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700;800&family=Anek+Telugu:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#start"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11V6a2 2 0 0 1 2-2h5M21 4h5a2 2 0 0 1 2 2v5M28 21v5a2 2 0 0 1-2 2h-5M11 28H6a2 2 0 0 1-2-2v-5"/><circle cx="16" cy="13" r="4"/><path d="M8.5 24c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg><span>Find my photos</span></a>
+  <nav aria-label="Demo sides">
+    <a href="#desk" data-side="desk">Photographer</a>
+    <a href="#guest-sample" data-side="guest">Guest</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- START -->
+<section id="v-start" class="view" hidden>
+  <div class="hero">
+    <div class="in">
+      <div class="say">
+        <h1>One selfie. Only your photos.</h1>
+        <p>The photographer adds the event photos once. Each guest opens the event link, takes a selfie and downloads the photos they are in.</p>
+        <p class="go"><a class="btn big" href="#guest-sample">Try it as a guest</a><a class="btn big line" href="#desk">Open the photographer’s desk</a></p>
+      </div>
+      <figure class="pic" aria-label="A guest’s selfie beside the four wedding photos it found">
+        <div class="self"><img src="sample/selfie-g05.jpg" alt="Sample guest’s selfie"><figcaption>Selfie</figcaption></div>
+        <div class="found" id="heroFound"></div>
+      </figure>
+    </div>
+  </div>
+  <div class="in three">
+    <div><h2>Photographer</h2><p>Makes an event, adds photos and shares one link or QR code. Faces are matched by number patterns, never by name.</p></div>
+    <div><h2>Guest</h2><p>Agrees first, in English or Telugu. The selfie searches this one event and is deleted straight after.</p></div>
+    <div><h2>After the event</h2><p>On the closing date all face data is erased. Guests can ask for a photo to be removed at any time before that.</p></div>
+  </div>
+  <p class="in small">This is a working demo. The matching is real and runs inside this browser: photos and selfies are not sent anywhere. Photos you add here stay on this device, so another phone can open only the sample wedding. The sample guests are computer-made people.</p>
+</section>
+
+<!-- DESK -->
+<section id="v-desk" class="view" hidden>
+  <div class="in head"><div><h1>Your events</h1><p>Photos you add stay in this browser on this device.</p></div><button class="btn" id="newEvent">New event</button></div>
+  <div class="in"><div id="events" class="cards"></div></div>
+  <form id="eventForm" class="in sheet" hidden>
+    <h2>New event</h2>
+    <div class="grid2">
+      <label for="e-name">Event name<input id="e-name" required maxlength="80" placeholder="Ravi and Lakshmi’s wedding"></label>
+      <label for="e-date">Event date<input id="e-date" type="date" required></label>
+      <label for="e-studio">Photographer or studio<input id="e-studio" required maxlength="80" placeholder="Studio name"></label>
+      <label for="e-contact">Phone or email guests can write to<input id="e-contact" required maxlength="80" placeholder="Shown to guests on the consent page"></label>
+      <label for="e-close">Face search closes on<input id="e-close" type="date" required></label>
+      <label for="e-level">How sure a match must be
+        <select id="e-level"><option value="strict">Strict: fewest wrong photos</option><option value="balanced" selected>Balanced</option><option value="wide">Wide: finds more, may show a wrong photo</option></select></label>
+    </div>
+    <label class="tick" for="e-live"><input type="checkbox" id="e-live"><span>Guests must take the selfie with the camera. They can’t upload a picture of someone else.</span></label>
+    <label class="tick" for="e-rights"><input type="checkbox" id="e-rights" required><span>I took these photos or have permission to use them, and the hosts know guests will find photos by face.</span></label>
+    <p class="err" id="e-err" role="alert"></p>
+    <p class="go"><button class="btn">Make the event</button><button type="button" class="btn line" id="e-cancel">Cancel</button></p>
+  </form>
+</section>
+
+<!-- EVENT (photographer) -->
+<section id="v-event" class="view" hidden>
+  <div class="in head"><div><a class="back" href="#desk">All events</a><h1 id="ev-name"></h1><p id="ev-meta"></p></div><a class="btn" id="ev-guest" href="#">Open as a guest</a></div>
+  <div class="in cols">
+    <div>
+      <div class="drop" id="drop">
+        <h2>Add photos</h2>
+        <p>JPEG, PNG or WebP. Each photo is checked for faces on this device. Large photos take a few seconds each, so keep the page open.</p>
+        <label class="btn" for="files">Choose photos<input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+      </div>
+      <div id="scan" class="scan" hidden><p id="scanText" role="status"></p><progress id="scanBar" max="1" value="0"></progress><button class="btn line sm" id="scanStop">Stop</button></div>
+      <p id="scanDone" class="note" role="status"></p>
+      <div id="reqBox" hidden><h2>Removal requests</h2><div id="reqs"></div></div>
+      <h2 id="ev-count"></h2>
+      <div id="ev-photos" class="wall"></div>
+    </div>
+    <aside>
+      <div class="box share"><h2>Share with guests</h2><div id="qr"></div><p class="url" id="link"></p><p class="go"><button class="btn sm" id="copyLink">Copy link</button></p><p class="small" id="linkNote"></p></div>
+      <div class="box"><h2>A child’s photos</h2><p>When you have checked in person that someone is the parent or guardian, give them a one-time number. It works for one search.</p><p class="go"><button class="btn line sm" id="mkCode">Make a one-time number</button></p><p class="code" id="codeOut" aria-live="polite"></p></div>
+      <div class="box"><h2>Close the event</h2><p id="closeText"></p><p class="go"><button class="btn line sm" id="closeNow">Erase face data now</button><button class="btn line sm bad" id="delEvent">Delete event</button></p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- GUEST -->
+<section id="v-guest" class="view" hidden>
+  <div class="cover" id="g-cover"><div class="in"><h1 id="g-name"></h1><p id="g-meta"></p><div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="te" aria-pressed="false" lang="te">తెలుగు</button></div></div></div>
+
+  <div class="in narrow step" id="g-consent" hidden>
+    <h2 data-t="c_title"></h2>
+    <ul class="plain"><li data-t="c_1"></li><li data-t="c_2"></li><li data-t="c_3"></li><li data-t="c_4"></li><li id="g-ends"></li></ul>
+    <fieldset><legend data-t="c_who"></legend>
+      <label class="tick" for="w-me"><input type="radio" name="who" id="w-me" value="me"><span data-t="c_me"></span></label>
+      <label class="tick" for="w-kid"><input type="radio" name="who" id="w-kid" value="kid"><span data-t="c_kid"></span></label>
+      <div id="kidBox" hidden><p data-t="c_kidhow"></p><label for="g-onetime"><span data-t="c_kidnum"></span><input id="g-onetime" name="one-time" inputmode="numeric" maxlength="6" autocomplete="off"></label></div>
+    </fieldset>
+    <label class="tick agree" for="g-agree"><input type="checkbox" id="g-agree"><span id="g-agreeText"></span></label>
+    <p class="err" id="g-err" role="alert"></p>
+    <p class="go"><button class="btn big" id="g-next" data-t="c_go"></button></p>
+    <p class="small" id="g-contact"></p>
+  </div>
+
+  <div class="in narrow step" id="g-selfie" hidden>
+    <h2 data-t="s_title"></h2><p data-t="s_tip"></p>
+    <div class="cam" id="cam"><video id="video" playsinline muted hidden></video><svg viewBox="0 0 300 400" aria-hidden="true"><ellipse cx="150" cy="180" rx="92" ry="124"/></svg></div>
+    <p class="err" id="s-err" role="alert"></p>
+    <p class="go"><button class="btn big" id="camBtn" data-t="s_open"></button><label class="btn big line" for="selfieFile" id="upBtn"><span data-t="s_upload"></span><input id="selfieFile" type="file" accept="image/*"></label></p>
+    <div id="borrow" hidden><h3 data-t="s_borrow"></h3><div class="faces" id="borrowFaces"></div></div>
+  </div>
+
+  <div class="in narrow step" id="g-work" hidden><div class="spin" aria-hidden="true"></div><p id="workText" role="status"></p></div>
+
+  <div class="in step" id="g-results" hidden>
+    <div class="head"><div><h2 id="r-title"></h2><p id="r-sub"></p></div></div>
+    <div class="bar" id="r-bar"><button class="btn" id="dlAll" data-t="r_all"></button><button class="btn line" id="dlSel" disabled></button><span class="note" id="dlNote" role="status"></span></div>
+    <div id="r-wall" class="wall pick"></div>
+    <div class="after"><button class="btn line" id="again" data-t="r_again"></button><button class="btn line" id="finish" data-t="r_finish"></button><button class="btn line bad" id="stopMe" data-t="r_stop"></button></div>
+    <p class="small" data-t="r_stopnote" id="stopNote"></p>
+  </div>
+
+  <div class="in narrow step" id="g-msg" hidden><h2 id="m-title"></h2><p id="m-text"></p><p class="go"><button class="btn" id="m-btn"></button></p></div>
+</section>
+</main>
+
+<footer><div class="in"><p>Demo by Sivarathri Creative Space. Sample guests are computer-made with CC0 MakeHuman data. Face matching: face-api 1.7.15, MIT licence.</p><p><button class="textbtn" id="wipe">Erase everything this demo saved here</button></p></div></footer>
+
+<dialog id="viewer" aria-label="Photo"><button class="x" id="vx" aria-label="Close">×</button><img id="vimg" alt=""><div class="vbar"><button class="btn line sm" id="vprev" aria-label="Previous photo">‹</button><button class="btn sm" id="vdl"></button><button class="btn line sm" id="vnot"></button><button class="btn line sm" id="vrem"></button><button class="btn line sm" id="vnext" aria-label="Next photo">›</button></div><p class="note" id="vnote" role="status"></p></dialog>
+<dialog id="ask" aria-labelledby="askT"><h2 id="askT"></h2><p id="askP"></p><p class="go"><button class="btn" id="askYes"></button><button class="btn line" id="askNo"></button></p></dialog>
+
+<script src="lib/face-api.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="engine.js"></script>
+<script src="words.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
