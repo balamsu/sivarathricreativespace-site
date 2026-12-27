@@ -1,0 +1,32 @@
+/* Glass aurora look for the Jangalapalli pages.
+   Colours follow the live sivarathricreativespace.in Voice and CRM pages.
+   How to use: copy this file or paste it in AFTER your own :root block, then give panels class="glass".
+   Font: Plus Jakarta Sans 500;700;800 + Noto Sans Telugu 400;600;800 (Google Fonts).
+   Built for cheap phones: one fixed background layer, and real blur only on wide screens with a mouse.
+   Sunlight mode: set data-bright on <html> for dark text on white. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;
+--bg:#141235;--ink:#fff;--soft:#e1def9;--line:rgba(255,255,255,.28);
+--panel:linear-gradient(150deg,#56386a,#262256 38%,#262256 66%,#1a4458); /* phones: solid with aurora tint, so text stays clear */
+--glass:rgba(255,255,255,.09);       /* wide screens: see-through */
+--well:rgba(255,255,255,.1);         /* inputs and quiet buttons */
+--bubble:#3a3685;--amber:#fbbf24;--amberink:#1e1b4b;--hot:#fcd34d;
+--mint:#6ee7b7;--rose:#fda4af;--ring:#fbbf24;--shade:rgba(0,0,0,.24);--rim:rgba(255,255,255,.16);
+--a1:rgba(245,158,11,.42);--a2:rgba(236,72,153,.26);--a3:rgba(20,184,166,.24);--a4:rgba(245,158,11,.18);
+--font:"Plus Jakarta Sans","Noto Sans Telugu","Nirmala UI",system-ui,sans-serif;
+/* old names, so existing rules pick the look up */
+--sun:transparent;--sunink:var(--ink);--deep:transparent;--deepink:var(--ink);--pale:rgba(251,191,36,.18);
+--red:var(--amber);--tomato:var(--amber);--onred:var(--amberink);--leaf:var(--mint)}
+:root[data-bright],:root[data-bright][data-theme]{color-scheme:light;
+--bg:#fff;--ink:#141235;--soft:#3a3763;--line:#a9a4d6;--panel:linear-gradient(150deg,#fff3d2,#fff 38%,#fff 66%,#e6f7f4);--glass:rgba(255,255,255,.94);--well:#f3f2fd;
+--bubble:#e4e2fb;--hot:#9a3412;--mint:#0b6b3f;--rose:#a51d3a;--ring:#4338ca;--shade:rgba(30,27,75,.14);--rim:#fff;
+--a1:rgba(245,158,11,.3);--a2:rgba(236,72,153,.14);--a3:rgba(20,184,166,.18);--a4:rgba(245,158,11,.16);--pale:#fff0c2}
+html{background:var(--bg)}
+body{background:transparent;color:var(--ink);font-family:var(--font)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+radial-gradient(60% 40% at 92% 4%,var(--a1),transparent 70%),
+radial-gradient(60% 42% at 0% 28%,var(--a2),transparent 70%),
+radial-gradient(70% 46% at 84% 66%,var(--a3),transparent 70%),
+radial-gradient(56% 34% at 6% 98%,var(--a4),transparent 70%)}
+.glass{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:inset 0 1px 0 var(--rim),0 14px 30px var(--shade)}
+.glass .glass{box-shadow:none}
+@media(min-width:861px) and (hover:hover){@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.glass{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.glass .glass{-webkit-backdrop-filter:none;backdrop-filter:none}}}

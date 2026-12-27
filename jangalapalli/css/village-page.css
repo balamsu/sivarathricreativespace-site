@@ -1,0 +1,19 @@
+/* The village page. Colours come from glass-aurora.css, so Sunlight mode works too. */
+.vp{padding-top:22px}.vp .lead{margin-bottom:18px}
+.vp-look{padding:14px;margin:0 0 10px}
+.vp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.vp-tabs button{padding:6px 4px;font-size:16px;line-height:1.25}
+.vp-stage{position:relative;border-radius:16px;overflow:hidden;background:#12243a;color:#fff;aspect-ratio:4/3;max-width:840px;margin-inline:auto;border:1px solid var(--line)}
+.vp-stage.square{aspect-ratio:1;max-width:680px;margin-inline:auto}
+.vp-stage>svg,.vp-stage>img,.vp-stage>iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;object-fit:cover}
+.vp-stage .vp-wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:22px;text-align:center;font-weight:600}.vp-wait p{margin:0;max-width:34ch}
+.vp-stage .vp-wait button,.vp-stage .vp-wait a{background:var(--amber);color:var(--amberink);border-color:var(--amber)}
+.vp-cap{margin:10px 2px 0;font-size:16px}.vp-cap small{display:block;margin-top:2px}.vp-look>div>.vp-cap,.vp-look>div>.vp-row{max-width:840px;margin-inline:auto}.vp-cap small{max-width:70ch}.vp-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vp-row :is(button,a){font-size:15px;min-height:44px}.vp-row a{display:inline-flex;align-items:center;padding:6px 14px;font-weight:700}
+.vp-map{background:#16324a}.vp-map .land{fill:#1f5a4a}.vp-map .water{fill:#5cc3e6}.vp-map .river{fill:#8ad4ee}
+.vp-map path.l{fill:none;stroke-linejoin:round;stroke-linecap:round}.vp-map .main{stroke:#fff3c9}.vp-map .road{stroke:#d9e5dc}.vp-map .lane{stroke:#93b5a4}.vp-map .rail{stroke:#0d2131}.vp-map .way{stroke:#fbbf24}
+.vp text{font-family:var(--font);font-weight:700;fill:#fff;paint-order:stroke;stroke:#0b2530;stroke-linejoin:round}.vp text.wt{fill:#dff4ff;font-weight:600}.vp text.me{fill:#ffe08a;font-weight:800}
+.vp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 34px;margin:6px 0 0}.vp-facts div{padding:14px 0;border-top:1px solid var(--line)}.vp-facts dt{color:var(--hot);font-weight:700}.vp-facts dd{font-size:18px;font-weight:600}
+.vp-tag{display:inline-block;margin-top:4px;font-size:14px;font-weight:600;color:var(--soft)}.vp-tag.ok{color:var(--mint)}
+.vp-time li{display:grid;grid-template-columns:minmax(84px,150px) minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line)}.vp-time b{color:var(--hot);font-weight:800;font-size:clamp(18px,2vw,22px);line-height:1.3}.vp-time p{margin:0}
+.vp-src li{padding:8px 0;border-top:1px solid var(--line);font-size:16px}.vp-src a{display:inline-block;padding:4px 0}.vp details{margin-top:6px}
+.vp .two{align-items:start}
+@media(max-width:560px){.vp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.vp-time li{grid-template-columns:minmax(0,1fr)}.vp-look{padding:10px}}
