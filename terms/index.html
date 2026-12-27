@@ -56,6 +56,33 @@ footer a{color:inherit}
 .bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 "Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;color:rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.2) 10%,rgba(255,255,255,0) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .bigname span{background:linear-gradient(180deg,rgba(251,191,36,.5) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
 @media(max-width:700px){.bigname{font-size:15vw;line-height:.95}.bigname b{display:block;font-weight:inherit}}
+/*doc*/
+.btn{white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--soft);font-weight:600;font-size:15px}
+.tabs a[aria-current]{background:var(--ink);color:#141235;border-color:var(--ink)}
+main .wrap.doc{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.body{max-width:780px}
+.body section{padding:clamp(24px,3.4vw,38px) 0;border-top:1px solid var(--line);scroll-margin-top:76px}
+.body h2{display:flex;gap:14px;align-items:baseline;margin:0 0 .7em}
+.body h2 span{flex:none;font-size:15px;font-weight:700;letter-spacing:0;color:var(--acc);font-variant-numeric:tabular-nums}
+.body section>:last-child{margin-bottom:0}
+.toc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc)}
+.toc[open] summary::after{content:"\2212"}
+.toc{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+.toc ol{list-style:none;margin:0;padding:0 0 12px;counter-reset:t}
+.toc li{counter-increment:t;margin:0}
+.toc a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;padding:8px 0;font-size:15px;line-height:1.4;color:var(--soft);text-decoration:none}
+.toc a::before{content:counter(t,decimal-leading-zero);color:var(--acc);font-variant-numeric:tabular-nums;font-size:14px}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.toc a.on{font-weight:700}
+@media(min-width:1000px){main .wrap.doc{grid-template-columns:270px minmax(0,780px);gap:64px}.toc{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 20px}.toc summary::after{display:none}.toc a{padding:6px 0}.body section:first-of-type{border-top:0;padding-top:0}}
+@media print{header,.tabs,.toc,.bigname{display:none}body{background:#fff!important;color:#000}}
+mark.ask{background:#FDE68A;color:#1E1B4B;padding:0 5px;border-radius:4px;font-weight:600}
+mark.ask sup{font-size:.7em;margin-left:3px;line-height:0}
+/*end doc*/
 </style>
 </head>
 <body>
@@ -66,74 +93,237 @@ footer a{color:inherit}
 <section class="hero"><div class="wrap">
   <h1>Terms of service</h1>
   <p>The terms for working with Sivarathri Creative Space.</p>
-  <p>Last updated: 26 December 2026</p>
+  <p>Last updated: 27 December 2026</p>
+  <nav class="tabs" aria-label="Policies"><a href="../terms/" aria-current="page">Terms of service</a><a href="../privacy/">Privacy policy</a><a href="../refund/">Refund and cancellation</a></nav>
 </div></section>
-<main><div class="wrap">
-
+<main><div class="wrap doc">
+<details class="toc" open><summary>On this page</summary>
+<ol>
+<li><a href="#who-we-are">Who we are and what these terms cover</a></li>
+<li><a href="#what-we-do">What we do</a></li>
+<li><a href="#quotes">Quotes and extra work</a></li>
+<li><a href="#fees">Fees and payment</a></li>
+<li><a href="#ai-call-charges">AI call credit and number rent</a></li>
+<li><a href="#your-login">Your login and your details</a></li>
+<li><a href="#what-we-need">What we need from you</a></li>
+<li><a href="#calling-rules">Calling and messaging rules in India</a></li>
+<li><a href="#fair-use">What our tools must not be used for</a></li>
+<li><a href="#ai-assistant">How your AI assistant works</a></li>
+<li><a href="#other-companies">Other companies' services</a></li>
+<li><a href="#support">Support, faults and uptime</a></li>
+<li><a href="#your-data">Your data</a></li>
+<li><a href="#ownership">Who owns what</a></li>
+<li><a href="#confidential">Keeping things private</a></li>
+<li><a href="#limits">Limits on our responsibility</a></li>
+<li><a href="#claims">Claims caused by your use</a></li>
+<li><a href="#ending">Ending the work</a></li>
+<li><a href="#changes">Changes to these terms</a></li>
+<li><a href="#disputes">Law and disputes</a></li>
+<li><a href="#contact">Contact</a></li>
+</ol></details>
+<script>document.querySelector('.toc').open=matchMedia('(min-width:1000px)').matches</script>
+<div class="body">
 <p>These terms cover the work Sivarathri Creative Space ("we", "us") does for your business ("you"). By accepting a quote from us or paying an invoice, you agree to them. If anything here differs from your signed quote or agreement, the quote or agreement wins.</p>
-<h2>1. Who we are</h2>
+<section id="who-we-are">
+<h2><span>01</span>Who we are and what these terms cover</h2>
 <div class="box">
 <p><strong>Sivarathri Creative Space</strong>, a sole proprietorship run by Bala Subramanyam Sivarathri.</p>
 <p>Udyam registration number: UDYAM-AP-08-0141317</p>
 <p>Address: Gandhinagar, Nellore, Andhra Pradesh 524004</p>
-<p>Phone: <a href="tel:+917971545617">+91 79715 45617</a> · WhatsApp: <a href="https://wa.me/919494891430" target="_blank" rel="noopener">+91 94948 91430</a> · Email: <a href="mailto:balasubramanyamsivarathri@gmail.com">balasubramanyamsivarathri@gmail.com</a></p>
+<p>Calls: <a href="tel:+917971545617">+91 79715 45617</a> (answered by our AI assistant) · WhatsApp: <a href="https://wa.me/919494891430" target="_blank" rel="noopener">+91 94948 91430</a> · Email: <a href="mailto:balasubramanyamsivarathri@gmail.com">balasubramanyamsivarathri@gmail.com</a></p>
 </div>
-<h2>2. What we do</h2>
-<p>We build and run online tools for small businesses in India: websites, customer records (CRM), WhatsApp automation, order collection and payments, AI call answering, and delivery or field staff apps. Each job is described in a written quote that lists what is included, the timeline and the price.</p>
-<h2>3. Quotes</h2>
+<p>They apply to every service we sell, to the dashboards you sign in to, and to this website. Our <a href="../privacy/">privacy policy</a> and <a href="../refund/">refund and cancellation policy</a> are part of these terms.</p>
+<p>The person who accepts our quote must be 18 or older and allowed to make agreements for the business.</p>
+</section>
+<section id="what-we-do">
+<h2><span>02</span>What we do</h2>
+<p>We build and run online tools for small businesses in India. You can take one of these or several together:</p>
+<ul>
+<li><strong>Websites</strong>, with hosting set up and an order, booking or enquiry form;</li>
+<li><strong>Customer records (CRM)</strong>, with customers, orders, dues and notes in one place;</li>
+<li><strong>WhatsApp automation</strong> for orders, confirmations and reminders on the official WhatsApp platform;</li>
+<li><strong>Order collection and payments</strong>, with one list for orders from the website, WhatsApp and calls;</li>
+<li><strong>AI call answering</strong>, where an AI assistant picks up your business phone line;</li>
+<li><strong>Delivery or field staff apps</strong>, with routes, delivery status and live tracking during shifts.</li>
+</ul>
+<p>Your written quote lists what is included, the timeline and the price. A feature that is not in your quote is not part of the job, even if you saw it in a demo or a sample on our website.</p>
+</section>
+<section id="quotes">
+<h2><span>03</span>Quotes and extra work</h2>
 <ul>
 <li>The first call and the quote are free.</li>
 <li>A quote is valid for 30 days from the date on it.</li>
 <li>Anything not listed in the quote is extra. We will tell you the price of any extra work and wait for your yes before we start it.</li>
+<li>Timelines in a quote assume that we get your details and approvals on time. If they come late, the finish date moves too.</li>
 </ul>
-<h2>4. Fees and payment</h2>
+</section>
+<section id="fees">
+<h2><span>04</span>Fees and payment</h2>
 <ul>
 <li>Most jobs have a one-time <strong>setup fee</strong> and a <strong>monthly fee</strong> for hosting, updates, small changes and support.</li>
 <li>You pay 50% of the setup fee before we start, and the rest at launch.</li>
 <li>The monthly fee is paid in advance by the 5th of each month, starting from the month you go live.</li>
-<li>All prices are in Indian rupees. You pay by UPI or bank transfer to the details printed on our invoice. Please check the name on the payment screen matches Sivarathri Creative Space before you pay.</li>
+<li>All prices are in Indian rupees. You pay by UPI or bank transfer to the details printed on our invoice.</li>
+<li>Your payment app may show the owner's name instead of the business name. Check that it matches the account name on our invoice before you pay, and call us if it does not.</li>
 <li>We are not registered for GST at present, so our invoices do not add GST. If we register, we will tell you before any GST is added.</li>
 <li>If a monthly fee is more than 15 days late, we may pause support until it is paid. We will tell you before we do.</li>
 <li>We will never ask for your UPI PIN, OTPs, passwords, card numbers or CVV.</li>
 </ul>
-<h2>5. Other companies' services</h2>
+</section>
+<section id="ai-call-charges">
+<h2><span>05</span>AI call credit and number rent</h2>
+<p>AI call answering is charged differently from our other services, because the cost depends on how many calls you get.</p>
+<ul>
+<li><strong>Credit.</strong> You pay in advance, and we add the amount to your balance as call credit. One rupee paid is one rupee of credit.</li>
+<li><strong>Rate.</strong> Each answered call uses credit at the per-minute rate in your quote. Call time is counted in whole minutes, so a call of 1 minute 10 seconds counts as 2 minutes. Calls that are not answered cost nothing.</li>
+<li><strong>Transfers.</strong> If your assistant passes a call to your staff's phone, the phone company's charge for that part may be added at cost.</li>
+<li><strong>Number rent.</strong> Your business number has a monthly rent, which is shown in your quote.</li>
+<li><strong>Expiry.</strong> Credit <mark class="ask" data-choice="1">does not expire while your AI calling service is running<sup>1</sup></mark>.</li>
+<li><strong>Running out.</strong> When the balance is used up, we may pause the assistant until you add more. We will tell you before we pause it.</li>
+<li><strong>Unpaid rent.</strong> If number rent stays unpaid for <mark class="ask" data-choice="5">15 days after it is due<sup>5</sup></mark>, the number may be released, and we may not be able to get the same one back.</li>
+<li><strong>Price changes.</strong> We will give you <mark class="ask" data-choice="4">30 days' notice<sup>4</sup></mark> before your per-minute rate or number rent goes up. Credit you already paid for keeps its full rupee value.</li>
+<li><strong>Free credit.</strong> If we ever give you free credit, it is only for calls and cannot be turned into money.</li>
+</ul>
+<p>You can see your calls and your balance on your dashboard. Refunds of call credit are explained in the <a href="../refund/#call-credit">refund policy</a>.</p>
+</section>
+<section id="your-login">
+<h2><span>06</span>Your login and your details</h2>
+<ul>
+<li>Give us correct business details and tell us when they change. Phone and WhatsApp providers may refuse or stop a service when details are wrong.</li>
+<li>Give each staff member their own login. Do not share one login between people.</li>
+<li>Keep passwords private. You are responsible for what your staff do with their logins.</li>
+<li>Tell us at once if a staff member leaves, a phone is lost, or you think someone else has got in, so that we can close that access.</li>
+</ul>
+</section>
+<section id="what-we-need">
+<h2><span>07</span>What we need from you</h2>
+<ul>
+<li>Product lists, prices, timings and photos, and quick answers when we ask you to approve a stage.</li>
+<li>Only photos, logos and text that you own or have permission to use.</li>
+<li>A person we can speak to who can make decisions about the work.</li>
+<li>A check of your prices, timings and answers before launch, and again whenever they change. Your website and your AI assistant say what you gave us.</li>
+</ul>
+</section>
+<section id="calling-rules">
+<h2><span>08</span>Calling and messaging rules in India</h2>
+<p>You decide who gets a call or a message from your business and why, so following the law on it is your responsibility. We will help you set things up the right way.</p>
+<ul>
+<li><strong>Permission first.</strong> Send offers by call, SMS or WhatsApp only to people who agreed to get them, and keep proof of when and how they agreed.</li>
+<li><strong>Stop means stop.</strong> When someone opts out, take them off your list. Under the rules of the telecom regulator, TRAI, you cannot ask them for permission again for 90 days.</li>
+<li><strong>Enquiries.</strong> TRAI allows a business to call or message someone about their own enquiry for 7 days. After that, you need their clear permission.</li>
+<li><strong>The right number.</strong> TRAI rules put promotional calls on numbers that start with 140, and service calls on the 1600 series. Ordinary 10-digit numbers are not allowed for telemarketing. The number we set up for you is an ordinary number for incoming calls only.</li>
+<li><strong>Registration.</strong> Promotional calls and business SMS also need registration with the telecom operators (called DLT) and a check against the Do Not Disturb list.</li>
+<li><strong>Declaring AI calls.</strong> Calls that software dials, including those with an artificial voice, must be declared to the telecom operator in advance. TRAI treats undeclared ones as spam.</li>
+<li><strong>Your own field.</strong> Banks, lenders, insurers, clinics and some other businesses have extra rules from their own regulator.</li>
+</ul>
+<p>We do not offer AI calls to lists of leads or customers at present. If you ask for them later, they will need their own quote, a registered number and recorded permission from the people called.</p>
+</section>
+<section id="fair-use">
+<h2><span>09</span>What our tools must not be used for</h2>
+<p>You agree not to use anything we build or run for you to:</p>
+<ul>
+<li>cheat, threaten or trouble anyone, or pretend to be another person, business or government office;</li>
+<li>ask people for OTPs, PINs, passwords or card details;</li>
+<li>sell anything illegal, or run betting, chain-money or fake job schemes;</li>
+<li>make a voice that sounds like a real person, unless that person agreed in writing;</li>
+<li>press people for loan repayments in a way the law does not allow;</li>
+<li>send election or political messages that break the election rules;</li>
+<li>handle emergencies. An AI assistant is not a replacement for 112, a hospital or a doctor;</li>
+<li>break into, overload or copy our systems, or resell our services without our written permission.</li>
+</ul>
+<p>If we have good reason to believe this is happening, or a phone company, Meta or a government office tells us to act, we may stop the service at once and explain the reason to you, if we are allowed to.</p>
+</section>
+<section id="ai-assistant">
+<h2><span>10</span>How your AI assistant works</h2>
+<ul>
+<li>It tells every caller at the start that it is an AI and that the call is recorded. This line stays on for every client.</li>
+<li>It answers from the information you gave us. When it does not know, it is set up to say that your team will check.</li>
+<li>AI can mishear a name, a number or an order, and can sometimes give a wrong answer. Please test it with us before launch, look through your calls often, and confirm large or unusual orders yourself.</li>
+<li>Summaries and transcripts are written by software. Listen to the recording when the exact words matter.</li>
+<li>It can pass calls to your staff or take a message only if that is in your quote and has been tested on your line.</li>
+</ul>
+</section>
+<section id="other-companies">
+<h2><span>11</span>Other companies' services</h2>
 <p>Your tools use services from other companies, such as your domain seller, website host, Meta (WhatsApp), a payment gateway, a phone or calling provider, and Google Play. For these:</p>
 <ul>
-<li>The accounts are opened in your name, and you accept each company's own terms and pay its fees, either directly or through us at cost.</li>
+<li>Except for AI calling, the accounts are opened in your name. You accept each company's own terms and pay its fees, either directly or through us at cost.</li>
+<li><strong>AI calling is different.</strong> The number and the assistant run on our own account with our calling provider, Sarvam. You pay us the rate in your quote and do not need a Sarvam account.</li>
 <li>Each company decides on its own approvals, such as business verification, WhatsApp message templates or app store review. We help you through them but cannot promise the result or the timing.</li>
 <li>We are not responsible for their outages, price changes or rule changes, but we will help you adjust when they happen.</li>
 </ul>
-<h2>6. What we need from you</h2>
+</section>
+<section id="support">
+<h2><span>12</span>Support, faults and uptime</h2>
 <ul>
-<li>Correct business details, product lists and prices, and quick answers when we ask you to approve a stage.</li>
-<li>Only photos, logos and text that you own or have permission to use.</li>
-<li>Your customers' agreement before you send them offers on WhatsApp, SMS or calls, and following India's rules on marketing messages and calls (including TRAI and Do Not Disturb rules).</li>
-<li>Lawful use of the tools we build. We may stop work that would break the law or another company's rules.</li>
+<li>Your monthly plan covers hosting, updates, small changes (such as prices, timings, photos or menu items) and support. Bigger changes, such as a new service or new screens, get their own quote.</li>
+<li>We test our work carefully and fix faults in what we built at no extra cost.</li>
+<li>Our tools depend on the internet, phone networks and other companies, so we cannot promise that they will run without a break. We do not promise a fixed uptime unless your quote says so.</li>
+<li>When we plan work that will stop a service for a while, we will try to tell you first and pick a quiet time.</li>
+<li>To report a problem, message us on WhatsApp at <a href="https://wa.me/919494891430" target="_blank" rel="noopener">+91 94948 91430</a> or call <a href="tel:+917971545617">+91 79715 45617</a>.</li>
 </ul>
-<h2>7. Who owns what</h2>
+</section>
+<section id="your-data">
+<h2><span>13</span>Your data</h2>
+<ul>
+<li>Your customer lists, orders, call records and other business data belong to you.</li>
+<li>We use them only to run, fix and support your services, as our <a href="../privacy/">privacy policy</a> explains.</li>
+<li>You can ask us for a copy at any time while we work together.</li>
+<li>You need the right to share this data with us, and it is your job to tell your customers how it is used.</li>
+</ul>
+</section>
+<section id="ownership">
+<h2><span>14</span>Who owns what</h2>
 <ul>
 <li>You own your domain, your accounts, your content and your customers' data.</li>
 <li>Once the setup fee is paid in full, you own the website and other work we made just for you, and we hand over the logins.</li>
 <li>We keep the right to reuse our own general methods, templates and code that are not specific to your business.</li>
+<li>The dashboards that all our clients share, such as the voice dashboard, stay ours. You can use them while your plan is running.</li>
 <li>We show your work in our portfolio only if you say yes.</li>
 </ul>
-<h2>8. Support and changes after launch</h2>
-<p>Your monthly plan covers hosting, updates, small changes (such as prices, timings, photos or menu items) and support. Bigger changes, such as a new service or new screens, get their own quote.</p>
-<h2>9. Cancelling</h2>
-<p>You can end your monthly plan with 30 days' notice. Our <a href="../refund/">refund and cancellation policy</a> explains what is refunded and when.</p>
-<h2>10. Keeping things private</h2>
-<p>We keep your business information confidential and use it only to do your work. Our <a href="../privacy/">privacy policy</a> explains how we handle personal details.</p>
-<h2>11. Limits</h2>
+</section>
+<section id="confidential">
+<h2><span>15</span>Keeping things private</h2>
+<p>We keep your business information confidential and use it only to do your work. We ask you to do the same with our quotes, methods and anything else we tell you in private.</p>
+<p>This does not cover facts that are already public, that the other side knew before, or that a law or court orders someone to share. Our <a href="../privacy/">privacy policy</a> explains how we handle personal details.</p>
+</section>
+<section id="limits">
+<h2><span>16</span>Limits on our responsibility</h2>
 <ul>
-<li>We test our work carefully and fix faults in what we built at no extra cost, but we cannot promise that any tool will run without interruption.</li>
 <li>We do not promise any level of sales, orders, leads or search rankings.</li>
 <li>Our total responsibility for any claim is limited to the fees you paid us in the 3 months before the claim. We are not responsible for indirect losses such as lost profit.</li>
+<li>These limits do not apply where the law does not allow them, such as for fraud.</li>
 </ul>
-<h2>12. Disputes</h2>
-<p>If something goes wrong, please contact us first and we will try to sort it out within 30 days. These terms follow the laws of India, and any dispute goes to the courts in Nellore, Andhra Pradesh.</p>
-<h2>13. Changes to these terms</h2>
+</section>
+<section id="claims">
+<h2><span>17</span>Claims caused by your use</h2>
+<p>If someone else, or a government office, makes a claim against us because of calls or messages sent for your business, content you gave us, or your breaking the law or these terms, you agree to cover the reasonable costs and losses it causes us. We will tell you quickly about any such claim, and this does not cover anything that was our own fault.</p>
+</section>
+<section id="ending">
+<h2><span>18</span>Ending the work</h2>
+<ul>
+<li>You can end your monthly plan with 30 days' notice.</li>
+<li>We can end it by giving you <mark class="ask" data-choice="7">30 days' notice<sup>7</sup></mark> too.</li>
+<li>Either of us can end it at once if the other seriously breaks these terms and does not put it right after being told.</li>
+<li>When your plan ends, we hand over the logins, files and data for the accounts in your name.</li>
+<li>For AI calling, we give you a copy of your call records and your assistant's instructions. The number is rented on our account, so we cannot promise that it can be moved to you.</li>
+<li>Money already owed, confidentiality, data, limits and disputes still apply after the work ends.</li>
+</ul>
+<p>Our <a href="../refund/">refund and cancellation policy</a> explains what is refunded and when.</p>
+</section>
+<section id="changes">
+<h2><span>19</span>Changes to these terms</h2>
 <p>We may update these terms. The date at the top shows the latest version. For work already agreed, the terms in place when you accepted the quote still apply unless you agree to the new ones.</p>
-
+</section>
+<section id="disputes">
+<h2><span>20</span>Law and disputes</h2>
+<p>If something goes wrong, please contact us first and we will try to sort it out within 30 days. These terms follow the laws of India, and any dispute goes to the courts in Nellore, Andhra Pradesh.</p>
+</section>
+<section id="contact">
+<h2><span>21</span>Contact</h2>
+<p>Questions about these terms? Message us on WhatsApp at <a href="https://wa.me/919494891430" target="_blank" rel="noopener">+91 94948 91430</a>, email <a href="mailto:balasubramanyamsivarathri@gmail.com">balasubramanyamsivarathri@gmail.com</a> or call <a href="tel:+917971545617">+91 79715 45617</a>.</p>
+</section>
+</div>
 </div></main>
 <footer>
   <div class="wrap">
@@ -143,5 +333,13 @@ footer a{color:inherit}
   </div>
 </footer>
 <div class="bigname" aria-hidden="true"><b>Sivarathri</b> <b>Creative</b> <b><span>Space</span></b></div>
+<script>
+{const d=document.querySelector('.toc'),w=matchMedia('(min-width:1000px)'),f=()=>{d.open=w.matches};f();w.addEventListener('change',f);
+d.querySelector('summary').addEventListener('click',e=>{if(w.matches)e.preventDefault()});
+d.addEventListener('click',e=>{if(e.target.closest('a')&&!w.matches)d.open=false});
+const L=[...d.querySelectorAll('a')],S=L.map(a=>document.getElementById(a.hash.slice(1)));let t=0;
+const on=()=>{t=0;let i=0;S.forEach((s,k)=>{if(s.getBoundingClientRect().top<140)i=k});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=S.length-1;L.forEach((a,k)=>a.classList.toggle('on',k===i))};
+addEventListener('scroll',()=>{t=t||requestAnimationFrame(on)},{passive:true});on();}
+</script>
 </body>
 </html>

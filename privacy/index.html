@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy | Sivarathri Creative Space</title>
-<meta name="description" content="How Sivarathri Creative Space collects, uses, shares and protects personal details, and the choices you have.">
+<meta name="description" content="How Sivarathri Creative Space collects, uses, shares and protects personal details, including AI call recordings and transcripts.">
 <link rel="canonical" href="https://sivarathricreativespace.in/privacy/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#141235">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Sivarathri Creative Space">
 <meta property="og:url" content="https://sivarathricreativespace.in/privacy/">
 <meta property="og:title" content="Privacy policy | Sivarathri Creative Space">
-<meta property="og:description" content="How Sivarathri Creative Space collects, uses, shares and protects personal details, and the choices you have.">
+<meta property="og:description" content="How Sivarathri Creative Space collects, uses, shares and protects personal details, including AI call recordings and transcripts.">
 <meta property="og:image" content="https://sivarathricreativespace.in/img/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +56,33 @@ footer a{color:inherit}
 .bigname{display:block;margin:0;padding:18px 3vw 0;overflow:hidden;text-align:center;pointer-events:none;user-select:none;-webkit-user-select:none;font:800 clamp(38px,6.2vw,150px)/.92 "Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:normal;color:rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.2) 10%,rgba(255,255,255,0) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .bigname span{background:linear-gradient(180deg,rgba(251,191,36,.5) 10%,rgba(251,191,36,0) 95%);-webkit-background-clip:text;background-clip:text}
 @media(max-width:700px){.bigname{font-size:15vw;line-height:.95}.bigname b{display:block;font-weight:inherit}}
+/*doc*/
+.btn{white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--soft);font-weight:600;font-size:15px}
+.tabs a[aria-current]{background:var(--ink);color:#141235;border-color:var(--ink)}
+main .wrap.doc{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.body{max-width:780px}
+.body section{padding:clamp(24px,3.4vw,38px) 0;border-top:1px solid var(--line);scroll-margin-top:76px}
+.body h2{display:flex;gap:14px;align-items:baseline;margin:0 0 .7em}
+.body h2 span{flex:none;font-size:15px;font-weight:700;letter-spacing:0;color:var(--acc);font-variant-numeric:tabular-nums}
+.body section>:last-child{margin-bottom:0}
+.toc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc)}
+.toc[open] summary::after{content:"\2212"}
+.toc{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+.toc ol{list-style:none;margin:0;padding:0 0 12px;counter-reset:t}
+.toc li{counter-increment:t;margin:0}
+.toc a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;padding:8px 0;font-size:15px;line-height:1.4;color:var(--soft);text-decoration:none}
+.toc a::before{content:counter(t,decimal-leading-zero);color:var(--acc);font-variant-numeric:tabular-nums;font-size:14px}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.toc a.on{font-weight:700}
+@media(min-width:1000px){main .wrap.doc{grid-template-columns:270px minmax(0,780px);gap:64px}.toc{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:0 0 0 20px}.toc summary::after{display:none}.toc a{padding:6px 0}.body section:first-of-type{border-top:0;padding-top:0}}
+@media print{header,.tabs,.toc,.bigname{display:none}body{background:#fff!important;color:#000}}
+mark.ask{background:#FDE68A;color:#1E1B4B;padding:0 5px;border-radius:4px;font-weight:600}
+mark.ask sup{font-size:.7em;margin-left:3px;line-height:0}
+/*end doc*/
 </style>
 </head>
 <body>
@@ -66,65 +93,160 @@ footer a{color:inherit}
 <section class="hero"><div class="wrap">
   <h1>Privacy policy</h1>
   <p>How we collect, use and protect your details.</p>
-  <p>Last updated: 26 December 2026</p>
+  <p>Last updated: 27 December 2026</p>
+  <nav class="tabs" aria-label="Policies"><a href="../terms/">Terms of service</a><a href="../privacy/" aria-current="page">Privacy policy</a><a href="../refund/">Refund and cancellation</a></nav>
 </div></section>
-<main><div class="wrap">
-
-<p>This policy explains what personal details Sivarathri Creative Space ("we", "us") collects, why, who we share them with, and the choices you have. It covers this website, the enquiry form, and the work we do for client businesses.</p>
-<h2>1. Who we are</h2>
+<main><div class="wrap doc">
+<details class="toc" open><summary>On this page</summary>
+<ol>
+<li><a href="#who-we-are">Who we are and which law applies</a></li>
+<li><a href="#two-roles">Our two roles</a></li>
+<li><a href="#what-we-collect">What we collect</a></li>
+<li><a href="#never-ask">What we never ask for</a></li>
+<li><a href="#how-we-use">How we use your details</a></li>
+<li><a href="#messages">WhatsApp messages and offers</a></li>
+<li><a href="#calls">AI calls, recordings and transcripts</a></li>
+<li><a href="#location">Location in delivery apps</a></li>
+<li><a href="#sharing">Who we share them with</a></li>
+<li><a href="#where">Where your details are kept</a></li>
+<li><a href="#how-long">How long we keep them</a></li>
+<li><a href="#protection">How we protect them</a></li>
+<li><a href="#choices">Your choices</a></li>
+<li><a href="#client-customers">If a business using our tools contacted you</a></li>
+<li><a href="#cookies">Cookies and this website</a></li>
+<li><a href="#children">Children</a></li>
+<li><a href="#grievance">Grievance contact</a></li>
+<li><a href="#changes">Changes to this policy</a></li>
+</ol></details>
+<script>document.querySelector('.toc').open=matchMedia('(min-width:1000px)').matches</script>
+<div class="body">
+<p>This policy explains what personal details Sivarathri Creative Space ("we", "us") collects, why, who we share them with, and the choices you have. It covers this website, the enquiry form, our phone line, our dashboards, and the work we do for client businesses.</p>
+<section id="who-we-are">
+<h2><span>01</span>Who we are and which law applies</h2>
 <div class="box">
 <p><strong>Sivarathri Creative Space</strong>, a sole proprietorship run by Bala Subramanyam Sivarathri.</p>
 <p>Udyam registration number: UDYAM-AP-08-0141317</p>
 <p>Address: Gandhinagar, Nellore, Andhra Pradesh 524004</p>
-<p>Phone: <a href="tel:+917971545617">+91 79715 45617</a> · WhatsApp: <a href="https://wa.me/919494891430" target="_blank" rel="noopener">+91 94948 91430</a> · Email: <a href="mailto:balasubramanyamsivarathri@gmail.com">balasubramanyamsivarathri@gmail.com</a></p>
+<p>Calls: <a href="tel:+917971545617">+91 79715 45617</a> (answered by our AI assistant) · WhatsApp: <a href="https://wa.me/919494891430" target="_blank" rel="noopener">+91 94948 91430</a> · Email: <a href="mailto:balasubramanyamsivarathri@gmail.com">balasubramanyamsivarathri@gmail.com</a></p>
 </div>
-<h2>2. What we collect</h2>
-<p><strong>When you send the enquiry form on this website:</strong> your name, business name, phone or WhatsApp number, email, town or city, type of business, the package and services you are interested in, your message, and whether you agreed to WhatsApp messages from us.</p>
+<p>India's new privacy law, the Digital Personal Data Protection Act, 2023, is starting in stages. Most of its duties and rights begin on 13 May 2027. Until then, the Information Technology Act, 2000 and its 2011 data protection rules apply. We already offer you the choices in this policy.</p>
+</section>
+<section id="two-roles">
+<h2><span>02</span>Our two roles</h2>
+<p>What we can do with your details depends on how we got them.</p>
+<ul>
+<li><strong>You contacted us or you are our client.</strong> We decide how your details are used, and this policy is our promise to you. The new law calls this a data fiduciary.</li>
+<li><strong>You are a customer of a business that uses our tools.</strong> That business decides what is collected and why. We only store and handle your details for it. The new law calls this a data processor. Its own privacy policy applies to you as well.</li>
+</ul>
+</section>
+<section id="what-we-collect">
+<h2><span>03</span>What we collect</h2>
+<p><strong>When you send the enquiry form on this website:</strong> your name, business name, phone or WhatsApp number, email, town or city, type of business, the package and services you are interested in, your message, and whether you agreed to WhatsApp messages from us. The form also checks your internet (IP) address for a short time to stop spam.</p>
+<p><strong>When you call us on <a href="tel:+917971545617">+91 79715 45617</a>:</strong> your phone number, the time and length of the call, the recording, a written transcript and summary, and anything you tell our AI assistant, such as your name and why you called.</p>
 <p><strong>When you become a client:</strong> your business details (business and legal name, owner's name, address, phone, email, opening hours, GST status), product and price lists, photos and logo you give us, names and roles of staff who will use the system, rider or field staff names, phone numbers and Gmail addresses for app testing, and records of quotes, invoices and payments (amount, date and payment reference).</p>
-<p><strong>Your customers' details:</strong> if you give us a customer list or your customers use the tools we build (orders, WhatsApp, calls, delivery tracking), we handle those details only on your behalf and only to run your services. You decide what is collected, and you are responsible for telling your customers and getting their agreement where it is needed.</p>
-<div class="box"><p><strong>What we never ask for.</strong> We never ask for passwords, OTPs or sign-in codes, your UPI PIN, card numbers or CVV, bank account numbers, or Aadhaar or PAN numbers. Where a company needs your documents, such as Meta or a payment gateway, you upload them yourself on that company's own website. If anyone asks for these in our name, please don't share them and contact us.</p></div>
-<h2>3. How we use your details</h2>
+<p><strong>When you or your staff use our dashboards:</strong> your login email, your role, and the records you add or change.</p>
+<p><strong>For client businesses, about their customers:</strong> names, phone numbers, addresses, orders, payments due, WhatsApp messages, call records and delivery details, depending on the tools the business uses. The business is responsible for telling its customers and getting their agreement where it is needed.</p>
+</section>
+<section id="never-ask">
+<h2><span>04</span>What we never ask for</h2>
+<div class="box"><p>We never ask for passwords, OTPs or sign-in codes, your UPI PIN, card numbers or CVV, bank account numbers, or Aadhaar or PAN numbers. Where a company needs your documents, such as Meta or a payment gateway, you upload them yourself on that company's own website. If anyone asks for these in our name, please don't share them and contact us.</p></div>
+<p>Please don't say these numbers to our AI assistant either. Calls are recorded, and what you say is also written down in the transcript.</p>
+</section>
+<section id="how-we-use">
+<h2><span>05</span>How we use your details</h2>
 <ul>
 <li>To reply to your enquiry and send you a plan and a quote.</li>
 <li>To build, run and support the services you choose.</li>
+<li>To answer calls, take messages and call you back.</li>
 <li>To send invoices, payment reminders and service updates.</li>
-<li>To message you on WhatsApp only if you agreed. We send offers and promotions only to people who agreed to receive them, and you can say stop at any time.</li>
-</ul>
-<h2>4. Who we share them with</h2>
-<p>We do not sell your details. We share them only with the companies your services need in order to work, such as:</p>
+<li>To keep our systems safe, stop spam and find faults.</li>
+<li>To keep the records that tax and other laws ask for.</li>
+</ul><p>We do not sell your details, and we do not use one client's customer data for another client.</p>
+</section>
+<section id="messages">
+<h2><span>06</span>WhatsApp messages and offers</h2>
+<p>We message you on WhatsApp only if you agreed. We send offers and promotions only to people who agreed to receive them. You can say stop at any time, and we will stop.</p>
+</section>
+<section id="calls">
+<h2><span>07</span>AI calls, recordings and transcripts</h2>
 <ul>
-<li>our database provider (Supabase), which stores enquiries and our client records;</li>
+<li>Our AI call assistants tell every caller at the start that they are an AI and that the call is recorded. If you do not want to be recorded, you can hang up and message us on WhatsApp instead.</li>
+<li>A computer service turns the call into text and writes a short summary. It can make mistakes, so tell us if something about you is wrong.</li>
+<li>Recordings are held by our calling provider, Sarvam. We play them from there and do not keep a second copy. The transcript, the summary and the call details are saved in our database.</li>
+<li>For a client's phone line, the client's own team and our team can see that client's calls. Other clients cannot.</li>
+<li>We use calls to answer the caller, follow up and improve how the assistant answers for that business.</li>
+</ul>
+</section>
+<section id="location">
+<h2><span>08</span>Location in delivery apps</h2>
+<p>Delivery and field staff apps share a rider's location only during their working shift. Riders are told this before they start using the app.</p>
+</section>
+<section id="sharing">
+<h2><span>09</span>Who we share them with</h2>
+<p>We share details only with the companies your services need in order to work, such as:</p><ul>
+<li>our database provider (Supabase), which stores enquiries, client records and call transcripts;</li>
 <li>website hosting (such as GitHub Pages) and domain providers;</li>
+<li>our calling provider (Sarvam), which connects calls and does the speech and AI work on them;</li>
 <li>Meta, for WhatsApp Business messages;</li>
-<li>calling providers (such as Sarvam), for AI call answering;</li>
 <li>payment gateways (such as Razorpay), when you take online payments;</li>
-<li>Google Play, for delivery or staff apps.</li>
-</ul>
-<p>Each of these companies handles data under its own privacy policy. Some of them may store data on servers outside India. We may also share details when the law requires it.</p>
-<h2>5. Calls, recordings and location</h2>
+<li>Google, for email, fonts on this website, and Google Play for delivery or staff apps;</li>
+<li>AI writing and coding assistants, which help us plan, write and build your work. Business details you give us for a project may be processed by them.</li>
+</ul><p>Each of these companies handles data under its own terms and privacy policy, which can include using data to improve its services. We may also share details when the law orders us to, or to stop fraud or serious harm to someone.</p>
+</section>
+<section id="where">
+<h2><span>10</span>Where your details are kept</h2>
+<p>Our main database is hosted in Mumbai, India. Some of the companies above may store or process data on servers outside India, and we may open our systems from outside India ourselves. We follow the Indian rules on sending personal data abroad.</p>
+</section>
+<section id="how-long">
+<h2><span>11</span>How long we keep them</h2>
 <ul>
-<li>Our AI call assistants tell every caller at the start that they are an AI. If a call is recorded, the caller is told first.</li>
-<li>Delivery and field staff apps share a rider's location only during their working shift. Riders are told this before they start using the app.</li>
-</ul>
-<h2>6. How long we keep them</h2>
-<ul>
-<li>Enquiries that don't turn into work: up to 12 months, then deleted.</li>
+<li>Enquiries that don't turn into work, including calls to our own number: up to 12 months, then deleted.</li>
 <li>Client details: while we work together, and up to 6 months after the work ends, unless you ask us to delete them sooner.</li>
+<li>Call transcripts, summaries and call details on a client's line: while the client uses the service, then deleted within <mark class="ask" data-choice="6">30 days<sup>6</sup></mark> after it ends. A client can ask us to delete a call sooner.</li>
+<li>Call recordings: Sarvam holds these under its own rules. When we delete a call at your request, we also ask Sarvam to delete the recording.</li>
 <li>Invoices and payment records: as long as tax and accounting laws require.</li>
-</ul>
-<h2>7. How we protect them</h2>
-<p>We keep your details in password-protected systems, give access only to people who need it for your work, and keep accounts in your name where possible. No system is perfectly secure, so if we learn that your details were exposed, we will tell you promptly.</p>
-<h2>8. Your choices</h2>
-<p>You can ask us to show you the details we hold about you, correct them, delete them, or stop using them for something you agreed to earlier. Message us on WhatsApp or email us, and we will reply within 15 days. If you are not happy with our answer, you can complain to our grievance contact below, and you also have the right to complain to the Data Protection Board of India.</p>
-<h2>9. Grievance contact</h2>
-<p>Bala Subramanyam Sivarathri · <a href="mailto:balasubramanyamsivarathri@gmail.com">balasubramanyamsivarathri@gmail.com</a> · <a href="tel:+917971545617">+91 79715 45617</a></p>
-<h2>10. Cookies and this website</h2>
-<p>This website does not use advertising or tracking cookies. Its fonts are loaded from Google Fonts, so your browser connects to Google's servers when you open a page.</p>
-<h2>11. Children</h2>
-<p>Our services are for businesses and their owners. We do not knowingly collect details from anyone under 18.</p>
-<h2>12. Changes to this policy</h2>
-<p>We may update this policy. The date at the top shows the latest version, and we will tell clients about important changes.</p>
-
+</ul><p>If a law tells us to keep something longer, we keep only that part and only for that long.</p>
+</section>
+<section id="protection">
+<h2><span>12</span>How we protect them</h2>
+<ul>
+<li>Our dashboards need a login, and each client can see only its own records.</li>
+<li>Your details travel to and from our website and dashboards over an encrypted (https) connection.</li>
+<li>We give access only to people who need it for your work.</li>
+<li>Where possible, accounts are in your own name, so you stay in control.</li>
+</ul><p>No system is perfectly secure. If we learn that your details were exposed, we will tell you promptly, and we will report it to the authorities where the law asks us to. If it affects a client's customers, we will tell that client so that they can act.</p>
+</section>
+<section id="choices">
+<h2><span>13</span>Your choices</h2>
+<p>You can ask us to:</p><ul>
+<li>show you the details we hold about you and tell you how we use them;</li>
+<li>correct or update them;</li>
+<li>delete them, when we no longer need them;</li>
+<li>stop using them for something you agreed to earlier;</li>
+<li>look into a complaint about how we handled them.</li>
+</ul><p>Message us on WhatsApp or email us, and we will reply within 15 days. We may ask a question or two to be sure that it is you. When the new law's rights begin on 13 May 2027, you will also be able to choose a person to act on your behalf after your death or a serious illness.</p>
+</section>
+<section id="client-customers">
+<h2><span>14</span>If a business using our tools contacted you</h2>
+<p>Please ask that business first, because it decides how your details are used. If you cannot reach it, send us the date and the phone number you were contacted from. We will find the business and hand your request to it.</p>
+</section>
+<section id="cookies">
+<h2><span>15</span>Cookies and this website</h2>
+<p>This website does not use advertising or tracking cookies. Its fonts are loaded from Google Fonts, so your browser connects to Google's servers when you open a page. Like most website hosts, our host may log visitors' IP addresses for security.</p><p>When you sign in to a dashboard, your browser stores a sign-in key and small settings, such as which business you last opened. Some sample demos also save what you type in your own browser. You can clear these in your browser settings, and you will then need to sign in again.</p>
+</section>
+<section id="children">
+<h2><span>16</span>Children</h2>
+<p>Our services are for businesses and their owners. We do not knowingly collect details from anyone under 18. If a client's work involves children, such as a school or college, that client must get a parent's permission where the law asks for it. If you think we hold a child's details by mistake, tell us and we will delete them.</p>
+</section>
+<section id="grievance">
+<h2><span>17</span>Grievance contact</h2>
+<p>Bala Subramanyam Sivarathri · <a href="mailto:balasubramanyamsivarathri@gmail.com">balasubramanyamsivarathri@gmail.com</a> · <a href="tel:+917971545617">+91 79715 45617</a></p><p>If our answer does not settle your complaint, write to this contact with "Grievance" in the subject. We will resolve it as fast as we can and within one month. From 13 May 2027, if you are still not happy after that, you can also complain to the Data Protection Board of India.</p>
+</section>
+<section id="changes">
+<h2><span>18</span>Changes to this policy</h2>
+<p>We may update this policy. The date at the top shows the latest version, and we will tell clients about important changes. See also our <a href="../terms/">terms of service</a>.</p>
+</section>
+</div>
 </div></main>
 <footer>
   <div class="wrap">
@@ -134,5 +256,13 @@ footer a{color:inherit}
   </div>
 </footer>
 <div class="bigname" aria-hidden="true"><b>Sivarathri</b> <b>Creative</b> <b><span>Space</span></b></div>
+<script>
+{const d=document.querySelector('.toc'),w=matchMedia('(min-width:1000px)'),f=()=>{d.open=w.matches};f();w.addEventListener('change',f);
+d.querySelector('summary').addEventListener('click',e=>{if(w.matches)e.preventDefault()});
+d.addEventListener('click',e=>{if(e.target.closest('a')&&!w.matches)d.open=false});
+const L=[...d.querySelectorAll('a')],S=L.map(a=>document.getElementById(a.hash.slice(1)));let t=0;
+const on=()=>{t=0;let i=0;S.forEach((s,k)=>{if(s.getBoundingClientRect().top<140)i=k});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=S.length-1;L.forEach((a,k)=>a.classList.toggle('on',k===i))};
+addEventListener('scroll',()=>{t=t||requestAnimationFrame(on)},{passive:true});on();}
+</script>
 </body>
 </html>
