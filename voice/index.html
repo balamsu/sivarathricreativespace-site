@@ -115,7 +115,7 @@ textarea{resize:vertical;min-height:120px}
 .form2{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .lbl{font-size:14px;font-weight:700}
 .greet{display:flex;flex-direction:column;gap:6px}.greet p{margin:0;padding:8px 12px;border-radius:12px;background:light-dark(#eceaff,#262257);font-size:15px}
-.ask{position:fixed;inset:0;background:rgba(10,8,30,.55);display:grid;place-items:center;padding:16px;z-index:40}.ask form{width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto}
+.ask{position:fixed;inset:0;background:rgba(10,8,30,.55);display:grid;place-items:center;padding:16px;z-index:40}.ask form,.ask>.card{width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto}
 .rec{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.rec audio{width:100%;max-width:420px}
 .samplebar{flex:none;background:var(--saf);color:#1b1300;font-weight:800;font-size:14px;text-align:center;padding:8px 12px}
 /* Glass aurora look, the same as the main site. Colours and fonts only. */
@@ -146,7 +146,7 @@ option,optgroup{background:#1E1B4B;color:#fff}
 .ag{background:transparent}
 .ag .pan{background:rgba(255,255,255,.09);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .ag a{color:#FDE68A}
-.ask{background:rgba(10,8,30,.7)}.ask form{background:linear-gradient(#1E1B4B,#141235)}
+.ask{background:rgba(10,8,30,.7)}.ask form,.ask>.card{background:linear-gradient(#1E1B4B,#141235)}
 .samplebar{background:#FBBF24;color:#1E1B4B}
 .cglow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(253,230,138,.18),rgba(251,191,36,.08) 35%,transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
 .cglow.on{opacity:1}
@@ -315,6 +315,8 @@ let sampleLine='<p class="sample">Sample data for a demo. No real calls, numbers
 /* ---------- live data from the CRM's Supabase project (schema voice), sample data until it is set up ---------- */
 const dncs={};
 const LN={te:'Telugu',en:'English',hi:'Hindi',ta:'Tamil',kn:'Kannada',mr:'Marathi',bn:'Bengali'};
+// Sarvam's voice ids (docs.sarvam.ai, text to speech, Voices), one female and one male for each main language.
+const MAIN={te:{female:'kavitha_te_conversation',male:'tarun_te_narration'},ta:{female:'nila_ta_customer',male:'arun_ta_customer'},kn:{female:'sahana_kn_customer',male:'darshan_kn_customer'}};
 const TD={create_order:'Saves an order to the client\'s CRM',check_pincode:'Checks the delivery area',check_stock:'Looks up items and prices',log_callback:'Books a call back time',transfer_to_staff:'Hands the call to staff',mark_opt_out:'Stops all future calls to this number',capture_lead:'Saves the caller as a lead for a staff call back',switch_voice:'Passes the caller to the other voice'};
 const V=()=>sb.schema('voice');
 const ist=d=>d?new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
@@ -394,7 +396,8 @@ function addClient(){askForm('Add a client','Adds a workspace on the live data. 
  [{id:'name',label:'Business name',req:1,wide:1},{id:'type',label:'Type of business',ph:'Fruit shop, college, clinic'},{id:'num',label:'Their Sarvam number',mode:'tel',ph:'Can be added later'},
   {id:'staff',label:'Staff mobile for hand-off',mode:'tel',ph:'Optional'},{id:'rate',label:'Their rate (₹ a minute)',mode:'decimal',value:'6'},
   {id:'from',label:'Staff hours from',type:'time',value:'09:00'},{id:'to',label:'to',type:'time',value:'19:00'},
-  {id:'pname',label:'Assistant\'s name',value:'Sravya'},{id:'gender',label:'Voice',opts:[['female','Female (Kavitha)'],['male','Male (Tarun)']],value:'female'},
+  {id:'pname',label:'Assistant\'s name',value:'Sravya'},{id:'gender',label:'Voice',opts:[['female','Female'],['male','Male']],value:'female'},
+  {id:'lang',label:'Main language',opts:[['te','Telugu'],['ta','Tamil'],['kn','Kannada']],value:'te'},
   {id:'tone',label:'Tone',opts:[['friendly','Friendly, lightly witty'],['professional','Professional']],value:'friendly'}],'Add client',async v=>{
  const slug=v.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);if(slug.length<2)return 'Use a business name with at least 2 letters or numbers.';
  let num=null;if(v.num){num=plus91(v.num);if(!num)return 'Use a 10-digit Indian number for the Sarvam number, or leave it empty.'}
@@ -407,13 +410,24 @@ function addClient(){askForm('Add a client','Adds a workspace on the live data. 
  const probs=[];
  if(num){const pl=await V().from('phone_lines').insert({client_id:c.data.id,number:num,series:'regular',direction:'in',provider:'sarvam'});if(pl.error)probs.push('the number ('+whyNot(pl.error)+')')}
  const ag=await V().from('agents').insert({client_id:c.data.id,version:1,prompt:'The live instructions are in Sarvam\'s agent builder.',greeting:'How can I help you today?',status:'draft',
-  persona_name:v.pname||null,persona_gender:v.gender,tone:v.tone,voice:v.gender==='male'?'tarun_te_narration':'kavitha_te_conversation'});if(ag.error)probs.push('the agent settings ('+whyNot(ag.error)+')');
+  persona_name:v.pname||null,persona_gender:v.gender,tone:v.tone,voice:MAIN[v.lang][v.gender],languages:[v.lang,'en']});if(ag.error)probs.push('the agent settings ('+whyNot(ag.error)+')');
  await loadLive();if(clients[slug]){cur=slug;fillWs()}selCall=null;render();toast(probs.length?'Client added, but not '+probs.join(' or '):'Client added.')})}
 async function loadMembers(){const el=$('#members'),c=clients[cur];if(!el||!c)return;
  const r=await V().rpc('client_members',{c:c.id});if($('#members')!==el)return;
  if(r.error){el.innerHTML=`<p class="note">${/client_members|function|schema cache/i.test(r.error.message)?'Run the client logins SQL from the setup page first.':esc(whyNot(r.error))}</p>`;$('#invite')?.setAttribute('hidden','');return}
  el.innerHTML=r.data.length?`<table><tbody>${r.data.map(m=>`<tr><td>${esc(m.email)}</td><td>${esc(m.role)}</td><td><button class="btn" data-rm="${esc(m.auth_user_id)}">Remove</button></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nobody from this client has access yet.</p>';
  el.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;const x=await V().rpc('remove_client_user',{c:c.id,uid:b.dataset.rm});if(x.error){b.disabled=false;return toast('Not removed: '+whyNot(x.error))}toast('Access removed.');loadMembers()}))}
+async function loadKeys(){const el=$('#apikeys'),c=clients[cur];if(!el||!c)return;
+ const r=await V().rpc('list_api_keys',{c:c.id});if($('#apikeys')!==el)return;
+ if(r.error){el.innerHTML=`<p class="note">${/list_api_keys|schema cache/i.test(r.error.message)?'Run the client API SQL from the setup page first.':esc(whyNot(r.error))}</p>`;$('#newKey')?.setAttribute('hidden','');return}
+ el.innerHTML=r.data.length?`<table><tbody>${r.data.map(k=>`<tr><td><b>${esc(k.label)}</b><br><span class="note">${esc(k.key_prefix)}… · ${k.can_add_leads?'reads and adds leads':'reads only'}</span></td><td class="note">${k.revoked_at?'Turned off '+esc(ist(k.revoked_at)):k.last_used_at?'Last used '+esc(ist(k.last_used_at)):'Not used yet'}</td><td>${k.revoked_at?'':`<button class="btn" data-off="${esc(k.id)}">Turn off</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No keys yet.</p>';
+ el.querySelectorAll('[data-off]').forEach(b=>b.addEventListener('click',async()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to turn off';return}
+  b.disabled=true;const x=await V().rpc('revoke_api_key',{k:b.dataset.off});if(x.error){b.disabled=false;return toast('Not turned off: '+whyNot(x.error))}toast('Key turned off. It stops working at once.');loadKeys()}))}
+function showKey(key,name){const o=document.createElement('div');o.className='ask';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','New API key');
+ o.innerHTML=`<div class="card"><h2>New API key for ${esc(name)}</h2><p class="note">Copy it now. It is shown only this once, and it can't be looked up later. Give it only to the person who looks after this client's software.</p><div class="field"><label for="keyOut">API key</label><input id="keyOut" readonly value="${esc(key)}"></div><p class="note" id="keyNote" role="status"></p><div class="chips"><button class="btn p" type="button" data-copykey>Copy the key</button><button class="btn" type="button" data-x>I have saved it</button></div></div>`;
+ document.body.appendChild(o);const i=o.querySelector('#keyOut'),n=o.querySelector('#keyNote');i.focus();i.select();
+ o.addEventListener('click',async e=>{if(e.target.closest('[data-x]'))return o.remove();
+  if(e.target.closest('[data-copykey]')){try{await navigator.clipboard.writeText(key);n.textContent='Copied.'}catch(x){i.focus();i.select();n.textContent='Press and hold the key, then choose Copy.'}}})}
 async function playRecording(id){const b=$('#recPlay'),a=$('#recAudio'),n=$('#recNote');if(!b)return;b.disabled=true;n.textContent='Getting the recording from Sarvam…';
  try{const s=(await sb.auth.getSession()).data.session;
   const r=await fetch(SB.url+'/functions/v1/call-recording?call='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+(s?.access_token||''),apikey:SB.key}});
@@ -429,6 +443,12 @@ const LIVEH={
   const r=await V().rpc('add_client_user',{c:c.id,login_email:v.email,r:v.role});if(r.error)return /add_client_user|function|schema cache/i.test(r.error.message)?'Run the client logins SQL from the setup page first.':'Not added: '+whyNot(r.error);
   if(r.data==='no_login')return 'No login with that email yet. Ask them to make one on the CRM page, then try again.';
   toast(v.email+' can now open '+c.name+'.');loadMembers()})},
+ '#newKey':()=>{const c=clients[cur];askForm('Make an API key for '+c.name,'Make one key for each program that connects, so you can turn one off without stopping the others.',
+  [{id:'label',label:'What it is for',req:1,wide:1,ph:'Shop billing software'},{id:'can',label:'What it can do',wide:1,opts:[['yes','Read calls and leads, and add leads'],['no','Only read calls and leads']],value:'yes'}],'Make the key',async v=>{
+  if(v.label.length>60)return 'Use at most 60 letters.';
+  const r=await V().rpc('create_api_key',{c:c.id,key_label:v.label,add_leads:v.can==='yes'});if(r.error)return /create_api_key|schema cache/i.test(r.error.message)?'Run the client API SQL from the setup page first.':'Not made: '+whyNot(r.error);
+  const k=(Array.isArray(r.data)?r.data[0]:r.data)?.api_key;if(!k)return 'No key came back. Try again.';
+  showKey(k,c.name);loadKeys()})},
  '#topup':()=>{const c=clients[cur];askForm('Record credits for '+c.name,'This records money the client has already paid you. It doesn\'t take a payment.',
   [{id:'amt',label:'Amount paid (₹)',mode:'decimal',req:1,ph:'1000'},{id:'ref',label:'Note, like the invoice number',ph:'Optional'}],'Record credits',async v=>{
   const r=Number(v.amt.replace(/[,₹\s]/g,''));if(!(r>0&&r<=1000000))return 'Enter an amount between ₹1 and ₹10,00,000.';
@@ -436,7 +456,7 @@ const LIVEH={
   if(res.error)return 'Not saved: '+whyNot(res.error);await loadLive();render();toast('Credits recorded for '+c.name+'.')})},
  '#save':async()=>{const c=clients[cur],ALL=['Telugu','English','Hindi','Tamil','Kannada','Marathi','Bengali'],codes=Object.fromEntries(Object.entries(LN).map(([k,v])=>[v,k]));
   const tools=c.tools.map((t,i)=>$('#tl'+i)?.checked||t[0]==='mark_opt_out'?t[0]:null).filter(Boolean);
-  const row={client_id:c.id,version:c.version+1,prompt:$('#pr').value.trim(),greeting:c.greeting,languages:ALL.filter((l,i)=>$('#lg'+i)?.checked).map(l=>codes[l]),
+  const row={client_id:c.id,version:c.version+1,prompt:$('#pr').value.trim(),greeting:c.greeting,languages:[...c.langs.filter(l=>ALL.includes(l)),...ALL.filter(l=>!c.langs.includes(l))].filter(l=>$('#lg'+ALL.indexOf(l))?.checked).map(l=>codes[l]),
    voice:$('#vid').value.trim()||null,tools,knowledge_files:c.kb,persona_name:$('#pn').value.trim()||null,persona_gender:$('#pg').value,tone:$('#tn').value,
    lead_fields:$('#lf').value.split(',').map(s=>s.trim()).filter(Boolean),status:'draft'};
   if(!row.prompt)return toast('Instructions cannot be empty.');if(!row.languages.length)return toast('Pick at least one language.');if(!row.lead_fields.length)row.lead_fields=['name'];
@@ -458,6 +478,9 @@ function greetings(c,name,tone){name=name||'the assistant';
  return tone==='professional'
   ?['Good day. This is '+name+', the AI assistant for '+c.name+'. This call is recorded. How may I help you?','Namaskaram. Nenu '+name+', '+c.name+' AI assistant ni. Ee call record avutundi. Meeku elanti sahayam kavali?']
   :['Hello! I\'m '+name+', the AI assistant for '+c.name+'. This call is recorded. Ask me anything, I don\'t get tired of questions. How can I help?','Namaskaram andi! Nenu '+name+', '+c.name+' AI assistant ni. Ee call record avutundi. Meeku ela help cheyagalanu?']}
+// Tamil and Kannada first lines, shown when that language is ticked. A native speaker still has to check them.
+const MORE={Tamil:(n,b)=>'வணக்கம்! நான் '+n+', '+b+' நிறுவனத்தின் AI உதவியாளர். இந்த அழைப்பு பதிவு செய்யப்படுகிறது. உங்களுக்கு எப்படி உதவலாம்?',
+ Kannada:(n,b)=>'ನಮಸ್ಕಾರ! ನಾನು '+n+', '+b+' ಸಂಸ್ಥೆಯ AI ಅಸಿಸ್ಟೆಂಟ್. ಈ ಕರೆ ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?'};
 const views={
 overview(){const c=clients[cur],u=usage[cur],cl=calls[cur];
  const counts={};cl.forEach(x=>counts[x.out]=(counts[x.out]||0)+1);
@@ -466,7 +489,8 @@ overview(){const c=clients[cur],u=usage[cur],cl=calls[cur];
  <div class="kpis"><div class="kpi hi"><b>${cl.length}</b><span>Calls handled by AI</span></div><div class="kpi"><b>${c.kind==='college'?cl.filter(x=>x.lead).length:cl.filter(x=>x.order).length}</b><span>${c.kind==='college'?'Leads into CRM':'Orders into CRM'}</span></div><div class="kpi"><b>${u.min.toLocaleString('en-IN')}</b><span>Minutes this month</span></div><div class="kpi"><b>${rs(c.credits)}</b><span>Client credits left</span></div></div>
  <div class="grid"><div class="card"><h2>What happened on each call</h2><div class="bars">${Object.entries(counts).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/max*100}%" class="${k==='Order placed'?'s':''}"></i><em>${v}</em></div>`).join('')}</div></div>
  <div class="card"><h2>Lines</h2><dl class="kv"><dt>Incoming</dt><dd>${esc(c.line)}</dd><dt>Lead calling</dt><dd>${esc(c.out)}</dd><dt>Languages</dt><dd>${c.langs.map(esc).join(', ')}</dd><dt>Answer hours</dt><dd>${c.live?'As set on the inbound in Sarvam':'Every day, 8:00 to 21:00 IST'}</dd><dt>Lead calls</dt><dd>10:00 to 19:00 IST only</dd><dt>Staff hand-off</dt><dd>${esc(staffText(c))}, then a staff call back</dd><dt>Assistant</dt><dd>${esc(c.persona.name)}, ${c.persona.gender} voice, ${c.tone==='professional'?'professional':'friendly'} tone</dd></dl></div></div>
- <div class="card"><h2>How a call reaches the CRM</h2><div class="flow"><span>Caller or lead</span><i>→</i><span>Sarvam number</span><i>→</i><span>Client's AI agent</span><i>→</i><span>Tools: order or lead, call back, staff</span><i>→</i><span>Call webhook</span><i>→</i><span>Shared CRM: calls, orders, customers</span><i>→</i><span>Usage and credits</span></div></div>${LIVE&&AGENCY?`<div class="card"><h2>People with access to ${esc(c.name)}</h2><p class="note">They see only this workspace. Each person first makes a login on the CRM page.</p><div id="members"><p class="note">Loading…</p></div><button class="btn" id="invite">Add a person</button></div>`:''}`},
+ <div class="card"><h2>How a call reaches the CRM</h2><div class="flow"><span>Caller or lead</span><i>→</i><span>Sarvam number</span><i>→</i><span>Client's AI agent</span><i>→</i><span>Tools: order or lead, call back, staff</span><i>→</i><span>Call webhook</span><i>→</i><span>Shared CRM: calls, orders, customers</span><i>→</i><span>Usage and credits</span></div></div>${LIVE&&AGENCY?`<div class="card"><h2>People with access to ${esc(c.name)}</h2><p class="note">They see only this workspace. Each person first makes a login on the CRM page.</p><div id="members"><p class="note">Loading…</p></div><button class="btn" id="invite">Add a person</button></div>
+ <div class="card"><h2>API keys for ${esc(c.name)}</h2><p class="note">For this client's own software. A key reads only this client's calls and leads, and can add leads. It never starts a call.</p><div id="apikeys"><p class="note">Loading…</p></div><button class="btn" id="newKey">Make a key</button></div>`:''}`},
 calls(){const cl=calls[cur];if(!cl.length)return `<div class="top"><h1>Call records</h1></div>${sampleLine}<div class="card"><p class="note" style="margin:0">No calls yet. Each call to this client's number shows here once Sarvam sends its record.</p></div>`;if(!selCall||!cl.find(x=>x.id===selCall))selCall=cl[0].id;const x=cl.find(y=>y.id===selCall);
  return `<div class="top"><h1>Call records</h1><input id="q" class="btn" placeholder="Search name, number or summary" aria-label="Search calls" style="min-width:240px"></div>${sampleLine}
  <div class="split"><div class="card scroll"><table class="stack"><thead><tr><th>When</th><th>Caller</th><th>Way</th><th>Length</th><th>Result</th></tr></thead><tbody id="ctb">${rowsCalls(cl)}</tbody></table></div>
@@ -543,7 +567,7 @@ function render(){
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
  $('#main').innerHTML=views[view]();
  bind(view);
- if(LIVE&&AGENCY&&view==='overview')loadMembers();
+ if(LIVE&&AGENCY&&view==='overview'){loadMembers();loadKeys()}
  try{localStorage.setItem(LIVE?'scsv-ws-live':'scsv-ws',cur)}catch(e){}
 }
 function bind(view){
@@ -557,7 +581,7 @@ function bind(view){
   $('#q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();tb.innerHTML=rowsCalls(calls[cur].filter(x=>(x.who+x.ph+x.sum+x.out).toLowerCase().includes(q)))});
   on('#play',()=>toast('Recordings play here in the real platform. The demo has no audio.'));
  }
- const gb=$('#greetbox');if(gb){const upd=()=>{const g=greetings(clients[cur],$('#pn').value.trim(),$('#tn').value);gb.innerHTML=g.map(s=>`<p>${esc(s)}</p>`).join('')};['#pn','#tn'].forEach(s=>$(s).addEventListener('input',upd));upd()}
+ const gb=$('#greetbox');if(gb){const chips=[...document.querySelectorAll('[id^=lg]')],upd=()=>{const nm=$('#pn').value.trim(),g=greetings(clients[cur],nm,$('#tn').value).concat(chips.filter(x=>x.checked).map(x=>MORE[x.parentElement.textContent.trim()]).filter(Boolean).map(f=>f(nm||'AI',clients[cur].name)));gb.innerHTML=g.map(s=>`<p>${esc(s)}</p>`).join('')};['#pn','#tn'].forEach(s=>$(s).addEventListener('input',upd));chips.forEach(x=>x.addEventListener('change',upd));upd()}
  on('#save',()=>{const c=clients[cur];c.prompt=$('#pr').value;c.persona={name:$('#pn').value.trim()||c.persona.name,gender:$('#pg').value,voice:$('#vid').value.trim()};c.tone=$('#tn').value;c.leadFields=$('#lf').value;toast('Saved in this demo. The real platform sends it to Sarvam as a new agent version.')});
  on('#saveStaff',()=>{const c=clients[cur],s=$('#ss').value,e=$('#se').value,d=DAYS.map((_,i)=>i+1).filter(i=>$('#sd'+i).checked);if(!s||!e||e<=s)return toast('Staff hours must end after they start.');if(!d.length)return toast('Pick at least one day.');c.staff={phone:$('#sp').value.trim(),start:s,end:e,days:d};toast('Hand-off settings saved in this demo only.')});
  on('#test',()=>toast('In the real platform this runs a simulated call with Sarvam\'s test tool.'));
@@ -567,7 +591,7 @@ function bind(view){
  const g=$('#gate');if(g&&!g.innerHTML)g.innerHTML=LIVE?'<p class="note">Lead calling is off until a 140-series number is set up and declared for automated calls.</p>':'<p class="note">Press "Simulate a new lead" to watch the checks run.</p>';
  on('#dncBtn',()=>{const i=$('#dncAdd'),v=i.value.trim();if(!v)return;leads[cur].push({name:'Added by hand',ph:v,src:'Manual',when:'Just now',consent:'none',scrub:'not run',opt:true,tries:0,state:'Opted out'});render();toast('Added to do-not-call')});
  on('#topup',()=>toast('Credits are added after the client pays you. The demo takes no payment.'));
- on('#invite',()=>{});
+ on('#invite',()=>{});on('#newKey',()=>{});
 }
 
 ws.addEventListener('change',()=>{if(ws.value==='new'){ws.value=cur;if(LIVE){addClient();return}toast('Adding a client creates a workspace, an agent and a line. Not active in the demo.');return}cur=ws.value;selCall=null;render()});
