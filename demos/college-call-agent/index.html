@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College admissions call agent demo</title>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="A sample phone call with an AI assistant for a made-up college admissions office.">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11122a);--ink:light-dark(#171833,#ecebff);--mute:light-dark(#555772,#a9a8c8);--g:#2b2d6e;--pale:#e6e4ff;--acc:#ff6f59;--card:light-dark(#f4f4fb,#1a1b3a);--line:light-dark(#dddcef,#2f3060)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:26px}
+header{background:var(--g);color:#fff;padding:28px 16px 36px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+header p{color:var(--pale);max-width:64ch;margin:0 0 14px}
+.demo{font-size:13px;opacity:.9}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:20px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#1b1c4f;border-radius:20px;padding:16px;min-height:420px;display:flex;flex-direction:column;gap:10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:600 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;cursor:pointer}
+button{background:var(--acc);color:#1a0d0a}button.alt{background:var(--pale);color:#2b2d6e}
+select{background:#fff;color:#171833;max-width:100%}
+button:focus-visible,select:focus-visible{outline:3px solid var(--pale);outline-offset:2px}
+label.l{font-size:13px;color:var(--pale);display:flex;flex-direction:column;gap:2px}
+#log{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:480px}
+.m{padding:10px 12px;border-radius:12px;max-width:88%;color:#171833;opacity:.45;transition:opacity .2s}
+.m.on,.m.done{opacity:1}.m.on{outline:2px solid var(--acc)}
+.a{background:var(--pale);align-self:flex-start}.c{background:#fff;align-self:flex-end}
+.m b{display:block;font-size:13px;color:#4a4c86}
+.tool,.sw{align-self:center;font-size:13px;color:var(--pale);border:1px dashed var(--pale);border-radius:8px;padding:4px 10px;opacity:.5}
+.sw{border-style:solid;border-color:var(--acc);color:#ffd2ca}
+.tool.done,.sw.done,.tool.on,.sw.on{opacity:1}
+#note{color:var(--pale);font-size:13px;min-height:18px}
+.lead{background:#fff;color:#171833;border-radius:16px;padding:16px;align-self:start}
+.lead h3{margin:0 0 6px;font-family:"Inter Tight";font-size:22px}
+.st{display:inline-block;background:var(--pale);color:#2b2d6e;font-weight:600;padding:2px 10px;border-radius:99px;font-size:13px;margin:0 4px 4px 0}
+.st.hot{background:#ffe1db;color:#8a2a1b}
+dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;margin:10px 0;font-size:15px}
+dt{color:#555772;font-size:13px;padding-top:2px}dd{margin:0}
+.lead pre{background:#f4f4fb;border-color:#dddcef;color:#171833}
+.empty{color:#555772}
+section{padding:36px 0;border-top:1px solid var(--line)}
+pre{background:var(--card);border:1px solid var(--line);padding:14px;border-radius:12px;white-space:pre-wrap;font-size:14px}
+.copy{float:right;background:var(--g);color:#fff;min-height:36px;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0;list-style:none}
+.steps li{background:var(--card);border-left:4px solid var(--acc);padding:12px;border-radius:8px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:15px}
+th{font-size:13px;color:var(--mute)}.r{text-align:right}
+.mute{color:var(--mute);font-size:14px}
+.flag{background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:12px 14px;max-width:80ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="scs-sample" style="background:#ffd84a;color:#101418;font:600 14px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;text-align:center">Sample demo, not a real college. Names, numbers, fees, ranks and dates are made up. <a href="../../services/colleges/" style="color:#101418;text-decoration:underline">Ask for a price</a> · <a href="../" style="color:#101418;text-decoration:underline">See all demos</a> · <a href="../../" style="color:#101418;text-decoration:underline">Sivarathri Creative Space</a></div>
+<header><div class="w">
+<h1>Kondaveedu Ridge College picks up every admissions call</h1>
+<p>Pick a voice, a tone and a sample call, then press play. The AI agent says it is an AI and that the call is recorded, answers about courses, fees, dates and documents in Telugu or English, and saves each enquiry as a lead.</p>
+<p class="demo">Demo with an invented college and sample data. No real calls, numbers or accounts are used. Every fee and date is a sample. The sound is your browser's own voice, so Telugu sounds right only on a device that has a Telugu voice.</p>
+<div class="grid">
+<div class="phone">
+<div class="bar">
+<label class="l">Agent voice<select id="voice"><option value="f">Female (Vani)</option><option value="m">Male (Kiran)</option></select></label>
+<label class="l">Tone<select id="tone"><option value="f">Friendly</option><option value="p">Professional</option></select></label>
+<label class="l">Sample call<select id="call"><option value="0">Parent: full lead capture, tone and voice switch</option><option value="1">Parent in Telugu, son in English</option><option value="2">Student in English</option><option value="3">Handoff to admissions office</option></select></label>
+</div>
+<div class="bar"><button id="play">Play sample call</button><button id="stop" class="alt">Stop</button></div>
+<div id="note"></div>
+<div id="log" aria-live="polite"></div>
+</div>
+<div class="lead" id="lead"></div>
+</div></div></header>
+
+<main class="w">
+<section><h2>What happens on a call</h2>
+<ol class="steps">
+<li><b>1. Disclosure</b><br>First line: the agent's name, that it's an AI, and that the call is recorded.</li>
+<li><b>2. Answer</b><br>Courses, eligibility, fees, deadlines, documents and hostel, from the college's knowledge only.</li>
+<li><b>3. Follow the caller</b><br>Telugu with parents, English with students. This demo also changes tone and voice when the caller asks. On a real line, a voice change during a call is still to be confirmed.</li>
+<li><b>4. Guide</b><br>Asks student or parent, course and rank, compares with last year's closing rank, and suggests a related branch.</li>
+<li><b>5. Save the lead</b><br>Name, student or parent, course, rank, callback yes, number confirmed, and a time for the callback, then it saves the enquiry.</li>
+<li><b>6. Hand off</b><br>Management seats, concessions, complaints or anything unsure go to the admissions office.</li>
+</ol></section>
+
+<section><h2>What the agent knows</h2>
+<p class="mute">Sample figures and sample closing ranks for an invented college, for the demo only. A real agent answers only from figures the college supplies.</p>
+<div class="scroll"><table>
+<tr><th class="name">Course</th><th>Seats</th><th>Who can join</th><th class="r">Tuition a year</th><th class="r">Last year's closing rank</th></tr>
+<tbody id="kb"></tbody></table></div>
+<p class="mute">Hostel with food: ₹90,000 a year. B.Tech admission through AP EAPCET counselling, first phase reporting July 15 to 25. Degree applications close June 30. Merit scholarship: 25% off tuition for 90% and above in Inter. Campus visits every Saturday at 11 AM. Admissions office hours: 9:30 AM to 5:30 PM, Monday to Saturday.</p>
+</section>
+
+</main>
+
+<script>
+{
+const COLLEGE="Kondaveedu Ridge College";
+const KB=[["B.Tech Computer Science (CSE)",180,"Inter MPC, AP EAPCET rank",75000,28000],["B.Tech CSE (AI and Machine Learning)",120,"Inter MPC, AP EAPCET rank",75000,34000],["B.Tech CSE (AI and Data Science)",60,"Inter MPC, AP EAPCET rank",70000,41000],["B.Tech Electronics (ECE)",120,"Inter MPC, AP EAPCET rank",65000,52000],["B.Sc Data Science",60,"Inter MPC or MEC",45000,null],["BBA",60,"Inter, any group",40000,null],["MBA",60,"Degree, AP ICET rank",55000,null]];
+const rs=n=>"₹"+n.toLocaleString("en-IN");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const $=i=>document.getElementById(i);
+$("kb").innerHTML=KB.map(k=>`<tr><td class="name">${esc(k[0])}</td><td>${k[1]}</td><td>${esc(k[2])}</td><td class="r">${rs(k[3])}</td><td class="r">${k[4]?k[4].toLocaleString("en-IN"):"No rank needed"}</td></tr>`).join("");
+
+const P={f:{name:"Vani"},m:{name:"Kiran"}},TE={Vani:"వాణి",Kiran:"కిరణ్"};
+const first={
+te:n=>`నమస్కారం! నేను ${TE[n]||n}, కొండవీడు రిడ్జ్ కాలేజ్ AI అసిస్టెంట్‌ని. ఈ కాల్ రికార్డ్ అవుతోంది. అడ్మిషన్లు, కోర్సులు, ఫీజుల గురించి తెలుగులో గానీ ఇంగ్లీష్‌లో గానీ అడగండి. ఎలా సహాయం చేయగలను?`,
+en:n=>`Hello! I'm ${n}, the AI assistant for ${COLLEGE}. This call is recorded. You can ask about admissions, courses or fees in Telugu or English. How can I help?`};
+
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const now=new Date(),tom=new Date(now);tom.setDate(now.getDate()+1);
+const sat=new Date(now);sat.setDate(now.getDate()+((6-now.getDay()+7)%7||7));
+const plus7=new Date(now);plus7.setDate(now.getDate()+7);
+const at=(d,h)=>`${ymd(d)}T${pad(h)}:00:00+05:30`;
+const nowIso=`${ymd(now)}T${pad(now.getHours())}:${pad(now.getMinutes())}:00+05:30`;
+
+// A line: w = a agent, c caller, t tool, s switch. l = te or en. f = friendly text, p = professional text (if different).
+// cap = lead fields captured at that line. sw = {tone} or {voice} change asked for by the caller.
+const A=(l,f,p,cap)=>({w:"a",l,f,p,cap}),C=(l,f,cap,g)=>({w:"c",l,f,cap,g}),T=f=>({w:"t",f}),S=sw=>({w:"s",sw});
+const other=x=>x=="f"?"m":"f";
+const CALLS=[
+{phone:"+919000000104",cg:"m",dur:246,
+lines:o=>[
+A("te",first.te),
+C("te","నమస్కారం అండి. అడ్మిషన్ గురించి తెలుసుకోవాలి."),
+A("te","తప్పకుండా అండి. మీరు స్టూడెంట్‌గా మాట్లాడుతున్నారా, లేక పేరెంట్‌గానా?","తప్పకుండా. మీరు విద్యార్థిగా మాట్లాడుతున్నారా, లేక తల్లిదండ్రులుగానా?"),
+C("te","నేను పేరెంట్‌ని. మా అబ్బాయి కోసం.",{who:"Parent"}),
+C("te",o.t0=="f"?"కొంచెం ప్రొఫెషనల్‌గా మాట్లాడండి.":"అంత ఫార్మల్‌గా వద్దండి, మామూలుగా మాట్లాడండి."),
+S({tone:other(o.t0)=="f"?"f":"p"}),
+A("te","సరేనండి, మామూలుగానే మాట్లాడుకుందాం!","తప్పకుండా. ఇకనుంచి ఫార్మల్‌గా మాట్లాడతాను."),
+C("te",o.v0=="m"?"ఆడవాళ్ల గొంతుతో మాట్లాడగలరా?":"మగవాళ్ల గొంతుతో మాట్లాడగలరా?"),
+S({voice:other(o.v0)}),
+A("te",n=>`తప్పకుండా అండి. నేను ${TE[n]||n}, ఇది కూడా AI వాయిస్‌నే. అబ్బాయి ఏ కోర్సులో చేరాలనుకుంటున్నాడు?`,n=>`తప్పకుండా. నేను ${TE[n]||n}, ఇది కూడా AI వాయిస్. అబ్బాయి ఏ కోర్సులో చేరాలనుకుంటున్నారు?`),
+C("te","B.Tech CSE. ఫీజు ఎంత ఉంటుంది?",{course:"B.Tech CSE"}),
+A("te","కన్వీనర్ కోటాలో B.Tech CSE ట్యూషన్ ఫీజు సంవత్సరానికి 75,000 రూపాయలు. అబ్బాయికి EAPCET ర్యాంక్ ఎంత వచ్చింది?","కన్వీనర్ కోటాలో B.Tech CSE ట్యూషన్ ఫీజు సంవత్సరానికి 75,000 రూపాయలు. EAPCET ర్యాంక్ తెలియజేస్తారా?"),
+C("te","ముప్పై ఐదు వేలు వచ్చింది.",{rank:"AP EAPCET about 35,000"}),
+A("te","చెప్పినందుకు థాంక్స్ అండి. గత సంవత్సరం మా కాలేజీలో CSE చివరి ర్యాంక్ సుమారు 28,000. అందుకే ఈ సంవత్సరం CSE కొంచెం కష్టం కావచ్చు, ఖచ్చితంగా మాత్రం చెప్పలేను. కానీ దారులు ఉన్నాయండి. CSE AI అండ్ డేటా సైన్స్‌లో గత సంవత్సరం చివరి ర్యాంక్ సుమారు 41,000, అందులో అవకాశం బాగుంది. మేనేజ్‌మెంట్ కోటా వివరాలు మా కౌన్సిలర్ చెబుతారు.","ధన్యవాదాలు. గత సంవత్సరం మా కాలేజీలో CSE చివరి ర్యాంక్ సుమారు 28,000. కాబట్టి ఈ సంవత్సరం CSE సీటు కష్టం కావచ్చు, ఖచ్చితంగా చెప్పలేము. CSE AI అండ్ డేటా సైన్స్‌లో గత సంవత్సరం చివరి ర్యాంక్ సుమారు 41,000, అందులో అవకాశం ఉంది. మేనేజ్‌మెంట్ కోటా వివరాలు మా కౌన్సిలర్ తెలియజేస్తారు.",{course:"B.Tech CSE, or CSE (AI and Data Science)"}),
+C("te","సరే. ఎవరైనా వివరంగా మాట్లాడతారా?"),
+A("te","మా అడ్మిషన్ కౌన్సిలర్ మీకు కాల్ చేసి అన్నీ వివరంగా చెబుతారు. కాల్ చేయమంటారా?","మా అడ్మిషన్ కౌన్సిలర్ మీకు కాల్ చేసి పూర్తి వివరాలు తెలియజేస్తారు. కౌన్సిలర్ కాల్ చేయడానికి అనుమతి ఇస్తారా?"),
+C("te","చేయండి.",{consent:"Yes"}),
+A("te","మీ పేరు, అబ్బాయి పేరు చెబుతారా?","దయచేసి మీ పేరు, విద్యార్థి పేరు తెలియజేయండి."),
+C("te","నా పేరు వెంకటేశ్వర్లు. అబ్బాయి పేరు సాయి.",{name:"Venkateswarlu (parent of Sai)"}),
+A("te","థాంక్స్ వెంకటేశ్వర్లు గారు. మీరు మాట్లాడుతున్న నంబర్ చివర 0 1 0 4 ఉంది. ఇదే నంబర్‌కి కాల్ చేయమంటారా?","ధన్యవాదాలు వెంకటేశ్వర్లు గారు. మీరు మాట్లాడుతున్న నంబర్ చివరి అంకెలు 0 1 0 4. ఇదే నంబర్‌కి కాల్ చేయాలా?"),
+C("te","అవును, ఇదే నంబర్.",{number:"Confirmed, ends 0104"}),
+A("te","కౌన్సిలర్ ఎప్పుడు కాల్ చేస్తే బాగుంటుంది? రేపు ఉదయం 10 నుంచి 12, లేదా సాయంత్రం 3 నుంచి 5?","మీకు ఏ సమయం అనుకూలం? రేపు ఉదయం 10 నుంచి 12, లేదా సాయంత్రం 3 నుంచి 5?"),
+C("te","సాయంత్రం 3 నుంచి 5.",{window:"Tomorrow 3 to 5 PM"}),
+T("save_lead"),
+A("te","సేవ్ చేశానండి. రేపు సాయంత్రం 3 నుంచి 5 మధ్య కౌన్సిలర్ కాల్ చేస్తారు. సాయికి ఆల్ ద బెస్ట్ చెప్పండి!","మీ వివరాలు నమోదు చేశాను. రేపు సాయంత్రం 3 నుంచి 5 గంటల మధ్య మా కౌన్సిలర్ కాల్ చేస్తారు. కాల్ చేసినందుకు ధన్యవాదాలు."),
+T("Call record saved")],
+lead:{name:"Venkateswarlu, parent of Sai (sample)",status:"callback"}},
+
+{phone:"+919000000101",cg:"f",dur:212,
+lines:o=>[
+A("te",first.te),
+C("te","నమస్కారం అండి. మా అబ్బాయికి B.Tech లో సీటు కావాలి. కంప్యూటర్ సైన్స్ ఉందా?",{who:"Parent, then student",course:"B.Tech CSE"}),
+A("te","ఉందండి. B.Tech CSE తో పాటు AI అండ్ మెషిన్ లెర్నింగ్, ECE కూడా ఉన్నాయి. అబ్బాయి EAPCET రాశారా? ర్యాంక్ చెబితే సరిగ్గా చెప్పగలను."),
+C("te","రాశాడు. ర్యాంక్ ఇరవై వేల దగ్గర వచ్చింది. ఫీజు ఎంత అవుతుంది?",{rank:"AP EAPCET about 20,000"}),
+A("te","ఇరవై వేల ర్యాంక్ అంటే మంచి ర్యాంకేనండి. గత సంవత్సరం మా CSE చివరి ర్యాంక్ సుమారు 28,000. కన్వీనర్ కోటాలో CSE ట్యూషన్ ఫీజు సంవత్సరానికి 75,000 రూపాయలు. హాస్టల్ కావాలంటే భోజనంతో కలిపి సంవత్సరానికి 90,000.","ఈ ర్యాంక్‌తో అవకాశం ఉంది. గత సంవత్సరం మా CSE చివరి ర్యాంక్ సుమారు 28,000. కన్వీనర్ కోటాలో CSE ట్యూషన్ ఫీజు సంవత్సరానికి 75,000 రూపాయలు. హాస్టల్ భోజనంతో కలిపి సంవత్సరానికి 90,000."),
+C("te","సరే. జాయిన్ అయ్యేటప్పుడు ఏ డాక్యుమెంట్లు తీసుకురావాలి?"),
+A("te","టెన్త్ మెమో, ఇంటర్ మెమో, EAPCET ర్యాంక్ కార్డ్, హాల్ టికెట్, TC, స్టడీ సర్టిఫికేట్లు, ఆరు ఫోటోలు. వర్తిస్తే క్యాస్ట్, ఇన్‌కమ్ సర్టిఫికేట్లు. ఒరిజినల్స్‌తో పాటు రెండు జిరాక్స్ సెట్లు. ఫోన్‌లో మేము ఆధార్ లాంటి నంబర్లు అడగమండి."),
+C("te","ఒక్క నిమిషం, అబ్బాయి మాట్లాడతాడు."),
+C("en","Hi, I'm Charan. When do we have to report for the first phase?",{name:"Charan"},"m"),
+S({lang:"en"}),
+A("en","Hi Charan! In this sample year, first phase reporting is July 15 to 25, and the exact dates follow the counselling schedule. CSE seats go faster than samosas in our canteen at 4 PM, so it helps to report early.","Hello Charan. In this sample year, first phase reporting is July 15 to 25. The exact dates follow the official counselling schedule, so early reporting is advisable."),
+C("en","Okay. Can someone from admissions call me about CSE?",null,"m"),
+A("en","Of course. May the admissions office call you back about this enquiry?","Certainly. May the admissions office call you back about this enquiry?"),
+C("en","Yes.",{consent:"Yes"},"m"),
+A("en","Great. You're calling from the number ending 0 1 0 1. Should they call this number?","Thank you. You are calling from the number ending 0 1 0 1. Should they call this number?"),
+C("en","Yes, this one. Tomorrow morning is good.",{number:"Confirmed, ends 0101",window:"Tomorrow 10 AM to 12 PM"},"m"),
+T("save_lead"),
+A("en","Done. The admissions office will call you tomorrow between 10 and 12. All the best for counselling, Charan, and thank your mother for me.","Saved. The admissions office will call you tomorrow between 10 AM and 12 PM. Thank you for calling, and best wishes for counselling."),
+T("Call record saved")],
+lead:{name:"Charan (sample)",status:"callback"}},
+
+{phone:"+919000000102",cg:"f",dur:168,
+lines:o=>[
+A("en",first.en),
+C("en","Hi, I just finished Inter with MEC. Can I join B.Sc Data Science, or is BBA better?",{who:"Student",rank:"Inter MEC"}),
+A("en","Good news, both take MEC students. B.Sc Data Science has more maths and coding, and BBA has more business and accounts. If you like spreadsheets more than speeches, Data Science may suit you. Which way are you leaning?","Both courses accept MEC students. B.Sc Data Science focuses on maths and programming, and BBA on business and accounts. Which one interests you more?"),
+C("en","Data Science, I think. What's the fee and the last date to apply?",{course:"B.Sc Data Science"}),
+A("en","B.Sc Data Science is 45,000 rupees a year in tuition, and applications close on June 30. There's also a merit scholarship of 25 percent off tuition for 90 percent and above in Inter."),
+C("en","I got 92 percent! Do I need to send anything now?",{rank:"Inter MEC, 92%"}),
+A("en","Congratulations! Nothing over the phone. When you come, bring your tenth memo, Inter memo, TC, study certificates and four photos. Would you like a campus visit? There's one on Saturday at 11.","Congratulations. Nothing is needed over the phone. Please bring your tenth memo, Inter memo, TC, study certificates and four photos when you visit. Would you like to attend the campus visit on Saturday at 11 AM?"),
+C("en","Yes, Saturday works. My name is Priya.",{name:"Priya"}),
+A("en","Lovely, Priya. May the admissions office call you about this enquiry, on the number you're calling from, ending 0 1 0 2?","Thank you, Priya. May the admissions office call you about this enquiry, on the number ending 0 1 0 2?"),
+C("en","Yes, that's my number.",{consent:"Yes",number:"Confirmed, ends 0102",window:"Campus visit Saturday 11 AM"}),
+T("save_lead"),
+A("en","Saved. You're down for the campus visit this Saturday at 11. Wear comfortable shoes, our campus has a lot of stairs!","Saved. Your campus visit is booked for this Saturday at 11 AM. Thank you for calling."),
+T("Call record saved")],
+lead:{name:"Priya (sample)",status:"waiting"}},
+
+{phone:"+919000000103",cg:"m",dur:131,
+lines:o=>[
+A("te",first.te),
+C("te","నమస్కారం. మా అమ్మాయికి ర్యాంక్ అరవై వేలు వచ్చింది. మేనేజ్‌మెంట్ కోటాలో CSE సీటు ఎంత అవుతుంది?",{who:"Parent",course:"B.Tech CSE (management quota)",rank:"AP EAPCET about 60,000"}),
+A("te","అర్థమైందండి. మేనేజ్‌మెంట్ కోటా సీట్ల ఫీజు, సీట్లు ఉన్నాయా లేదా అనేది అడ్మిషన్ ఆఫీస్ వాళ్లే చెబుతారు. నేను ఊహించి చెప్పకూడదు, మీకు సరైన సమాచారమే అందాలి."),
+C("te","అలాగే. ఫీజులో ఏమైనా తగ్గింపు ఇస్తారా? మాకు కొంచెం కష్టంగా ఉంది."),
+A("te","చెప్పినందుకు ధన్యవాదాలండి. తగ్గింపులు, స్కాలర్‌షిప్‌ల గురించి అడ్మిషన్ ఆఫీస్ వాళ్లు మీతో నేరుగా మాట్లాడతారు. మీ పేరు, అమ్మాయి పేరు చెబుతారా? వాళ్లకు ముందే చెప్పి ఉంచుతాను."),
+C("te","నా పేరు సుబ్బారావు. అమ్మాయి పేరు హారిక.",{name:"Subba Rao (parent of Harika)"}),
+A("te","ధన్యవాదాలు సుబ్బారావు గారు. మీ నంబర్ చివర 0 1 0 3 ఉంది. ఈ నంబర్‌తో ఎంక్వైరీ సేవ్ చేసి, అవసరమైతే అడ్మిషన్ ఆఫీస్ మళ్ళీ కాల్ చేయొచ్చా?"),
+C("te","చేయొచ్చు.",{consent:"Yes",number:"Confirmed, ends 0103",window:"Transferred now"}),
+T("save_lead"),
+A("te","ఇప్పుడే అడ్మిషన్ ఆఫీస్‌కి కనెక్ట్ చేస్తున్నాను. ఒక్క నిమిషం లైన్‌లో ఉండండి."),
+T("transfer"),
+T("Call record saved")],
+lead:{name:"Subba Rao, parent of Harika (sample)",status:"waiting"}}
+];
+
+// Walk a call with the page's voice and tone, applying any switch the caller asks for.
+function resolve(i){const o={v0:$("voice").value,t0:$("tone").value};let v=o.v0,t=o.t0;
+return CALLS[i].lines(o).map(x=>{
+if(x.w=="s"){if(x.sw.tone)t=x.sw.tone;if(x.sw.voice)v=x.sw.voice;
+const txt=x.sw.tone?`Caller asked for a ${t=="p"?"professional":"friendly"} tone, so the agent switches`:x.sw.voice?`Caller asked for a ${v=="f"?"female":"male"} voice, so the agent switches to ${P[v].name}`:"Caller switched to English, so the agent switches too";
+return{...x,text:txt}}
+if(x.w=="a"){const raw=t=="p"&&x.p?x.p:x.f;return{...x,text:typeof raw=="function"?raw(P[v].name):raw,v}}
+return{...x,text:x.f}})}
+const FIELDS=[["name","Name"],["who","Student or parent"],["course","Course interest"],["rank","Rank or score"],["consent","Callback yes"],["number","Number confirmed"],["window","Callback window"]];
+let cap={},saved=false;
+function drawLead(i){const head=saved?'<h3>Enquiry saved</h3><span class="st">came by phone</span><span class="st hot">'+esc(CALLS[i].lead.status)+'</span><span class="st">said yes to a callback</span>':'<h3>Enquiry for the office</h3><p class="empty">This fills in as the caller answers. The office sees it when the call ends.</p>';
+const dl='<dl>'+FIELDS.map(f=>`<dt>${esc(f[1])}</dt><dd>${cap[f[0]]?"✓ "+esc(cap[f[0]]):'<span class="empty">waiting</span>'}</dd>`).join("")+'</dl>';
+$("lead").innerHTML=head+dl}
+
+const log=$("log"),note=$("note");let run=0,cur=[];
+const who=x=>x.w=="a"?`AI agent (${P[x.v].name})`:"Caller";
+function draw(){const i=+$("call").value;cur=resolve(i);cap={};saved=false;
+log.innerHTML=cur.map((x,k)=>x.w=="t"?`<div class="tool" id="L${k}">${({"save_lead":"Enquiry saved for the office","transfer":"Call passed to the admissions office"})[x.text]||esc(x.text)}</div>`:x.w=="s"?`<div class="sw" id="L${k}">${esc(x.text)}</div>`:`<div class="m ${x.w}" id="L${k}" lang="${x.l}"><b>${esc(who(x))}</b>${esc(x.text)}</div>`).join("");drawLead(i)}
+
+const FEM=/female|woman|swara|shruti|veena|lekha|kalpana|heera|priya|neerja|aditi|raveena|zira|samantha|karen|moira|tessa/i,MAL=/\bmale|man\b|hemant|ravi|prabhat|madhur|rishi|mohan|kumar|david|daniel|alex/i;
+function pick(lang,want,avoid){const vs=speechSynthesis.getVoices().filter(v=>v.lang.replace("_","-").toLowerCase().startsWith(lang));
+const pref=vs.filter(v=>lang=="te"||v.lang.toLowerCase().includes("in"));const pool=pref.length?pref:vs;
+const w=pool.find(v=>v!==avoid&&(want=="f"?FEM.test(v.name)&&!/\bmale/i.test(v.name):MAL.test(v.name)&&!/female/i.test(v.name)));
+return{v:w||pool.find(v=>v!==avoid)||pool[0],exact:!!w}}
+function speak(x,cg){return new Promise(r=>{const g=x.w=="a"?x.v:(x.g||cg);
+const p=x.w=="a"?pick(x.l,g):pick(x.l,g,pick(x.l,$("voice").value).v);
+const u=new SpeechSynthesisUtterance(x.text);u.lang=x.l=="te"?"te-IN":"en-IN";if(p.v)u.voice=p.v;
+u.pitch=p.exact?1:(g=="f"?1.2:.8);u.rate=x.l=="te"?.95:1;u.onend=u.onerror=r;speechSynthesis.speak(u)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(){const i=+$("call").value,me=++run;try{speechSynthesis.cancel()}catch(e){}draw();
+const tts="speechSynthesis" in window,hasTe=tts&&speechSynthesis.getVoices().some(v=>v.lang.toLowerCase().startsWith("te"));
+note.textContent=!tts?"This browser can't speak, so the call plays as text only.":(cur.some(x=>x.l=="te")&&!hasTe?"No Telugu voice on this device, so Telugu lines may sound wrong or be skipped.":"");
+for(let k=0;k<cur.length;k++){if(me!=run)return;const x=cur[k],el=$("L"+k);el.classList.add("on");el.scrollIntoView({block:"nearest"});
+if(x.cap){Object.assign(cap,x.cap);drawLead(i)}
+if(x.w=="t"||x.w=="s"){await wait(800);if(x.text=="save_lead"){saved=true;drawLead(i)}}else if(tts)await speak(x,CALLS[i].cg);else await wait(2000);
+if(me!=run)return;el.classList.remove("on");el.classList.add("done")}}
+
+$("play").onclick=()=>play();
+$("stop").onclick=()=>{run++;try{speechSynthesis.cancel()}catch(e){}};
+$("call").onchange=()=>{run++;try{speechSynthesis.cancel()}catch(e){}draw()};
+$("voice").onchange=$("tone").onchange=()=>{run++;try{speechSynthesis.cancel()}catch(e){}draw()};
+if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
+draw();
+}
+</script></body></html>
