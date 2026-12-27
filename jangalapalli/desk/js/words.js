@@ -29,7 +29,7 @@ window.WORDS = {
   h1: ['The village is asked', 'గ్రామాన్ని అడుగుతాము'], h1b: ['Each farmer gets a short Telugu call: what will you pick, and how many kg?', 'ప్రతి రైతుకు తెలుగులో చిన్న కాల్: ఏమి కోస్తారు, ఎన్ని కిలోలు?'],
   h2: ['You order', 'మీరు ఆర్డర్ చేస్తారు'], h2b: ['Tomorrow’s list opens. Order until {c}, for your home or your shop.', 'రేపటి జాబితా వస్తుంది. {c} వరకు ఇంటికి లేదా దుకాణానికి ఆర్డర్ చేయండి.'],
   h3: ['Picked and weighed', 'కోత, తూకం'], h3b: ['Farmers pick what is ordered. It is weighed in front of them and they get a receipt.', 'ఆర్డర్ అయినంతే కోస్తారు. రైతు ముందే తూకం వేసి రసీదు ఇస్తారు.'],
-  h4: ['One vehicle leaves', 'ఒకే బండి బయలుదేరుతుంది'], h4b: ['Everything travels together, about {m} minutes to {h}. Sharing keeps transport low.', 'అన్నీ కలిసి వెళ్తాయి, {h}కి సుమారు {m} నిమిషాలు. కలిసి వెళ్తే రవాణా తక్కువ.'],
+  h4: ['One vehicle leaves', 'ఒకే బండి బయలుదేరుతుంది'], h4b: ['Everything travels together, about {m} to {h}. Sharing keeps transport low.', 'అన్నీ కలిసి వెళ్తాయి, {h}కి {m}. కలిసి వెళ్తే రవాణా తక్కువ.'],
   h5: ['You collect', 'మీరు తీసుకుంటారు'], h5b: ['Fresh from the village at the {p}, or dropped at your shop.', 'గ్రామం నుంచి తాజాగా {p} దగ్గర, లేదా మీ దుకాణానికి.'],
   h6: ['Farmers are paid', 'రైతులకు చెల్లింపు'], h6b: ['By UPI, the same day.', 'అదే రోజు UPI ద్వారా.'],
   priceT: ['The price is open to both sides', 'ధర ఇద్దరికీ తెలుసు'], priceL: ['Here is {x} today. The farmer and the customer see the same three parts.', 'ఈరోజు {x} ధర ఇది. రైతుకు, కొనేవారికి ఇవే మూడు భాగాలు కనిపిస్తాయి.'],
