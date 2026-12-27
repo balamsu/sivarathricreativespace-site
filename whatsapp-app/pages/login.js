@@ -767,7 +767,7 @@ export default function LoginPage() {
         }
       `}</style>
       <div style={styles.container}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
           <div>
             <h1 style={{ marginBottom: 8 }}>WhatsApp Login</h1>
             <p style={{ color: '#666', marginTop: 0 }}>

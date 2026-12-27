@@ -30,6 +30,10 @@ curl -X POST "http://localhost:8021/api/reset?instanceId=YOUR_INSTANCE_ID&token=
 
 ## Setup
 
+**Windows:** double-click `start-windows.bat`. It installs what is needed, starts the app and opens `http://localhost:8021`. Only that computer can open it.
+
+Other systems, or a server:
+
 ```bash
 npm install
 cp .env.example .env.local
