@@ -201,6 +201,7 @@ body{min-height:100vh}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="config.js"></script>
+<script src="whatsapp.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -210,7 +211,7 @@ body{min-height:100vh}
   <span class="saved" id="saved" role="status"></span>
   <span class="who-me" id="me" hidden><span id="me-t"></span><a class="btn o sm" href="/voice/" style="display:inline-flex;align-items:center;text-decoration:none">Voice</a><button class="btn o sm" data-act="refresh">Refresh</button><button class="btn o sm" data-act="sign-out">Sign out</button></span>
   <nav class="tabs" aria-label="Sections" id="tabs" hidden>
-    <a href="#dashboard">Dashboard</a><a href="#pipeline">Pipeline</a><a href="#leads">Leads</a><a href="#clients">Clients</a><a href="#quotes">Quotes</a><a href="#projects">Projects</a><a href="#invoices">Invoices and dues</a><a href="#support">Support</a><a href="#team">Team</a>
+    <a href="#dashboard">Dashboard</a><a href="#pipeline">Pipeline</a><a href="#leads">Leads</a><a href="#clients">Clients</a><a href="#quotes">Quotes</a><a href="#projects">Projects</a><a href="#invoices">Invoices and dues</a><a href="#support">Support</a><a href="#whatsapp">WhatsApp</a><a href="#team">Team</a>
   </nav>
 </div></header>
 
@@ -317,6 +318,8 @@ body{min-height:100vh}
     </details>
   </section>
 
+  <section id="v-whatsapp" hidden></section>
+
   <section id="v-team" hidden>
     <div class="head"><div><h1>Team</h1><p id="tm-sub"></p></div><div class="acts"><button class="btn o" data-act="refresh">Check for new logins</button></div></div>
     <p class="warn" id="tm-err" hidden></p>
@@ -340,7 +343,7 @@ body{min-height:100vh}
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<div class="foot" id="foot" hidden><span>Sivarathri Creative Space CRM. Dates and times are India time. Nothing here sends messages or takes payments: payments recorded here are ones already received.</span></div>
+<div class="foot" id="foot" hidden><span>Sivarathri Creative Space CRM. Dates and times are India time. Payments recorded here are ones already received. WhatsApp messages go out only when you switch them on under WhatsApp.</span></div>
 
 <dialog id="dlg-lead" class="wide" aria-labelledby="dl-h"><div class="dh"><div><h2 id="dl-h">Lead</h2><p id="dl-sub"></p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div><div class="db" id="dl-body"></div></dialog>
 <dialog id="dlg-client" class="wide" aria-labelledby="dc-h"><div class="dh"><div><h2 id="dc-h">Client</h2><p id="dc-sub"></p></div><button type="button" class="close" data-close aria-label="Close">✕</button></div><div class="db" id="dc-body"></div></dialog>
@@ -477,8 +480,9 @@ let STAFF=[],SN={},TEAM={pending:[],emails:{},err:''};
 const ROLE_NAME={owner:'Owner',manager:'Manager',sales:'Sales',builder:'Builder',support:'Support'};
 let ME=null,CAN={};
 function setCan(role){const m=role==='owner'||role==='manager',sell=m||role==='sales';CAN={manager:m,sell,money:m,seeMoney:sell,openTicket:m||role==='support'||role==='sales',workTicket:m||role==='support'||role==='builder',editProject:m||role==='builder'||role==='sales'}}
-const VIEWS_FOR=()=>(CAN.sell?['dashboard','pipeline','leads','clients','quotes','projects','invoices','support']:['dashboard','clients','projects','support']).concat(CAN.manager?['team']:[]);
+const VIEWS_FOR=()=>(CAN.sell?['dashboard','pipeline','leads','clients','quotes','projects','invoices','support']:['dashboard','clients','projects','support']).concat(CAN.manager?(WA?.ok?['whatsapp','team']:['team']):[]);
 
+let WA=null;
 let S=null,view='dashboard',openLead=null,openCli=null,pSrc='',prSvc='',sPri='',qF='',iF='';
 
 // ---------- derived ----------
@@ -526,6 +530,8 @@ async function reload(){
   quotes.forEach(q=>q.items=qi[q.id]||[]);invoices.forEach(i=>i.items=ii[i.id]||[]);
   leads.forEach(l=>l.interested_services=l.interested_services||[]);
   S={leads,clients,quotes,projects,invoices,payments,tickets,acts:ac,staff};
+  // the WhatsApp tab shows once its database part is there
+  if(CAN.manager&&window.SCS_WA){WA||=window.SCS_WA({sb,esc,toast,run,errText,fdt,fd,rs,kpi,badge,url:String(CFG.url||'')});await WA.load()}
   TEAM={pending:[],emails:{},err:''};
   if(CAN.manager){try{const [p,t]=await Promise.all([sb.rpc('list_pending_logins').then(ck),sb.rpc('team_logins').then(ck)]);TEAM.pending=p||[];TEAM.emails=Object.fromEntries((t||[]).map(x=>[x.staff_id,x.email]))}
     catch(e){TEAM.err=/PGRST202|Could not find the function|does not exist/i.test((e?.code||'')+' '+(e?.message||''))?'missing':errText(e)}}
@@ -551,10 +557,10 @@ async function run(fn,done){
 
 
 // ---------- views ----------
-const VIEWS=['dashboard','pipeline','leads','clients','quotes','projects','invoices','support','team'];
+const VIEWS=['dashboard','pipeline','leads','clients','quotes','projects','invoices','support','whatsapp','team'];
 function route(){if(!S||!ME)return;const ok=VIEWS_FOR(),h=location.hash.slice(1);view=ok.includes(h)?h:'dashboard';VIEWS.forEach(v=>{$('#v-'+v).hidden=v!==view});document.querySelectorAll('.tabs a').forEach(a=>{const v=a.getAttribute('href').slice(1);a.hidden=!ok.includes(v);v===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});render()}
 function gateUI(){document.querySelectorAll('[data-need]').forEach(el=>el.hidden=!CAN[el.dataset.need])}
-function render(){if(!S||!ME)return;gateUI();({dashboard:rDash,pipeline:rPipe,leads:rLeads,clients:rClients,quotes:rQuotes,projects:rProjects,invoices:rInv,support:rSupport,team:rTeam})[view]();if(openLead&&$('#dlg-lead').open)rLead(openLead);if(openCli&&$('#dlg-client').open)rClient(openCli)}
+function render(){if(!S||!ME)return;gateUI();({dashboard:rDash,pipeline:rPipe,leads:rLeads,clients:rClients,quotes:rQuotes,projects:rProjects,invoices:rInv,support:rSupport,whatsapp:()=>WA.render(),team:rTeam})[view]();if(openLead&&$('#dlg-lead').open)rLead(openLead);if(openCli&&$('#dlg-client').open)rClient(openCli)}
 const kpi=(v,l,c='')=>'<div class="kpi '+c+'"><b>'+esc(v)+'</b><span>'+esc(l)+'</span></div>';
 const badge=(cls,t)=>'<span class="'+esc(cls)+'">'+esc(t)+'</span>';
 const svcB=(code,cls='b')=>badge(cls,SV[code]?.short||code);
@@ -684,6 +690,7 @@ function rLead(id){
    +'<div class="pan"><h3>Consent to contact</h3><p>'+conB(l)+(l.consent_channel?' by '+esc(CHN[l.consent_channel]):'')+'</p><p class="note" style="margin-top:0">Record what the owner said. WhatsApp and offers go only to leads who said yes.</p><div class="acts"><button class="btn o sm" data-act="con" data-id="'+l.id+':asked">Asked, waiting</button><button class="btn sm" data-act="con" data-id="'+l.id+':granted">Said yes</button><button class="btn x sm" data-act="con" data-id="'+l.id+':declined">Said no</button><button class="btn x sm" data-act="con" data-id="'+l.id+':opted_out">Do not contact</button></div></div>'
    +'<div class="pan"><h3>Log a contact</h3>'+(closed||!ok?'<p class="empty">'+(closed?'This lead is closed.':'No contact allowed.')+'</p>':'<form id="f-contact" style="display:grid;gap:8px"><div class="fg"><label>How<select id="fc-ch"><option value="call">Call</option><option value="visit">Visit</option><option value="whatsapp"'+(l.consent_status==='granted'?'':' disabled')+'>WhatsApp'+(l.consent_status==='granted'?'':' (needs a yes)')+'</option><option value="email">Email</option></select></label><label>Move to<select id="fc-st"><option value="">Keep stage</option>'+STAGES.filter(x=>x!=='won'&&x!=='lost').map(x=>'<option value="'+x+'">'+esc(STN[x])+'</option>').join('')+'</select></label><label>Next follow-up<input id="fc-fu" type="date" value="'+addDays(TODAY,3)+'"></label></div><textarea id="fc-body" aria-label="What happened" placeholder="What happened" required></textarea><button class="btn sm" type="submit">Save contact</button></form>')+'</div>'
    +'<div class="pan"><h3>Quotes</h3><ul class="mini">'+(qs.map(q=>'<li><span>Q-'+q.quote_no+' · '+esc(q.title)+'<br><small>Setup '+rs(qTotal(q))+' · '+rs(qMonthly(q))+'/month</small></span>'+badge(QSN[q.status][1],QSN[q.status][0])+'</li>').join('')||'<li class="empty">No quotes yet.</li>')+'</ul></div>'
+   +(WA?.ok?WA.card(l.phone):'')
    +'<div class="pan"><h3>Timeline</h3>'+timeline(a=>a.lead_id===id)+'</div>'
    +'</div>';
 }
@@ -699,6 +706,7 @@ function rClient(id){
    +'<div class="pan"><h3>Payments</h3><ul class="mini">'+(pays.slice(0,10).map(p=>'<li><span>'+esc(fd(kd(p.received_at)))+' · '+esc(p.method)+(p.reference?' · '+esc(p.reference):'')+'</span><b>'+rs(p.amount_paise)+'</b></li>').join('')||'<li class="empty">No payments yet.</li>')+'</ul></div>')
    +'<div class="pan"><h3>Support requests</h3><ul class="mini">'+(ts.slice(0,8).map(t=>'<li><span>#'+t.ticket_no+' '+esc(t.subject)+'<br><small>'+esc(fd(kd(t.opened_at)))+' · '+esc(TSN[t.status])+'</small></span>'+badge(PRI[t.priority][1],PRI[t.priority][0])+'</li>').join('')||'<li class="empty">No requests.</li>')+'</ul></div>'
    +(!CAN.sell?'':'<div class="pan"><h3>Quotes</h3><ul class="mini">'+(qs.map(q=>'<li><span>Q-'+q.quote_no+' · '+esc(q.title)+'</span>'+badge(QSN[q.status][1],QSN[q.status][0])+'</li>').join('')||'<li class="empty">No quotes.</li>')+'</ul></div>')
+   +(WA?.ok?WA.card(c.phone):'')
    +'<div class="pan"><h3>Notes and timeline</h3>'+timeline(a=>a.client_id===id)+'<form id="f-cnote" style="margin-top:10px;display:grid;gap:8px"><textarea id="fn-body" aria-label="New note" placeholder="Add a note for the team" required></textarea><button class="btn sm" type="submit">Add note</button></form></div>'
    +'</div>';
 }
@@ -708,6 +716,7 @@ function openDlg(id){const d=$(id);if(!d.open)d.showModal()}
 const now=()=>new Date().toISOString();
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 async function act(a,id){
+  if(a.startsWith('wa-'))return WA?.act(a,id);
   if(a==='open-lead'){openLead=id;rLead(id);openDlg('#dlg-lead');return}
   if(a==='open-cli'){openCli=id;if($('#dlg-lead').open)$('#dlg-lead').close();rClient(id);openDlg('#dlg-client');return}
   if(a==='psrc'){pSrc=id;return render()}
