@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P19/mK8rtWlyb2DxPqT02jWrgwdhKJW3qRRFSPQJwBw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G5dgICvc++oGwp7YoyDN6MW6ouADqcKi8aQlzcFk67I='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>2027 Life Planner</title>
@@ -232,7 +232,7 @@ h1 .led,h1 .ttl{flex:1;min-width:120px}
 .editing .ttl{background:#fff;box-shadow:inset 0 0 0 1.5px #7d8fd6;margin-left:0;width:100%;padding:4px 7px}
 .editing .ch>.ttl{width:auto}
 .editing{--xw:64px}
-.xs{flex:none;display:inline-flex;align-items:center}
+.xs{flex:none;display:inline-flex;align-items:center;justify-self:end}
 .x.tx{width:auto;padding:0 8px;font-size:13.5px;color:var(--ink)}
 .dot.bt{width:26px;height:26px;border:1.5px solid var(--navy);border-radius:7px;padding:0}
 .ebar{margin:0 0 20px;padding:13px 16px 15px;border-radius:12px;background:#eef1fb;border:1.5px solid #7d8fd6}
@@ -787,7 +787,8 @@ function layOf(R){ // ready to change
   const k=layKey(R),ids=blocks(R).map(b=>b.id),l=S.lay[k]??=SCHEMA.sh.lay.val.make();l.ord=ids;return l;
 }
 const isOwnPage=k=>/^r[a-z0-9]+$/.test(k)&&Object.hasOwn(S.cp,k);
-const pname=k=>isOwnPage(k)?(S.cp[k].n.trim()||'My page'):(S.txt[k+'-title']||'').trim()||PAGES[k].n;
+const nkey=k=>k==='cover'?'cover-name':k+'-title'; /* the cover's big title is not its name in lists */
+const pname=k=>isOwnPage(k)?(S.cp[k].n.trim()||'My page'):(S.txt[nkey(k)]||'').trim()||PAGES[k].n;
 const kname=k=>isOwnPage(k)?(S.cp[k].n.trim()||'My page'):(S.txt[`mk-${k}-name`]||'').trim()||MP.find(p=>p[0]===k)[1];
 function orderOf(saved,def,mine){const o=saved.filter((k,i)=>(def.includes(k)||mine.includes(k))&&saved.indexOf(k)===i);def.forEach((k,i)=>{if(!o.includes(k)){const a=o.indexOf(def[i-1]);o.splice(a<0&&i?o.length:a+1,0,k)}});return [...o,...mine.filter(k=>!o.includes(k))]}
 const allYear=()=>orderOf(S.nav.y,YDEF,Object.keys(S.cp).filter(k=>!S.cp[k].mo));
@@ -927,7 +928,7 @@ function listPages(){
   const row=(k,i,n,mo)=>{const own=isOwnPage(k),off=!!S.nav.hide[(mo?'m-':'')+k],nm=mo?kname(k):k==='months'?'':pname(k);
     if(k==='months')return `<div class="pr"><b>The 12 months</b><span class="pb">${i?`<button type="button" data-act="pgmove" data-k="${k}" data-v="-1">Up</button>`:''}${i<n-1?`<button type="button" data-act="pgmove" data-k="${k}" data-v="1">Down</button>`:''}</span></div>`;
     const d0=mo&&!own?MP.find(p=>p[0]===k)[1]:own?'':PAGES[k].n;
-    return `<div class="pr ${off?'off':''}">${own?`<input type="text" data-p="cp.${k}.n" aria-label="Page name" value="${esc(S.cp[k].n)}">`:`<input type="text" data-x="${mo?`mk-${k}-name`:k+'-title'}" data-d="${esc(d0)}" aria-label="Page name" value="${esc(nm)}">`}
+    return `<div class="pr ${off?'off':''}">${own?`<input type="text" data-p="cp.${k}.n" aria-label="Page name" value="${esc(S.cp[k].n)}">`:`<input type="text" data-x="${mo?`mk-${k}-name`:nkey(k)}" data-d="${esc(d0)}" aria-label="Page name" value="${esc(nm)}">`}
      <span class="pb">${i?`<button type="button" data-act="pgmove" data-k="${k}" data-mo="${mo?1:''}" data-v="-1">Up</button>`:''}${i<n-1?`<button type="button" data-act="pgmove" data-k="${k}" data-mo="${mo?1:''}" data-v="1">Down</button>`:''}${canCopy(k,mo)?`<button type="button" data-act="pgdup" data-k="${k}" data-mo="${mo?1:''}">Duplicate</button>`:''}${own?`<button type="button" data-act="pgdel" data-k="${k}">Delete</button>`:k==='start'?'':`<button type="button" data-act="pghide" data-k="${k}" data-mo="${mo?1:''}">${off?'Show':'Hide'}</button>`}</span></div>`};
   const Y=allYear(),M=allKinds();
   B.innerHTML=`<p>Hiding a page keeps everything typed on it.</p><h2>Pages in every month</h2>${M.map((k,i)=>row(k,i,M.length,1)).join('')}<button type="button" class="add" data-act="pgadd" data-mo="1">+ Add a page to every month</button><h2>Pages for the year</h2>${Y.map((k,i)=>row(k,i,Y.length,0)).join('')}<button type="button" class="add" data-act="pgadd">+ Add a page</button>`;
