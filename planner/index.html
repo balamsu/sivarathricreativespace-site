@@ -18,7 +18,7 @@
 :root{color-scheme:light;--navy:#232946;--ink:#232946;--mut:#5a6082;--line:#b9bdd0;--soft:#f4f5fa;--b:#c9ddf5;--y:#fbe7a1;--p:#f8c9d4;--g:#cfe6c4;--red:#b3261e;
 --head:"Bricolage Grotesque","Figtree",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;scroll-padding-top:64px}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.4 var(--body)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -68,6 +68,7 @@ input::placeholder,textarea::placeholder{color:#7b809c;opacity:1}
 select{padding-left:2px}
 .f{border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
 .f:hover{background:rgba(35,41,70,.035)}
+.day .f,.dl .f,.box.f{border-bottom:0}
 .box{background:#fff;border-radius:8px;min-height:38px}
 .big{min-height:96px}
 .num{text-align:right;font-variant-numeric:tabular-nums}
@@ -154,7 +155,7 @@ select{padding-left:2px}
 .cur button[aria-pressed=true]{background:var(--navy);color:#fff}
 .cur input{width:86px;height:40px;border:1px solid var(--line);border-radius:9px;text-align:center}
 .made{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:14px}
-.made img{width:72px;height:46px;border-radius:7px}
+.made img{width:78px;height:50px;padding:5px 6px;border-radius:8px;background:var(--navy)}
 .made span{color:var(--mut)}
 /* year */
 .mini{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none}
@@ -284,6 +285,7 @@ dialog p{margin:6px 0 10px}
  .g3{grid-template-columns:minmax(0,1fr)}
 }
 @media screen and (max-width:420px){.st{display:none}.st.bad{display:inline;white-space:normal;font-size:12px}}
+@media screen and (max-width:359px){.bar .btn{padding:8px;font-size:14px}}
 @media (prefers-reduced-motion:no-preference){.toast{animation:up .18s ease-out}@keyframes up{from{transform:translate(-50%,16px);opacity:0}}}
 
 @page{margin:12mm}
