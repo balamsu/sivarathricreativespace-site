@@ -14,7 +14,7 @@ window.STORE = (() => {
   const keep = k => write('star-' + k, me[k]);
 
   /* the shop's data */
-  const db = { products: clone(window.PRODUCTS), settings: clone(S.settings), areas: clone(S.areas), orders: [], reviews: [], enquiries: [], customers: [] };
+  const db = { products: clone(window.PRODUCTS), settings: clone(S.settings), areas: clone(S.areas), orders: [], reviews: [], enquiries: [], customers: [], species: [] };
   const STAGES = [['placed', 'Order placed'], ['confirmed', 'Confirmed'], ['packed', 'Packed'], ['sent', 'On the way'], ['done', 'Delivered']];
   const samples = () => {
     const day = 864e5, t = Date.now(), mk = (ref, ago, stage, lines, town, pin, how = 'deliver') => { const L = lines.map(([id, n]) => { const p = window.PRODUCTS.find(x => x.id === id); return { id, name: p.name, price: p.price, n }; }), at = t - ago * day, ix = STAGES.findIndex(s => s[0] === stage);
@@ -27,22 +27,30 @@ window.STORE = (() => {
   const newRef = () => { const d = new Date(), a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; return `SA${String(d.getDate()).padStart(2, '0')}${String(d.getMonth() + 1).padStart(2, '0')}-${Array.from(crypto.getRandomValues(new Uint8Array(6)), b => a[b % a.length]).join('')}`; };
   const area = pin => db.areas.filter(a => String(pin || '').startsWith(a.prefix)).sort((a, b) => b.prefix.length - a.prefix.length)[0];
   const deliveryFor = (items, how, pin) => { if (how === 'collect') return 0; const c = area(pin)?.charge ?? null; return c === null ? null : db.settings.freeOver > 0 && items >= db.settings.freeOver ? 0 : c; };
+  const kindOf = id => db.species.find(s => s.id === id);
   const refuse = (p, l) => { if (l.price !== p.price) fail(`The price of ${p.name} is now ₹${p.price}. Check your cart again.`); };
   const get = id => db.products.find(p => p.id === id);
   const order = ref => db.orders.find(o => o.ref === ref) || fail('That order was not found.');
   const restock = o => { for (const l of o.lines) { const p = get(l.id); if (p && p.stock !== null) p.stock += l.n; } };
 
+  /* fish */
+  const fishName = (s, v, n) => s.name + (v ? ', ' + v : '') + (n === 1 ? '' : n === 2 ? ' (pair)' : ` (group of ${n})`);
+  const guard = p => { const s = kindOf(p.species); p.name = fishName(s, p.variant, p.pack); if (p.hidden) return; if (s.locked) fail(`${s.name} is locked, so it cannot be sold here.`); if (s.caution && !s.checked) fail(`Open ${s.name} and tick that you have checked it first.`); if (p.stock === null) fail(`Enter how many you have of ${p.name}, then switch it on.`); };
+  const newFish = (s, pack = 1) => { const p = { id: 'f' + s.id.slice(0, 18) + (Date.now() + db.products.length).toString(36), cat: 'fish', species: s.id, variant: '', pack, size: 0, unit: '', price: 0, was: null, stock: null, box: [], about: '', specs: [], photos: [], pickup: true, hidden: true }; db.products.push(p); return p; };
+
   const api = {
-    me, keep, db, STAGES, get, area, deliveryFor, mode: S.mode, account: read('star-practice-account', null), staff: null,
+    me, keep, db, STAGES, get, kindOf, area, deliveryFor, mode: S.mode, account: read('star-practice-account', null), staff: null,
     live: () => db.products.filter(p => !p.hidden),
     async load() { // (server)
-      if (practice) { const d = read(KEY, null); if (d && Array.isArray(d.products) && Array.isArray(d.orders)) Object.assign(db, d, { settings: { ...clone(S.settings), ...d.settings } }); else { db.orders = samples(); db.enquiries = asks(); write(KEY, db); } }
+      if (practice) { const d = read(KEY, null); if (d && Array.isArray(d.products) && Array.isArray(d.orders)) Object.assign(db, d, { settings: { ...clone(S.settings), ...d.settings } }); else { db.orders = samples(); db.enquiries = asks(); write(KEY, db); }
+        if (!db.species?.length) { db.species = clone(window.FISH || []); if (!db.settings.cats.some(c => c.id === 'fish')) db.settings.cats.push({ id: 'fish', name: 'Fish' }); write(KEY, db); } }
       else db.orders = read('star-orders', []);
     },
     async place({ lines, how, name, phone, line, town, pin, note, pay, paid }) { // (server)
       const L = lines.map(({ id, n, price }) => { const p = get(id); if (!p || p.hidden) fail('One of the products is no longer sold. Check your cart.'); refuse(p, { price }); if (p.stock !== null && p.stock < n) fail(p.stock ? `Only ${p.stock} left of ${p.name}. Change the quantity in your cart.` : `${p.name} is out of stock.`); return { id, name: p.name, price: p.price, n }; });
       const items = L.reduce((a, l) => a + l.price * l.n, 0), at = Date.now();
       if (how === 'deliver' && !area(pin)) fail('The shop does not deliver to that PIN code.');
+      for (const l of L) if (how === 'deliver' && get(l.id).pickup) fail(`${l.name} is pick-up only. Choose to collect the order from the shop, or take it out of your cart.`);
       for (const l of L) { const p = get(l.id); if (p.stock !== null) p.stock -= l.n; }
       const o = { ref: newRef(), at, lines: L, items, delivery: deliveryFor(items, how, pin), how, name, phone, line, town, pin, note, pay, paid: !!paid, stage: 'placed', events: [{ stage: 'placed', at }], shopnote: '' };
       db.orders.unshift(o); persist(); me.mine.unshift({ ref: o.ref, phone }); keep('mine'); return o;
@@ -56,6 +64,22 @@ window.STORE = (() => {
       const o = order(ref); if (o.stage !== 'done' || !o.lines.some(l => l.id === id)) fail('You can review a product once it has been delivered.'); if (db.reviews.some(r => r.ref === ref && r.id === id)) fail('You have already reviewed this.');
       db.reviews.unshift({ key: ref + '/' + id, ref, id, stars, text, name: o.name.split(' ')[0], at: Date.now(), shown: false }); persist(); },
     async enquire(q) { if (!practice) return; db.enquiries.unshift({ id: Date.now(), at: Date.now(), place: '', size: '', note: '', answered: false, ...q }); persist(); }, // (server)
+    /* fish: the same rules as backend/4-fish.sql */
+    async saveFish(id, rows, checked) { // (server)
+      const s = kindOf(id) || fail('That fish was not found.'), keepAll = clone(db.products), was = s.checked; if (s.caution && !s.locked) s.checked = !!checked;
+      try { for (const r of rows) { const p = r.id ? get(r.id) : newFish(s); Object.assign(p, { variant: r.variant.trim(), pack: r.pack, price: r.price, stock: r.stock, pickup: r.pickup, hidden: !r.show }); guard(p); } const own = db.products.filter(p => p.species === id).map(p => p.variant.toLowerCase() + '/' + p.pack); if (new Set(own).size < own.length) fail('Two lines are the same. Give each one its own size or colour.'); }
+      catch (e) { db.products = keepAll; s.checked = was; throw e; } persist(); },
+    async bulkFish(ids, ch) { // (server)
+      let done = 0; const skipped = [];
+      for (const s of db.species.filter(x => ids.includes(x.id))) { const own = db.products.filter(p => p.species === s.id), priced = ch.price != null || ch.stock != null, before = clone(own); let made = null;
+        try { if (s.locked) fail(`${s.name} is locked, so it cannot be sold here.`); let to = own; if (priced) { let p = own.find(x => !x.variant && x.pack === ch.pack); if (!p && ch.price == null) fail(`${s.name} has no price yet.`); if (!p) made = p = newFish(s, ch.pack); if (ch.price != null) p.price = ch.price; if (ch.stock != null) p.stock = ch.stock; to = [p]; } else if (!own.length) fail(`${s.name} has no price yet.`);
+          for (const p of to) { if (ch.pickup != null) p.pickup = ch.pickup; if (ch.show != null) p.hidden = !ch.show; guard(p); } done++; }
+        catch (e) { if (made) db.products = db.products.filter(p => p !== made); own.forEach((p, i) => Object.assign(p, before[i])); skipped.push(e.message); } }
+      persist(); return { done, skipped }; },
+    async saveSpecies(x) { // (server)
+      const same = (a, b) => a && a.toLowerCase() === b.toLowerCase(), { id, ...facts } = x; let s = id && kindOf(id);
+      if (!id) { if (db.species.some(y => y.locked && (same(y.latin, x.latin) || same(y.name, x.name)))) fail('That fish is on the list already, and it is locked.'); if (db.species.some(y => same(y.name, x.name))) fail('That fish is on the list already. Search for it.'); s = { id: 'x' + Date.now().toString(36), caution: '', locked: false, checked: false, source: 'Added by the shop', forms: [], custom: true }; db.species.push(s); }
+      Object.assign(s, facts); for (const p of db.products) if (p.species === s.id) guard(p); persist(); return s.id; },
     /* customer account. In practice any email works and the code is 123456 */
     async sendCode() {}, async verify(email, code) { if (code !== '123456') fail('That code is not right.'); api.account = { email }; write('star-practice-account', api.account); }, async signOut() { api.account = null; write('star-practice-account', null); }, async pushAddress() {}, async dropAddress() {}, // (server)
     /* staff */
