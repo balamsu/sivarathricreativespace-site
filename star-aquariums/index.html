@@ -30,11 +30,12 @@
 <div id="toast" role="status"></div>
 <script src="js/shop.js"></script>
 <script src="js/art.js"></script>
+<script src="js/fishart.js"></script>
 <script src="js/store.js"></script>
 <script src="js/server.js"></script>
 <script src="js/app.js"></script>
 <script src="js/checkout.js"></script>
 <script>/* the admin panel lives in admin.html; the practice version also opens it here */
-if (window.SHOP.mode === 'practice') { const s = document.createElement('script'); s.src = 'js/admin.js'; s.onload = s.onerror = window.APP.start; document.body.append(s); } else window.APP.start();</script>
+if (window.SHOP.mode === 'practice') { const add = (src, next) => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = next; document.body.append(s); }; add('js/fish.js', () => add('js/admin.js', window.APP.start)); } else window.APP.start();</script>
 </body>
 </html>

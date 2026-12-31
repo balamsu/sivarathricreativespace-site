@@ -17,7 +17,8 @@ if (window.SHOP.mode === 'server') {
 
   Object.assign(ST, {
     async load() {
-      const [cats, prods, areas, set, rev] = await Promise.all([row('categories?select=id,name&order=sort,name'), row('products?select=id,cat:category_id,name,size,unit,price,was,stock,about,box,specs,photos,hidden&order=sort,id'), row('delivery_areas?select=prefix,name,charge&order=prefix'), row('settings?select=data&id=eq.1'), row(`reviews?select=id,pid:product_id,stars,body,name,at,shown&order=id.desc${staffPage ? '' : '&shown=is.true'}`)]);
+      const [cats, prods, areas, set, rev, sp] = await Promise.all([row('categories?select=id,name&order=sort,name'), row('products?select=id,cat:category_id,name,size,unit,price,was,stock,about,box,specs,photos,hidden,species:species_id,variant,pack,pickup:pickup_only&order=sort,id'), row('delivery_areas?select=prefix,name,charge&order=prefix'), row('settings?select=data&id=eq.1'), row(`reviews?select=id,pid:product_id,stars,body,name,at,shown&order=id.desc${staffPage ? '' : '&shown=is.true'}`), row('species?select=id,kind,name,other,latin,size:size_cm,water,lo:temp_lo,hi:temp_hi,tank:tank_l,mates,note,caution,locked,checked,source,art,forms,photos,custom&order=sort,id')]);
+      const n = v => v === null ? null : Number(v); db.species = sp.map(s => ({ ...s, size: n(s.size), lo: n(s.lo), hi: n(s.hi) }));
       db.products = prods.map(p => ({ ...p, size: Number(p.size) })); db.areas = areas; db.settings = { ...db.settings, ...(set[0]?.data || {}), cats };
       db.reviews = rev.map(r => ({ key: r.id, id: r.pid, stars: r.stars, text: r.body, name: r.name, at: ms(r.at), shown: r.shown }));
       who(); if (ses && !staffPage) await ST.pullAddresses().catch(() => {});
@@ -41,6 +42,9 @@ if (window.SHOP.mode === 'server') {
     async adminLoad() { const [o, c, q] = await Promise.all([rpc('admin_orders'), rpc('admin_customers'), row('enquiries?select=*&order=id.desc&limit=300')]); await ST.load(); db.orders = o; db.customers = c; db.enquiries = q.map(e => ({ ...e, at: ms(e.at) })); },
     async sales(days) { return rpc('admin_sales', { p_days: days }); },
     async saveProduct(p, was) { await rpc('admin_save_product', { p, p_stock_was: was }); await ST.adminLoad(); },
+    async saveFish(id, rows, checked) { await rpc('admin_save_fish', { p_species: id, p_rows: rows, p_checked: !!checked }); await ST.adminLoad(); },
+    async bulkFish(ids, p) { const r = await rpc('admin_bulk_fish', { p_ids: ids, p }); await ST.adminLoad(); return r; },
+    async saveSpecies(p) { const id = await rpc('admin_save_species', { p }); await ST.adminLoad(); return id; },
     async saveCat(c) { await row('categories?on_conflict=id', { body: c, headers: up }); db.settings.cats = [...db.settings.cats.filter(x => x.id !== c.id), c]; },
     async saveOrder(ref, ch) { const o = await rpc('admin_set_order', { p_ref: ref, p: ch }), i = db.orders.findIndex(x => x.ref === ref); db.orders[i] = o; if (ch.stage === 'cancelled') await ST.load(); },
     async saveArea(a) { await row('delivery_areas?on_conflict=prefix', { body: a, headers: up }); await ST.load(); }, async dropArea(prefix) { await row('delivery_areas?prefix=eq.' + encodeURIComponent(prefix), { method: 'DELETE' }); await ST.load(); },

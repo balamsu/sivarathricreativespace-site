@@ -20,7 +20,7 @@ window.SHOP = {
     freeOver: 0,                    // orders of this much or more go free where an area has a charge. 0 = never
     cod: false, pickup: true,
     online: false,                  // online payment: stays off until the shop has its own payment account
-    cats: [{ id: 'combo', name: 'Aquarium combos' }, { id: 'imported', name: 'Imported tanks' }]
+    cats: [{ id: 'combo', name: 'Aquarium combos' }, { id: 'imported', name: 'Imported tanks' }, { id: 'fish', name: 'Fish' }]
   }
 };
 {
@@ -31,6 +31,10 @@ window.SHOP = {
   const i = (n, price) => p('i' + n, 'imported', n, 'litre', `${n} litre imported tank`, price, imported, 'An imported tank with its filter and light, sent with fish and a live plant to start it off.', [['Water capacity', `${n} litres`], ['Fish', '4 pairs'], ['Live plants', '1']]);
   window.PRODUCTS = [c(12, 999), c(15, 1800), c(18, 2100), c(20, 2500), c(25, 3000), i(10, 2000), i(20, 2800), i(30, 3800), i(60, 4800), i(80, 5800)];
 }
+/* fish: the groups in the list, and what the tank-mates letter means */
+window.FISH_KINDS = [['live', 'Livebearers'], ['gold', 'Goldfish and koi'], ['laby', 'Bettas and gouramis'], ['tetra', 'Tetras and pencilfish'], ['barb', 'Barbs'], ['danio', 'Danios and rasboras'], ['shark', 'Sharks and algae eaters'], ['rain', 'Rainbowfish'], ['angel', 'Angelfish and discus'], ['cich', 'American and Asian cichlids'], ['afri', 'African cichlids'], ['cat', 'Catfish and plecos'], ['loach', 'Loaches'], ['kill', 'Killifish and ricefish'], ['odd', 'Monster and unusual fish'], ['puff', 'Puffers'], ['inv', 'Shrimps, snails and crayfish'], ['sea', 'Marine fish']];
+window.FISH_MATES = { P: 'Peaceful', G: 'Peaceful, likes a group of its own kind', T: 'Can guard its own space', A: 'Aggressive', E: 'Eats smaller fish', S: 'Best kept alone' };
+window.FISH_WATER = { fresh: 'Freshwater', brackish: 'Brackish', marine: 'Marine' };
 /* made to order: no fixed price, the customer asks for a quote */
 window.BUILDS = [
   { id: 'sump', name: 'Sump tanks and big custom aquariums', short: 'Custom tanks', line: 'Large tanks made to your measurements, with the filter hidden in a sump underneath.', ask: 'Length, width and height you have room for' },

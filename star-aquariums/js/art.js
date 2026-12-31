@@ -45,7 +45,7 @@ ${fish([['tetra', .55, .26], ['tetra', .68, .36], ['tetra', .5, .44], ['guppy', 
   const comboW = n => 84 + (Math.max(8, Math.min(n, 27)) - 12) * 8.6, impW = n => Math.max(66, Math.min(172, 40 + Math.sqrt(n) * 14.4));
   const tankAt = (p, cx, floor, k = 1) => { if (p.cat === 'combo') { const w = comboW(p.size) * k, h = w * .62; return combo(cx - w / 2, floor - 2 - h, w, h, p.size < 17 ? 6 : p.size < 22 ? 8 : 10, .2 * k + w / 900); }
     const w = impW(p.size) * k, h = w * .74; return imported(cx - 3 - w / 2, floor - 4 - h, w, h, .14 * k + w / 800); };
-  const frame = (label, b, bg = '') => `<svg viewBox="0 0 240 190" role="img" aria-label="${label}">${bg}${b}</svg>`, shadow = '<ellipse cx="120" cy="176" rx="104" ry="7" fill="#0a2e33" opacity=".14"/>';
+  const frame = (label, b, bg = '') => `<svg viewBox="0 0 240 190" role="img" aria-label="${String(label).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`)}">${bg}${b}</svg>`, shadow = '<ellipse cx="120" cy="176" rx="104" ry="7" fill="#0a2e33" opacity=".14"/>';
   const kind = t => { t = t.toLowerCase(); return /medic/.test(t) ? 'medicine' : /food|feed/.test(t) ? 'food' : /net\b/.test(t) ? 'net' : /filter|pump/.test(t) ? 'filter' : /light|lamp/.test(t) ? 'light' : /stone|gravel|rock|decor/.test(t) ? 'stones' : /plant/.test(t) ? 'plant' : /fish|pair/.test(t) ? 'fish' : /tank|aquarium/.test(t) ? 'tank' : 'box'; };
   const drawn = p => (p.cat === 'combo' || p.cat === 'imported') && p.size > 0;
   const item = p => drawn(p) ? frame(`Drawing of the ${p.name}`, shadow + tankAt(p, 120, 170)) : frame(`Drawing for ${p.name}`, shadow + `<g transform="translate(60 44) scale(3)">${icon[kind(p.name)]}</g>`);
