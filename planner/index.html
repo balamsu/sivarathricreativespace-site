@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5XDqstBJWyGJALaVPNj2sd4Up0BckwASkEaC+hcahJI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4HEhn7oegHvtiyN0E/7c+NkWUmKECB3EwOBHUepEHTg='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>2027 Life Planner</title>
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--navy:#232946;--ink:#232946;--mut:#5a6082;--line:#b9bdd0;--soft:#f4f5fa;--b:#c9ddf5;--y:#fbe7a1;--p:#f8c9d4;--g:#cfe6c4;--red:#b3261e;
+:root{color-scheme:light;--xw:32px;--navy:#232946;--ink:#232946;--mut:#5a6082;--line:#b9bdd0;--soft:#f4f5fa;--b:#c9ddf5;--y:#fbe7a1;--p:#f8c9d4;--g:#cfe6c4;--red:#b3261e;
 --head:"Bricolage Grotesque","Figtree",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
 html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;scroll-padding-top:64px}
@@ -134,8 +134,8 @@ select{padding-left:2px}
 .cv .yrn{font:800 132px/.82 var(--head);letter-spacing:-.045em;margin:18px 0 12px -5px}
 .cv h1{font-size:40px;margin:0 0 10px}
 .cv .three{margin:26px 0 28px}
-.cv .three a{height:116px;padding:12px 14px;border-radius:14px;font:700 19px/1.2 var(--head);text-decoration:none}
-.cv .three a.now{box-shadow:inset 0 0 0 3px var(--navy)}
+.cv .tile{height:116px;padding:12px 14px;border-radius:14px;font:700 19px/1.2 var(--head);text-decoration:none}
+.cv .tile.now{box-shadow:inset 0 0 0 3px var(--navy)}
 .own{display:flex;align-items:center;gap:12px;color:var(--mut)}
 .own span{flex:none}
 .own textarea{color:var(--ink)}
@@ -182,7 +182,7 @@ select{padding-left:2px}
 .cal.sm button.day.we{background:var(--soft)}
 .cal.sm .day>b{align-self:center}
 .cal.sm .day.sel{box-shadow:inset 0 0 0 2px var(--navy)}
-.cal.sm .day i{width:18px;height:6px;border-radius:3px;margin-top:5px}
+.cal.sm .day i{background:var(--navy);width:18px;height:6px;border-radius:3px;margin-top:5px}
 .ed{margin:14px 0;padding:12px 14px;border-radius:12px}
 .ed textarea{margin-top:6px}
 .ag{margin:0;padding:0;list-style:none}
@@ -204,7 +204,7 @@ select{padding-left:2px}
 .dl .ck{justify-self:center}
 /* savings */
 .sg{margin-bottom:14px;position:relative}
-.sg .in{display:grid;grid-template-columns:2fr 1fr 1fr 32px;gap:10px;align-items:end}
+.sg .in{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}
 .pct{display:grid;grid-template-columns:repeat(10,1fr);margin-top:6px}
 .pct .ck{font-size:13px;gap:4px;justify-content:flex-start}
 /* meals */
@@ -217,6 +217,51 @@ select{padding-left:2px}
 /* dialogs + toast */
 dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:16px;padding:18px 20px 22px;color:var(--ink);box-shadow:0 20px 60px rgba(35,41,70,.35)}
 dialog::backdrop{background:rgba(35,41,70,.45)}
+
+/* sections, and changing a page */
+.blk{margin-top:16px}.blk:first-of-type{margin-top:0}.blk>h2:first-child{margin-top:22px}
+.h0{margin:0}.hf{font-family:var(--head)}.nx{padding-right:8px}.tt{border:0;border-radius:9px;font-weight:600;margin-top:4px}
+.more{margin-top:34px;padding-top:22px;border-top:2px solid var(--line)}
+.td.sp{margin-bottom:5px}
+.wd{white-space:pre-wrap;overflow-wrap:anywhere}
+.mh{display:flex;flex-wrap:wrap;gap:0 .28em;align-items:baseline}
+.led{font:inherit;letter-spacing:inherit;line-height:inherit;color:var(--ink);text-align:inherit;background:#fff;box-shadow:inset 0 0 0 1.5px #7d8fd6;border-radius:6px;padding:4px 7px;min-height:0;width:100%}
+h1 .led,h1 .ttl{flex:1;min-width:120px}
+.sum .led{min-width:170px}.eq .led,.hd .led{padding:3px 6px}
+.dow .led{padding:3px 2px;text-align:center}
+.editing .ttl{background:#fff;box-shadow:inset 0 0 0 1.5px #7d8fd6;margin-left:0;width:100%;padding:4px 7px}
+.editing .ch>.ttl{width:auto}
+.editing{--xw:64px}
+.xs{flex:none;display:inline-flex;align-items:center}
+.x.tx{width:auto;padding:0 8px;font-size:13.5px;color:var(--ink)}
+.dot.bt{width:26px;height:26px;border:1.5px solid var(--navy);border-radius:7px;padding:0}
+.ebar{margin:0 0 20px;padding:13px 16px 15px;border-radius:12px;background:#eef1fb;border:1.5px solid #7d8fd6}
+.ebar b{font:700 18px/1.2 var(--head)}.ebar p{margin:3px 0 10px;font-size:14.5px}
+.ebar .btn{background:#fff}
+.seg{display:inline-flex;margin:0 0 10px;border-radius:10px;overflow:hidden;border:1.5px solid var(--navy)}
+.seg button{min-height:38px;padding:6px 14px;border:0;background:#fff;font-size:14.5px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.ed-b{margin-top:18px!important;padding:0 10px 14px;border:1.5px dashed #7d8fd6;border-radius:12px}
+.ed-b.off{padding-bottom:4px;background:var(--soft)}
+.btb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 -10px 10px;padding:6px 8px 6px 12px;border-bottom:1px solid #cfd6f1;border-radius:11px 11px 0 0;background:#eef1fb;font-size:14px}
+.off .btb{border:0;margin-bottom:0;background:none}
+.btb span{flex:1 1 90px;font-weight:600}
+.btb button,.pb button{min-height:36px;padding:5px 11px;border:1px solid #aab6e6;border-radius:8px;background:#fff;font-size:14px}
+.btb button:hover,.pb button:hover{background:#e3e8fa}
+.bigadd{width:100%;margin-top:18px;min-height:52px;font-size:16px}
+.eds{margin-bottom:12px}
+.ce-ed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;padding:10px;border-radius:10px;background:var(--soft);font-size:14px}
+.ce-ed>b{flex-basis:100%}
+.ce-c{display:flex;align-items:center;flex:0 1 200px;min-width:150px;background:#fff;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
+.ce-c.off{opacity:.55}
+.ce-c input,.ce-c .led{flex:1;box-shadow:none;padding:7px 9px}
+.ce-n{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}.ce-n .add{margin:0;background:#fff}
+.ty{display:block;width:100%;margin-top:10px;padding:13px 16px;border:0;border-radius:12px;text-align:left;font-size:14.5px}
+.ty b{display:block;font:700 18px/1.3 var(--head)}
+.pr{padding:9px 0;border-bottom:1px solid #e6e8ee;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.pr input{box-shadow:inset 0 0 0 1px var(--line);height:40px;padding:6px 10px}
+.pr.off input{opacity:.55}
+.pb{display:flex;flex-wrap:wrap;gap:6px}
 dialog h2{margin:20px 0 8px;font-size:18px}
 dialog .dt{display:flex;justify-content:space-between;align-items:center}
 dialog .dt h2{margin:0;font-size:22px}
@@ -230,20 +275,29 @@ dialog p{margin:6px 0 10px}
 .toast button{border:0;border-radius:8px;padding:8px 14px;background:var(--y);color:var(--ink);font-weight:600}
 #print{display:none}
 
-@media screen and (max-width:700px){
- .bar{padding:6px 10px;gap:6px}
- .btn{padding:8px 11px}
+@media screen and (min-width:1300px){
+ .wrap{max-width:1220px;grid-template-columns:minmax(0,1fr) 54px;gap:28px}
+ .day{min-height:122px}
+ .yg{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* short screens, such as a phone held sideways: month tabs go in one row on top */
+@media screen and (max-width:700px),screen and (max-height:620px){
  .wrap{display:block;padding:10px 14px 70px}
  .tabs{position:static;flex-direction:row;height:auto;overflow-x:auto;margin:0 -14px 16px;padding:2px 14px 6px;scrollbar-width:none}
  .tabs::-webkit-scrollbar{display:none}
  .tabs a{flex:none;writing-mode:horizontal-tb;padding:9px 14px;font-size:14px}
+}
+@media screen and (max-height:480px){.bar{position:static}.dl.top{position:static!important}}
+@media screen and (max-width:700px){
+ .bar{padding:6px 10px;gap:6px}
+ .btn{padding:8px 11px}
  h1{font-size:29px}
  .two,.five{grid-template-columns:minmax(0,1fr)}
  .five{gap:8px}.five div{display:flex;align-items:baseline;gap:10px;padding:10px 12px;font-size:14px}.five b{flex:none;width:84px;margin:0}
  .jump{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .cv .yrn{font-size:min(33vw,128px)}
  .cv .three{gap:8px}
- .cv .three a{height:78px;padding:9px 10px;font-size:15.5px}
+ .cv .tile{height:78px;padding:9px 10px;font-size:15.5px}
  .yg{grid-template-columns:minmax(0,1fr)}
  .yg .mini div{font-size:15px;gap:7px 0}
  .hd:not(.kp){display:none}
@@ -252,11 +306,13 @@ dialog p{margin:6px 0 10px}
  .rw:not(.kp) .lb{display:block;font-size:12.5px;color:var(--mut);padding-left:6px;text-align:left}
  .rw:not(.kp) .f{border-bottom-color:var(--line)}
  .rw:not(.kp) .num{text-align:left}
- .rw:not(.kp)>.x{position:absolute;right:0;top:12px;width:36px;height:40px}
- .rw.bl{grid-template-columns:minmax(0,1fr) 78px 78px 28px;column-gap:3px;padding:3px 0}
- .hd.bl,.tot.bl{grid-template-columns:minmax(0,1fr) 78px 78px 28px;column-gap:3px}
+ .rw:not(.kp)>.x,.rw:not(.kp)>.xs{position:absolute;right:0;top:12px}.rw:not(.kp)>.xs{flex-direction:column-reverse}.rw:not(.kp) .x{width:36px;height:40px}
+ .rw.nx{padding-right:8px!important}
+ .rw.bl{grid-template-columns:minmax(0,1fr) 78px 78px var(--xw);column-gap:3px;padding:3px 0}
+ .hd.bl,.tot.bl{grid-template-columns:minmax(0,1fr) 78px 78px var(--xw);column-gap:3px}
  .hd.bl{padding:8px 0 8px 10px}.tot.bl{padding:9px 0 9px 6px}
- .bl .x{width:28px}
+ .bl .x{width:28px}.bl .xs{justify-self:end}
+ :root{--xw:28px}.editing{--xw:56px}
  .bl .num{padding-left:2px;padding-right:4px}
  .tks{grid-template-columns:repeat(6,1fr);gap:4px 0}
  .tks .ck span{display:block}
@@ -276,7 +332,8 @@ dialog p{margin:6px 0 10px}
  .dl.top{position:sticky;top:53px;background:#fff;z-index:5}
  .sg .in{grid-template-columns:1fr 1fr;padding-right:30px}
  .sg .in>:first-child{grid-column:1/-1}
- .sg .in .x{position:absolute;right:4px;top:6px}
+ .sg .in>.x,.sg .in>.xs{position:absolute;right:4px;top:6px}.editing .sg .in{padding-right:0;padding-top:34px}
+ .pr{grid-template-columns:minmax(0,1fr)}.ce-c{flex:1 1 46%;min-width:130px}.hb{grid-template-columns:minmax(0,1fr)}
  .pct{grid-template-columns:repeat(5,1fr);gap:2px 0}
  .ml:not(.hd){grid-template-columns:minmax(0,1fr);padding:8px 0}
  .ml>b{padding:4px 2px;font-size:18px}
@@ -286,7 +343,7 @@ dialog p{margin:6px 0 10px}
  .mg{grid-template-columns:repeat(3,1fr)}
  .g3{grid-template-columns:minmax(0,1fr)}
 }
-@media screen and (max-width:420px){.st{display:none}.st.bad{display:inline;white-space:normal;font-size:12px}}
+@media screen and (max-width:520px){.st{display:none}.st.bad{display:inline;white-space:normal;font-size:12px}}
 @media screen and (max-width:359px){.bar .btn{padding:8px;font-size:14px}}
 @media (prefers-reduced-motion:no-preference){.toast{animation:up .18s ease-out}@keyframes up{from{transform:translate(-50%,16px);opacity:0}}}
 
@@ -309,7 +366,7 @@ dialog p{margin:6px 0 10px}
  .ck{min-width:22px;min-height:22px;font-size:11px}
  .rw,.card,.pan,.dl,.ml,.td,.mini,.sum,.eq,.day{break-inside:avoid}
  .day{min-height:84px}.day .v{font-size:11px}
- .cv .three a{height:92px}
+ .cv .tile{height:92px}
  .dl{padding:0 4px}.dl .v{min-height:18px;padding:1px 5px;border:0}.dl .ck{min-height:18px}
  .ml .v{min-height:44px}
  .hd{font-size:12px}.hd .ttl,.ch{font-size:15px}
@@ -320,9 +377,10 @@ dialog p{margin:6px 0 10px}
 <body>
 <header class="bar">
 <button type="button" class="btn dk" data-act="pages">Pages</button>
+<button type="button" class="btn" id="edit" data-act="edit" aria-pressed="false">Edit page</button>
 <span class="st" id="st" role="status"></span><span class="sp"></span>
 <button type="button" class="btn" id="undo" data-act="undo" disabled>Undo</button>
-<button type="button" class="btn" data-act="tools">Backup and print</button>
+<button type="button" class="btn" data-act="tools" aria-label="More: backup, print and currency">More</button>
 </header>
 <p class="warn" id="warn" role="alert" hidden></p>
 <div class="wrap"><nav class="tabs" id="tabs" aria-label="Months" style="order:2"></nav><main id="main"></main></div>
@@ -330,19 +388,23 @@ dialog p{margin:6px 0 10px}
 <div class="toast" id="toast" role="status" hidden><span></span><button type="button" data-act="undo">Undo</button></div>
 <input type="file" id="file" hidden aria-label="Backup file">
 <dialog id="dp" aria-label="Pages"><div class="dt"><h2>Pages</h2><button type="button" class="btn" data-act="close">Close</button></div><div class="bodyx"></div></dialog>
-<dialog id="dt" aria-label="Backup and print"><div class="dt"><h2>Backup and print</h2><button type="button" class="btn" data-act="close">Close</button></div>
+<dialog id="dt" aria-label="More"><div class="dt"><h2>More</h2><button type="button" class="btn" data-act="close">Close</button></div>
 <h2>Backup</h2><p>Your entries stay in this browser on this device. Clearing the browser's data removes them, so keep a backup file.</p>
 <div class="rowb"><button type="button" class="btn dk" data-act="backup">Download a backup</button><button type="button" class="btn" data-act="restore">Restore a backup</button></div><p class="note" id="lastb"></p>
 <h2>Print</h2><div class="rowb"><button type="button" class="btn" data-act="printpage">This page</button><button type="button" class="btn" id="pm" data-act="printmonth"></button><button type="button" class="btn" data-act="printall">The whole planner</button></div>
 <h2>Currency sign</h2><div id="curbox"></div>
-<h2>Start over</h2><button type="button" class="btn red" data-act="clear">Clear the whole planner</button></dialog>
+<h2>Pages</h2><button type="button" class="btn" data-act="pages" data-ed="1" data-shut="1">Add, rename, hide or move pages</button>
+<h2>Start over</h2><div class="rowb"><button type="button" class="btn red" data-act="resetall">Put every page back to its original</button><button type="button" class="btn red" data-act="clear">Clear everything I typed</button></div></dialog>
+<dialog id="ds" aria-label="Add a section"><div class="dt"><h2>Add a section</h2><button type="button" class="btn" data-act="close">Close</button></div><div class="bodyx"></div></dialog>
 <dialog id="dc" aria-label="Confirm"><h2 style="margin-top:0;font-size:21px"></h2><p></p><div class="rowb"><button type="button" class="btn dk" data-act="yes"></button><button type="button" class="btn" data-act="close">Keep what I have</button></div></dialog>
 <div id="print" aria-hidden="true"></div>
 <script>
 'use strict';
 const YEAR=2027, KEY='life-planner-2027';
-const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const MS=MN.map(m=>m.slice(0,3)), DW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], CO=['b','y','p','g'];
+const MN0=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MK=MN0.map(m=>m.slice(0,3).toLowerCase()), DW0=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], CO=['b','y','p','g'];
+let MN=[...MN0], MS=MN0.map(m=>m.slice(0,3)), DW=[...DW0]; /* the names shown; the person can change them */
+function names(){const w=(k,d)=>(S.txt[k]||'').trim()||d;MN=MN0.map((n,i)=>w('cover-mon-'+i,n));MS=MN0.map((n,i)=>MN[i]===n?n.slice(0,3):[...MN[i]].slice(0,4).join(''));DW=DW0.map((n,i)=>w('mk-calendar-dow-'+i,n))}
 const co=i=>CO[i%4], dim=m=>new Date(YEAR,m+1,0).getDate(), fdw=m=>new Date(YEAR,m,1).getDay(), wd=(m,d)=>(fdw(m)+d-1)%7;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -359,6 +421,7 @@ const list=(item,init)=>({item,make:()=>typeof init==='number'?Array.from({lengt
   fix(v){return Array.isArray(v)?v.slice(0,3000).map(x=>item.fix(x)):this.make()}});
 const fixed=(n,item)=>({item,make:()=>Array.from({length:n},()=>item.make()),fix:v=>Array.from({length:n},(_,i)=>Array.isArray(v)&&i<v.length?item.fix(v[i]):item.make())});
 const map=val=>({val,make:()=>({}),fix:v=>{const o={};if(v&&typeof v==='object'&&!Array.isArray(v))for(const k of Object.keys(v).slice(0,3000))if(/^[a-z0-9-]{1,40}$/i.test(k)&&k!=='constructor')o[k]=val.fix(v[k]);return o}});
+const any={make:()=>'',fix:v=>v===true?true:str().fix(v)};
 const S_=str(), todo=obj({d:bool,t:S_}), bl=obj({id:idt,n:S_,p:S_,a:S_});
 const SP=['Food','Transport','Family','Health','Fun','Other'];
 const SCHEMA=obj({
@@ -366,22 +429,30 @@ const SCHEMA=obj({
   goals:list(obj({name:S_,c:S_,goal:S_,steps:list(todo,3)}),[['Health','g'],['Money','y'],['Work','b'],['Home and family','p'],['Learning','b'],['Fun and rest','g']].map(a=>({name:a[0],c:a[1]}))),
   dates:fixed(12,list(obj({d:S_,t:S_}),3)),
   less:S_,savingFor:S_,
-  bills:list(obj({n:S_,due:S_,amt:S_,p:map(bool)}),8),
+  bills:list(obj({n:S_,due:S_,amt:S_,p:map(bool),z:map(any)}),8),
   saves:list(obj({n:S_,target:S_,by:S_,p:map(bool)}),4),
-  debts:list(obj({who:S_,owed:S_,pay:S_,by:S_}),4),
+  debts:list(obj({who:S_,owed:S_,pay:S_,by:S_,z:map(any)}),4),
   months:fixed(12,obj({want:S_,cal:map(S_),notes:S_,top:list(todo,3),weeks:fixed(6,list(todo,5)),
     inn:list(bl,3),bills:list(bl,5),spend:list(bl,[...SP.map(n=>({id:n.toLowerCase(),n})),{}]),save:list(bl,2),
-    exp:list(obj({d:S_,t:S_,a:S_,c:S_}),8),habits:list(obj({id:idt,n:S_}),5),days:map(obj({l:S_,h:map(bool)}))})),
+    exp:list(obj({d:S_,t:S_,a:S_,c:S_,z:map(any)}),8),habits:list(obj({id:idt,n:S_}),5),days:map(obj({l:S_,h:map(bool)}))})),
   lists:list(obj({name:S_,items:list(todo,6)}),['Places to go','Things to buy','Watch and read','Things to try'].map(name=>({name}))),
   meals:fixed(7,obj({b:S_,l:S_,d:S_})),groc:list(todo,12),
-  subs:list(obj({n:S_,a:S_,f:str('Monthly'),r:S_,x:bool}),6),
-  appts:list(obj({d:S_,h:S_,t:S_,w:S_,x:bool}),5),
-  contacts:list(obj({n:S_,t:S_,p:S_}),5),
-  gifts:list(obj({w:S_,o:S_,i:S_,b:S_,x:bool}),6),
-  trips:list(obj({where:S_,dates:S_,budget:S_,book:list(obj({w:S_,n:S_,c:S_,x:bool}),4),plan:list(obj({d:S_,t:S_}),4),pack:list(todo,9)}),1),
-  extra:list(obj({m:S_,d:S_,t:S_,a:S_,c:S_}),6),
+  subs:list(obj({n:S_,a:S_,f:str('Monthly'),r:S_,x:bool,z:map(any)}),6),
+  appts:list(obj({d:S_,h:S_,t:S_,w:S_,x:bool,z:map(any)}),5),
+  contacts:list(obj({n:S_,t:S_,p:S_,z:map(any)}),5),
+  gifts:list(obj({w:S_,o:S_,i:S_,b:S_,x:bool,z:map(any)}),6),
+  trips:list(obj({where:S_,dates:S_,budget:S_,book:list(obj({w:S_,n:S_,c:S_,x:bool,z:map(any)}),4),plan:list(obj({d:S_,t:S_}),4),pack:list(todo,9)}),1),
+  extra:list(obj({m:S_,d:S_,t:S_,a:S_,c:S_,z:map(any)}),6),
   look:fixed(6,S_),
-  notes:list(obj({name:S_,text:S_}),2)
+  notes:list(obj({name:S_,text:S_}),2),
+  /* changes the person makes to the pages themselves */
+  txt:map(S_),
+  lay:map(obj({ord:list(S_,0),hide:map(bool)})),
+  defs:map(obj({type:S_,name:S_,c:S_})),
+  data:map(obj({t:S_,items:list(todo,0),rows:list(obj({z:map(any)}),0)})),
+  cols:map(obj({ord:list(S_,0),hide:map(bool),extra:list(obj({id:idt,n:S_,k:S_}),0)})),
+  cp:map(obj({n:S_,sub:S_,mo:bool})),
+  nav:obj({y:list(S_,0),m:list(S_,0),hide:map(bool)})
 });
 const schemaAt=p=>p.split('.').reduce((s,k)=>s.sh?s.sh[k]:s.item||s.val,SCHEMA);
 
@@ -391,7 +462,7 @@ const meta={get:k=>{try{return localStorage.getItem(KEY+k)}catch{return null}},s
 function load(){
   let raw=null;
   try{raw=localStorage.getItem(KEY);localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test')}catch{canSave=false}
-  if(raw){try{return SCHEMA.fix(JSON.parse(raw).data)}catch{meta.set('-unreadable',raw);warn('Your saved planner could not be read, so this is a blank one. If you have a backup file, restore it from Backup and print.')}}
+  if(raw){try{return SCHEMA.fix(JSON.parse(raw).data)}catch{meta.set('-unreadable',raw);warn('Your saved planner could not be read, so this is a blank one. If you have a backup file, restore it from More.')}}
   if(!canSave)warn('This browser is not letting the planner save. Private windows and blocked site data do this. Open the page in a normal Chrome window.');
   return SCHEMA.make();
 }
@@ -400,7 +471,7 @@ function status(t,bad){const e=$('#st');e.textContent=t;e.className='st'+(bad?' 
 function saveNow(){
   clearTimeout(saveT);saveT=0;if(!dirty)return;
   try{localStorage.setItem(KEY,JSON.stringify({app:KEY,saved:new Date().toISOString(),data:S}));dirty=false;canSave=true;status('Saved on this device')}
-  catch{canSave=false;status('Not saved',true);warn('Your last changes are not saved on this device. Download a backup now from Backup and print.')}
+  catch{canSave=false;status('Not saved',true);warn('Your last changes are not saved on this device. Download a backup now from More.')}
 }
 function changed(){
   dirty=true;status('Saving');clearTimeout(saveT);saveT=setTimeout(saveNow,300);
@@ -415,7 +486,7 @@ function set(p,v){
 const undoStack=[];let lastEdit=null;
 function mark(){undoStack.push({s:JSON.stringify(S),r:location.hash});if(undoStack.length>40)undoStack.shift();$('#undo').disabled=false;hideToast()}
 function undo(){
-  const u=undoStack.pop();if(!u)return;S=SCHEMA.fix(JSON.parse(u.s));lastEdit=null;hideToast();$('#undo').disabled=!undoStack.length;changed();
+  const u=undoStack.pop();if(!u)return;S=SCHEMA.fix(JSON.parse(u.s));names();lastEdit=null;hideToast();$('#undo').disabled=!undoStack.length;changed();
   if(u.r!==location.hash)history.replaceState(null,'',u.r||'#cover');render(true);
 }
 let toastT;
@@ -471,6 +542,7 @@ const CALC={
   tripl:i=>{const t=S.trips[i];if(!t||isBlank(t.budget)||isNaN(num(t.budget)))return'';const l=cents(n0(t.budget)-add(t.book,'c'));return l<0?`${money(-l)} over your trip budget`:`${money(l)} of your trip budget left`},
   extra:()=>mv(add(S.extra,'a')),
   sv:i=>{const r=S.saves[i];if(!r)return'';const t=n0(r.target),p=Math.max(0,...Object.keys(r.p).filter(k=>r.p[k]).map(Number));return t&&p?`About ${money(t*p/100)} of ${money(t)}`:''},
+  xt:(p,id)=>{const l=get(p);return l?mv(cents(l.reduce((s,r)=>s+n0(r.z[id]),0))):''},
   hc:(m,id)=>{const n=Object.values(S.months[m].days).filter(d=>d.h[id]).length;return n?`${n} day${n>1?'s':''}`:''}
 };
 function recalc(root=document){
@@ -480,99 +552,159 @@ function recalc(root=document){
 }
 
 /* ---------- small building blocks ---------- */
+let EDIT=false, forceWide=false, ctx=null, only=false; /* ctx = month being drawn; only = its changes apply to this month alone */
 const A=(p,l)=>`data-p="${esc(p)}" aria-label="${esc(l)}"`;
 const ta=(p,l,o={})=>`<textarea rows="1" class="f ${o.multi?'':'one '}${o.cls||''}" ${A(p,l)} ${o.multi?'':'enterkeyhint="next"'} placeholder="${esc(o.ph||'')}">\n${esc(get(p)??'')}</textarea>`;
 const inp=(p,l,o={})=>`<input type="${o.type||'text'}" class="f ${o.cls||''}" ${A(p,l)} ${o.mode?`inputmode="${o.mode}"`:''} placeholder="${esc(o.ph||'')}" autocomplete="off" value="${esc(get(p)??'')}" ${o.x||''}>`;
 const mon=(p,l,o={})=>inp(p,l,{mode:'decimal',cls:'num '+(o.cls||''),x:o.x});
 const tick=(p,l,s='')=>`<label class="ck"><input type="checkbox" ${A(p,l)} ${get(p)?'checked':''}>${s}</label>`;
 const sel=(p,l,opts)=>{const v=get(p)??'';return `<select class="f" ${A(p,l)}>${opts.map(([a,b])=>`<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`).join('')}</select>`};
-/* a heading the person can retype; k = titles key, or p = its own path */
-const ttl=(k,d)=>`<textarea rows="1" class="ttl one" data-t="${k}" data-d="${esc(d)}" aria-label="Section name, ${esc(d)}">\n${esc(S.titles[k]||d)}</textarea>`;
-const ttp=(p,l,ph)=>`<textarea rows="1" class="ttl one" ${A(p,l)} placeholder="${esc(ph)}">\n${esc(get(p))}</textarea>`;
 const calc=(c,cls='',tag='output',x='')=>`<${tag} data-c="${esc(c)}" class="${cls}" ${x}></${tag}>`;
-const X=(l,i,what)=>`<button type="button" class="x" data-act="del" data-l="${l}" data-i="${i}" aria-label="Delete ${esc(what)} ${i+1}" title="Delete">&times;</button>`;
-const addB=(l,t)=>`<button type="button" class="add" data-act="add" data-l="${l}">+ ${esc(t)}</button>`;
-const todos=(l,what='line',btn='Add a line',cls='')=>`<div class="${cls}">${get(l).map((r,i)=>`<div class="td ${r.d?'on':''}">${tick(`${l}.${i}.d`,`${what} ${i+1} done`)}${ta(`${l}.${i}.t`,`${what} ${i+1}`)}${X(l,i,what)}</div>`).join('')}</div>${addB(l,btn)}`;
-/* cols: {k,h,w,s,f(path,label,row),r:right,c:center} */
-function table(l,cols,o){
-  const c=`--c:${cols.map(x=>x.w).join(' ')} 32px`;
-  return `<div class="hd ${o.color}" style="${c}">${cols.map(x=>`<span class="${x.r?'r':x.c?'c':''}">${x.hh||esc(x.h)}</span>`).join('')}<span></span></div>`+
-  get(l).map((r,i)=>`<div class="rw" style="${c}">${cols.map(x=>`<div class="ce ${x.c?'c':''}" style="--s:${x.s}"><span class="lb" aria-hidden="true">${esc(x.h)}</span>${x.f(`${l}.${i}.${x.k}`,`${x.h}, ${o.what} ${i+1}`,r,i)}</div>`).join('')}${X(l,i,o.what)}</div>`).join('')+addB(l,o.add);
-}
-const head=(t,sub)=>`<h1 tabindex="-1">${esc(t)}</h1>${sub?`<p class="sub">${esc(sub)}</p>`:''}`;
 
-/* ---------- pages ---------- */
-const MP=[['calendar','Calendar','Dates and appointments'],['todos','To-dos','Top 3 and weekly lists'],['budget','Budget','Money in, money out'],['expenses','Expenses','Each thing you spend on'],['daily','Daily','Habits and one line a day']];
-const mr=(m,k='calendar')=>MS[m].toLowerCase()+'-'+k;
-let forceWide=false,pickDay={},tripAt=0;
+/* words on the page: plain text, or a box while the page is being changed */
+const word=(k,d)=>(ctx!=null&&S.txt[`m${ctx}-${k}`])||S.txt[k]||d;
+const L=(k,d,cls='')=>EDIT?`<textarea rows="1" class="led one ${cls}" data-x="${esc(k)}" data-d="${esc(d)}" aria-label="Change these words: ${esc(d)}">\n${esc(word(k,d))}</textarea>`:`<span class="wd ${cls}">${esc(word(k,d))}</span>`;
+/* section names: always changeable by tapping */
+const tkey=k=>{const m=k.match(/^m\d+-(.+)$/);return m?'all-'+m[1]:null};
+const tval=(k,d)=>S.titles[k]||(tkey(k)&&S.titles[tkey(k)])||d;
+const ttl=(k,d)=>`<textarea rows="1" class="ttl one" data-t="${k}" data-d="${esc(d)}" aria-label="Section name, ${esc(d)}">\n${esc(tval(k,d))}</textarea>`;
+const ttp=(p,l,ph)=>`<textarea rows="1" class="ttl one" ${A(p,l)} placeholder="${esc(ph)}">\n${esc(get(p)??'')}</textarea>`;
+const X=(l,i,what,card)=>(EDIT?`<span class="xs">${i>0?`<button type="button" class="x" data-act="up" data-l="${l}" data-i="${i}" aria-label="Move ${esc(what)} ${i+1} up" title="Move up">&uarr;</button>`:''}${card?`<button type="button" class="x tx" data-act="copyitem" data-l="${l}" data-i="${i}" aria-label="Duplicate ${esc(what)} ${i+1}">Copy</button>`:''}`:'')+
+  `<button type="button" class="x" data-act="del" data-l="${l}" data-i="${i}" aria-label="Delete ${esc(what)} ${i+1}" title="Delete">&times;</button>`+(EDIT?'</span>':'');
+const addB=(l,t)=>`<button type="button" class="add" data-act="add" data-l="${l}">+ ${esc(t)}</button>`;
+const todos=(l,what='line',btn='Add a line',cls='',box='')=>`<div class="${cls}">${get(l).map((r,i)=>`<div class="td ${r.d?'on':''} ${box?'sp':''}">${tick(`${l}.${i}.d`,`${what} ${i+1} done`)}${ta(`${l}.${i}.t`,`${what} ${i+1}`,{cls:box})}${X(l,i,what)}</div>`).join('')}</div>${addB(l,btn)}`;
+
+/* tables. tk names the set of columns, so the person can rename, hide, move and add them.
+   built-in column: {k,h,w,s,f(path,label,row,i),r:right,c:center} */
+const KINDS={text:'Words',money:'Amount',check:'Check box',date:'Date'};
+const KF={text:(p,l)=>ta(p,l),money:(p,l)=>mon(p,l),check:(p,l)=>tick(p,l),date:(p,l)=>inp(p,l,{type:'date'})};
+const wk=(pg,tk,k)=>`${pg}-c-${tk}-${k}`;
+function columns(pg,tk,base){
+  const c=S.cols[tk],ex=(c?c.extra:[]).map(e=>{const k=Object.hasOwn(KF,e.k)?e.k:'text';return {k:'z.'+e.id,id:e.id,x:1,kind:k,h:e.n,w:k==='check'?'64px':k==='date'?'138px':k==='money'?'96px':'minmax(0,1.2fr)',s:k==='check'?4:k==='text'?12:6,r:k==='money',c:k==='check',f:KF[k]}});
+  const all=[...base.map(b=>({...b,h:word(wk(pg,tk,b.k),b.h)})),...ex],o=c?c.ord:[];
+  return all.map((x,i)=>({x,o:o.indexOf(x.k)<0?1000+i:o.indexOf(x.k)})).sort((a,b)=>a.o-b.o).map(a=>a.x).map(x=>({...x,off:!!(c&&c.hide[ck(x.k)])}));
+}
+const ck=k=>k.replace('.','-');
+function colEditor(pg,tk,base){
+  const cs=columns(pg,tk,base);
+  return `<div class="ce-ed"><b>Columns</b>${cs.map((c,i)=>`<div class="ce-c ${c.off?'off':''}">${c.x?`<input type="text" data-ex="${esc(tk)}" data-id="${esc(c.id)}" aria-label="Column name" placeholder="Column name" value="${esc(c.h)}">`:`<input type="text" data-x="${esc(wk(pg,tk,c.k))}" data-d="${esc(base.find(b=>b.k===c.k).h)}" aria-label="Column name" value="${esc(c.h)}">`}
+   ${i?`<button type="button" class="x" data-act="colup" data-tk="${esc(tk)}" data-pg="${esc(pg)}" data-i="${i}" aria-label="Move column ${esc(c.h)} earlier" title="Move earlier">&larr;</button>`:''}
+   ${c.x?`<button type="button" class="x" data-act="coldel" data-tk="${esc(tk)}" data-id="${esc(c.id)}" aria-label="Delete column ${esc(c.h)}" title="Delete">&times;</button>`:`<button type="button" class="x tx" data-act="colhide" data-tk="${esc(tk)}" data-id="${esc(ck(c.k))}" aria-label="${c.off?'Show':'Hide'} column ${esc(c.h)}">${c.off?'Show':'Hide'}</button>`}</div>`).join('')}
+   <div class="ce-n">${Object.entries(KINDS).map(([k,n])=>`<button type="button" class="add" data-act="coladd" data-tk="${esc(tk)}" data-k="${k}">+ ${n}</button>`).join('')}</div></div>`;
+}
+const BASE={}; /* tk -> built-in columns, filled as tables are drawn */
+function table(l,pg,tk,base,o){
+  BASE[tk]=base;const all=columns(pg,tk,base),cols=all.filter(c=>!c.off),c=`--c:${cols.map(x=>x.w).join(' ')} var(--xw)`;
+  return (EDIT?colEditor(pg,tk,base):'')+(cols.length?`<div class="hd ${o.color}" style="${c}">${cols.map(x=>`<span class="${x.r?'r':x.c?'c':''}">${x.hh||esc(x.h)}</span>`).join('')}<span></span></div>`:'')+
+  get(l).map((r,i)=>`<div class="rw" style="${c}">${cols.map(x=>`<div class="ce ${x.c?'c':''}" style="--s:${x.s}"><span class="lb" aria-hidden="true">${esc(x.h)}</span>${x.f(`${l}.${i}.${x.k}`,`${x.h||'Column'}, ${o.what} ${i+1}`,r,i)}</div>`).join('')}${X(l,i,o.what)}</div>`).join('')+addB(l,o.add)+
+  cols.filter(x=>x.x&&x.kind==='money').map(x=>`<div class="sum"><span>Total, ${esc(x.h||'amounts')}</span>${calc(`xt:${l}:${x.id}`)}</div>`).join('');
+}
+const C={t:(k,h,w,s)=>({k,h,w,s,f:(p,l)=>ta(p,l)}),i:(k,h,w,s)=>({k,h,w,s,f:(p,l)=>inp(p,l)}),m:(k,h,w,s)=>({k,h,w,s,r:1,kind:'money',f:(p,l)=>mon(p,l)}),c:(k,h,w,s)=>({k,h,w,s,c:1,kind:'check',f:(p,l)=>tick(p,l)})};
+const sum=(k,d,c,extra='')=>`<div class="sum"><span>${L(k,d)}${extra}</span>${calc(c)}</div>`;
+
+/* copies of built-in sections become sections of the person's own */
+const dupList=l=>({type:'list',data:{items:get(l).map(r=>({...r}))}});
+const dupText=p=>({type:'text',data:{t:get(p)||''}});
+const quick=(hs,rows,ks=[])=>{const id=hs.map(()=>uid());return {type:'table',cols:hs.map((n,i)=>({id:id[i],n,k:ks[i]||'text'})),data:{rows:rows.map(r=>({z:Object.fromEntries(r.map((v,i)=>[id[i],v]))}))}}};
+function dupTable(l,pg,tk){
+  const cs=columns(pg,tk,BASE[tk]||[]).filter(c=>!c.off&&!(tk==='bills'&&c.k==='p')),ids=cs.map(()=>uid());
+  return {type:'table',cols:cs.map((c,i)=>({id:ids[i],n:c.h,k:c.kind||'text'})),
+    data:{rows:get(l).map(r=>({z:Object.fromEntries(cs.map((c,i)=>{let v=c.x?r.z[c.id]:r[c.k];if(c.k==='c'&&(tk==='exp'||tk==='extra'))v=v?(cats(ctx??(r.m===''||r.m==null?null:+r.m)).find(x=>x[0]===v)||['',''])[1]:'';if(tk==='extra'&&c.k==='m')v=v===''?'':MN[+v];return [ids[i],v]}).filter(e=>e[1]))}))}};
+}
+
+/* ---------- pages, each a list of sections: {id, n, h() -> html, d() -> copy} ---------- */
+const MP=[['calendar','Calendar','Dates and appointments',''],['todos','To-dos','Top 3 and weekly lists','to-dos'],['budget','Budget','Money in, money out','budget'],['expenses','Expenses','Each thing you spend on','expenses'],['daily','Daily','Habits and one line a day','daily']];
+const mr=(m,k)=>MK[m]+'-'+(k||firstKind());
+let pickDay={};
 const mq=matchMedia('(max-width:700px)'), wide=()=>forceWide||!mq.matches;
-const PAGES={
- cover:{n:'Cover',f:()=>{const t=today();return `<div class="cv"><div class="yrn" aria-hidden="true">${YEAR}</div><h1 tabindex="-1"><span hidden>${YEAR} </span>Life Planner</h1>
-  <p class="sub">Goals, to-dos, budgets, bills and savings in one place.</p>
-  <div class="three">${MN.map((n,i)=>`<a class="${co(i)} ${t&&t.m===i?'now':''}" href="#${mr(i)}">${n}</a>`).join('')}</div>
-  <div class="own"><span>This planner belongs to</span>${ta('owner','This planner belongs to')}</div>
-  <div class="go noprint"><a class="btn dk" href="#start">Start here</a>${t?`<a class="btn" href="#${mr(t.m,'daily')}">Today, ${MS[t.m]} ${t.d}</a>`:''}</div></div>`}},
- start:{n:'Start here',f:()=>head('Start here','Type in it on your phone, tablet or computer, print it, or do both.')+
-  `<div class="two"><div class="pan b"><h2 style="margin:0">On your screen</h2><ol class="steps"><li>Tap a blank to type, or a box to check it.</li><li>Tap a section name to change it.</li><li>Add a line with +, and delete one with &times;. Undo brings it back.</li><li>It saves by itself as you type.</li><li>In Chrome, open the menu and choose "Add to Home screen" to keep it handy.</li></ol></div>
-  <div class="pan g"><h2 style="margin:0">On paper</h2><ol class="steps"><li>Open "Backup and print".</li><li>Print this page, one month, or the whole planner.</li><li>Print on both sides to save paper.</li><li>Put it in a binder so you can add pages later.</li></ol></div></div>
-  <div class="keep noprint"><b>Your entries stay on this device</b><p>They are kept in this browser only and are not sent anywhere. Clearing this browser's data removes them, and they do not appear on your other devices. Download a backup file now and then. To move to another device, open this page there and restore the file.</p>
-  <div class="rowb"><button type="button" class="btn dk" data-act="backup">Download a backup</button><button type="button" class="btn" data-act="restore">Restore a backup</button></div></div>
-  <h2 class="noprint">Currency sign</h2>${curPick()}
-  <h2>Tap to jump to a page</h2><div class="three jump">${BACK.map(k=>`<a href="#${k}">${esc(PAGES[k].n)}</a>`).join('')}</div>
-  <h2>Every month has 5 pages</h2><div class="five">${MP.map((p,i)=>`<div class="${co(i)}"><b>${p[1]}</b>${p[2]}</div>`).join('')}</div>
-  <p class="note noprint">The month tabs take you to any month. "Year" brings you back here.</p>
-  <div class="made"><img src="data:image/webp;base64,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YgAAAEFqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmFjdGlvbnMudjIAAAAAGGMyc2gAqT6r/WZ7pcdBiUJkVfHqAAABmWNib3KiZ2FjdGlvbnOComZhY3Rpb25rYzJwYS5vcGVuZWRqcGFyYW1ldGVyc6FraW5ncmVkaWVudHOBomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCBI1O19z4pdrPGrw2nnTWJxaGHa5BhQ0pJliNpixMUPKRmYWN0aW9ueB1jb20uYW50aHJvcGljLmNsYXVkZS5wcm92aWRlZGpwYXJhbWV0ZXJzoXgfY29tLmFudGhyb3BpYy5vcmlnaW4tY29uZmlkZW5jZWd1bmtub3dua2Rlc2NyaXB0aW9ueGZDbGF1ZGUgcHJvdmlkZWQgdGhpcyBmaWxlIGF0IHRoZSByZXF1ZXN0IG9mIGEgdXNlciBhbmQgbWF5IGhhdmUgY3JlYXRlZCBvciBtb2RpZmllZCB0aGUgZmlsZSBjb250ZW50cy5tc29mdHdhcmVBZ2VudKFkbmFtZWZDbGF1ZGVyYWxsQWN0aW9uc0luY2x1ZGVk9QAAAMhqdW1iAAAAQGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaGFzaC5kYXRhAAAAABhjMnNoc8CCLUz3w+Uxm6PWlV86QQAAAIBjYm9ypWNhbGdmc2hhMjU2Y3BhZEwAAAAAAAAAAAAAAABkaGFzaFgggU/lspy1HMZK00Y1ywtl1RINwCVaGUhcX+KKcO7jgvFkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQZECZmbGVuZ3RoGRaHAAACPmp1bWIAAAAnanVtZGMyY2wAEQAQgAAAqgA4m3EDYzJwYS5jbGFpbS52MgAAAAIPY2JvcqVjYWxnZnNoYTI1NmlzaWduYXR1cmV4TXNlbGYjanVtYmY9L2MycGEvdXJuOmMycGE6YTA2Y2I4NWEtNGU1Zi00MGQ4LWFjODItNTgzMTE0OTYxZDc0L2MycGEuc2lnbmF0dXJlamluc3RhbmNlSUR4LHhtcDppaWQ6OWEzOTdhNjAtNjBjZS00MjExLTg4M2ItZjU4OWQxYzcyYmZicmNyZWF0ZWRfYXNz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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9lhAkTlaHNrkbYkeljIfn3gMfN6PhM3ptp4IvB8AFXUnR1gKp467rl1Qt/Ymf/rCTibjDDbRGruYKbyX9XzWopkszQA=" alt=""><div>Made by CL Growth Studio<br><span>theclgrowthstudio.com</span></div></div>`},
- year:{n:'Year at a glance',f:()=>{const t=today();return head('Year at a glance','Tap a month to open it.')+`<div class="three yg">${MN.map((n,m)=>`<a class="mini" href="#${mr(m)}" aria-label="${n}"><b class="${co(m)}">${n}</b><div>${DW.map(d=>`<i>${d[0]}</i>`).join('')}${'<span></span>'.repeat(fdw(m))}${Array.from({length:dim(m)},(_,i)=>`<span class="${t&&t.m===m&&t.d===i+1?'t':''}">${i+1}</span>`).join('')}</div></a>`).join('')}</div>`}},
- goals:{n:'My 2027 goals',f:()=>head('My 2027 goals',"One goal per area is enough. Leave blank what you don't need.")+
-  `<div class="pan y" style="margin-bottom:16px"><span class="lab">By the end of ${YEAR}, I want to feel or have</span>${ta('wish','By the end of 2027, I want to feel or have',{multi:1})}</div>
-  <div class="two">${S.goals.map((g,i)=>`<div class="card"><div class="ch"><span class="dot ${CO.includes(g.c)?g.c:co(i)}"></span>${ttp(`goals.${i}.name`,'Area name','Name this area')}${X('goals',i,'area')}</div>
-  <span class="lab">My goal</span>${ta(`goals.${i}.goal`,`My goal, ${g.name}`,{multi:1})}<span class="lab" style="margin-top:10px">Small steps</span>${todos(`goals.${i}.steps`,'step','Add a step')}</div>`).join('')}</div>${addB('goals','Add an area')}`},
- dates:{n:'Dates to remember',f:()=>head('Dates to remember','Birthdays, anniversaries, renewals, trips and deadlines. Type the day as a number and it shows on that month\'s calendar.')+
-  `<div class="two">${MN.map((n,m)=>`<div class="card"><div class="ch"><span class="dot ${co(m)}"></span><b style="font-family:var(--head)">${n}</b></div>${S.dates[m].map((r,i)=>`<div class="td"><div style="width:52px;flex:none">${inp(`dates.${m}.${i}.d`,`${n} day, line ${i+1}`,{mode:'numeric',ph:'Day'})}</div>${ta(`dates.${m}.${i}.t`,`${n}, what, line ${i+1}`)}${X('dates.'+m,i,'date')}</div>`).join('')}${addB('dates.'+m,'Add a date')}</div>`).join('')}</div>`},
- money:{n:'Money for the year',f:()=>{const c='--c:1fr repeat(5,minmax(0,1.15fr))',cell=(h,f,i)=>`<div class="ce" style="--s:${i>2?6:4}"><span class="lb" aria-hidden="true">${h}</span>${calc(f,'num','output','style="display:block;padding:6px"')}</div>`;
-  return head('Money for the year','These fill in from the Actual column of each monthly budget.')+`<div class="hd nv" style="${c}"><span>Month</span>${YC.map(y=>`<span class="r">${y[0]}</span>`).join('')}</div>
-  ${MN.map((n,m)=>`<div class="rw" style="${c};padding-right:8px"><div class="ce" style="--s:12"><a href="#${mr(m,'budget')}" style="display:block;padding:6px 2px;font-weight:500">${wide()?MS[m]:n}</a></div>${YC.map((y,i)=>cell(y[0],`ym:${m}:${i}`,i)).join('')}</div>`).join('')}
-  <div class="rw y" style="${c};padding-right:8px;border:0;border-radius:9px;font-weight:600;margin-top:4px"><div class="ce" style="--s:12;padding:6px 2px">Total</div>${YC.map((y,i)=>cell(y[0],`yt:${i}`,i)).join('')}</div>
-  <div class="two" style="margin-top:18px"><div class="pan p"><div class="ch">${ttl('less','I want to spend less on')}</div>${ta('less','I want to spend less on',{multi:1,cls:'box big'})}</div><div class="pan g"><div class="ch">${ttl('savingfor',"I'm saving for")}</div>${ta('savingFor',"I'm saving for",{multi:1,cls:'box big'})}</div></div>`}},
- bills:{n:'Bills tracker',f:()=>head('Bills tracker',"Check the month when it's paid.")+table('bills',[
-   {k:'n',h:'Bill',w:'minmax(0,1.5fr)',s:12,f:(p,l)=>ta(p,l)},{k:'due',h:'Due',w:'56px',s:6,f:(p,l)=>inp(p,l)},{k:'amt',h:'Amount',w:'78px',s:6,r:1,f:(p,l)=>mon(p,l)},
-   {k:'p',h:'Paid',hh:`<span class="tks">${MS.map(m=>`<span>${m}</span>`).join('')}</span>`,w:'minmax(0,3.7fr)',s:12,f:(p,l,r,i)=>`<div class="tks">${MS.map((m,j)=>tick(`${p}.${j}`,`${r.n||'Bill '+(i+1)} paid in ${MN[j]}`,`<span>${m}</span>`)).join('')}</div>`}],{color:'nv',what:'bill',add:'Add a bill'})+
-   `<div class="sum"><span>Total of these bills</span>${calc('bills')}</div>`},
- savings:{n:'Savings and debt',f:()=>head('Savings and debt','Check a box each time you reach another 10%.')+S.saves.map((r,i)=>`<div class="pan sg ${['g','b','y','p'][i%4]}"><div class="in"><div><span class="lab">Saving for</span>${ta(`saves.${i}.n`,`Saving for, goal ${i+1}`,{cls:'box'})}</div><div><span class="lab">Target amount</span>${mon(`saves.${i}.target`,`Target amount, goal ${i+1}`,{cls:'box'})}</div><div><span class="lab">By when</span>${ta(`saves.${i}.by`,`By when, goal ${i+1}`,{cls:'box'})}</div>${X('saves',i,'savings goal')}</div>
-   <div class="pct">${[10,20,30,40,50,60,70,80,90,100].map(n=>tick(`saves.${i}.p.${n}`,`Goal ${i+1} reached ${n}%`,`<span>${n}%</span>`)).join('')}</div>${calc('sv:'+i,'','div','data-hide style="font-weight:600;font-size:14px;margin-top:4px"')}</div>`).join('')+addB('saves','Add a savings goal')+
-   `<h2>${ttl('debt',"Debt I'm paying off")}</h2>`+table('debts',[{k:'who',h:'Who I owe',w:'minmax(0,2fr)',s:12,f:(p,l)=>ta(p,l)},{k:'owed',h:'Total owed',w:'minmax(0,1fr)',s:6,r:1,f:(p,l)=>mon(p,l)},{k:'pay',h:'Monthly payment',w:'minmax(0,1.2fr)',s:6,r:1,f:(p,l)=>mon(p,l)},{k:'by',h:'Paid off by',w:'minmax(0,1fr)',s:12,f:(p,l)=>inp(p,l)}],{color:'nv',what:'debt',add:'Add a debt'})+
-   `<div class="sum"><span>Total owed</span>${calc('owed')}</div><div class="sum" style="margin-top:8px"><span>Paying each month</span>${calc('pay')}</div>`},
- lists:{n:'My lists',f:()=>head('My lists','Things to enjoy, buy and try this year.')+`<div class="two">${S.lists.map((l,i)=>`<div class="card fh"><div class="ch ${co(i)}">${ttp(`lists.${i}.name`,'List name','Name this list')}${X('lists',i,'list')}</div><div class="bd">${todos(`lists.${i}.items`,'item','Add an item')}</div></div>`).join('')}</div>${addB('lists','Add a list')}`},
- meals:{n:'Meal plan',f:()=>head('Meal plan','One week at a time. Clear it and start again, or print a page each week.')+
-   `<div class="ml hd g"><span></span><span>Breakfast</span><span>Lunch</span><span>Dinner</span></div>${DW.map((d,i)=>`<div class="ml"><b>${d}</b>${[['b','Breakfast'],['l','Lunch'],['d','Dinner']].map(([k,n])=>`<div><span class="lb" aria-hidden="true">${n}</span>${ta(`meals.${i}.${k}`,`${d} ${n}`,{multi:1})}</div>`).join('')}</div>`).join('')}
-   <button type="button" class="add" data-act="clearmeals">Clear the week</button><h2>${ttl('groc','Grocery list')}</h2>${todos('groc','grocery','Add an item','three g3')} <button type="button" class="add" data-act="cleargroc">Clear checked items</button>`},
- subs:{n:'Subscriptions',f:()=>head('Subscriptions','Apps, streaming, insurance and memberships. Check the ones you want to cancel.')+table('subs',[
-   {k:'n',h:'What',w:'minmax(0,2fr)',s:12,f:(p,l)=>ta(p,l)},{k:'a',h:'Amount',w:'88px',s:5,r:1,f:(p,l)=>mon(p,l)},{k:'f',h:'How often',w:'138px',s:7,f:(p,l)=>sel(p,l,Object.keys(FQ).map(k=>[k,k]))},{k:'r',h:'Renews on',w:'minmax(0,1fr)',s:8,f:(p,l)=>inp(p,l)},{k:'x',h:'Cancel',w:'56px',s:4,c:1,f:(p,l)=>tick(p,l)}],{color:'b',what:'subscription',add:'Add a subscription'})+
-   `<div class="sum"><span>Total each month<br><small>${calc('suby','','span')}</small></span>${calc('subs')}</div>${calc('subx','note','p','data-hide')}`},
- appointments:{n:'Appointments',f:()=>head('Appointments and contacts','Check-ups, dentist, school and government visits, and the numbers you need fast. Appointments with a 2027 date also show on that month\'s calendar.')+table('appts',[
-   {k:'d',h:'Date',w:'142px',s:7,f:(p,l)=>inp(p,l,{type:'date'})},{k:'h',h:'Time',w:'112px',s:5,f:(p,l)=>inp(p,l,{type:'time'})},{k:'t',h:'What for',w:'minmax(0,1.3fr)',s:12,f:(p,l)=>ta(p,l)},{k:'w',h:'Where',w:'minmax(0,1fr)',s:9,f:(p,l)=>ta(p,l)},{k:'x',h:'Done',w:'44px',s:3,c:1,f:(p,l)=>tick(p,l)}],{color:'p',what:'appointment',add:'Add an appointment'})+
-   `<h2>${ttl('contacts','Important contacts')}</h2>`+table('contacts',[{k:'n',h:'Name',w:'1fr',s:12,f:(p,l)=>ta(p,l)},{k:'t',h:'What for',w:'1fr',s:6,f:(p,l)=>ta(p,l)},{k:'p',h:'Phone',w:'1fr',s:6,f:(p,l)=>inp(p,l,{type:'tel'})}],{color:'b',what:'contact',add:'Add a contact'})},
- gifts:{n:'Gifts',f:()=>head('Gifts','Birthdays, Christmas, weddings and thank yous.')+table('gifts',[{k:'w',h:'Who',w:'minmax(0,1.1fr)',s:6,f:(p,l)=>ta(p,l)},{k:'o',h:'Occasion',w:'minmax(0,1fr)',s:6,f:(p,l)=>ta(p,l)},{k:'i',h:'Gift idea',w:'minmax(0,1.5fr)',s:12,f:(p,l)=>ta(p,l)},{k:'b',h:'Budget',w:'90px',s:8,r:1,f:(p,l)=>mon(p,l)},{k:'x',h:'Bought',w:'60px',s:4,c:1,f:(p,l)=>tick(p,l)}],{color:'y',what:'gift',add:'Add a gift'})+
-   `<div class="sum"><span>Total for gifts</span>${calc('gifts')}</div>`},
- trips:{n:'Trip planner',f:()=>head('Trip planner','One page for each trip.')+S.trips.map((t,i)=>{const l=`trips.${i}`;return `<section class="${i?'more':''}" ${i?'style="margin-top:34px;padding-top:22px;border-top:2px solid var(--line)"':''}><div class="pan b sg"><div class="in"><div><span class="lab">Where</span>${ta(l+'.where','Where',{cls:'box'})}</div><div><span class="lab">Dates</span>${ta(l+'.dates','Dates',{cls:'box'})}</div><div><span class="lab">Budget</span>${mon(l+'.budget','Trip budget',{cls:'box'})}</div>${X('trips',i,'trip')}</div></div>
-   <h2>Bookings</h2>${table(l+'.book',[{k:'w',h:'What',w:'minmax(0,1.6fr)',s:12,f:(p,b)=>ta(p,b)},{k:'n',h:'Booking number',w:'minmax(0,1.2fr)',s:12,f:(p,b)=>inp(p,b)},{k:'c',h:'Cost',w:'96px',s:8,r:1,f:(p,b)=>mon(p,b)},{k:'x',h:'Paid',w:'50px',s:4,c:1,f:(p,b)=>tick(p,b)}],{color:'g',what:'booking',add:'Add a booking'})}
-   <div class="sum"><span>Total for bookings<br><small>${calc('tripl:'+i,'','span')}</small></span>${calc('trip:'+i)}</div>
-   <h2>Plan for each day</h2>${t.plan.map((r,j)=>`<div class="td" style="gap:8px"><div style="width:84px;flex:none">${ta(`${l}.plan.${j}.d`,`Day, line ${j+1}`,{ph:'Day'})}</div>${ta(`${l}.plan.${j}.t`,`Plan, line ${j+1}`)}${X(l+'.plan',j,'day')}</div>`).join('')}${addB(l+'.plan','Add a day')}
-   <h2>What to pack</h2>${todos(l+'.pack','item to pack','Add an item','three g3')}</section>`}).join('')+`<div style="margin-top:20px">${addB('trips','Add another trip')}</div>`},
- extra:{n:'Extra expenses',f:()=>head('Extra expenses','Add spending for any month without leaving this page. Pick the month and it counts in that month\'s total too.')+table('extra',[{k:'m',h:'Month',w:'82px',s:4,f:(p,l)=>sel(p,l,[['',''],...MS.map((m,i)=>[String(i),m])])},{k:'d',h:'Date',w:'56px',s:3,f:(p,l)=>inp(p,l)},{k:'a',h:'Amount',w:'92px',s:5,r:1,f:(p,l)=>mon(p,l)},{k:'t',h:'What for',w:'minmax(0,1.6fr)',s:12,f:(p,l)=>ta(p,l)},{k:'c',h:'Category',w:'minmax(0,1fr)',s:12,f:(p,l,r)=>sel(p,l,cats(r.m===''?null:+r.m,r.c))}],{color:'b',what:'expense',add:'Add a line'})+
-   `<div class="sum"><span>Total spent on this page</span>${calc('extra')}</div>`},
- lookback:{n:'Looking back on 2027',f:()=>head('Looking back on 2027','Fill this in at the end of December.')+["What I'm proud of",'What was hard, and how I got through it','What I learned about money',"People I'm thankful for","What I'm leaving behind",'What I want more of in 2028'].map((q,i)=>`<div class="pan ${['b','y','p','g','b','y'][i]}" style="margin-bottom:14px"><div class="ch">${ttl('look'+i,q)}</div>${ta('look.'+i,q,{multi:1,cls:'box big'})}</div>`).join('')},
- notes:{n:'Notes',f:()=>head('Notes')+S.notes.map((n,i)=>`<div class="card" style="margin-bottom:16px"><div class="ch">${ttp(`notes.${i}.name`,'Note title','Title')}${X('notes',i,'page of notes')}</div><div class="nt">${ta(`notes.${i}.text`,`Notes, page ${i+1}`,{multi:1,cls:'big nt'})}</div></div>`).join('')+addB('notes','Add a page of notes')}
+const li=(pg,k,a)=>a.map((t,i)=>`<li>${L(`${pg}-${k}${i}`,t)}</li>`).join('');
+const LOOK=["What I'm proud of",'What was hard, and how I got through it','What I learned about money',"People I'm thankful for","What I'm leaving behind",'What I want more of in 2028'];
+const T_={
+  bills:[C.t('n','Bill','minmax(0,1.5fr)',12),C.i('due','Due','56px',6),C.m('amt','Amount','78px',6),
+    {k:'p',h:'Paid',get hh(){return `<span class="tks">${MS.map(m=>`<span>${esc(m)}</span>`).join('')}</span>`},w:'minmax(0,3.7fr)',s:12,f:(p,l,r,i)=>`<div class="tks">${MS.map((m,j)=>tick(`${p}.${j}`,`${r.n||'Bill '+(i+1)} paid in ${MN[j]}`,`<span>${esc(m)}</span>`)).join('')}</div>`}],
+  debts:[C.t('who','Who I owe','minmax(0,2fr)',12),C.m('owed','Total owed','minmax(0,1fr)',6),C.m('pay','Monthly payment','minmax(0,1.2fr)',6),C.i('by','Paid off by','minmax(0,1fr)',12)],
+  subs:[C.t('n','What','minmax(0,2fr)',12),C.m('a','Amount','88px',5),{k:'f',h:'How often',w:'138px',s:7,f:(p,l)=>sel(p,l,Object.keys(FQ).map(k=>[k,k]))},C.i('r','Renews on','minmax(0,1fr)',8),C.c('x','Cancel','56px',4)],
+  appts:[{k:'d',h:'Date',w:'142px',s:7,kind:'date',f:(p,l)=>inp(p,l,{type:'date'})},{k:'h',h:'Time',w:'112px',s:5,f:(p,l)=>inp(p,l,{type:'time'})},C.t('t','What for','minmax(0,1.3fr)',12),C.t('w','Where','minmax(0,1fr)',9),C.c('x','Done','44px',3)],
+  contacts:[C.t('n','Name','1fr',12),C.t('t','What for','1fr',6),{k:'p',h:'Phone',w:'1fr',s:6,f:(p,l)=>inp(p,l,{type:'tel'})}],
+  gifts:[C.t('w','Who','minmax(0,1.1fr)',6),C.t('o','Occasion','minmax(0,1fr)',6),C.t('i','Gift idea','minmax(0,1.5fr)',12),C.m('b','Budget','90px',8),C.c('x','Bought','60px',4)],
+  book:[C.t('w','What','minmax(0,1.6fr)',12),C.i('n','Booking number','minmax(0,1.2fr)',12),C.m('c','Cost','96px',8),C.c('x','Paid','50px',4)],
+  extra:[{k:'m',h:'Month',w:'82px',s:4,f:(p,l)=>sel(p,l,[['',''],...MS.map((m,i)=>[String(i),m])])},C.i('d','Date','56px',3),C.m('a','Amount','92px',5),C.t('t','What for','minmax(0,1.6fr)',12),{k:'c',h:'Category',w:'minmax(0,1fr)',s:12,f:(p,l,r)=>sel(p,l,cats(r.m===''?null:+r.m))}],
+  exp:[C.i('d','Date','64px',3),C.t('t','What for','minmax(0,1.7fr)',9),C.m('a','Amount','110px',5),{k:'c',h:'Category',w:'minmax(0,1fr)',s:7,f:(p,l)=>sel(p,l,cats(+p.split('.')[1]))}]
 };
-const BACK=['year','goals','dates','money','bills','savings','lists','meals','subs','appointments','gifts','trips','extra','lookback','notes'];
-const FRONT=['cover','start','year','goals','dates','money','bills','savings'], END=['lists','meals','subs','appointments','gifts','trips','extra','lookback','notes'];
-const ORDER=[...FRONT,...MN.flatMap((_,m)=>MP.map(p=>mr(m,p[0]))),...END];
+Object.assign(BASE,T_);
+const tb=(l,pg,tk,o)=>table(l,pg,tk,T_[tk],o);
+const PAGES={
+ cover:{n:'Cover',cv:1,b:()=>[
+  {id:'top',n:'Name of the planner',h:()=>`<div class="cv"><div class="yrn">${L('cover-year',String(YEAR))}</div><h1 tabindex="-1">${L('cover-title','Life Planner')}</h1><p class="sub">${L('cover-sub','Goals, to-dos, budgets, bills and savings in one place.')}</p></div>`},
+  {id:'months',n:'Month tiles',h:()=>{const t=today();return `<div class="cv"><div class="three">${MN.map((n,i)=>EDIT?`<div class="tile ${co(i)}">${L('cover-mon-'+i,MN0[i])}</div>`:`<a class="tile ${co(i)} ${t&&t.m===i?'now':''}" href="#${mr(i)}">${esc(n)}</a>`).join('')}</div></div>`}},
+  {id:'owner',n:'Belongs to',h:()=>`<div class="own"><span>${L('cover-owner','This planner belongs to')}</span>${ta('owner','This planner belongs to')}</div>`},
+  {id:'go',n:'Shortcuts',h:()=>{const t=today();return `<div class="go noprint"><a class="btn dk" href="#start">${esc(pname('start'))}</a>${t&&kinds().includes('daily')?`<a class="btn" href="#${mr(t.m,'daily')}">Today, ${esc(MS[t.m])} ${t.d}</a>`:''}</div>`}}]},
+ start:{n:'Start here',s:'Type in it on your phone, tablet or computer, print it, or do both.',b:()=>[
+  {id:'how',n:'How to use it',h:()=>`<div class="two"><div class="pan b"><h2 class="h0">${L('start-h1','On your screen')}</h2><ol class="steps">${li('start','a',['Tap a blank to type, or a box to check it.','Tap a section name to change it.','Tap "Edit page" to change anything else on a page.','Add a line with +, and delete one with ×. Undo brings it back.','It saves by itself as you type.','In Chrome, open the menu and choose "Add to Home screen" to keep it handy.'])}</ol></div>
+   <div class="pan g"><h2 class="h0">${L('start-h2','On paper')}</h2><ol class="steps">${li('start','p',['Tap "More", then choose what to print.','Print this page, one month, or the whole planner.','Print on both sides to save paper.','Put it in a binder so you can add pages later.'])}</ol></div></div>`},
+  {id:'keep',n:'Where your entries are kept',h:()=>`<div class="keep noprint"><b>Your entries stay on this device</b><p>They are kept in this browser only and are not sent anywhere. Clearing this browser's data removes them, and they do not appear on your other devices. Download a backup file now and then. To move to another device, open this page there and restore the file.</p>
+   <div class="rowb"><button type="button" class="btn dk" data-act="backup">Download a backup</button><button type="button" class="btn" data-act="restore">Restore a backup</button></div></div>`},
+  {id:'cur',n:'Currency sign',h:()=>`<h2 class="noprint">${L('start-cur','Currency sign')}</h2>${curPick()}`},
+  {id:'jump',n:'Page list',h:()=>`<h2>${L('start-jump','Tap to jump to a page')}</h2><div class="three jump">${yearPages().filter(k=>k!=='cover'&&k!=='start').map(k=>`<a href="#${k}">${esc(pname(k))}</a>`).join('')}</div>`},
+  {id:'five',n:'What each month has',h:()=>{const ks=kinds();return `<h2>${L('start-five',`Every month has ${ks.length} pages`)}</h2><div class="five">${ks.map((k,i)=>{const p=MP.find(p=>p[0]===k);return `<div class="${co(i)}"><b>${esc(kname(k))}</b>${p?L('start-k-'+k,p[2]):''}</div>`}).join('')}</div><p class="note noprint">${L('start-tabs','The month tabs take you to any month. "Year" brings you back here.')}</p>`}},
+  {id:'made',n:'Made by',h:()=>`<div class="made"><img src="data:image/webp;base64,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YgAAAEFqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmFjdGlvbnMudjIAAAAAGGMyc2gAqT6r/WZ7pcdBiUJkVfHqAAABmWNib3KiZ2FjdGlvbnOComZhY3Rpb25rYzJwYS5vcGVuZWRqcGFyYW1ldGVyc6FraW5ncmVkaWVudHOBomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCBI1O19z4pdrPGrw2nnTWJxaGHa5BhQ0pJliNpixMUPKRmYWN0aW9ueB1jb20uYW50aHJvcGljLmNsYXVkZS5wcm92aWRlZGpwYXJhbWV0ZXJzoXgfY29tLmFudGhyb3BpYy5vcmlnaW4tY29uZmlkZW5jZWd1bmtub3dua2Rlc2NyaXB0aW9ueGZDbGF1ZGUgcHJvdmlkZWQgdGhpcyBmaWxlIGF0IHRoZSByZXF1ZXN0IG9mIGEgdXNlciBhbmQgbWF5IGhhdmUgY3JlYXRlZCBvciBtb2RpZmllZCB0aGUgZmlsZSBjb250ZW50cy5tc29mdHdhcmVBZ2VudKFkbmFtZWZDbGF1ZGVyYWxsQWN0aW9uc0luY2x1ZGVk9QAAAMhqdW1iAAAAQGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaGFzaC5kYXRhAAAAABhjMnNoc8CCLUz3w+Uxm6PWlV86QQAAAIBjYm9ypWNhbGdmc2hhMjU2Y3BhZEwAAAAAAAAAAAAAAABkaGFzaFgggU/lspy1HMZK00Y1ywtl1RINwCVaGUhcX+KKcO7jgvFkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQZECZmbGVuZ3RoGRaHAAACPmp1bWIAAAAnanVtZGMyY2wAEQAQgAAAqgA4m3EDYzJwYS5jbGFpbS52MgAAAAIPY2JvcqVjYWxnZnNoYTI1NmlzaWduYXR1cmV4TXNlbGYjanVtYmY9L2MycGEvdXJuOmMycGE6YTA2Y2I4NWEtNGU1Zi00MGQ4LWFjODItNTgzMTE0OTYxZDc0L2MycGEuc2lnbmF0dXJlamluc3RhbmNlSUR4LHhtcDppaWQ6OWEzOTdhNjAtNjBjZS00MjExLTg4M2ItZjU4OWQxYzcyYmZicmNyZWF0ZWRfYXNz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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9lhAkTlaHNrkbYkeljIfn3gMfN6PhM3ptp4IvB8AFXUnR1gKp467rl1Qt/Ymf/rCTibjDDbRGruYKbyX9XzWopkszQA=" alt=""><div>${L('start-made','Made by CL Growth Studio')}<br><span>${L('start-site','theclgrowthstudio.com')}</span></div></div>`}]},
+ year:{n:'Year at a glance',s:'Tap a month to open it.',b:()=>[{id:'cals',n:'Twelve small calendars',h:()=>{const t=today();return `<div class="three yg">${MN.map((n,m)=>`<a class="mini" href="#${mr(m)}" aria-label="${esc(n)}"><b class="${co(m)}">${esc(n)}</b><div>${DW.map(d=>`<i>${esc([...d][0]||'')}</i>`).join('')}${'<span></span>'.repeat(fdw(m))}${Array.from({length:dim(m)},(_,i)=>`<span class="${t&&t.m===m&&t.d===i+1?'t':''}">${i+1}</span>`).join('')}</div></a>`).join('')}</div>`}}]},
+ goals:{n:'My 2027 goals',s:"One goal per area is enough. Leave blank what you don't need.",b:()=>[
+  {id:'wish',n:'Main wish',h:()=>`<div class="pan y"><span class="lab">${L('goals-wish',`By the end of ${YEAR}, I want to feel or have`)}</span>${ta('wish','By the end of 2027, I want to feel or have',{multi:1})}</div>`,d:()=>dupText('wish')},
+  {id:'areas',n:'Goal areas',h:()=>`${EDIT?`<div class="two eds"><div><small>Label for goals</small>${L('goals-goal','My goal')}</div><div><small>Label for steps</small>${L('goals-steps','Small steps')}</div></div>`:''}<div class="two">${S.goals.map((g,i)=>`<div class="card"><div class="ch">${EDIT?`<button type="button" class="dot bt ${CO.includes(g.c)?g.c:co(i)}" data-act="gcol" data-i="${i}" aria-label="Change the colour of area ${i+1}" title="Change colour"></button>`:`<span class="dot ${CO.includes(g.c)?g.c:co(i)}"></span>`}${ttp(`goals.${i}.name`,'Area name','Name this area')}${X('goals',i,'area',1)}</div>
+   <span class="lab">${esc(word('goals-goal','My goal'))}</span>${ta(`goals.${i}.goal`,`My goal, ${g.name}`,{multi:1})}<span class="lab" style="margin-top:10px">${esc(word('goals-steps','Small steps'))}</span>${todos(`goals.${i}.steps`,'step','Add a step')}</div>`).join('')}</div>${addB('goals','Add an area')}`,d:()=>S.goals.map(g=>({type:'list',name:g.name,c:g.c,data:{items:[...(g.goal?[{d:false,t:g.goal}]:[]),...g.steps.map(x=>({...x}))]}}))}]},
+ dates:{n:'Dates to remember',s:"Birthdays, anniversaries, renewals, trips and deadlines. Type the day as a number and it shows on that month's calendar.",b:()=>[
+  {id:'months',n:'Dates by month',h:()=>`<div class="two">${MN.map((n,m)=>`<div class="card"><div class="ch"><span class="dot ${co(m)}"></span><b class="hf">${esc(n)}</b></div>${S.dates[m].map((r,i)=>`<div class="td"><div style="width:52px;flex:none">${inp(`dates.${m}.${i}.d`,`${n} day, line ${i+1}`,{mode:'numeric',ph:'Day'})}</div>${ta(`dates.${m}.${i}.t`,`${n}, what, line ${i+1}`)}${X('dates.'+m,i,'date')}</div>`).join('')}${addB('dates.'+m,'Add a date')}</div>`).join('')}</div>`,d:()=>quick(['Month','Day','What'],S.dates.flatMap((l,m)=>l.filter(r=>r.d||r.t).map(r=>[MN[m],r.d,r.t])))}]},
+ money:{n:'Money for the year',s:'These fill in from the Actual column of each monthly budget.',b:()=>[
+  {id:'table',n:'Totals by month',h:()=>{const c='--c:1fr repeat(5,minmax(0,1.15fr))',YN=YC.map((y,i)=>word('money-y'+i,y[0])),cell=(h,f,i)=>`<div class="ce" style="--s:${i>2?6:4}"><span class="lb" aria-hidden="true">${esc(h)}</span>${calc(f,'num','output','style="display:block;padding:6px"')}</div>`;
+   return `${EDIT?`<div class="ce-ed"><b>Columns</b>${YC.map((y,i)=>`<div class="ce-c">${L('money-y'+i,y[0])}</div>`).join('')}</div>`:''}<div class="hd nv" style="${c}"><span>${L('money-month','Month')}</span>${YN.map(y=>`<span class="r">${esc(y)}</span>`).join('')}</div>
+   ${MN.map((n,m)=>`<div class="rw nx" style="${c}"><div class="ce" style="--s:12"><a href="#${mr(m,'budget')}" style="display:block;padding:6px 2px;font-weight:500">${esc(wide()?MS[m]:n)}</a></div>${YN.map((y,i)=>cell(y,`ym:${m}:${i}`,i)).join('')}</div>`).join('')}
+   <div class="rw nx y tt" style="${c}"><div class="ce" style="--s:12;padding:6px 2px">${L('money-total','Total')}</div>${YN.map((y,i)=>cell(y,`yt:${i}`,i)).join('')}</div>`}},
+  {id:'less',n:'Spend less on',half:1,h:()=>`<div class="pan p"><div class="ch">${ttl('less','I want to spend less on')}</div>${ta('less','I want to spend less on',{multi:1,cls:'box big'})}</div>`,d:()=>dupText('less')},
+  {id:'saving',n:'Saving for',half:1,h:()=>`<div class="pan g"><div class="ch">${ttl('savingfor',"I'm saving for")}</div>${ta('savingFor',"I'm saving for",{multi:1,cls:'box big'})}</div>`,d:()=>dupText('savingFor')}]},
+ bills:{n:'Bills tracker',s:"Check the month when it's paid.",b:()=>[
+  {id:'table',n:'Bills',h:()=>tb('bills','bills','bills',{color:'nv',what:'bill',add:'Add a bill'}),d:()=>dupTable('bills','bills','bills')},
+  {id:'total',n:'Total',h:()=>sum('bills-total','Total of these bills','bills')}]},
+ savings:{n:'Savings and debt',s:'Check a box each time you reach another 10%.',b:()=>[
+  {id:'saves',n:'Savings goals',h:()=>`${EDIT?`<div class="ce-ed"><b>Labels</b><div class="ce-c">${L('savings-for','Saving for')}</div><div class="ce-c">${L('savings-target','Target amount')}</div><div class="ce-c">${L('savings-by','By when')}</div></div>`:''}`+S.saves.map((r,i)=>`<div class="pan sg ${['g','b','y','p'][i%4]}"><div class="in"><div><span class="lab">${esc(word('savings-for','Saving for'))}</span>${ta(`saves.${i}.n`,`Saving for, goal ${i+1}`,{cls:'box'})}</div><div><span class="lab">${esc(word('savings-target','Target amount'))}</span>${mon(`saves.${i}.target`,`Target amount, goal ${i+1}`,{cls:'box'})}</div><div><span class="lab">${esc(word('savings-by','By when'))}</span>${ta(`saves.${i}.by`,`By when, goal ${i+1}`,{cls:'box'})}</div>${X('saves',i,'savings goal')}</div>
+   <div class="pct">${[10,20,30,40,50,60,70,80,90,100].map(n=>tick(`saves.${i}.p.${n}`,`Goal ${i+1} reached ${n}%`,`<span>${n}%</span>`)).join('')}</div>${calc('sv:'+i,'','div','data-hide style="font-weight:600;font-size:14px;margin-top:4px"')}</div>`).join('')+addB('saves','Add a savings goal'),d:()=>quick(['Saving for','Target amount','By when'],S.saves.map(r=>[r.n,r.target,r.by]),['text','money','text'])},
+  {id:'debts',n:'Debts',h:()=>`<h2>${ttl('debt',"Debt I'm paying off")}</h2>`+tb('debts','savings','debts',{color:'nv',what:'debt',add:'Add a debt'}),d:()=>dupTable('debts','savings','debts')},
+  {id:'totals',n:'Debt totals',h:()=>sum('savings-owed','Total owed','owed')+sum('savings-pay','Paying each month','pay')}]},
+ lists:{n:'My lists',s:'Things to enjoy, buy and try this year.',b:()=>[{id:'lists',n:'Lists',h:()=>`<div class="two">${S.lists.map((l,i)=>`<div class="card fh"><div class="ch ${co(i)}">${ttp(`lists.${i}.name`,'List name','Name this list')}${X('lists',i,'list',1)}</div><div class="bd">${todos(`lists.${i}.items`,'item','Add an item')}</div></div>`).join('')}</div>${addB('lists','Add a list')}`,d:()=>S.lists.map((l,i)=>({type:'list',name:l.name,c:co(i),data:{items:l.items.map(x=>({...x}))}}))}]},
+ meals:{n:'Meal plan',s:'One week at a time. Clear it and start again, or print a page each week.',b:()=>[
+  {id:'week',n:'Meals for the week',h:()=>{const M=[['b','Breakfast'],['l','Lunch'],['d','Dinner']];return `${EDIT&&!wide()?`<div class="ce-ed"><b>Labels</b>${M.map(([k,n])=>`<div class="ce-c">${L('meals-'+k,n)}</div>`).join('')}</div>`:''}<div class="ml hd g"><span></span>${M.map(([k,n])=>`<span>${L('meals-'+k,n)}</span>`).join('')}</div>${DW.map((d,i)=>`<div class="ml"><b>${esc(d)}</b>${M.map(([k,n])=>`<div><span class="lb" aria-hidden="true">${esc(word('meals-'+k,n))}</span>${ta(`meals.${i}.${k}`,`${d} ${n}`,{multi:1})}</div>`).join('')}</div>`).join('')}<button type="button" class="add" data-act="clearmeals">Clear the week</button>`},
+   d:()=>{const M=[['b','Breakfast'],['l','Lunch'],['d','Dinner']],id=[uid(),uid(),uid(),uid()];return {type:'table',cols:[{id:id[0],n:'Day',k:'text'},...M.map(([k,n],i)=>({id:id[i+1],n:word('meals-'+k,n),k:'text'}))],data:{rows:S.meals.map((r,i)=>({z:{[id[0]]:DW[i],[id[1]]:r.b,[id[2]]:r.l,[id[3]]:r.d}}))}}}},
+  {id:'groc',n:'Grocery list',h:()=>`<h2>${ttl('groc','Grocery list')}</h2>${todos('groc','grocery','Add an item','three g3')} <button type="button" class="add" data-act="cleargroc">Clear checked items</button>`,d:()=>dupList('groc')}]},
+ subs:{n:'Subscriptions',s:'Apps, streaming, insurance and memberships. Check the ones you want to cancel.',b:()=>[
+  {id:'table',n:'Subscriptions',h:()=>tb('subs','subs','subs',{color:'b',what:'subscription',add:'Add a subscription'}),d:()=>dupTable('subs','subs','subs')},
+  {id:'total',n:'Total',h:()=>sum('subs-total','Total each month','subs',`<br><small>${calc('suby','','span')}</small>`)+calc('subx','note','p','data-hide')}]},
+ appointments:{n:'Appointments',t:'Appointments and contacts',s:"Check-ups, dentist, school and government visits, and the numbers you need fast. Appointments with a 2027 date also show on that month's calendar.",b:()=>[
+  {id:'appts',n:'Appointments',h:()=>tb('appts','appointments','appts',{color:'p',what:'appointment',add:'Add an appointment'}),d:()=>dupTable('appts','appointments','appts')},
+  {id:'contacts',n:'Contacts',h:()=>`<h2>${ttl('contacts','Important contacts')}</h2>`+tb('contacts','appointments','contacts',{color:'b',what:'contact',add:'Add a contact'}),d:()=>dupTable('contacts','appointments','contacts')}]},
+ gifts:{n:'Gifts',s:'Birthdays, Christmas, weddings and thank yous.',b:()=>[
+  {id:'table',n:'Gifts',h:()=>tb('gifts','gifts','gifts',{color:'y',what:'gift',add:'Add a gift'}),d:()=>dupTable('gifts','gifts','gifts')},
+  {id:'total',n:'Total',h:()=>sum('gifts-total','Total for gifts','gifts')}]},
+ trips:{n:'Trip planner',s:'One page for each trip.',b:()=>[{id:'trips',n:'Trips',h:()=>(EDIT?`<div class="ce-ed"><b>Labels</b>${[['where','Where'],['dates','Dates'],['budget','Budget'],['book','Bookings'],['total','Total for bookings'],['plan','Plan for each day'],['pack','What to pack']].map(([k,n])=>`<div class="ce-c">${L('trips-'+k,n)}</div>`).join('')}</div>`:'')+S.trips.map((t,i)=>{const l=`trips.${i}`,w=(k,d)=>esc(word('trips-'+k,d));return `<section class="${i?'more':''}"><div class="pan b sg"><div class="in"><div><span class="lab">${w('where','Where')}</span>${ta(l+'.where','Where',{cls:'box'})}</div><div><span class="lab">${w('dates','Dates')}</span>${ta(l+'.dates','Dates',{cls:'box'})}</div><div><span class="lab">${w('budget','Budget')}</span>${mon(l+'.budget','Trip budget',{cls:'box'})}</div>${X('trips',i,'trip',1)}</div></div>
+   <h2>${w('book','Bookings')}</h2>${tb(l+'.book','trips','book',{color:'g',what:'booking',add:'Add a booking'})}
+   <div class="sum"><span>${w('total','Total for bookings')}<br><small>${calc('tripl:'+i,'','span')}</small></span>${calc('trip:'+i)}</div>
+   <h2>${w('plan','Plan for each day')}</h2>${t.plan.map((r,j)=>`<div class="td" style="gap:8px"><div style="width:84px;flex:none">${ta(`${l}.plan.${j}.d`,`Day, line ${j+1}`,{ph:'Day'})}</div>${ta(`${l}.plan.${j}.t`,`Plan, line ${j+1}`)}${X(l+'.plan',j,'day')}</div>`).join('')}${addB(l+'.plan','Add a day')}
+   <h2>${w('pack','What to pack')}</h2>${todos(l+'.pack','item to pack','Add an item','three g3')}</section>`}).join('')+`<div style="margin-top:20px">${addB('trips','Add another trip')}</div>`}]},
+ extra:{n:'Extra expenses',s:"Add spending for any month without leaving this page. Pick the month and it counts in that month's total too.",b:()=>[
+  {id:'table',n:'Expenses',h:()=>tb('extra','extra','extra',{color:'b',what:'expense',add:'Add a line'}),d:()=>dupTable('extra','extra','extra')},
+  {id:'total',n:'Total',h:()=>sum('extra-total','Total spent on this page','extra')}]},
+ lookback:{n:'Looking back on 2027',s:'Fill this in at the end of December.',b:()=>LOOK.map((q,i)=>({id:'q'+i,n:'Question '+(i+1),h:()=>`<div class="pan ${['b','y','p','g','b','y'][i]}"><div class="ch">${ttl('look'+i,q)}</div>${ta('look.'+i,q,{multi:1,cls:'box big'})}</div>`,d:()=>dupText('look.'+i)}))},
+ notes:{n:'Notes',b:()=>[{id:'notes',n:'Pages of notes',h:()=>S.notes.map((n,i)=>`<div class="card" style="margin-bottom:16px"><div class="ch">${ttp(`notes.${i}.name`,'Note title','Title')}${X('notes',i,'page of notes',1)}</div>${ta(`notes.${i}.text`,`Notes, page ${i+1}`,{multi:1,cls:'big nt'})}</div>`).join('')+addB('notes','Add a page of notes'),d:()=>S.notes.map(n=>({type:'text',name:n.name,data:{t:n.text}}))}]}
+};
+const YDEF=['cover','start','year','goals','dates','money','bills','savings','months','lists','meals','subs','appointments','gifts','trips','extra','lookback','notes'];
+/* which built-in words, names and columns belong to a page, for putting it back */
+const OWN={money:['less','savingfor'],savings:['debt'],meals:['groc'],appointments:['contacts'],lookback:LOOK.map((_,i)=>'look'+i),calendar:['notes'],todos:['top','w0','w1','w2','w3','w4','w5'],budget:['inn','bills','spend','save'],daily:['habits']};
+const OWNC={bills:['bills'],savings:['debts'],subs:['subs'],appointments:['appts','contacts'],gifts:['gifts'],trips:['book'],extra:['extra'],expenses:['exp']};
+
 function curPick(){return `<div class="cur noprint">${CURS.map(c=>`<button type="button" class="btn" data-act="cur" data-v="${c}" aria-pressed="${S.cur===c}">${c}</button>`).join('')}<label>Other <input data-cur maxlength="4" aria-label="Another currency sign" value="${CURS.includes(S.cur)?'':esc(S.cur)}" style="display:inline-block"></label></div>`}
-function cats(m,cur){
+function cats(m){
   const rows=(m==null?SP.map(n=>({id:n.toLowerCase(),n})):S.months[m].spend).filter(r=>r.n.trim());
   return [['','No category'],...rows.map(r=>[r.id,r.n])];
 }
-const pills=(m,k)=>`<nav class="pills noprint" aria-label="${MN[m]} pages">${MP.map(p=>`<a class="${co(m)}" href="#${mr(m,p[0])}" ${p[0]===k?'aria-current="page"':''}>${p[1]}</a>`).join('')}</nav>`;
 function dayChips(m,d){
   const iso=`${YEAR}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
   return [...S.dates[m].filter(r=>r.t.trim()&&/^\D*0?(\d{1,2})\D*$/.test(r.d)&&+r.d.match(/\d+/)[0]===d).map(r=>[co(m),r.t]),
@@ -581,76 +713,136 @@ function dayChips(m,d){
 const tm=h=>{const [a,b]=h.split(':').map(Number);return isNaN(a)?h:`${a%12||12}${b?':'+String(b).padStart(2,'0'):''} ${a<12?'AM':'PM'}`};
 const weeks=m=>{const w=[];let a=1;while(a<=dim(m)){const b=Math.min(dim(m),a+6-wd(m,a));w.push([a,b]);a=b+1}return w};
 function agenda(m){
-  const out=[];for(let d=1;d<=dim(m);d++){const c=dayChips(m,d),t=S.months[m].cal[d]||'';if(c.length||t.trim())out.push(`<li><b>${d} ${DW[wd(m,d)]}</b><span>${c.map(x=>`<span class="chip ${x[0]}">${esc(x[1])}</span>`).join('')}${esc(t)}</span></li>`)}
-  return out.length?`<h2>In ${MN[m]}</h2><ul class="ag">${out.join('')}</ul>`:'';
+  const out=[];for(let d=1;d<=dim(m);d++){const c=dayChips(m,d),t=S.months[m].cal[d]||'';if(c.length||t.trim())out.push(`<li><b>${d} ${esc(DW[wd(m,d)])}</b><span>${c.map(x=>`<span class="chip ${x[0]}">${esc(x[1])}</span>`).join('')}${esc(t)}</span></li>`)}
+  return out.length?`<h2>In ${esc(MN[m])}</h2><ul class="ag">${out.join('')}</ul>`:'';
 }
-const MONTH={
- calendar(m){
+function calGrid(m){
   const M=`months.${m}`,t=today(),isT=d=>t&&t.m===m&&t.d===d,pad=fdw(m),n=dim(m),tail=(7-(pad+n)%7)%7,no='<div class="day no"></div>';
-  const top=`<div class="want ${co(m)}"><span class="lab" style="color:var(--ink)">This month I want to</span>${ta(M+'.want','This month I want to')}</div><div class="dow" aria-hidden="true">${DW.map(d=>`<span>${wide()?d:d[0]}</span>`).join('')}</div>`;
-  let g='';
-  if(wide()){
-   g=`<div class="cal">${no.repeat(pad)}${Array.from({length:n},(_,i)=>{const d=i+1,w=wd(m,d);return `<div class="day ${w%6?'':'we'} ${isT(d)?'t':''}"><b>${d}</b>${dayChips(m,d).map(c=>`<span class="chip ${c[0]}">${esc(c[1])}</span>`).join('')}${ta(`${M}.cal.${d}`,`${MN[m]} ${d}`,{multi:1})}</div>`}).join('')}${no.repeat(tail)}</div>`;
-  }else{
-   const s=pickDay[m]??=(t&&t.m===m?t.d:1);
-   g=`<div class="cal sm">${no.repeat(pad)}${Array.from({length:n},(_,i)=>{const d=i+1,w=wd(m,d),has=dayChips(m,d).length||(S.months[m].cal[d]||'').trim();return `<button type="button" class="day ${w%6?'':'we'} ${isT(d)?'t':''} ${d===s?'sel':''}" data-act="day" data-m="${m}" data-d="${d}" aria-pressed="${d===s}" aria-label="${DW[w]} ${MN[m]} ${d}${has?', has entries':''}"><b>${d}</b>${has?`<i class="${co(m)}" style="background:var(--navy)"></i>`:''}</button>`}).join('')}${no.repeat(tail)}</div>
-   <div class="ed ${co(m)}"><b>${DW[wd(m,s)]}, ${MN[m]} ${s}</b>${dayChips(m,s).map(c=>`<span class="chip" style="background:#fff">${esc(c[1])}</span>`).join('')}${ta(`${M}.cal.${s}`,`${MN[m]} ${s}`,{multi:1,cls:'box big',ph:'Type here for this day'})}</div><div id="ag">${agenda(m)}</div>`;
-  }
-  return top+g+`<h2>${ttl('m'+m+'-notes','Notes')}</h2>${ta(M+'.notes',`${MN[m]} notes`,{multi:1,cls:'big nb'})}`;
- },
- todos(m){
-  const M=`months.${m}`;
-  return `<div class="pan ${co(m)}"><div class="ch">${ttl('m'+m+'-top','Top 3 this month')}</div>${S.months[m].top.map((r,i)=>`<div class="td ${r.d?'on':''}" style="margin-bottom:5px">${tick(`${M}.top.${i}.d`,`Top ${i+1} done`)}${ta(`${M}.top.${i}.t`,`Top ${i+1}`,{cls:'box'})}${X(M+'.top',i,'line')}</div>`).join('')}${addB(M+'.top','Add a line')}</div>
-  <div class="two" style="margin-top:16px">${weeks(m).map(([a,b],i)=>`<div class="card"><div class="ch">${ttl(`m${m}-w${i}`,'Week '+(i+1))}<span class="rng">${MS[m]} ${a}${b>a?' to '+b:''}</span></div>${todos(`${M}.weeks.${i}`,'to-do','Add a to-do')}</div>`).join('')}</div>`;
- },
+  const top=`<div class="dow">${DW.map((d,i)=>EDIT?L('mk-calendar-dow-'+i,DW0[i]):`<span>${esc(wide()?d:[...d][0]||'')}</span>`).join('')}</div>`;
+  if(wide())return top+`<div class="cal">${no.repeat(pad)}${Array.from({length:n},(_,i)=>{const d=i+1,w=wd(m,d);return `<div class="day ${w%6?'':'we'} ${isT(d)?'t':''}"><b>${d}</b>${dayChips(m,d).map(c=>`<span class="chip ${c[0]}">${esc(c[1])}</span>`).join('')}${ta(`${M}.cal.${d}`,`${MN[m]} ${d}`,{multi:1})}</div>`}).join('')}${no.repeat(tail)}</div>`;
+  const s=pickDay[m]??=(t&&t.m===m?t.d:1);
+  return top+`<div class="cal sm">${no.repeat(pad)}${Array.from({length:n},(_,i)=>{const d=i+1,w=wd(m,d),has=dayChips(m,d).length||(S.months[m].cal[d]||'').trim();return `<button type="button" class="day ${w%6?'':'we'} ${isT(d)?'t':''} ${d===s?'sel':''}" data-act="day" data-m="${m}" data-d="${d}" aria-pressed="${d===s}" aria-label="${esc(DW[w])} ${esc(MN[m])} ${d}${has?', has entries':''}"><b>${d}</b>${has?`<i></i>`:''}</button>`}).join('')}${no.repeat(tail)}</div>
+   <div class="ed ${co(m)}"><b>${esc(DW[wd(m,s)])}, ${esc(MN[m])} ${s}</b>${dayChips(m,s).map(c=>`<span class="chip" style="background:#fff">${esc(c[1])}</span>`).join('')}${ta(`${M}.cal.${s}`,`${MN[m]} ${s}`,{multi:1,cls:'box big',ph:'Type here for this day'})}</div><div id="ag">${agenda(m)}</div>`;
+}
+const dupBudget=(m,k)=>{const id=[uid(),uid(),uid()];return {type:'table',cols:[{id:id[0],n:'Name',k:'text'},{id:id[1],n:word('mk-budget-plan','Plan'),k:'money'},{id:id[2],n:word('mk-budget-actual','Actual'),k:'money'}],data:{rows:S.months[m][k].map(r=>({z:{[id[0]]:r.n,[id[1]]:r.p,[id[2]]:r.a}}))}}};
+const MONTH={
+ calendar:m=>[
+  {id:'want',n:'This month I want to',h:()=>`<div class="want ${co(m)}"><span class="lab">${L('mk-calendar-want','This month I want to')}</span>${ta(`months.${m}.want`,'This month I want to')}</div>`,d:()=>dupText(`months.${m}.want`)},
+  {id:'grid',n:'Calendar',h:()=>calGrid(m)},
+  {id:'notes',n:'Notes',h:()=>`<h2>${ttl('m'+m+'-notes','Notes')}</h2>${ta(`months.${m}.notes`,`${MN[m]} notes`,{multi:1,cls:'big nb'})}`,d:()=>dupText(`months.${m}.notes`)}],
+ todos:m=>[
+  {id:'top',n:'Top 3',h:()=>`<div class="pan ${co(m)}"><div class="ch">${ttl('m'+m+'-top','Top 3 this month')}</div>${todos(`months.${m}.top`,'top line','Add a line','','box')}</div>`,d:()=>dupList(`months.${m}.top`)},
+  {id:'weeks',n:'Weekly lists',h:()=>`<div class="two">${weeks(m).map(([a,b],i)=>`<div class="card"><div class="ch">${ttl(`m${m}-w${i}`,'Week '+(i+1))}<span class="rng">${esc(MS[m])} ${a}${b>a?' to '+b:''}</span></div>${todos(`months.${m}.weeks.${i}`,'to-do','Add a to-do')}</div>`).join('')}</div>`,d:()=>weeks(m).map((_,i)=>({type:'list',name:tval(`m${m}-w${i}`,'Week '+(i+1)),c:co(m),data:{items:S.months[m].weeks[i].map(x=>({...x}))}}))}],
  budget(m){
-  const M=`months.${m}`,c='--c:minmax(0,1fr) 130px 130px 32px';
-  const sec=(k,d,cl,a,extra='')=>`<div class="hd kp bl ${cl}" style="${c};margin-top:16px">${ttl(`m${m}-${k}`,d)}<span class="r">Plan</span><span class="r">Actual</span><span></span></div>
+  const M=`months.${m}`,c='--c:minmax(0,1fr) 130px 130px var(--xw)';
+  const sec=(k,n,d,cl,a,extra)=>({id:k,n,d:()=>dupBudget(m,k),amt:1,h:()=>`<div class="hd kp bl ${cl}" style="${c}">${ttl(`m${m}-${k}`,d)}<span class="r">${esc(word('mk-budget-plan','Plan'))}</span><span class="r">${esc(word('mk-budget-actual','Actual'))}</span><span></span></div>
    ${S.months[m][k].map((r,i)=>{const p=`${M}.${k}.${i}`;return `<div class="rw kp bl" style="${c}">${ta(p+'.n',`${d} line ${i+1}, name`)}${mon(p+'.p',`${r.n||d+' line '+(i+1)}, plan`)}<div>${mon(p+'.a',`${r.n||d+' line '+(i+1)}, actual`,{x:k==='spend'?`data-ph="${m}:${i}"`:''})}${k==='spend'?calc(`hint:${m}:${i}`,'hint','span'):''}</div>${X(`${M}.${k}`,i,'line')}</div>`}).join('')}
-   <div class="tot bl" style="${c}"><span style="padding-left:6px">Total</span>${calc(`sec:${m}:${k}:p`,'num')}${calc(`sec:${m}:${k}:a`,'num')}<span></span></div>${addB(`${M}.${k}`,a)}${extra}`;
-  const eq=(l,f,k)=>`<div><span class="l">${l}</span>${calc(`${f}:${m}`)}${calc(`plan:${m}:${k}`,'pl','span')}</div>`;
-  return sec('inn','Money in','g','Add income')+sec('bills','Bills','b','Add a bill',` <button type="button" class="add" data-act="frombills" data-m="${m}">Bring in from Bills tracker</button>`)+
-   sec('spend','Spending','p','Add a line',calc('loose:'+m,'note','p','data-hide'))+sec('save','Savings and debt','y','Add a line')+
-   `<div class="eq">${eq('Money in','inA','in')}<span class="op">&minus;</span>${eq('Money out','outA','out')}<span class="op">=</span>${eq("What's left",'leftA','left')}</div>
-   ${m<11?`<button type="button" class="add" style="margin-top:14px" data-act="copyplan" data-m="${m}">Copy this plan to ${MN[m+1]}</button>`:''}`;
+   <div class="tot bl" style="${c}"><span style="padding-left:6px">${esc(word('mk-budget-total','Total'))}</span>${calc(`sec:${m}:${k}:p`,'num')}${calc(`sec:${m}:${k}:a`,'num')}<span></span></div>${addB(`${M}.${k}`,a)}${extra||''}`});
+  const eq=(k,l,f,q)=>`<div><span class="l">${L('mk-budget-'+k,l)}</span>${calc(`${f}:${m}`)}${calc(`plan:${m}:${q}`,'pl','span')}</div>`;
+  return [sec('inn','Money in','Money in','g','Add income'),sec('bills','Bills','Bills','b','Add a bill',` <button type="button" class="add" data-act="frombills" data-m="${m}">Bring in from Bills tracker</button>`),
+   sec('spend','Spending','Spending','p','Add a line',calc('loose:'+m,'note','p','data-hide')),sec('save','Savings and debt','Savings and debt','y','Add a line'),
+   {id:'left',n:"What's left",h:()=>`${EDIT?`<div class="ce-ed"><b>Labels</b><div class="ce-c">${L('mk-budget-plan','Plan')}</div><div class="ce-c">${L('mk-budget-actual','Actual')}</div><div class="ce-c">${L('mk-budget-total','Total')}</div></div>`:''}<div class="eq">${eq('in','Money in','inA','in')}<span class="op">&minus;</span>${eq('out','Money out','outA','out')}<span class="op">=</span>${eq('left',"What's left",'leftA','left')}</div>
+   ${m<11?`<button type="button" class="add" style="margin-top:14px" data-act="copyplan" data-m="${m}">Copy this plan to ${esc(MN[m+1])}</button>`:''}`}];
  },
- expenses(m){
-  return table(`months.${m}.exp`,[{k:'d',h:'Date',w:'64px',s:3,f:(p,l)=>inp(p,l)},{k:'t',h:'What for',w:'minmax(0,1.7fr)',s:9,f:(p,l)=>ta(p,l)},{k:'a',h:'Amount',w:'110px',s:5,r:1,f:(p,l)=>mon(p,l)},{k:'c',h:'Category',w:'minmax(0,1fr)',s:7,f:(p,l,r)=>sel(p,l,cats(m,r.c))}],{color:co(m),what:'expense',add:'Add an expense'})+
-  `<div class="sum"><span>Total spent in ${MN[m]}</span>${calc('exp:'+m)}</div>${calc('expx:'+m,'note','p','data-hide')}<p class="note noprint">Pick a category and the amount fills in the Actual column on the Budget page. A number you type there yourself is used instead.</p>`;
- },
+ expenses:m=>[
+  {id:'table',n:'Expenses',h:()=>tb(`months.${m}.exp`,'mk-expenses','exp',{color:co(m),what:'expense',add:'Add an expense'}),d:()=>dupTable(`months.${m}.exp`,'mk-expenses','exp')},
+  {id:'total',n:'Total',h:()=>`<div class="sum"><span>${L('mk-expenses-total','Total spent in')} ${esc(MN[m])}</span>${calc('exp:'+m)}</div>${calc('expx:'+m,'note','p','data-hide')}<p class="note noprint">${L('mk-expenses-tip','Pick a category and the amount fills in the Actual column on the Budget page. A number you type there yourself is used instead.')}</p>`}],
  daily(m){
   const M=`months.${m}`,H=S.months[m].habits,t=today(),st=`style="--h:${H.length}"`;
-  return `<div class="pan ${co(m)}"><div class="ch">${ttl(`m${m}-habits`,'Habits')}</div><div class="hb">${H.map((h,i)=>`<div><span class="n">${i+1}</span>${ta(`${M}.habits.${i}.n`,`Habit ${i+1}`,{cls:'box',ph:'Name a habit'})}${calc(`hc:${m}:${h.id}`,'ct','span')}${X(M+'.habits',i,'habit')}</div>`).join('')}</div>
-   ${H.length<8?addB(M+'.habits','Add a habit'):''} ${m<11?`<button type="button" class="add" data-act="copyhabits" data-m="${m}">Use these habits in later months</button>`:''}</div>
-  <div class="dl top" ${st}><span></span>${H.map((h,i)=>`<span>${wide()&&h.n.trim()?esc(h.n):i+1}</span>`).join('')}<span class="o">${wide()?'One line about today':''}</span></div>
-  ${Array.from({length:dim(m)},(_,i)=>{const d=i+1,w=wd(m,d);return `<div class="dl ${w%6?'':'we'} ${t&&t.m===m&&t.d===d?'t':''}" id="d${d}" ${st}><span class="d">${d}<small>${DW[w]}</small></span>${H.map((h,j)=>tick(`${M}.days.${d}.h.${h.id}`,`${h.n||'Habit '+(j+1)}, ${MN[m]} ${d}`)).join('')}<div class="o">${ta(`${M}.days.${d}.l`,`One line about ${MN[m]} ${d}`,{ph:wide()?'':'One line about today'})}</div></div>`}).join('')}`;
+  return [{id:'habits',n:'Habits',h:()=>`<div class="pan ${co(m)}"><div class="ch">${ttl(`m${m}-habits`,'Habits')}</div><div class="hb">${H.map((h,i)=>`<div><span class="n">${i+1}</span>${ta(`${M}.habits.${i}.n`,`Habit ${i+1}`,{cls:'box',ph:'Name a habit'})}${calc(`hc:${m}:${h.id}`,'ct','span')}${X(M+'.habits',i,'habit')}</div>`).join('')}</div>
+   ${H.length<8?addB(M+'.habits','Add a habit'):''} ${m<11?`<button type="button" class="add" data-act="copyhabits" data-m="${m}">Use these habits in later months</button>`:''}</div>`},
+  {id:'days',n:'Day by day',h:()=>`${EDIT?`<div class="ce-ed"><b>Labels</b><div class="ce-c">${L('mk-daily-line','One line about today')}</div></div>`:''}<div class="dl top" ${st}><span></span>${H.map((h,i)=>`<span>${wide()&&h.n.trim()?esc(h.n):i+1}</span>`).join('')}<span class="o">${wide()?esc(word('mk-daily-line','One line about today')):''}</span></div>
+  ${Array.from({length:dim(m)},(_,i)=>{const d=i+1,w=wd(m,d);return `<div class="dl ${w%6?'':'we'} ${t&&t.m===m&&t.d===d?'t':''}" ${st}><span class="d">${d}<small>${esc(DW[w])}</small></span>${H.map((h,j)=>tick(`${M}.days.${d}.h.${h.id}`,`${h.n||'Habit '+(j+1)}, ${MN[m]} ${d}`)).join('')}<div class="o">${ta(`${M}.days.${d}.l`,`One line about ${MN[m]} ${d}`,{ph:wide()?'':word('mk-daily-line','One line about today')})}</div></div>`}).join('')}`}];
  }
 };
+
+/* ---------- the person's own pages and sections ---------- */
+const TYPES={text:'Notes box',list:'Checklist',table:'Table',money:'Table with amounts'};
+const dkey=(id,m)=>m==null?id:`${id}-m${m}`;
+function own(id,m){
+  const D=S.defs[id];if(!D)return null;const k=dkey(id,m),c=CO.includes(D.c)?D.c:'b',q=S.data[k]??=SCHEMA.sh.data.val.make();
+  const name=`<div class="ch">${ttp(`defs.${id}.name`,'Section name','Name this section')}</div>`;
+  const h={text:()=>`<div class="pan ${c}">${name}${ta(`data.${k}.t`,D.name||'Notes',{multi:1,cls:'box big'})}</div>`,
+    list:()=>`<div class="card fh"><div class="ch ${c}">${ttp(`defs.${id}.name`,'Section name','Name this list')}</div><div class="bd">${todos(`data.${k}.items`,'item','Add an item')}</div></div>`,
+    table:()=>`<h2>${ttp(`defs.${id}.name`,'Section name','Name this table')}</h2>${table(`data.${k}.rows`,'own',id,[],{color:c,what:'line',add:'Add a line'})}`}[D.type]||(()=>'');
+  return {id,own:1,n:D.name||TYPES[D.type]||'Section',h,d:()=>({type:D.type,name:D.name,c:D.c,cols:(S.cols[id]?.extra||[]).map(e=>({...e})),data:JSON.parse(JSON.stringify(q))})};
+}
+function newOwn(type,name,o={}){
+  const id=uid();S.defs[id]={type:type==='money'?'table':type,name,c:o.c||'b'};
+  if(type==='table'||type==='money')S.cols[id]=SCHEMA.sh.cols.val.fix({extra:o.cols||(type==='money'?[{id:uid(),n:'What',k:'text'},{id:uid(),n:'Amount',k:'money'}]:[{id:uid(),n:'What',k:'text'},{id:uid(),n:'Notes',k:'text'}])});
+  return id;
+}
+const blankData=t=>SCHEMA.sh.data.val.fix({items:t==='list'?[{},{},{},{},{}]:[],rows:t==='table'||t==='money'?[{},{},{},{}]:[]});
+
+/* a page's key for its layout: months share one unless "only this month" is on */
+const layKey=R=>R.m==null?R.r:S.lay[R.r]?R.r:'m-'+R.k;
+function builtins(R){return R.m==null?(PAGES[R.r]?PAGES[R.r].b():[]):(Object.hasOwn(MONTH,R.k)?MONTH[R.k](R.m):[])}
+function blocks(R){ // in the person's order, hidden ones marked
+  const base=builtins(R),lay=S.lay[layKey(R)],o=lay?lay.ord:[],by=new Map(base.map(b=>[b.id,b]));
+  const out=[];for(const id of o){if(by.has(id)){out.push(by.get(id));by.delete(id)}else if(Object.hasOwn(S.defs,id)){const b=own(id,R.m);if(b&&!out.some(x=>x.id===id))out.push(b)}}
+  base.forEach((b,i)=>{if(!by.has(b.id))return;const p=base[i-1],at=p?out.findIndex(x=>x.id===p.id)+1:0;out.splice(o.length?at||out.length:out.length,0,b)});
+  return out.map(b=>Object.assign(b,{off:!!(lay&&lay.hide[b.id])}));
+}
+function layOf(R){ // ready to change
+  const k=layKey(R),ids=blocks(R).map(b=>b.id),l=S.lay[k]??=SCHEMA.sh.lay.val.make();l.ord=ids;return l;
+}
+const isOwnPage=k=>/^r[a-z0-9]+$/.test(k)&&Object.hasOwn(S.cp,k);
+const pname=k=>isOwnPage(k)?(S.cp[k].n.trim()||'My page'):(S.txt[k+'-title']||'').trim()||PAGES[k].n;
+const kname=k=>isOwnPage(k)?(S.cp[k].n.trim()||'My page'):(S.txt[`mk-${k}-name`]||'').trim()||MP.find(p=>p[0]===k)[1];
+function orderOf(saved,def,mine){const o=saved.filter((k,i)=>(def.includes(k)||mine.includes(k))&&saved.indexOf(k)===i);def.forEach((k,i)=>{if(!o.includes(k)){const a=o.indexOf(def[i-1]);o.splice(a<0&&i?o.length:a+1,0,k)}});return [...o,...mine.filter(k=>!o.includes(k))]}
+const allYear=()=>orderOf(S.nav.y,YDEF,Object.keys(S.cp).filter(k=>!S.cp[k].mo));
+const allKinds=()=>orderOf(S.nav.m,MP.map(p=>p[0]),Object.keys(S.cp).filter(k=>S.cp[k].mo));
+const yearPages=()=>allYear().filter(k=>k!=='months'&&!S.nav.hide[k]);
+const kinds=()=>allKinds().filter(k=>!S.nav.hide['m-'+k]);
+const firstKind=()=>kinds()[0]||'calendar';
+const order=()=>allYear().filter(k=>k==='months'||!S.nav.hide[k]).flatMap(k=>k==='months'?MN0.flatMap((_,m)=>kinds().map(q=>mr(m,q))):[k]);
+
 function parse(h){
-  h=(h||'').replace('#','').toLowerCase();const k=h.match(/^([a-z]{3})-([a-z]+)$/);
-  if(k){const m=MS.findIndex(x=>x.toLowerCase()===k[1]);if(m>=0&&Object.hasOwn(MONTH,k[2]))return{r:h,m,k:k[2]}}
-  return Object.hasOwn(PAGES,h)?{r:h}:null;
+  h=(h||'').replace('#','').toLowerCase();const k=h.match(/^([a-z]{3})-([a-z0-9]+)$/);
+  if(k){const m=MK.indexOf(k[1]);if(m>=0&&(Object.hasOwn(MONTH,k[2])||(isOwnPage(k[2])&&S.cp[k[2]].mo)))return{r:h,m,k:k[2]}}
+  return Object.hasOwn(PAGES,h)||(isOwnPage(h)&&!S.cp[h].mo)?{r:h}:null;
+}
+const nameOf=r=>{const R=parse(r);return R.m==null?pname(r):`${MN[R.m]} ${kname(R.k).toLowerCase()}`};
+function pageHead(R){
+  if(R.m!=null){
+    const p=MP.find(p=>p[0]===R.k),t=isOwnPage(R.k)?(EDIT?ttp(`cp.${R.k}.n`,'Page name','Name this page'):esc(S.cp[R.k].n)):(EDIT||word(`mk-${R.k}-title`,p[3]).trim()?L(`mk-${R.k}-title`,p[3]):'');
+    return `<h1 tabindex="-1" class="mh"><span>${esc(MN[R.m])}</span> ${t}</h1><nav class="pills noprint" aria-label="${esc(MN[R.m])} pages">${kinds().map(k=>`<a class="${co(R.m)}" href="#${mr(R.m,k)}" ${k===R.k?'aria-current="page"':''}>${esc(kname(k))}</a>`).join('')}</nav>`;
+  }
+  if(isOwnPage(R.r))return `<h1 tabindex="-1">${EDIT?ttp(`cp.${R.r}.n`,'Page name','Name this page'):esc(pname(R.r))}</h1>${EDIT?`<p class="sub">${ta(`cp.${R.r}.sub`,'Line under the page name',{ph:'A line under the name, if you want one'})}</p>`:S.cp[R.r].sub?`<p class="sub">${esc(S.cp[R.r].sub)}</p>`:''}`;
+  const P=PAGES[R.r];if(P.cv)return '';
+  return `<h1 tabindex="-1">${L(R.r+'-title',P.t||P.n)}</h1>${P.s?`<p class="sub">${L(R.r+'-sub',P.s)}</p>`:''}`;
 }
 function pageHTML(R){
-  if(R.m==null)return PAGES[R.r].f();
-  const t={calendar:'',todos:' to-dos',budget:' budget',expenses:' expenses',daily:' daily'}[R.k];
-  return `<h1 tabindex="-1">${MN[R.m]}${t}</h1>${pills(R.m,R.k)}${MONTH[R.k](R.m)}`;
+  ctx=R.m??null;only=R.m!=null&&!!S.lay[R.r];
+  try{
+    const B=blocks(R);let out=pageHead(R);
+    if(!EDIT){
+      const v=B.filter(b=>!b.off);
+      for(let i=0;i<v.length;i++){const half=v[i].half&&v[i+1]?.half;out+=half?`<div class="blk two">${v[i].h()}${v[++i].h()}</div>`:`<div class="blk">${v[i].h()}</div>`}
+      return out+(v.length?'':'<p class="note">This page has no sections yet. Tap "Edit page" to add one.</p>');
+    }
+    out=`<div class="ebar"><b>You are changing this page</b><p>Tap any words to change them. Use the buttons above each section to move, copy or hide it.</p>${R.m!=null?`<div class="seg" role="group" aria-label="Where changes apply"><button type="button" data-act="scope" data-v="all" aria-pressed="${!only}">Every month</button><button type="button" data-act="scope" data-v="one" aria-pressed="${only}">Only ${esc(MN[R.m])}</button></div>`:''}
+      <div class="rowb"><button type="button" class="btn" data-act="addsec">+ Add a section</button><button type="button" class="btn" data-act="pages" data-ed="1">Pages</button><button type="button" class="btn" data-act="resetpage">Put this page back</button></div></div>`+out;
+    return out+B.map((b,i)=>`<section class="blk ed-b ${b.off?'off':''}"><div class="btb"><span>${esc(b.n)}${b.off?' (hidden)':''}</span>${i?`<button type="button" data-act="secup" data-id="${b.id}">Up</button>`:''}${i<B.length-1?`<button type="button" data-act="secdown" data-id="${b.id}">Down</button>`:''}${b.d&&!b.off?`<button type="button" data-act="secdup" data-id="${b.id}">Duplicate</button>`:''}${b.own&&!b.off?`<button type="button" data-act="seccol" data-id="${b.id}">Colour</button>`:''}${b.own?`<button type="button" data-act="secdel" data-id="${b.id}">Delete</button>`:`<button type="button" data-act="sechide" data-id="${b.id}">${b.off?'Show':'Hide'}</button>`}</div>${b.off?(b.amt?'<p class="note">Amounts already typed here still count in the totals.</p>':''):b.h()}</section>`).join('')+
+      `<button type="button" class="add bigadd" data-act="addsec">+ Add a section</button>`;
+  }finally{ctx=null}
 }
-const nameOf=r=>{const R=parse(r);return R.m==null?PAGES[r].n:`${MN[R.m]} ${MP.find(p=>p[0]===R.k)[1].toLowerCase()}`};
 
 let cur=null;
 const fits=window.CSS&&CSS.supports&&CSS.supports('field-sizing','content');
 function grow(e){if(fits||!e.matches('textarea'))return;e.style.height='auto';e.style.height=e.scrollHeight+'px'}
 function render(keep){
-  const R=parse(location.hash)||parse(meta.get('-last'))||{r:'cover'};
-  const a=document.activeElement,ap=keep&&a&&a.dataset?(a.dataset.p||a.dataset.t):null,sy=scrollY;
+  pend=false;const R=parse(location.hash)||parse(meta.get('-last'))||{r:yearPages()[0]||'start'};
+  const a=document.activeElement,ap=keep&&a&&a.dataset?(a.dataset.p||a.dataset.t||a.dataset.x||a.dataset.id):null,ss=ap&&a.selectionStart,sy=scrollY;
   cur=R;meta.set('-last',R.r);
-  const i=ORDER.indexOf(R.r),pv=ORDER[i-1],nx=ORDER[i+1];
+  names();if(EDIT)cleanLay(R);
+  const O=order(),i=O.indexOf(R.r),pv=i<0?null:O[i-1],nx=i<0?null:O[i+1];
   $('#main').innerHTML=pageHTML(R)+`<nav class="pn" aria-label="Next and previous page">${pv?`<a href="#${pv}">&larr; ${esc(nameOf(pv))}</a>`:'<span></span>'}${nx?`<a href="#${nx}">${esc(nameOf(nx))} &rarr;</a>`:''}</nav>`;
-  $('#tabs').innerHTML=`<a class="yr" href="#start" ${R.m==null?'aria-current="true"':''}>Year</a>`+MS.map((m,j)=>`<a class="${co(j)}" href="#${mr(j,R.k||'calendar')}" aria-label="${MN[j]}" ${R.m===j?'aria-current="true"':''}>${m}</a>`).join('');
+  $('#tabs').innerHTML=`<a class="yr" href="#start" ${R.m==null?'aria-current="true"':''}>Year</a>`+MS.map((m,j)=>`<a class="${co(j)}" href="#${mr(j,R.k)}" aria-label="${esc(MN[j])}" ${R.m===j?'aria-current="true"':''}>${esc(m)}</a>`).join('');
   document.title=(R.r==='cover'?'':nameOf(R.r)+' | ')+YEAR+' Life Planner';
+  document.body.classList.toggle('editing',EDIT);const eb=$('#edit');eb.textContent=EDIT?'Done':'Edit page';eb.setAttribute('aria-pressed',EDIT);
   recalc();$$('#main textarea').forEach(grow);
-  if(keep){scrollTo(0,sy);if(ap){const e=$$('#main [data-p],#main [data-t]').find(x=>(x.dataset.p||x.dataset.t)===ap);e?.focus({preventScroll:true})}}
+  if(keep){scrollTo(0,sy);if(ap){const e=$$('#main [data-p],#main [data-t],#main [data-x],#main [data-ex]').find(x=>(x.dataset.p||x.dataset.t||x.dataset.x||x.dataset.id)===ap);e?.focus({preventScroll:true});if(e&&ss!=null&&e.type!=='checkbox')try{e.setSelectionRange(ss,ss)}catch{}}}
   else{scrollTo(0,0);const c=$('#tabs [aria-current]');if(c&&mq.matches)$('#tabs').scrollLeft=c.offsetLeft-90}
 }
 function focusP(p){const e=$$('#main [data-p]').find(x=>x.dataset.p.startsWith(p)&&x.type!=='checkbox');if(e){e.focus();e.scrollIntoView({block:'nearest'})}}
@@ -665,10 +857,10 @@ document.addEventListener('focusin',()=>{lastEdit=null});
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.matches('[data-cur]')){mark();S.cur=t.value.trim()||'$';changed();recalc();$$('[data-act=cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.cur));return}
-  const p=t.dataset.p,k=t.dataset.t;if(!p&&!k||t.type==='checkbox'||t.matches('select'))return;
+  const p=t.dataset.p,k=t.dataset.t,x=t.dataset.x,ex=t.dataset.ex;if(!p&&!k&&!x&&!ex||t.type==='checkbox'||t.matches('select'))return;
   if(t.classList.contains('one')&&/\n/.test(t.value)){const c=t.selectionStart;t.value=t.value.replace(/\s*\n\s*/g,' ');t.setSelectionRange(c,c)}
-  const key=p||'t:'+k;if(lastEdit!==key){mark();lastEdit=key}
-  if(k)set('titles.'+k,t.value===t.dataset.d?'':t.value);else set(p,t.value);
+  const key=p||'t:'+(k||x||ex+t.dataset.id);if(lastEdit!==key){mark();lastEdit=key}
+  if(k)setTitle(k,t.value,t.dataset.d);else if(x)setWord(x,t.value,t.dataset.d);else if(ex){const e=S.cols[ex].extra.find(e=>e.id===t.dataset.id);if(e)e.n=t.value}else set(p,t.value);
   grow(t);changed();recalc();
 });
 document.addEventListener('change',e=>{
@@ -680,11 +872,12 @@ document.addEventListener('change',e=>{
     if(/^extra\.\d+\.m$/.test(p)){const b=p.slice(0,-1)+'c';if(!cats(t.value===''?null:+t.value).some(c=>c[0]===get(b)))set(b,'');changed();render(true)}else{changed();recalc()}
     return;
   }
+  if((t.dataset.x||t.dataset.ex)&&t.closest('#main')){later();return}
   if(p&&/^months\.\d+\.cal\./.test(p)&&!wide()&&cur.k==='calendar'){const a=$('#ag');if(a)a.innerHTML=agenda(cur.m)}
 });
-document.addEventListener('focusout',e=>{const t=e.target;if(t.matches?.('.ttl[data-t]')&&!t.value.trim()){t.value=t.dataset.d;set('titles.'+t.dataset.t,'');grow(t)}saveNow()});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.matches?.('.ttl[data-t]')&&!t.value.trim()){setTitle(t.dataset.t,'',t.dataset.d);t.value=tval(t.dataset.t,t.dataset.d);grow(t)}saveNow()});
 function nextFrom(t){
-  const m=(t.dataset.p||'').match(/^(.*)\.(\d+)\.[a-z]+$/),L=m&&get(m[1]),row=t.closest('.td,.rw');
+  const m=(t.dataset.p||'').match(/^(.*)\.(\d+)\.(?:z\.[\w-]+|[a-z]+)$/),L=m&&get(m[1]),row=t.closest('.td,.rw');
   const all=$$('#main [data-p]').filter(x=>x.type!=='checkbox'&&!x.matches('select')),nx=all[all.indexOf(t)+1];
   if(t.classList.contains('ttl')||!row||!Array.isArray(L)||(nx&&row.contains(nx))){nx?.focus();return}
   if(+m[2]===L.length-1){if(t.value.trim())addTo(m[1]);else t.blur()}
@@ -692,6 +885,60 @@ function nextFrom(t){
 }
 document.addEventListener('beforeinput',e=>{if(e.target.matches?.('textarea.one')&&(e.inputType==='insertLineBreak'||e.inputType==='insertParagraph')){e.preventDefault();nextFrom(e.target)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches?.('#main input[data-p]:not([type=checkbox])')){e.preventDefault();nextFrom(e.target)}});
+
+/* ---------- changing the pages ---------- */
+function inOnly(k){return cur&&cur.m!=null&&k.startsWith('mk-')&&!!S.lay[cur.r]&&!/^mk-[a-z0-9]+-name$|^mk-calendar-dow-/.test(k)}
+function setWord(k,v,d){
+  v=v===d?'':v.trim()?v:/^cover-mon-|-dow-|-name$/.test(k)?'':' '; /* a space keeps a label empty on purpose */
+  if(inOnly(k))set(`txt.m${cur.m}-${k}`,v||(S.txt[k]?d:''));
+  else{set('txt.'+k,v);if(k.startsWith('mk-'))for(let m=0;m<12;m++)if(!S.lay[MK[m]+'-'+k.split('-')[1]])delete S.txt[`m${m}-${k}`]}
+  names();
+}
+function setTitle(k,v,d){ // section names: while editing a page for every month, they change in every month
+  const all=tkey(k);v=v===d?'':v;
+  if(EDIT&&all&&cur.m!=null&&!S.lay[cur.r]){set('titles.'+all,v);for(let m=0;m<12;m++)if(!S.lay[MK[m]+'-'+cur.k])delete S.titles[`m${m}-${all.slice(4)}`]}
+  else set('titles.'+k,v||(all&&S.titles[all]?d:''));
+}
+function prune(){
+  const used=new Set(Object.values(S.lay).flatMap(l=>l.ord));
+  for(const id of Object.keys(S.defs))if(!used.has(id)){delete S.defs[id];delete S.cols[id]}
+  for(const k of Object.keys(S.data))if(!Object.hasOwn(S.defs,k.replace(/-m\d+$/,'')))delete S.data[k];
+}
+function cleanLay(R){const l=S.lay[layKey(R)];if(l)l.ord=l.ord.filter(id=>!/^r[a-z0-9]{8}$/.test(id)||Object.hasOwn(S.defs,id))}
+const months12=R=>R.m==null?[null]:S.lay[R.r]?[R.m]:MN0.map((_,m)=>m);
+function sectionName(b){const e=document.createElement('template');e.innerHTML=b.h();const t=e.content.querySelector('.ttl');return (t?t.value||t.defaultValue:b.n).trim()}
+/* copies section b of page R; returns the ids of the new sections */
+function copySection(b,R,tag){
+  const ms=months12(R);ctx=R.m??null;const first=[b.d()].flat(),name=sectionName(b);ctx=null;if(!first.length)return [];
+  const ids=first.map(x=>newOwn(x.type,(x.name||name)+tag,{c:x.c||'b',cols:x.cols&&x.cols.map(c=>({...c}))}));
+  for(const m of ms){
+    ctx=m;const src=m===R.m?first:[(blocks({r:m==null?R.r:mr(m,R.k),m:m??undefined,k:R.k}).find(x=>x.id===b.id)||b).d()].flat();ctx=null;
+    src.forEach((x,i)=>{if(!ids[i])return;
+      const D=SCHEMA.sh.data.val.fix(x.data),want=first[i].cols;
+      if(want&&x.cols&&x!==first[i]){const to=new Map(x.cols.map((c,j)=>[c.id,want[j]?.id]));D.rows.forEach(r=>{const z={};for(const k in r.z)if(to.get(k))z[to.get(k)]=r.z[k];r.z=z})}
+      S.data[dkey(ids[i],m)]=D});
+  }
+  return ids;
+}
+function done(msg){changed();render(true);if(msg)toast(msg,true)}
+function listPages(){
+  const B=$('#dp .bodyx');$('#dp .dt h2').textContent=dlgEdit?'Change the pages':'Pages';
+  if(!dlgEdit){B.innerHTML=`<h2>Months</h2><div class="mg">${MN.map((n,i)=>`<a class="${co(i)}" href="#${mr(i)}">${esc(n)}</a>`).join('')}</div><h2>Pages</h2><div class="pg">${yearPages().map(k=>`<a href="#${k}">${esc(pname(k))}</a>`).join('')}</div><button type="button" class="btn" style="margin-top:16px" data-act="pages" data-ed="1">Add, rename, hide or move pages</button>`;return}
+  const row=(k,i,n,mo)=>{const own=isOwnPage(k),off=!!S.nav.hide[(mo?'m-':'')+k],nm=mo?kname(k):k==='months'?'':pname(k);
+    if(k==='months')return `<div class="pr"><b>The 12 months</b><span class="pb">${i?`<button type="button" data-act="pgmove" data-k="${k}" data-v="-1">Up</button>`:''}${i<n-1?`<button type="button" data-act="pgmove" data-k="${k}" data-v="1">Down</button>`:''}</span></div>`;
+    const d0=mo&&!own?MP.find(p=>p[0]===k)[1]:own?'':PAGES[k].n;
+    return `<div class="pr ${off?'off':''}">${own?`<input type="text" data-p="cp.${k}.n" aria-label="Page name" value="${esc(S.cp[k].n)}">`:`<input type="text" data-x="${mo?`mk-${k}-name`:k+'-title'}" data-d="${esc(d0)}" aria-label="Page name" value="${esc(nm)}">`}
+     <span class="pb">${i?`<button type="button" data-act="pgmove" data-k="${k}" data-mo="${mo?1:''}" data-v="-1">Up</button>`:''}${i<n-1?`<button type="button" data-act="pgmove" data-k="${k}" data-mo="${mo?1:''}" data-v="1">Down</button>`:''}${canCopy(k,mo)?`<button type="button" data-act="pgdup" data-k="${k}" data-mo="${mo?1:''}">Duplicate</button>`:''}${own?`<button type="button" data-act="pgdel" data-k="${k}">Delete</button>`:k==='start'?'':`<button type="button" data-act="pghide" data-k="${k}" data-mo="${mo?1:''}">${off?'Show':'Hide'}</button>`}</span></div>`};
+  const Y=allYear(),M=allKinds();
+  B.innerHTML=`<p>Hiding a page keeps everything typed on it.</p><h2>Pages in every month</h2>${M.map((k,i)=>row(k,i,M.length,1)).join('')}<button type="button" class="add" data-act="pgadd" data-mo="1">+ Add a page to every month</button><h2>Pages for the year</h2>${Y.map((k,i)=>row(k,i,Y.length,0)).join('')}<button type="button" class="add" data-act="pgadd">+ Add a page</button>`;
+}
+const pageOf=(k,mo)=>mo?{r:mr(cur.m??0,k),m:cur.m??0,k}:{r:k};
+const canCopy=(k,mo)=>blocks(pageOf(k,mo)).some(b=>b.d&&!b.off);
+
+let pend=false,down=false;
+function later(){pend=true;if(!down)setTimeout(()=>{if(pend&&!down)render(true)},0)} /* never redraw between a press and its click */
+addEventListener('pointerdown',()=>{down=true},true);
+for(const e of['pointerup','pointercancel'])addEventListener(e,()=>{down=false;if(pend)setTimeout(()=>{if(pend)render(true)},60)},true);
 
 const ACT={
   add:b=>addTo(b.dataset.l),
@@ -722,11 +969,65 @@ const ACT={
     changed();toast('Later months now use these habits',true);
   },
   cur(b){mark();S.cur=b.dataset.v;changed();recalc();$$('[data-act=cur]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===S.cur));$$('[data-cur]').forEach(x=>x.value='')},
-  undo, pages(){
-    $('#dp .bodyx').innerHTML=`<h2>Months</h2><div class="mg">${MN.map((n,i)=>`<a class="${co(i)}" href="#${mr(i)}">${n}</a>`).join('')}</div><h2>Pages</h2><div class="pg">${['cover','start',...BACK].map(k=>`<a href="#${k}">${esc(PAGES[k].n)}</a>`).join('')}</div>`;$('#dp').showModal()},
+  undo,
+  edit(){EDIT=!EDIT;lastEdit=null;render(true);if(EDIT)scrollTo(0,0)},
+  up(b){const L=get(b.dataset.l),i=+b.dataset.i;if(!i)return;mark();L.splice(i-1,0,L.splice(i,1)[0]);done()},
+  copyitem(b){const L=get(b.dataset.l),i=+b.dataset.i;mark();const c=JSON.parse(JSON.stringify(L[i]));for(const k of['name','where'])if(c[k])c[k]+=' (copy)';L.splice(i+1,0,c);done('Copied')},
+  gcol(b){const g=S.goals[b.dataset.i];mark();g.c=CO[(CO.indexOf(CO.includes(g.c)?g.c:co(+b.dataset.i))+1)%4];done()},
+  scope(b){
+    const one=b.dataset.v==='one',has=!!S.lay[cur.r];if(one===has)return;mark();
+    if(one){const from=S.lay['m-'+cur.k];S.lay[cur.r]={ord:blocks(cur).map(x=>x.id),hide:{...(from?from.hide:{})}}}
+    else{delete S.lay[cur.r];for(const k of Object.keys(S.txt))if(k.startsWith(`m${cur.m}-mk-${cur.k}-`))delete S.txt[k];prune()}
+    done(one?`Changes now apply to ${MN[cur.m]} only`:'This month follows the others again');
+  },
+  addsec(){$('#ds .bodyx').innerHTML=[['text','Notes box','A box to write in'],['list','Checklist','Lines with a box to check'],['table','Table','Columns that you name'],['money','Table with amounts','Adds up its own total']].map(([k,n,d],i)=>`<button type="button" class="ty ${co(i)}" data-act="newsec" data-v="${k}"><b>${n}</b>${d}</button>`).join('');$('#ds').showModal()},
+  newsec(b){
+    $('#ds').close();mark();const l=layOf(cur),t=b.dataset.v,id=newOwn(t,'',{c:co(Object.keys(S.defs).length)});l.ord.push(id);
+    for(const m of months12(cur))S.data[dkey(id,m)]=blankData(t);
+    changed();render(true);const e=$$('#main [data-p]').find(x=>x.dataset.p===`defs.${id}.name`);if(e){e.scrollIntoView({block:'center'});e.focus()}toast('Section added at the end of the page',true);
+  },
+  secup(b){mark();const o=layOf(cur).ord,i=o.indexOf(b.dataset.id);if(i>0)o.splice(i-1,0,o.splice(i,1)[0]);done()},
+  secdown(b){mark();const o=layOf(cur).ord,i=o.indexOf(b.dataset.id);if(i>=0&&i<o.length-1)o.splice(i+1,0,o.splice(i,1)[0]);done()},
+  sechide(b){mark();const l=layOf(cur),id=b.dataset.id;if(l.hide[id])delete l.hide[id];else l.hide[id]=true;done(l.hide[id]?'Section hidden. What you typed is kept':'')},
+  seccol(b){mark();const d=S.defs[b.dataset.id];d.c=CO[(CO.indexOf(d.c)+1)%4];done()},
+  secdel(b){mark();const l=layOf(cur);l.ord=l.ord.filter(x=>x!==b.dataset.id);prune();done(cur.m!=null&&!S.lay[cur.r]?'Section deleted from every month':'Section deleted')},
+  secdup(b){mark();const x=blocks(cur).find(x=>x.id===b.dataset.id),ids=copySection(x,cur,' (copy)'),o=layOf(cur).ord;o.splice(o.indexOf(b.dataset.id)+1,0,...ids);done(x.amt||/total/i.test(x.n)?'Copied. The copy adds up on its own, outside the budget':'Copied')},
+  colup(b){mark();const {tk,pg}=b.dataset,cs=columns(pg,tk,BASE[tk]||[]).map(c=>c.k),i=+b.dataset.i;cs.splice(i-1,0,cs.splice(i,1)[0]);(S.cols[tk]??=SCHEMA.sh.cols.val.make()).ord=cs;done()},
+  colhide(b){mark();const c=S.cols[b.dataset.tk]??=SCHEMA.sh.cols.val.make(),k=b.dataset.id;if(c.hide[k])delete c.hide[k];else c.hide[k]=true;done()},
+  coldel(b){mark();const c=S.cols[b.dataset.tk];c.extra=c.extra.filter(e=>e.id!==b.dataset.id);done('Column deleted')},
+  coladd(b){const c0=S.cols[b.dataset.tk];if(c0&&c0.extra.length>=8)return toast('A table can have up to 8 columns of your own');mark();const c=S.cols[b.dataset.tk]??=SCHEMA.sh.cols.val.make(),id=uid();c.extra.push({id,n:'',k:b.dataset.k});changed();render(true);$$('#main [data-ex]').find(e=>e.dataset.id===id)?.focus()},
+  resetpage(){
+    const R=cur,own=R.m==null?isOwnPage(R.r):isOwnPage(R.k),one=R.m!=null&&!!S.lay[R.r];
+    if(own)return toast('This is a page you made, so it has no original. You can delete it from Pages');
+    ask('Put this page back?',`The names, columns and sections on ${one?nameOf(R.r)+' go':R.m!=null?'this page go':'this page go'} back to how they came${R.m!=null&&!one?', in every month':''}. Sections you added are removed. What you typed in the original sections stays.`,'Put it back',()=>{
+      mark();const T=OWN[R.k||R.r]||[],pre=R.m==null?R.r+'-':`mk-${R.k}-`,ms=one?[R.m]:MN0.map((_,m)=>m);
+      if(R.m==null)delete S.lay[R.r];else{if(!one)delete S.lay['m-'+R.k];ms.forEach(m=>delete S.lay[MK[m]+'-'+R.k])}
+      for(const k of Object.keys(S.txt))if((!one&&k.startsWith(pre))||(R.m!=null&&ms.some(m=>k.startsWith(`m${m}-${pre}`))))delete S.txt[k];
+      for(const t of T){if(R.m==null)delete S.titles[t];else{if(!one)delete S.titles['all-'+t];ms.forEach(m=>delete S.titles[`m${m}-${t}`])}}
+      if(!one)for(const c of OWNC[R.k||R.r]||[])delete S.cols[c];
+      prune();done('Page put back');
+    });
+  },
+  resetall(){$('#dt').close();ask('Put every page back?','All names, columns, sections and the page order go back to how they came. Pages and sections you added are removed, with what is typed in them. What you typed on the original pages stays.','Put them back',()=>{mark();for(const k of['titles','txt','lay','defs','data','cols','cp','nav'])S[k]=SCHEMA.sh[k].make();changed();if(!parse(location.hash))history.replaceState(null,'','#start');render();toast('Every page is back to its original',true)})},
+  pgmove(b){mark();const {k,mo}=b.dataset,o=mo?allKinds():allYear(),i=o.indexOf(k),j=i+ +b.dataset.v;if(j<0||j>=o.length)return;o.splice(j,0,o.splice(i,1)[0]);S.nav[mo?'m':'y']=o;changed();listPages()},
+  pghide(b){const {k,mo}=b.dataset,h=(mo?'m-':'')+k;if(mo&&!S.nav.hide[h]&&kinds().length<2)return toast('A month needs at least one page');mark();if(S.nav.hide[h])delete S.nav.hide[h];else S.nav.hide[h]=true;changed();listPages()},
+  pgadd(b){mark();const id=uid();S.cp[id]={n:'',sub:'',mo:!!b.dataset.mo};S.nav[b.dataset.mo?'m':'y']=b.dataset.mo?allKinds():allYear();changed();EDIT=true;$('#dp').close();location.hash=b.dataset.mo?mr(cur.m??0,id):id;setTimeout(()=>{$$('#main [data-p]').find(x=>x.dataset.p===`cp.${id}.n`)?.focus();toast(b.dataset.mo?'New page added to every month':'New page added',true)},60)},
+  pgdup(b){
+    mark();const {k,mo}=b.dataset,R=pageOf(k,mo),id=uid(),B=blocks(R).filter(x=>!x.off),no=B.filter(x=>!x.d).map(x=>x.n.toLowerCase());
+    const had=mo&&S.lay[R.r];S.cp[id]={n:(mo?kname(k):pname(k))+' (copy)',sub:mo?'':isOwnPage(k)?S.cp[k].sub:word(k+'-sub',PAGES[k].s||'').trim(),mo:!!mo};
+    if(had)delete S.lay[R.r];const ids=B.filter(x=>x.d).flatMap(x=>copySection(x,R,''));if(had)S.lay[R.r]=had;
+    S.lay[mo?'m-'+id:id]={ord:ids,hide:{}};
+    const o=mo?allKinds():allYear();o.splice(o.indexOf(id),1);o.splice(o.indexOf(k)+1,0,id);S.nav[mo?'m':'y']=o;
+    changed();listPages();toast(no.length?`Copied, without: ${no.join(', ')}`:'Page copied',true);
+  },
+  pgdel(b){
+    const k=b.dataset.k;mark();delete S.cp[k];for(const l of Object.keys(S.lay))if(l===k||l==='m-'+k||l.endsWith('-'+k))delete S.lay[l];
+    S.nav.y=S.nav.y.filter(x=>x!==k);S.nav.m=S.nav.m.filter(x=>x!==k);prune();changed();if(!parse(location.hash))history.replaceState(null,'','#start'),cur={r:'start'};listPages();toast('Page deleted',true);
+  },
+  pages(b){dlgEdit=!!(b&&b.dataset.ed);listPages();$('#dt').close();if(!$('#dp').open)$('#dp').showModal()},
   tools(){
     const l=meta.get('-backup');$('#lastb').textContent=l?'Last backup from this device: '+new Date(l).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+'.':'No backup downloaded from this device yet.';
-    $('#pm').textContent=cur.m==null?'One month':'All of '+MN[cur.m];$('#pm').hidden=cur.m==null;$('#curbox').innerHTML=curPick();$('#dt').showModal()},
+    $('#pm').textContent=cur.m==null?'':'All of '+MN[cur.m];$('#pm').hidden=cur.m==null;$('#curbox').innerHTML=curPick();$('#dt').showModal()},
   close(b){b.closest('dialog').close()},
   backup(){
     dirty=true;saveNow();const d=new Date(),z=n=>String(n).padStart(2,'0');
@@ -736,10 +1037,10 @@ const ACT={
   },
   restore(){$('#dt').close();$('#file').click()},
   yes(){const f=onYes;onYes=null;$('#dc').close();f&&f()},
-  clear(){$('#dt').close();ask('Clear the whole planner?','Everything you typed in this browser will be removed. Download a backup first if you may want it later.','Clear it',()=>{mark();const c=S.cur;S=SCHEMA.make();S.cur=c;changed();render();toast('Planner cleared',true)})},
-  printpage(){doPrint([cur.r])}, printmonth(){doPrint(MP.map(p=>mr(cur.m,p[0])))}, printall(){doPrint(ORDER)}
+  clear(){$('#dt').close();ask('Clear the whole planner?','Everything you typed in this browser will be removed. Your page changes, like names and sections, stay. Download a backup first if you may want it later.','Clear it',()=>{mark();const k={};for(const n of['cur','titles','txt','lay','defs','cols','cp','nav'])k[n]=S[n];S=Object.assign(SCHEMA.make(),k);changed();render();toast('Planner cleared',true)})},
+  printpage(){doPrint([cur.r])}, printmonth(){doPrint(kinds().map(k=>mr(cur.m,k)))}, printall(){doPrint(order())}
 };
-let onYes=null;
+let onYes=null,dlgEdit=false;
 function ask(h,t,b,f){$('#dc h2').textContent=h;$('#dc p').textContent=t;$('#dc [data-act=yes]').textContent=b;onYes=f;$('#dc').showModal()}
 async function restore(f){
   if(!f)return;let j;
@@ -756,8 +1057,8 @@ document.addEventListener('click',e=>{
 /* ---------- printing ---------- */
 let ours=0;
 function buildPrint(rs){
-  forceWide=true;const P=$('#print');
-  try{P.innerHTML=rs.map(r=>`<div class="sheet">${pageHTML(parse(r))}</div>`).join('')}finally{forceWide=false}
+  forceWide=true;const was=EDIT;EDIT=false;const P=$('#print');
+  try{P.innerHTML=rs.map(r=>`<div class="sheet">${pageHTML(parse(r))}</div>`).join('')}finally{forceWide=false;EDIT=was}
   recalc(P);
   for(const e of $$('input,textarea,select',P)){
     const s=document.createElement('span');
@@ -780,6 +1081,7 @@ mq.addEventListener('change',()=>render(true));
 addEventListener('pagehide',saveNow);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{S=SCHEMA.fix(JSON.parse(e.newValue).data);dirty=false;clearTimeout(saveT);undoStack.length=0;$('#undo').disabled=true;render(true)}catch{}}});
+$('#dp').addEventListener('close',()=>{if(dlgEdit){dlgEdit=false;render(true)}});
 S=load();render();status(canSave?'Saves on this device':'Not saving',!canSave);
 
 </script>
