@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G5dgICvc++oGwp7YoyDN6MW6ouADqcKi8aQlzcFk67I='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EC36/sS+eiJCc7gc2psd2VYnomvIKNzHOlkGH92CLss='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://yildgxcxmebvrclfkzlr.supabase.co; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>2027 Life Planner</title>
@@ -36,8 +36,9 @@ a{color:inherit}
 .btn.dk:hover{background:#343c63}
 .btn.red{color:var(--red)}
 .btn:disabled{opacity:.45;cursor:default}
-.st{font-size:13px;color:var(--mut);white-space:nowrap}
-.st.bad{color:var(--red);font-weight:600}
+.st{border:0;background:none;padding:6px 4px;font-size:13px;color:var(--mut);white-space:nowrap;text-align:left}
+.st:hover{text-decoration:underline}
+.st .bad{color:var(--red);font-weight:600}
 .warn{margin:0;padding:10px 16px;background:#fde8e6;color:#7a1610;font-size:14px}
 
 /* frame */
@@ -215,6 +216,17 @@ select{padding-left:2px}
 .ml.hd>span{padding-left:8px}
 .ml textarea{min-height:58px}
 /* dialogs + toast */
+.fm label{display:block;margin:12px 0 0;font-weight:500}
+.fm input{height:44px;margin-top:4px;padding:8px 12px;border:1.5px solid #4a5075;border-radius:10px;background:#fff;font-size:16px}
+.fm .rowb{margin-top:16px}
+.er{color:var(--red);font-weight:500}
+.pp{padding:12px 0;border-bottom:1px solid var(--line)}
+.pp b{display:block;font-size:17px;overflow-wrap:anywhere}.pp span{display:block;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.pp .rowb{margin-top:8px}
+.lk{margin:14px 0;padding:14px;border-radius:12px;background:var(--y)}
+.lk input{margin:8px 0;padding:8px 10px;border-radius:8px;background:#fff;font-size:14px}
+.ov{padding:12px 0;border-bottom:1px solid var(--line)}
+.ov q{display:block;quotes:none;margin:2px 0 6px;padding:8px 10px;border-radius:8px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}
 dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:16px;padding:18px 20px 22px;color:var(--ink);box-shadow:0 20px 60px rgba(35,41,70,.35)}
 dialog::backdrop{background:rgba(35,41,70,.45)}
 
@@ -343,7 +355,7 @@ dialog p{margin:6px 0 10px}
  .mg{grid-template-columns:repeat(3,1fr)}
  .g3{grid-template-columns:minmax(0,1fr)}
 }
-@media screen and (max-width:520px){.st{display:none}.st.bad{display:inline;white-space:normal;font-size:12px}}
+@media screen and (max-width:520px){.bar{flex-wrap:wrap;row-gap:2px}.st{order:9;flex:1 0 100%;padding:1px 2px 2px;font-size:12px}.dl.top{top:72px}}
 @media screen and (max-width:359px){.bar .btn{padding:8px;font-size:14px}}
 @media (prefers-reduced-motion:no-preference){.toast{animation:up .18s ease-out}@keyframes up{from{transform:translate(-50%,16px);opacity:0}}}
 
@@ -378,7 +390,7 @@ dialog p{margin:6px 0 10px}
 <header class="bar">
 <button type="button" class="btn dk" data-act="pages">Pages</button>
 <button type="button" class="btn" id="edit" data-act="edit" aria-pressed="false">Edit page</button>
-<span class="st" id="st" role="status"></span><span class="sp"></span>
+<button type="button" class="st" data-act="account" title="Sign-in and sync"><span id="st" role="status"></span></button><span class="sp"></span>
 <button type="button" class="btn" id="undo" data-act="undo" disabled>Undo</button>
 <button type="button" class="btn" data-act="tools" aria-label="More: backup, print and currency">More</button>
 </header>
@@ -389,14 +401,19 @@ dialog p{margin:6px 0 10px}
 <input type="file" id="file" hidden aria-label="Backup file">
 <dialog id="dp" aria-label="Pages"><div class="dt"><h2>Pages</h2><button type="button" class="btn" data-act="close">Close</button></div><div class="bodyx"></div></dialog>
 <dialog id="dt" aria-label="More"><div class="dt"><h2>More</h2><button type="button" class="btn" data-act="close">Close</button></div>
-<h2>Backup</h2><p>Your entries stay in this browser on this device. Clearing the browser's data removes them, so keep a backup file.</p>
+<h2>Sync between devices</h2><div class="rowb"><button type="button" class="btn" data-act="account" id="acc"></button><button type="button" class="btn" data-act="copies" id="cpb" hidden></button></div>
+<h2>Backup</h2><p id="where"></p>
 <div class="rowb"><button type="button" class="btn dk" data-act="backup">Download a backup</button><button type="button" class="btn" data-act="restore">Restore a backup</button></div><p class="note" id="lastb"></p>
 <h2>Print</h2><div class="rowb"><button type="button" class="btn" data-act="printpage">This page</button><button type="button" class="btn" id="pm" data-act="printmonth"></button><button type="button" class="btn" data-act="printall">The whole planner</button></div>
 <h2>Currency sign</h2><div id="curbox"></div>
 <h2>Pages</h2><button type="button" class="btn" data-act="pages" data-ed="1" data-shut="1">Add, rename, hide or move pages</button>
 <h2>Start over</h2><div class="rowb"><button type="button" class="btn red" data-act="resetall">Put every page back to its original</button><button type="button" class="btn red" data-act="clear">Clear everything I typed</button></div></dialog>
 <dialog id="ds" aria-label="Add a section"><div class="dt"><h2>Add a section</h2><button type="button" class="btn" data-act="close">Close</button></div><div class="bodyx"></div></dialog>
-<dialog id="dc" aria-label="Confirm"><h2 style="margin-top:0;font-size:21px"></h2><p></p><div class="rowb"><button type="button" class="btn dk" data-act="yes"></button><button type="button" class="btn" data-act="close">Keep what I have</button></div></dialog>
+<dialog id="da" aria-label="Sign-in and sync"><div class="dt"><h2>Sign-in and sync</h2><button type="button" class="btn" data-act="close">Close</button></div><div class="bodyx"></div></dialog>
+<dialog id="dj" aria-label="Your own planner"><div class="dt"><h2>Your own planner</h2><button type="button" class="btn" data-act="close">Close</button></div><div class="bodyx"></div></dialog>
+<dialog id="do" aria-label="People"><div class="dt"><h2>People</h2><button type="button" class="btn" data-act="close">Close</button></div><div class="bodyx"></div></dialog>
+<dialog id="dv" aria-label="Other versions"><div class="dt"><h2>Other versions</h2><button type="button" class="btn" data-act="close">Close</button></div><div class="bodyx"></div></dialog>
+<dialog id="dc" aria-label="Confirm"><h2 style="margin-top:0;font-size:21px"></h2><p></p><div class="rowb"><button type="button" class="btn dk" data-act="yes"></button><button type="button" class="btn" data-act="no">Keep what I have</button></div></dialog>
 <div id="print" aria-hidden="true"></div>
 <script>
 'use strict';
@@ -417,16 +434,25 @@ const bool={make:()=>false,fix:v=>v===true};
 const idt={make:uid,fix:v=>typeof v==='string'&&/^[\w-]{1,30}$/.test(v)?v:uid()};
 const obj=sh=>({sh,make:(o={})=>Object.fromEntries(Object.keys(sh).map(k=>[k,k in o?o[k]:sh[k].make()])),
   fix:v=>{v=v&&typeof v==='object'&&!Array.isArray(v)?v:{};return Object.fromEntries(Object.keys(sh).map(k=>[k,Object.hasOwn(v,k)?sh[k].fix(v[k]):sh[k].make()]))}});
-const list=(item,init)=>({item,make:()=>typeof init==='number'?Array.from({length:init},()=>item.make()):init.map(o=>item.make(o)),
-  fix(v){return Array.isArray(v)?v.slice(0,3000).map(x=>item.fix(x)):this.make()}});
-const fixed=(n,item)=>({item,make:()=>Array.from({length:n},()=>item.make()),fix:v=>Array.from({length:n},(_,i)=>Array.isArray(v)&&i<v.length?item.fix(v[i]):item.make())});
+/* every line of a list has an id, so two devices can tell whether they mean the same line. Lines that came with the planner, or from before ids, are numbered n0, n1... */
+const okId=v=>typeof v==='string'&&/^[\w-]{1,30}$/.test(v);
+const list=(item,init)=>{
+  const rows=!!item.sh;if(rows&&!item.sh.id)item.sh.id=idt;
+  return {item,make:()=>(typeof init==='number'?Array.from({length:init},()=>({})):init).map((o,i)=>{const x=item.make(rows?o:undefined);if(rows&&!o.id)x.id='n'+i;return x}),
+  fix(v){
+    if(!Array.isArray(v))return this.make();v=v.slice(0,3000);if(!rows)return v.map(x=>item.fix(x));
+    const own=new Set(v.map(x=>x&&x.id).filter(okId)),seen=new Set();
+    return v.map((o,i)=>{const x=item.fix(o);let id=o&&okId(o.id)?o.id:own.has('n'+i)?uid():'n'+i;while(seen.has(id))id=uid();seen.add(id);x.id=id;return x});
+  }}};
+const fixed=(n,item)=>({n,item,make:()=>Array.from({length:n},()=>item.make()),fix:v=>Array.from({length:n},(_,i)=>Array.isArray(v)&&i<v.length?item.fix(v[i]):item.make())});
 const map=val=>({val,make:()=>({}),fix:v=>{const o={};if(v&&typeof v==='object'&&!Array.isArray(v))for(const k of Object.keys(v).slice(0,3000))if(/^[a-z0-9-]{1,40}$/i.test(k)&&k!=='constructor')o[k]=val.fix(v[k]);return o}});
+const soft={...str(),soft:1}; /* a color: never counts as something typed */
 const any={make:()=>'',fix:v=>v===true?true:str().fix(v)};
 const S_=str(), todo=obj({d:bool,t:S_}), bl=obj({id:idt,n:S_,p:S_,a:S_});
 const SP=['Food','Transport','Family','Health','Fun','Other'];
 const SCHEMA=obj({
   cur:str('$'),owner:S_,titles:map(S_),wish:S_,
-  goals:list(obj({name:S_,c:S_,goal:S_,steps:list(todo,3)}),[['Health','g'],['Money','y'],['Work','b'],['Home and family','p'],['Learning','b'],['Fun and rest','g']].map(a=>({name:a[0],c:a[1]}))),
+  goals:list(obj({name:S_,c:soft,goal:S_,steps:list(todo,3)}),[['Health','g'],['Money','y'],['Work','b'],['Home and family','p'],['Learning','b'],['Fun and rest','g']].map(a=>({name:a[0],c:a[1]}))),
   dates:fixed(12,list(obj({d:S_,t:S_}),3)),
   less:S_,savingFor:S_,
   bills:list(obj({n:S_,due:S_,amt:S_,p:map(bool),z:map(any)}),8),
@@ -448,30 +474,42 @@ const SCHEMA=obj({
   /* changes the person makes to the pages themselves */
   txt:map(S_),
   lay:map(obj({ord:list(S_,0),hide:map(bool)})),
-  defs:map(obj({type:S_,name:S_,c:S_})),
+  defs:map(obj({type:S_,name:S_,c:soft})),
   data:map(obj({t:S_,items:list(todo,0),rows:list(obj({z:map(any)}),0)})),
   cols:map(obj({ord:list(S_,0),hide:map(bool),extra:list(obj({id:idt,n:S_,k:S_}),0)})),
   cp:map(obj({n:S_,sub:S_,mo:bool})),
-  nav:obj({y:list(S_,0),m:list(S_,0),hide:map(bool)})
+  nav:obj({y:list(S_,0),m:list(S_,0),hide:map(bool)}),
+  copies:list(obj({p:S_,v:S_,k:S_,at:S_}),0) /* what the other device had when both changed the same field */
 });
+{ /* the numbered lines of different months get different ids, because copying a budget or habits to another month matches lines by id */
+  const own=d=>{d.months.forEach((M,m)=>{for(const k of['inn','bills','spend','save','habits'])for(const r of M[k])if(/^n\d+$/.test(r.id)){const id=`m${m}${r.id}`;r.id=M[k].some(x=>x.id===id)?uid():id}});return d},mk=SCHEMA.make,fx=SCHEMA.fix;
+  SCHEMA.make=()=>own(mk());SCHEMA.fix=v=>own(fx(v));
+}
 const schemaAt=p=>p.split('.').reduce((s,k)=>s.sh?s.sh[k]:s.item||s.val,SCHEMA);
 
 /* ---------- saving ---------- */
-let S, saveT=0, dirty=false, canSave=true, askedPersist=false;
-const meta={get:k=>{try{return localStorage.getItem(KEY+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(KEY+k,v)}catch{}}};
+let S, T={}, T0=0, saveT=0, dirty=false, canSave=true, askedPersist=false, lastRaw=null, snap=''; /* T = when each field last changed; T0 = the same for fields not in T */
+const meta={get:k=>{try{return localStorage.getItem(KEY+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(KEY+k,v);return true}catch{return false}},del:k=>{try{localStorage.removeItem(KEY+k)}catch{}}};
+const times=t=>{const o={};if(t&&typeof t==='object')for(const k in t)if(k.length<200&&Number.isFinite(t[k]))o[k]=Math.min(t[k],Date.now());return o};
+function open_(raw){const j=JSON.parse(raw),d=SCHEMA.fix(j.data);T=times(j.t);T0=+j.t0||Date.parse(j.saved)||0;lastRaw=raw;return d}
 function load(){
-  let raw=null;
+  let raw=null,d=null;
   try{raw=localStorage.getItem(KEY);localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test')}catch{canSave=false}
-  if(raw){try{return SCHEMA.fix(JSON.parse(raw).data)}catch{meta.set('-unreadable',raw);warn('Your saved planner could not be read, so this is a blank one. If you have a backup file, restore it from More.')}}
+  if(raw){try{d=open_(raw)}catch{meta.set('-unreadable',raw);warn('Your saved planner could not be read, so this is a blank one. If you have a backup file, restore it from More.')}}
   if(!canSave)warn('This browser is not letting the planner save. Private windows and blocked site data do this. Open the page in a normal Chrome window.');
-  return SCHEMA.make();
+  return d||SCHEMA.make();
 }
 function warn(t){const w=$('#warn');w.textContent=t;w.hidden=!t}
-function status(t,bad){const e=$('#st');e.textContent=t;e.className='st'+(bad?' bad':'')}
+function status(t,bad){const e=$('#st');if(e.textContent!==t)e.textContent=t;e.className=bad?'bad':''}
+function write(){ // S as it is, to this device
+  snap=JSON.stringify(S);const raw=JSON.stringify({app:KEY,saved:new Date().toISOString(),data:S,t:T,t0:T0});localStorage.setItem(KEY,raw);lastRaw=raw;
+}
 function saveNow(){
   clearTimeout(saveT);saveT=0;if(!dirty)return;
-  try{localStorage.setItem(KEY,JSON.stringify({app:KEY,saved:new Date().toISOString(),data:S}));dirty=false;canSave=true;status('Saved on this device')}
+  stamp(SCHEMA,JSON.parse(snap),S,'',Date.now());
+  try{write();dirty=false;canSave=true;status(LG?'Saved here, syncing':'Saved on this device')}
   catch{canSave=false;status('Not saved',true);warn('Your last changes are not saved on this device. Download a backup now from More.')}
+  if(LG)syncSoon();
 }
 function changed(){
   dirty=true;status('Saving');clearTimeout(saveT);saveT=setTimeout(saveNow,300);
@@ -642,8 +680,8 @@ const PAGES={
  start:{n:'Start here',s:'Type in it on your phone, tablet or computer, print it, or do both.',b:()=>[
   {id:'how',n:'How to use it',h:()=>`<div class="two"><div class="pan b"><h2 class="h0">${L('start-h1','On your screen')}</h2><ol class="steps">${li('start','a',['Tap a blank to type, or a box to check it.','Tap a section name to change it.','Tap "Edit page" to change anything else on a page.','Add a line with +, and delete one with ×. Undo brings it back.','It saves by itself as you type.','In Chrome, open the menu and choose "Add to Home screen" to keep it handy.'])}</ol></div>
    <div class="pan g"><h2 class="h0">${L('start-h2','On paper')}</h2><ol class="steps">${li('start','p',['Tap "More", then choose what to print.','Print this page, one month, or the whole planner.','Print on both sides to save paper.','Put it in a binder so you can add pages later.'])}</ol></div></div>`},
-  {id:'keep',n:'Where your entries are kept',h:()=>`<div class="keep noprint"><b>Your entries stay on this device</b><p>They are kept in this browser only and are not sent anywhere. Clearing this browser's data removes them, and they do not appear on your other devices. Download a backup file now and then. To move to another device, open this page there and restore the file.</p>
-   <div class="rowb"><button type="button" class="btn dk" data-act="backup">Download a backup</button><button type="button" class="btn" data-act="restore">Restore a backup</button></div></div>`},
+  {id:'keep',n:'Where your entries are kept',h:()=>`<div class="keep noprint">${LG?`<b>Your planner is saved online</b><p>You are signed in as ${esc(LG.email)}. What you type is kept on this device and in your own online planner, and shows on every device where you sign in. It keeps working without internet and catches up later.</p>`:`<b>Your entries stay on this device</b><p>They are kept in this browser only and are not sent anywhere. Clearing this browser's data removes them. Sign in to keep them online too and see them on your other devices, or download a backup file now and then.</p>`}
+   <div class="rowb"><button type="button" class="btn" data-act="account">${LG?'Sign-in and sync':'Sign in to sync'}</button><button type="button" class="btn dk" data-act="backup">Download a backup</button><button type="button" class="btn" data-act="restore">Restore a backup</button></div></div>`},
   {id:'cur',n:'Currency sign',h:()=>`<h2 class="noprint">${L('start-cur','Currency sign')}</h2>${curPick()}`},
   {id:'jump',n:'Page list',h:()=>`<h2>${L('start-jump','Tap to jump to a page')}</h2><div class="three jump">${yearPages().filter(k=>k!=='cover'&&k!=='start').map(k=>`<a href="#${k}">${esc(pname(k))}</a>`).join('')}</div>`},
   {id:'five',n:'What each month has',h:()=>{const ks=kinds();return `<h2>${L('start-five',`Every month has ${ks.length} pages`)}</h2><div class="five">${ks.map((k,i)=>{const p=MP.find(p=>p[0]===k);return `<div class="${co(i)}"><b>${esc(kname(k))}</b>${p?L('start-k-'+k,p[2]):''}</div>`}).join('')}</div><p class="note noprint">${L('start-tabs','The month tabs take you to any month. "Year" brings you back here.')}</p>`}},
@@ -855,12 +893,14 @@ function addTo(l,at){
 
 /* ---------- typing, ticking, tapping ---------- */
 document.addEventListener('focusin',()=>{lastEdit=null});
+let typedAt=0,composing=false;
+for(const e of['compositionstart','compositionend'])document.addEventListener(e,()=>{composing=e==='compositionstart'});
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.matches('[data-cur]')){mark();S.cur=t.value.trim()||'$';changed();recalc();$$('[data-act=cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.cur));return}
   const p=t.dataset.p,k=t.dataset.t,x=t.dataset.x,ex=t.dataset.ex;if(!p&&!k&&!x&&!ex||t.type==='checkbox'||t.matches('select'))return;
   if(t.classList.contains('one')&&/\n/.test(t.value)){const c=t.selectionStart;t.value=t.value.replace(/\s*\n\s*/g,' ');t.setSelectionRange(c,c)}
-  const key=p||'t:'+(k||x||ex+t.dataset.id);if(lastEdit!==key){mark();lastEdit=key}
+  typedAt=Date.now();const key=p||'t:'+(k||x||ex+t.dataset.id);if(lastEdit!==key){mark();lastEdit=key}
   if(k)setTitle(k,t.value,t.dataset.d);else if(x)setWord(x,t.value,t.dataset.d);else if(ex){const e=S.cols[ex].extra.find(e=>e.id===t.dataset.id);if(e)e.n=t.value}else set(p,t.value);
   grow(t);changed();recalc();
 });
@@ -973,7 +1013,7 @@ const ACT={
   undo,
   edit(){EDIT=!EDIT;lastEdit=null;render(true);if(EDIT)scrollTo(0,0)},
   up(b){const L=get(b.dataset.l),i=+b.dataset.i;if(!i)return;mark();L.splice(i-1,0,L.splice(i,1)[0]);done()},
-  copyitem(b){const L=get(b.dataset.l),i=+b.dataset.i;mark();const c=JSON.parse(JSON.stringify(L[i]));for(const k of['name','where'])if(c[k])c[k]+=' (copy)';L.splice(i+1,0,c);done('Copied')},
+  copyitem(b){const L=get(b.dataset.l),i=+b.dataset.i;mark();const c=JSON.parse(JSON.stringify(L[i]));c.id=uid();for(const k of['name','where'])if(c[k])c[k]+=' (copy)';L.splice(i+1,0,c);done('Copied')},
   gcol(b){const g=S.goals[b.dataset.i];mark();g.c=CO[(CO.indexOf(CO.includes(g.c)?g.c:co(+b.dataset.i))+1)%4];done()},
   scope(b){
     const one=b.dataset.v==='one',has=!!S.lay[cur.r];if(one===has)return;mark();
@@ -1028,26 +1068,28 @@ const ACT={
   pages(b){dlgEdit=!!(b&&b.dataset.ed);listPages();$('#dt').close();if(!$('#dp').open)$('#dp').showModal()},
   tools(){
     const l=meta.get('-backup');$('#lastb').textContent=l?'Last backup from this device: '+new Date(l).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+'.':'No backup downloaded from this device yet.';
-    $('#pm').textContent=cur.m==null?'':'All of '+MN[cur.m];$('#pm').hidden=cur.m==null;$('#curbox').innerHTML=curPick();$('#dt').showModal()},
+    $('#pm').textContent=cur.m==null?'':'All of '+MN[cur.m];$('#pm').hidden=cur.m==null;$('#curbox').innerHTML=curPick();$('#where').textContent=LG?'Your planner is kept on this device and online. A backup file is one more copy that is yours.':"Your entries stay in this browser on this device. Clearing the browser's data removes them, so keep a backup file.";showCopies();$('#dt').showModal()},
   close(b){b.closest('dialog').close()},
   backup(){
     dirty=true;saveNow();const d=new Date(),z=n=>String(n).padStart(2,'0');
-    const u=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,saved:d.toISOString(),data:S},null,1)],{type:'application/json'}));
+    const u=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,saved:d.toISOString(),data:S,t:T,t0:T0},null,1)],{type:'application/json'}));
     const a=document.createElement('a');a.href=u;a.download=`life-planner-${YEAR}-backup-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
     meta.set('-backup',d.toISOString());$('#dt').close();toast('Backup file sent to your downloads');
   },
   restore(){$('#dt').close();$('#file').click()},
-  yes(){const f=onYes;onYes=null;$('#dc').close();f&&f()},
-  clear(){$('#dt').close();ask('Clear the whole planner?','Everything you typed in this browser will be removed. Your page changes, like names and sections, stay. Download a backup first if you may want it later.','Clear it',()=>{mark();const k={};for(const n of['cur','titles','txt','lay','defs','cols','cp','nav'])k[n]=S[n];S=Object.assign(SCHEMA.make(),k);changed();render();toast('Planner cleared',true)})},
+  yes(){const f=onYes;onYes=onNo=null;$('#dc').close();f&&f()}, no(){const f=onNo;onYes=onNo=null;$('#dc').close();f&&f()},
+  clear(){$('#dt').close();ask('Clear the whole planner?',`Everything you typed will be removed${LG?' here and on your other devices':' from this browser'}. Your page changes, like names and sections, stay. Download a backup first if you may want it later.`,'Clear it',()=>{mark();const k={};for(const n of['cur','titles','txt','lay','defs','cols','cp','nav'])k[n]=S[n];S=Object.assign(SCHEMA.make(),k);changed();render();toast('Planner cleared',true)})},
   printpage(){doPrint([cur.r])}, printmonth(){doPrint(kinds().map(k=>mr(cur.m,k)))}, printall(){doPrint(order())}
 };
 let onYes=null,dlgEdit=false;
-function ask(h,t,b,f){$('#dc h2').textContent=h;$('#dc p').textContent=t;$('#dc [data-act=yes]').textContent=b;onYes=f;$('#dc').showModal()}
+let onNo=null;
+function ask(h,t,b,f,b2,f2){$('#dc h2').textContent=h;$('#dc p').textContent=t;$('#dc [data-act=yes]').textContent=b;$('#dc [data-act=no]').textContent=b2||'Keep what I have';onYes=f;onNo=f2||null;$('#dc').showModal()}
+$('#dc').addEventListener('close',()=>{if($('#dc').open)return;const f=onNo;onYes=onNo=null;f&&f()});
 async function restore(f){
   if(!f)return;let j;
   try{if(f.size>2e7)throw 0;j=JSON.parse(await f.text());if(!j||j.app!==KEY||typeof j.data!=='object'||!j.data)throw 0}catch{return toast('That file is not a backup from this planner')}
   const d=new Date(j.saved),w=isNaN(d)?'':' from '+d.toLocaleString(undefined,{day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'});
-  ask('Restore this backup?',`The backup${w} will replace what is in this browser now.`,'Restore it',()=>{mark();S=SCHEMA.fix(j.data);changed();saveNow();render();toast('Backup restored',true)});
+  ask('Restore this backup?',`The backup${w} will replace what is in this browser now${LG?', and on your other devices':''}.`,'Restore it',()=>{mark();S=SCHEMA.fix(j.data);changed();saveNow();render();toast('Backup restored',true)});
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(b){e.preventDefault();ACT[b.dataset.act](b);return}
@@ -1077,13 +1119,334 @@ function doPrint(rs){$('#dt').close();buildPrint(rs);ours=Date.now();requestAnim
 addEventListener('beforeprint',()=>{if(Date.now()-ours>8000)buildPrint([cur.r])});
 
 /* ---------- start ---------- */
-addEventListener('hashchange',()=>{lastEdit=null;hideToast();render()});
+addEventListener('hashchange',()=>{if(joinLink())return;lastEdit=null;hideToast();render()});
 mq.addEventListener('change',()=>render(true));
 addEventListener('pagehide',saveNow);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
-addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{S=SCHEMA.fix(JSON.parse(e.newValue).data);dirty=false;clearTimeout(saveT);undoStack.length=0;$('#undo').disabled=true;render(true)}catch{}}});
+document.addEventListener('visibilitychange',()=>{saveNow();syncNow()});
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{S=open_(e.newValue);snap=JSON.stringify(S);dirty=false;clearTimeout(saveT);forgetUndo();render(true)}catch{}}else if(e.key===KEY+'-login'){LG=readLogin();showSync();render(true)}});
 $('#dp').addEventListener('close',()=>{if(dlgEdit){dlgEdit=false;render(true)}});
-S=load();render();status(canSave?'Saves on this device':'Not saving',!canSave);
+/* ---------- joining two versions of the planner ----------
+   b = what both devices last agreed on, l = this device, r = online. A field that changed on one side only takes that change.
+   Changed on both: the newest is kept and the other goes to "Other versions". Lines are matched by id. Nothing typed is dropped. */
+const copy=v=>v===undefined?v:JSON.parse(JSON.stringify(v));
+const canon=(v,ids)=>JSON.stringify(v,(k,x)=>ids&&k==='id'?undefined:x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
+const same=(a,b)=>canon(a)===canon(b), alike=(a,b)=>canon(a,true)===canon(b,true);
+const at=(p,k)=>p?p+'.'+k:String(k), keysOf=(...o)=>[...new Set(o.flatMap(x=>Object.keys(x||{})))];
+function blank(sc,v){
+  if(sc.sh)return Object.keys(sc.sh).every(k=>k==='id'||blank(sc.sh[k],v[k]));
+  if(sc.item)return v.every(x=>blank(sc.item,x));
+  if(sc.val)return Object.values(v).every(x=>blank(sc.val,x));
+  return !!sc.soft||v===false||!String(v).trim()||v===sc.make();
+}
+/* notes the time on every field that differs */
+function stamp(sc,a,b,p,now){
+  if(sc.sh){for(const k in sc.sh)if(k!=='id'&&k!=='copies')stamp(sc.sh[k],a[k],b[k],at(p,k),now)}
+  else if(sc.n)for(let i=0;i<sc.n;i++)stamp(sc.item,a[i],b[i],at(p,i),now);
+  else if(sc.val)for(const k of keysOf(a,b))stamp(sc.val,a[k]??sc.val.make(),b[k]??sc.val.make(),at(p,k),now);
+  else if(sc.item&&sc.item.sh){if(a===b)return;const A=new Map(a.map(x=>[x.id,x]));for(const x of b)stamp(sc.item,A.get(x.id)||sc.item.make(),x,at(p,'#'+x.id),now)}
+  else if(sc.item?!same(a,b):a!==b)T[p]=now;
+}
+const first_=(r,ks)=>{for(const k of ks)if(typeof r[k]==='string')return r[k].trim().toLowerCase();return ''}, headOf=r=>first_(r,['name','n','t','who','w','where']);
+const fits_=(sc,a,b)=>sc.sh?Object.keys(sc.sh).every(k=>k==='id'||fits_(sc.sh[k],a[k],b[k])):sc.item?blank(sc,a)||blank(sc,b)||alike(a,b):sc.val?keysOf(a,b).every(k=>fits_(sc.val,a[k]??sc.val.make(),b[k]??sc.val.make())):typeof a==='boolean'||a===b||blank(sc,a)||blank(sc,b);
+/* lists where the same name means the same thing. In the others (expenses, appointments...) the same words can be two different lines */
+const NAMED=/^(goals|lists|bills|saves|debts|subs|contacts|trips|notes|months\.\d+\.(inn|bills|spend|save|habits|top)|goals\..*steps|lists\..*items|groc|cols\..*extra)$/;
+
+function join(b,l,r,o){ // o: {tl,tr,first}; gives {data,t,more}
+  l=copy(l);r=copy(r);b=copy(b);const tl={...o.tl},tr={...o.tr},more=[];
+  const tL=p=>tl[p]??o.t0l??0,tR=p=>tr[p]??o.t0r??0;
+  revive(b,l,r);revive(b,r,l);
+  function moveTimes(from,to){for(const k in tl)if(k.startsWith(from+'.'))tl[to+k.slice(from.length)]=tl[k]}
+  function renamed(p,ids){ // this device's line got another id: whatever points at it follows
+    const m=p.match(/^months\.(\d+)\.(spend|habits)$/);if(!m||!ids.size)return;const M=l.months[m[1]];
+    if(m[2]==='spend'){for(const e of M.exp)if(ids.has(e.c))e.c=ids.get(e.c);for(const e of l.extra)if(e.m===m[1]&&ids.has(e.c))e.c=ids.get(e.c)}
+    else for(const d of Object.values(M.days))d.h=Object.fromEntries(Object.entries(d.h).map(([k,v])=>[ids.get(k)||k,v]));
+  }
+  function go(sc,b,l,r,p){
+    if(sc.sh)return Object.fromEntries(Object.keys(sc.sh).map(k=>[k,k==='id'?r.id:go(sc.sh[k],b[k],l[k],r[k],at(p,k))]));
+    if(sc.n)return Array.from({length:sc.n},(_,i)=>go(sc.item,b[i],l[i],r[i],at(p,i)));
+    if(sc.val){
+      const out={},V=sc.val,leaf=!V.sh;
+      for(const k of keysOf(b,l,r)){
+        if(leaf){const d=V.make(),v=go(V,b[k]??d,l[k]??d,r[k]??d,at(p,k));if(v!==''&&v!==false)out[k]=v;continue}
+        const B=b[k],L=l[k],R=r[k];
+        if(L&&R)out[k]=go(V,B||V.make(),L,R,at(p,k));
+        else if(L||R){const x=L||R;if(!B||!same(B,x))out[k]=x} /* deleted on one side, unless the other side changed it */
+      }
+      return out;
+    }
+    if(sc.item)return sc.item.sh?rows(sc.item,b,l,r,p):order(b,l,r,p);
+    if(l===r||l===b)return r;if(r===b)return l;
+    const mine=tL(p)>tR(p),win=mine?l:r,lose=mine?r:l;
+    if(!sc.soft&&p!=='cur'&&typeof lose==='string'&&lose.trim()&&!(typeof win==='string'&&win.includes(lose)))more.push({id:uid(),p,v:lose,k:String(win),at:String(Date.now())});
+    return win;
+  }
+  function order(b,l,r,p){
+    if(same(l,r)||same(l,b))return r;if(same(r,b))return l;
+    const [W,O]=tL(p)>tR(p)?[l,r]:[r,l],out=W.filter(x=>!b.includes(x)||O.includes(x));
+    O.forEach((x,i)=>{if(!b.includes(x)&&!out.includes(x))out.splice(i?out.indexOf(O[i-1])+1||out.length:0,0,x)});return out;
+  }
+  function rows(I,b,l,r,p){
+    const B=new Map(b.map(x=>[x.id,x])),R=new Map(r.map(x=>[x.id,x])),free=new Set(R.keys()),pair=new Map(),E=l.map(x=>({was:x.id,x}));
+    const take=(e,y)=>{e.y=y;free.delete(y.id);pair.set(y.id,e)};
+    if(o.first){ // never joined before: ids mean little, so go by what is written
+      const tests=[alike,(x,y)=>headOf(x)&&headOf(x)===headOf(y)&&(NAMED.test(p)||fits_(I,x,y))];
+      for(const t of tests)for(const e of E)if(!e.y&&!blank(I,e.x)){const y=r.find(y=>free.has(y.id)&&t(e.x,y));if(y)take(e,y)}
+      for(const e of E)if(!e.y&&free.has(e.was)){const y=R.get(e.was),b0=B.get(e.was);if(blank(I,e.x)||blank(I,y)||(b0&&(alike(b0,y)||alike(b0,e.x))))take(e,y)} /* empty, or as it came with the planner, on one side */
+    }else for(const e of E){const y=R.get(e.was),b0=B.get(e.was);if(!y)continue;
+      /* both wrote on the same empty line: keep two lines */
+      if((!b0||blank(I,b0))&&!blank(I,e.x)&&!blank(I,y)&&!alike(e.x,y)&&!(headOf(y)&&headOf(y)===headOf(e.x)))continue;take(e,y)}
+    const ids=new Map();
+    for(const e of E){const id=e.y?e.y.id:R.has(e.was)?uid():e.was;if(id!==e.was){ids.set(e.was,id);moveTimes(at(p,'#'+e.was),at(p,'#'+id))}e.id=id;e.x.id=id}
+    renamed(p,ids);
+    const out=new Map();
+    for(const y of r){const e=pair.get(y.id),b0=B.get(y.id);if(e)out.set(y.id,go(I,b0||I.make(),e.x,y,at(p,'#'+y.id)));else if(!(b0&&alike(b0,y)))out.set(y.id,y)}
+    for(const e of E)if(!e.y){const b0=B.get(e.was);if(!(b0&&alike(b0,e.x)))out.set(e.id,e.x)}
+    const moved=a=>{const A=a.map(x=>x.id??x);return !same(A.filter(i=>B.has(i)),b.map(x=>x.id).filter(i=>A.includes(i)))};
+    const lo=E.map(e=>e.id),ro=r.map(x=>x.id),[F,G]=!o.first&&moved(E.map(e=>e.was))&&!moved(ro)?[lo,ro]:[ro,lo],seq=[...F];
+    G.forEach((id,i)=>{if(!seq.includes(id))seq.splice(i?seq.indexOf(G[i-1])+1:0,0,id)});
+    const res=seq.filter(i=>out.has(i)).map(i=>out.get(i));
+    while(res.length>Math.max(l.length,r.length)){let i=res.length-1;while(i>=0&&!blank(I,res[i]))i--;if(i<0)break;res.splice(i,1)}
+    return res;
+  }
+  const data=go(SCHEMA,b,l,r,''),t={};
+  data.copies=[...data.copies,...more].slice(-200);
+  for(const k of keysOf(tl,tr))t[k]=Math.max(tl[k]??0,tr[k]??0);
+  return {data,t,t0:Math.min(o.t0l??0,o.t0r??0),more};
+}
+/* a section or page deleted in x while y typed in it comes back, so the words are not lost */
+function revive(b,x,y){
+  const onPage=(k,id)=>k===id||k==='m-'+id||k.endsWith('-'+id);
+  const sec=(id,lk)=>{
+    if(!x.defs[id]){x.defs[id]=copy(b.defs[id]);if(b.cols[id]&&!x.cols[id])x.cols[id]=copy(b.cols[id]);for(const k in b.data)if(k.replace(/-m\d+$/,'')===id&&!x.data[k])x.data[k]=copy(b.data[k])}
+    const l=x.lay[lk]??={ord:[],hide:{}};if(!l.ord.includes(id))l.ord.push(id)};
+  const page=id=>{
+    if(x.cp[id]||!b.cp[id])return;x.cp[id]=copy(b.cp[id]);const n=b.cp[id].mo?'m':'y';if(y.nav[n].includes(id)&&!x.nav[n].includes(id))x.nav[n].push(id);
+    for(const lk in b.lay)if(onPage(lk,id))for(const s of b.lay[lk].ord)if(b.defs[s])sec(s,lk)};
+  for(const id in b.cp)if(!x.cp[id]&&y.cp[id]&&(!same(b.cp[id],y.cp[id])||Object.keys(y.lay).some(k=>onPage(k,id)&&!same(y.lay[k],b.lay[k]))))page(id);
+  for(const id in b.defs){
+    if(x.defs[id]||!y.defs[id])continue;
+    if(same(b.defs[id],y.defs[id])&&same(b.cols[id]||0,y.cols[id]||0)&&!Object.keys(y.data).some(k=>k.replace(/-m\d+$/,'')===id&&!same(y.data[k],b.data[k])))continue;
+    for(const lk in y.lay)if(y.lay[lk].ord.includes(id)){for(const pg in b.cp)if(onPage(lk,pg))page(pg);sec(id,lk)}
+  }
+}
+/* months.0.exp.3.t <-> months.0.exp.#r1a2b3c4.t */
+const toIds=p=>{let o=S;return p.split('.').map(k=>{const was=o;o=o?.[k];return Array.isArray(was)&&o&&typeof o==='object'&&o.id?'#'+o.id:k}).join('.')};
+const fromIds=p=>{let o=S;const q=[];for(const k of p.split('.')){const i=k[0]==='#'&&Array.isArray(o)?o.findIndex(x=>x.id===k.slice(1)):k;if(i===-1)return null;q.push(i);o=o?.[i]}return q.join('.')};
+
+/* ---------- online ---------- */
+const SB='https://yildgxcxmebvrclfkzlr.supabase.co', PUB='sb_publishable_39B7u2-ifUxtIHyVr3PDDQ_qSj8NrxN'; /* the public key: the database decides what each sign-in may see */
+let LG=null, state='', syncing=false, againSoon=false, syncT=0;
+const readLogin=()=>{try{const l=JSON.parse(meta.get('-login'));return l&&typeof l.uid==='string'&&typeof l.email==='string'?l:null}catch{return null}};
+const keepLogin=l=>{LG=l;if(l)meta.set('-login',JSON.stringify(l));else meta.del('-login')};
+const readSync=()=>{try{const s=JSON.parse(meta.get('-sync'));if(s&&s.uid)return {...s,base:s.base&&SCHEMA.fix(s.base),sent:s.sent&&{n:s.sent.n,data:SCHEMA.fix(s.sent.data)}}}catch{}return null};
+let SY=null;const keepSync=()=>meta.set('-sync',JSON.stringify(SY));
+const dev=()=>{let d=meta.get('-dev');if(!d){d=uid()+uid();meta.set('-dev',d)}return d};
+class Stop extends Error{constructor(w,m){super(m||w);this.why=w}}
+async function call(path,{method='POST',body,token,prefer}={}){
+  let r;try{r=await fetch(SB+path,{method,cache:'no-store',credentials:'omit',body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout?.(25000),headers:{apikey:PUB,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{}),...(prefer?{prefer}:{})}})}catch{throw new Stop('net')}
+  let d=null;try{d=await r.json()}catch{}
+  return {ok:r.ok,code:r.status,d};
+}
+const session=(d,old)=>({at:d.access_token,rt:d.refresh_token,exp:Date.now()+(+d.expires_in||3600)*1000,uid:d.user.id,email:d.user.email||old?.email||'',owner:!!old?.owner,name:old?.name||''});
+async function token(){
+  const l=LG=readLogin();if(!l)throw new Stop('out');if(l.dead)throw new Stop('dead');
+  if(l.at&&l.exp-60000>Date.now())return l.at;
+  const r=await call('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:l.rt}});
+  if(r.ok&&r.d?.access_token){const n=session(r.d,l);if(n.uid!==l.uid)throw new Stop('dead');keepLogin(n);return n.at}
+  if(r.code>=400&&r.code<500&&r.code!==429&&r.code!==408){const now=readLogin();if(now&&now.rt!==l.rt)return now.at;keepLogin({...l,dead:true});throw new Stop('dead')}
+  throw new Stop('net');
+}
+async function rest(path,o={}){
+  let r=await call('/rest/v1/'+path,{...o,token:await token()});
+  if(r.code===401){keepLogin({...LG,exp:0});r=await call('/rest/v1/'+path,{...o,token:await token()})}
+  if(r.ok||r.code===409)return r;
+  if(r.code===403)throw new Stop('off',r.d?.message);if(r.code===400&&r.d?.message)throw new Stop('say',r.d.message);throw new Stop('net');
+}
+const rpc=(f,a={})=>rest('rpc/'+f,{body:a}).then(r=>r.d);
+const typing=()=>{const a=document.activeElement;return dirty||composing||(Date.now()-typedAt<2500&&a&&a.matches('input,textarea'))};
+function syncSoon(ms=1500){if(LG){clearTimeout(syncT);syncT=setTimeout(syncNow,ms)}}
+async function syncNow(){
+  if(!LG||LG.dead||!S)return;if(syncing){againSoon=true;return}syncing=true;clearTimeout(syncT);let next=0;
+  try{if(navigator.locks)await navigator.locks.request(KEY+'-sync',round);else await round();state='ok'}
+  catch(e){state=e.why||'net';if(state==='busy')next=1500;if(!e.why)console.error(e)}
+  syncing=false;showSync();if(againSoon){againSoon=false;next=next||1}if(next)syncSoon(next);
+}
+function forgetUndo(){undoStack.length=0;lastEdit=null;$('#undo').disabled=true}
+async function round(){
+  saveNow();clearTimeout(syncT);LG=readLogin();if(!LG)throw new Stop('out');
+  const raw=meta.get('');if(raw&&raw!==lastRaw&&!dirty){S=open_(raw);snap=JSON.stringify(S);forgetUndo();render(true)}
+  SY=readSync();if(!SY||SY.uid!==LG.uid)SY={uid:LG.uid,rev:0,n:0,base:null,sent:null,seen:{}};
+  for(let i=0;i<6;i++){
+    const h=(await rest('planner_docs?select=rev',{method:'GET'})).d?.[0];
+    if(!h){const me=await rpc('planner_me');if(!me?.on)throw new Stop('off');SY.rev=0}
+    else if(h.rev!==SY.rev){
+      const f=(await rest('planner_docs?select=rev,doc',{method:'GET'})).d?.[0];if(!f)continue;
+      if(typing())throw new Stop('busy');
+      takeIn(f);
+    }
+    if(SY.rev&&SY.base&&same(S,SY.base))return;
+    const data=copy(S);SY.n=(SY.n||0)+1;SY.sent={n:SY.n,data};keepSync();
+    const live=new Set();(function walk(v,p){if(Array.isArray(v))v.forEach((x,i)=>walk(x,at(p,x&&x.id?'#'+x.id:i)));else if(v&&typeof v==='object')for(const k in v)walk(v[k],at(p,k));live.add(p)})(data,'');
+    const doc={v:1,data,t:Object.fromEntries(Object.entries(T).filter(([k])=>live.has(k)||Date.now()-T[k]<6e9)),t0:T0,seen:{...SY.seen,[dev()]:SY.n}};
+    const r=SY.rev?await rest(`planner_docs?user_id=eq.${LG.uid}&rev=eq.${SY.rev}&select=rev`,{method:'PATCH',body:{doc},prefer:'return=representation'}):await rest('planner_docs?select=rev',{body:{doc},prefer:'return=representation'});
+    const row=r.ok&&r.d?.[0];if(!row)continue; /* another device saved first: take that in, then try again */
+    SY.rev=row.rev;SY.base=data;SY.sent=null;SY.seen=doc.seen;keepSync();return;
+  }
+  throw new Stop('net');
+}
+function takeIn(f){ // the online planner is newer
+  const d=f.doc||{},R=SCHEMA.fix(d.data),tr=times(d.t),t0r=+d.t0||0;
+  const base=SY.sent&&d.seen?.[dev()]>=SY.sent.n?SY.sent.data:SY.base; /* our last save did arrive, though we never heard back */
+  let m,fresh=!base;
+  if(fresh&&!dirty&&lastRaw)meta.set('-before-sync',lastRaw);
+  if(fresh?alike(S,SCHEMA.make()):same(S,base))m={data:R,t:tr,t0:t0r,more:[]};
+  else m=join(base||SCHEMA.make(),S,R,{tl:T,tr,t0l:T0,t0r,first:fresh});
+  m.data=SCHEMA.fix(m.data);
+  const moved=!same(m.data,S),a=document.activeElement,p=moved&&a?.dataset?.p&&toIds(a.dataset.p);
+  S=m.data;T=m.t;T0=m.t0;names();
+  try{write()}catch{canSave=false}
+  SY.rev=f.rev;SY.base=R;SY.sent=null;SY.seen=d.seen||{};keepSync();
+  if(!moved)return;
+  if(p){const q=fromIds(p);if(q)a.dataset.p=q;else delete a.dataset.p}
+  forgetUndo();render(true);if($('#dp').open)listPages();showCopies();
+  if(m.more.length)toast(`${m.more.length===1?'One field was':m.more.length+' fields were'} different on your other device. The newest is shown, and the other is under More, Other versions`);
+}
+function showSync(){
+  const b=$('#acc');if(b)b.textContent=LG?'Sign-in and sync':'Sign in to sync';
+  if(!LG||!canSave)return;if(dirty)return;
+  const t={ok:'Synced',net:navigator.onLine===false?'Saved here. Offline, syncs later':'Saved here. Not synced yet',busy:'Saved here, syncing',dead:'Sign in again to sync',off:'Online saving is off',say:'Could not sync'}[LG.dead?'dead':state];
+  status(t||'Saved here, syncing',!!LG.dead||['dead','off','say'].includes(state));
+  if($('#da').open&&!$('#da form'))accountBox();
+}
+for(const e of['online','focus'])addEventListener(e,()=>syncNow());
+addEventListener('offline',()=>{if(LG){state='net';showSync()}});
+setInterval(()=>{if(!document.hidden)syncNow()},30000);
+
+/* ---------- signing in and out ---------- */
+const field=(id,l,type,x='')=>`<label>${l}<input id="${id}" type="${type}" ${x}></label>`;
+function accountBox(mail=''){
+  const B=$('#da .bodyx');
+  if(!LG||LG.dead){
+    B.innerHTML=`<p>${LG?'Your sign-in has ended. Sign in again and everything typed here is added to your online planner.':'Sign in to keep your planner online and see it on your phone, tablet and computer. Each person has their own planner.'}</p><form class="fm">${field('em','Email','email',`autocomplete="username" required value="${esc(mail||LG?.email||'')}"`)}${field('pw','Password','password','autocomplete="current-password" required')}<p class="er" role="alert"></p><div class="rowb"><button class="btn dk">Sign in</button></div></form>
+    <p class="note">You need a login from the owner of this planner. If you forgot your password, ask the owner for a new link.</p>`;
+    $('#da form').onsubmit=e=>{e.preventDefault();signIn($('#em').value.trim(),$('#pw').value,$('#da form'))};return;
+  }
+  const t={ok:'Everything is synced.',net:'Saved on this device. It syncs when there is internet.',off:'The owner has turned your online planner off. What you type is still saved on this device.'}[state]||'Syncing now.';
+  B.innerHTML=`<p>Signed in as <b>${esc(LG.email)}</b>.</p><p>${t}</p><div class="rowb"><button type="button" class="btn dk" data-act="syncnow">Sync now</button>${LG.owner?'<button type="button" class="btn" data-act="people">People and logins</button>':''}<button type="button" class="btn" data-act="signout">Sign out</button></div>`;
+}
+const busy=(f,on)=>$$('button,input',f).forEach(b=>b.disabled=on);
+async function signIn(email,password,f){
+  const er=$('.er',f);er.textContent='';if(!email||!password)return;busy(f,true);
+  try{
+    const r=await call('/auth/v1/token?grant_type=password',{body:{email,password}});
+    if(!r.ok||!r.d?.access_token){er.textContent=r.code===429?'Too many tries. Wait a few minutes, then try again.':r.code===400?(r.d?.error_code==='email_not_confirmed'?'This login is not ready yet. Ask the owner of the planner for a new link.':'That email and password do not match.'):'Sign-in is not answering. Try again in a minute.';return}
+    const l=session(r.d),m=await call('/rest/v1/rpc/planner_me',{body:{},token:l.at});
+    if(!m.ok){er.textContent='Sign-in is not answering. Try again in a minute.';return}
+    if(!m.d?.on){call('/auth/v1/logout?scope=local',{token:l.at}).catch(()=>{});er.textContent='This login has no planner yet. Ask the owner to add you.';return}
+    l.owner=!!m.d.owner;l.name=m.d.name||'';begin(l);
+  }catch{er.textContent='No internet right now. Your planner still works without signing in.'}
+  finally{busy(f,false)}
+}
+function begin(l){ // whose planner is on this device already?
+  saveNow();const was=readSync(),held=meta.get('-held-'+l.uid);
+  const go=()=>{keepLogin(l);state='';if($('#da').open)$('#da').close();if($('#dj').open)$('#dj').close();render(true);status('Saved here, syncing');syncNow()};
+  const swap=(raw,sy)=>{S=raw?open_(raw):SCHEMA.make();if(!raw){T={};T0=0}snap=JSON.stringify(S);try{write()}catch{}if(sy)meta.set('-sync',sy);else meta.del('-sync');names();forgetUndo();render()};
+  if(was&&was.uid===l.uid)return go();
+  if(was){ // someone else's: set theirs aside if it has anything that is not online yet, then open this person's
+    if(!was.base||!same(S,was.base)){if(!meta.set('-held-'+was.uid,JSON.stringify({raw:lastRaw,sy:meta.get('-sync')}))&&!same(S,was.base||{}))return toast('This device is full, so the other person\'s planner could not be set aside. Sign in as them once to sync it first')}
+    let h=null;try{h=JSON.parse(held)}catch{}swap(h?.raw,h?.sy);meta.del('-held-'+l.uid);return go();
+  }
+  if(alike(S,SCHEMA.make()))return go();
+  ask('Add what is typed here?',`This device already has a planner typed on it. Add it to the planner of ${l.email}? If it is someone else's, leave it out and it stays on this device for them.`,'Add it',go,'Leave it out',()=>{if(!meta.set('-held-none',lastRaw))return toast('This device is full, so nothing was changed');swap();go()});
+}
+function signOut(wipe){
+  const l=LG,tk=l.at;keepLogin(null);state='';if(tk)call('/auth/v1/logout?scope=local',{token:tk}).catch(()=>{});
+  if(wipe){const n=meta.get('-held-none');meta.del('-sync');meta.del('-before-sync');meta.del('-held-none');S=n?open_(n):SCHEMA.make();if(!n){T={};T0=0}snap=JSON.stringify(S);try{write()}catch{}names();forgetUndo()}
+  for(const d of['#da','#do'])if($(d).open)$(d).close();render();status('Saved on this device');showSync();toast(wipe?'Signed out. Your planner is online and no longer on this device':'Signed out. Your planner also stays on this device');
+}
+
+/* ---------- opening a link from the owner ---------- */
+let joinKey='';
+async function joinFn(body,tk){const r=await call('/functions/v1/planner-join',{body,token:tk});return r}
+function joinLink(){
+  const m=location.hash.match(/^#join=([0-9a-f]{64})$/);if(!m)return false;
+  joinKey=m[1];history.replaceState(null,'','#start');setTimeout(openJoin,0);return false;
+}
+async function openJoin(){
+  const B=$('#dj .bodyx');B.innerHTML='<p>Opening your link.</p>';if(!$('#dj').open)$('#dj').showModal();
+  let r;try{r=await joinFn({do:'look',key:joinKey})}catch{B.innerHTML='<p>No internet right now. Open the link again when you are online.</p>';return}
+  if(!r.ok){B.innerHTML=`<p>${r.code===404?'This link was already used, or it is too old. Ask the person who sent it for a new one. If you have set your password already, just sign in.':'The link is not answering. Try again in a minute.'}</p><div class="rowb"><button type="button" class="btn dk" data-act="tosign">Sign in</button></div>`;return}
+  const k=r.d.keeps;
+  B.innerHTML=`<p>${r.d.name?'Hello '+esc(r.d.name)+'. ':''}This is your own planner, for <b>${esc(r.d.email)}</b>. It is private from the other people who use this page. The owner looks after the database it is kept in.</p>${LG?`<p>This device is signed in as ${esc(LG.email)} now. Going on signs that person out here.</p>`:''}
+   <form class="fm">${k?'<p>You already have a login on this site. Sign in with that password.</p>':`<input type="email" autocomplete="username" value="${esc(r.d.email)}" hidden>${field('np','Choose a password','password','autocomplete="new-password" required minlength="8" maxlength="72"')}<p class="note">At least 8 characters. Nobody else can see it.</p>`}<p class="er" role="alert"></p><div class="rowb"><button class="btn dk">${k?'Go to sign in':'Save and open my planner'}</button></div></form>`;
+  const f=$('#dj form');f.onsubmit=async e=>{
+    e.preventDefault();const pw=k?undefined:$('#np').value,er=$('.er',f);er.textContent='';busy(f,true);
+    try{const j=await joinFn({do:'join',key:joinKey,password:pw});
+      if(!j.ok){er.textContent=j.code===422?j.d.message:j.code===404?'This link was just used. Ask for a new one.':'That did not work. Try again in a minute.';return}
+      joinKey='';if(k){$('#dj').close();accountBox(j.d.email);$('#da').showModal();return}
+      await signIn(j.d.email,pw,f);
+    }catch{er.textContent='No internet right now. Try again when you are online.'}finally{busy(f,false)}
+  };
+}
+
+/* ---------- the owner's list of people ---------- */
+let PP=[];
+const day=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'long'});
+async function listPeople(note=''){
+  const B=$('#do .bodyx');if(!PP.length)B.innerHTML='<p>Loading.</p>';
+  try{PP=await rpc('planner_people_list')}catch(e){B.innerHTML=`<p class="er">${e.why==='net'?'No internet right now.':'The list could not be opened.'}</p>`;return}
+  B.innerHTML=`${note}<p>Each person signs in with their own email and password, and has their own private planner.</p>
+  <form class="fm">${field('pn','Name','text','autocomplete="off" maxlength="60"')}${field('pe','Email','email','autocomplete="off" required maxlength="200"')}<p class="er" role="alert"></p><div class="rowb"><button class="btn dk">Add this person</button></div></form>
+  <h2>On the list</h2>${PP.map((p,i)=>`<div class="pp"><b>${esc(p.name||p.email)}</b><span>${esc(p.email)}</span><span>${p.owner?'Owner':!p.active?'Access is off':p.joined?(p.saved_at?'Last saved on '+day(p.saved_at):'Has not saved anything yet'):p.link_until&&new Date(p.link_until)>new Date()?'Has not opened the link yet. It works until '+day(p.link_until):'The link is too old. Make a new one'}</span>
+   ${p.owner?'':`<div class="rowb">${p.active?`${!p.joined||p.made_here?`<button type="button" class="btn" data-act="plink" data-i="${i}">${p.joined?'New password link':'New link'}</button>`:''}<button type="button" class="btn red" data-act="poff" data-i="${i}">Turn access off</button>`:`<button type="button" class="btn" data-act="pon" data-i="${i}">Let back in</button><button type="button" class="btn red" data-act="pdel" data-i="${i}">Delete for good</button>`}</div>`}</div>`).join('')}`;
+  $('#do form').onsubmit=async e=>{e.preventDefault();const f=$('#do form'),n=$('#pn').value.trim(),m=$('#pe').value.trim();$('.er',f).textContent='';busy(f,true);
+    try{const r=await rpc('planner_add',{p_email:m,p_name:n});await listPeople(r.link?linkBox(r.link,n||m):`<div class="lk"><b>${esc(n||m)} is added.</b> They already have a login on this site, so they sign in here with that password.</div>`);$('#do').scrollTop=0}
+    catch(x){$('.er',f).textContent=x.why==='say'||x.why==='off'?x.message:'That did not work. Check the internet and try again.'}finally{busy(f,false)}};
+}
+const linkBox=(k,n)=>{const u=location.origin+location.pathname+'#join='+k;return `<div class="lk"><b>Send this link to ${esc(n)}</b><br>They open it once and choose their own password. It works for 7 days, and nothing is emailed for you.<input type="text" id="lnk" readonly aria-label="Link for ${esc(n)}" value="${esc(u)}"><div class="rowb"><button type="button" class="btn dk" data-act="lcopy">Copy the link</button>${navigator.share?'<button type="button" class="btn" data-act="lshare">Share it</button>':''}</div></div>`};
+const act_=async(f,note)=>{try{const r=await f();await listPeople(note?note(r):'');$('#do').scrollTop=0}catch(x){toast(['say','off'].includes(x.why)?x.message:'That did not work. Check the internet and try again')}};
+Object.assign(ACT,{
+  account(){if($('#dt').open)$('#dt').close();accountBox();$('#da').showModal();if(LG&&!LG.dead)syncNow()},
+  tosign(){$('#dj').close();accountBox();$('#da').showModal()},
+  async syncnow(){state='';accountBox();await syncNow();if($('#da').open)accountBox()},
+  async signout(){
+    await syncNow();const ok=state==='ok'&&LG;if(!LG)return;
+    if(ok)ask('Sign out?','Your planner is saved online. If other people use this device, take it off here. It comes back when you sign in.','Take it off this device',()=>signOut(true),'Leave a copy here',()=>signOut(false));
+    else ask('Sign out now?','Some of what you typed is not online yet. It stays on this device and syncs the next time you sign in here.','Sign out',()=>signOut(false),'Stay signed in');
+  },
+  people(){$('#da').close();PP=[];$('#do').showModal();listPeople()},
+  plink(b){const p=PP[b.dataset.i];act_(()=>rpc('planner_new_link',{p:p.id}),k=>linkBox(k,p.name||p.email))},
+  poff(b){const p=PP[b.dataset.i];ask(`Turn off access for ${p.name||p.email}?`,'They can no longer open or save their planner online. It is kept, so you can let them back in.','Turn it off',()=>act_(()=>rpc('planner_access',{p:p.id,p_on:false})),'Leave it on')},
+  pon(b){act_(()=>rpc('planner_access',{p:PP[b.dataset.i].id,p_on:true}))},
+  pdel(b){const p=PP[b.dataset.i];ask(`Delete ${p.name||p.email} for good?`,'Their online planner and their login are removed. This cannot be undone.','Delete for good',()=>act_(async()=>{const r=await joinFn({do:'forget',id:p.id},await token());if(!r.ok)throw new Stop(r.d?.message?'say':'net',r.d?.message);return r.d},r=>r.login==='closed'||!p.made_here?'':'<div class="lk">Their planner is deleted. Their login was left, because it is used elsewhere or could not be closed.</div>'),'Keep them')},
+  async lcopy(){const i=$('#lnk');try{await navigator.clipboard.writeText(i.value)}catch{i.select();document.execCommand('copy')}toast('Link copied')},
+  lshare(){navigator.share({text:`Here is your own 2027 Life Planner. Open this link to choose your password: ${$('#lnk').value}`}).catch(()=>{})},
+  copies(){if($('#dt').open)$('#dt').close();listCopies();$('#dv').showModal()},
+  cuse(b){const c=S.copies.find(c=>c.id===b.dataset.id),p=c&&fromIds(c.p);if(!p)return;mark();set(p,schemaAt(p).fix(c.v));S.copies=S.copies.filter(x=>x!==c);names();changed();render(true);listCopies();toast('Put back')},
+  cdel(b){mark();S.copies=S.copies.filter(c=>c.id!==b.dataset.id);changed();listCopies()}
+});
+
+/* ---------- what was typed on the other device ---------- */
+const WHERE={wish:'goals',less:'money',savingFor:'money',saves:'savings',debts:'savings',groc:'meals',appts:'appointments',contacts:'appointments',look:'lookback'};
+const MWHERE={want:'calendar',cal:'calendar',notes:'calendar',top:'todos',weeks:'todos',inn:'budget',bills:'budget',spend:'budget',save:'budget',exp:'expenses',habits:'daily',days:'daily'};
+function placeOf(p){
+  const k=p.split('.'),t=k[0];let n;
+  if(t==='months')n=MN[k[1]]+', '+kname(MWHERE[k[2]]||'calendar')+(k[2]==='cal'||k[2]==='days'?', day '+k[3]:'');
+  else if(t==='data'||t==='defs')n=S.defs[k[1].replace(/-m\d+$/,'')]?.name||'A section of your own';
+  else if(['titles','txt','cols','cp','nav','lay'].includes(t))n='Words on the pages';
+  else if(t==='dates')n='Dates to remember, '+MN[k[1]];
+  else{const g=WHERE[t]||t;n=PAGES[g]?pname(g):'Planner'}
+  const i=k.findIndex(x=>x[0]==='#'),row=i>0?get(fromIds(k.slice(0,i+1).join('.'))||'-'):null,h=row&&(row.name||row.n||row.t||row.who||row.w||row.where);
+  return n+(h?': '+h:'');
+}
+function showCopies(){const b=$('#cpb'),n=S.copies.length;b.hidden=!n;b.textContent=`Other versions (${n})`;if($('#dv').open)listCopies()}
+function listCopies(){
+  $('#dv .bodyx').innerHTML=S.copies.length?'<p>These fields were changed on two devices before they could sync. The planner shows the newest. This is what the other device had.</p>'+[...S.copies].reverse().map(c=>{const p=fromIds(c.p),now=p?get(p):null;
+    return `<div class="ov"><b>${esc(placeOf(c.p))}</b>${p?`<small>In the planner now</small><q>${esc(now??'')||'Empty'}</q>`:''}<small>The other version, ${esc(day(+c.at||0))}</small><q>${esc(c.v)}</q><div class="rowb">${p?`<button type="button" class="btn" data-act="cuse" data-id="${esc(c.id)}">Use this one</button>`:''}<button type="button" class="btn red" data-act="cdel" data-id="${esc(c.id)}">Remove</button></div></div>`}).join(''):'<p>Nothing here. Everything on your devices is the same.</p>';
+  const b=$('#cpb');b.hidden=!S.copies.length;
+}
+
+LG=readLogin();S=load();snap=JSON.stringify(S);joinLink();render();status(canSave?'Saves on this device':'Not saving',!canSave);showSync();if(LG)syncNow();
 
 </script>
 </body>
